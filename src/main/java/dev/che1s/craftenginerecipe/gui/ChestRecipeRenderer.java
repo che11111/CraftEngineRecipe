@@ -28,11 +28,11 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
-import xyz.xenondevs.invui.gui.Gui;
-import xyz.xenondevs.invui.gui.SlotElement;
-import xyz.xenondevs.invui.item.Item;
-import xyz.xenondevs.invui.window.Window;
-import xyz.xenondevs.invui.window.WindowManager;
+import dev.che1s.craftenginerecipe.platform.menu.gui.Gui;
+import dev.che1s.craftenginerecipe.platform.menu.gui.SlotElement;
+import dev.che1s.craftenginerecipe.platform.menu.item.Item;
+import dev.che1s.craftenginerecipe.platform.menu.window.Window;
+import dev.che1s.craftenginerecipe.platform.Platform;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -84,7 +84,7 @@ final class ChestRecipeRenderer {
         this.views.put(player.getUniqueId(), view);
         this.render(view);
         this.browser.openWindow(window);
-        if (WindowManager.getInstance().getOpenWindow(player) == window) this.schedule(view);
+        if (Platform.current().menus().getOpenWindow(player) == window) this.schedule(view);
         else this.cancel(player, view);
     }
 
@@ -104,7 +104,7 @@ final class ChestRecipeRenderer {
 
     private boolean current(View view) {
         return this.views.get(view.player.getUniqueId()) == view
-                && WindowManager.getInstance().getOpenWindow(view.player) == view.window;
+                && Platform.current().menus().getOpenWindow(view.player) == view.window;
     }
 
     private boolean validate(View view, RecipeAccessPolicy visibility) {
@@ -112,7 +112,7 @@ final class ChestRecipeRenderer {
         if (this.plugin.recipeIndex().generation() != view.generation) {
             this.cancel(view.player, view);
             view.navigate.accept(view.recipeIndex);
-            if (WindowManager.getInstance().getOpenWindow(view.player) == view.window) this.browser.returnToBrowser(view.player);
+            if (Platform.current().menus().getOpenWindow(view.player) == view.window) this.browser.returnToBrowser(view.player);
             return false;
         }
         if (!visibility.canView(view.entry)) {
@@ -157,7 +157,7 @@ final class ChestRecipeRenderer {
                 Component parsed = GsonComponentSerializer.gson().deserialize(json);
                 Component content = fixedTitle == null ? parsed : boldText(parsed, fixedTitle);
                 return this.config.applyNameStyle(this.config.recipeTitleNamePrefix(), content,
-                        this.titleName(recipe, fixedTitle, presentation), presentation.bold());
+                        this.titleName(recipe, fixedTitle, presentation, player), presentation.bold());
             } catch (RuntimeException | LinkageError error) {
                 CompatibilityWarnings.warn("ChestRecipeRenderer.title", error);
             }
@@ -204,6 +204,9 @@ final class ChestRecipeRenderer {
         String id = recipe.workstation().id();
         if (id == null) return null;
         var language = this.plugin.lang(player);
+        if (recipe.workstation().localizedText() != null) {
+            return presentation.apply(recipe.workstation().localizedName(language.locale()));
+        }
         return presentation.apply(StationNames.resolve(id, language, null));
     }
 
@@ -218,7 +221,7 @@ final class ChestRecipeRenderer {
                 Component parsed = GsonComponentSerializer.gson().deserialize(json);
                 Component content = fixedTitle == null ? parsed : boldText(parsed, fixedTitle);
                 return this.config.applyNameStyle(this.config.recipeTitleNamePrefix(), content,
-                        this.titleName(recipe, fixedTitle, presentation), presentation.bold());
+                        this.titleName(recipe, fixedTitle, presentation, player), presentation.bold());
             } catch (RuntimeException | LinkageError error) {
                 CompatibilityWarnings.warn("ChestRecipeRenderer.title", error);
                 raw = null;
@@ -228,7 +231,7 @@ final class ChestRecipeRenderer {
         if (RecipePresentation.shouldApplyGuiBackground(recipe.id(), recipe.workstation().id(), raw)) {
             String label = raw != null && !raw.isBlank()
                     ? PlainTextComponentSerializer.plainText().serialize(this.config.mm(raw))
-                    : this.plain(recipe.workstation().name());
+                    : this.plain(recipe.workstation().localizedName(this.plugin.lang(player).locale()));
             label = presentation.apply(label);
             return this.config.applyNameStyle(this.config.recipeTitleNamePrefix(),
                     this.config.mm(RecipePresentation.title(background, label)),
@@ -238,20 +241,20 @@ final class ChestRecipeRenderer {
             Component parsed = this.config.mm(raw);
             return raw.contains("<image:")
                     ? this.config.applyNameStyle(this.config.recipeTitleNamePrefix(), parsed,
-                    this.titleName(recipe, fixedTitle, presentation), presentation.bold())
+                    this.titleName(recipe, fixedTitle, presentation, player), presentation.bold())
                     : this.config.styledName(this.config.recipeTitleNamePrefix(), parsed, presentation.bold());
         }
         if (fixedTitle != null) {
             return this.config.styledName(this.config.recipeTitleNamePrefix(), fixedTitle, presentation.bold());
         }
         return this.config.styledName(this.config.recipeTitleNamePrefix(),
-                this.plain(recipe.workstation().name()), presentation.bold());
+                this.plain(recipe.workstation().localizedName(this.plugin.lang(player).locale())), presentation.bold());
     }
 
     private String titleName(DisplayRecipe recipe, String fixedTitle,
-                             ExtensionManager.WorkstationTitleStyle presentation) {
+                             ExtensionManager.WorkstationTitleStyle presentation, Player player) {
         if (fixedTitle != null && !fixedTitle.isBlank()) return fixedTitle;
-        String name = this.plain(recipe.workstation().name());
+        String name = this.plain(recipe.workstation().localizedName(this.plugin.lang(player).locale()));
         return name == null || name.isBlank() ? null : presentation.apply(name);
     }
 
@@ -309,9 +312,9 @@ final class ChestRecipeRenderer {
         RecipeLayout layout = recipe.layout();
         if (layout.workstationSlot() >= 0) {
             ItemStack workstation = ItemBridge.build(recipe.workstation().icon(), view.player, 1);
-            if (recipe.workstation().name() != null && !recipe.workstation().name().isBlank()) {
-                workstation = ItemBridge.decorate(workstation, this.config.mm(localized(
-                        recipe.workstation().name(), view.player)), null);
+            String stationName = recipe.workstation().localizedName(this.plugin.lang(view.player).locale());
+            if (stationName != null && !stationName.isBlank()) {
+                workstation = ItemBridge.decorate(workstation, this.config.mm(localized(stationName, view.player)), null);
             }
             this.put(view.gui, layout.workstationSlot(), Item.simple(workstation));
         }

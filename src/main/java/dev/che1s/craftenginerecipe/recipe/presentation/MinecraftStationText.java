@@ -2,7 +2,7 @@ package dev.che1s.craftenginerecipe.recipe.presentation;
 
 import java.util.function.Function;
 
-/** Maps stable native station IDs to the externally editable mining translation keys. */
+/** 将稳定的原版合成器 ID 映射到可由外部编辑的翻译键。 */
 public final class MinecraftStationText {
     private MinecraftStationText() {
     }

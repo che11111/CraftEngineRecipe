@@ -157,7 +157,7 @@ public final class IntegrationPromptService implements Listener {
 
     /** 保存管理页中的适配插件选择，并执行必要的导出和索引刷新。 */
     public void applyChoices(Player player, Map<String, IntegrationSettings.Mode> choices) {
-        if (!this.plugin.data().isReady() || choices == null) return;
+        if (!player.hasPermission(ADMIN_PERMISSION) || !this.plugin.data().isReady() || choices == null) return;
         SourceTransition transition = planTransitions(choices, this.plugin.extensions()::effectiveMode,
                 java.util.Set.copyOf(this.plugin.extensions().ids()));
         if (transition.accepted().isEmpty()) {
@@ -182,15 +182,25 @@ public final class IntegrationPromptService implements Listener {
         if (!transition.newlyEnabled().isEmpty()) {
             List<String> applied = this.plugin.categoryPrompts()
                     .applyLinkedPresets(transition.newlyEnabled());
-            if (!applied.isEmpty()) {
-                player.sendMessage(this.plugin.lang(player).message("messages.category-preset-linked-applied",
-                        "presets", String.join(", ", applied)));
-            }
-            List<String> exportable = transition.newlyEnabled().stream()
-                    .filter(this::isInstalled)
-                    .toList();
-            if (!exportable.isEmpty()) this.enableAndExport(player, exportable);
-            else player.sendMessage(this.plugin.lang(player).message("messages.integration-config-saved"));
+            long generation = this.plugin.data().generation();
+            this.plugin.data().namespaces().pendingWrites().whenComplete((ignored, error) ->
+                    this.plugin.tasks().player(player, () -> {
+                        if (!player.hasPermission(ADMIN_PERMISSION) || !this.plugin.data().isReady()
+                                || this.plugin.data().generation() != generation) return;
+                        if (error != null) {
+                            player.sendMessage(this.plugin.lang(player).message("messages.integration-config-save-failed"));
+                            return;
+                        }
+                        if (!applied.isEmpty()) {
+                            player.sendMessage(this.plugin.lang(player).message("messages.category-preset-linked-applied",
+                                    "presets", String.join(", ", applied)));
+                        }
+                        List<String> exportable = transition.newlyEnabled().stream()
+                                .filter(this::isInstalled)
+                                .toList();
+                        if (!exportable.isEmpty()) this.enableAndExport(player, exportable);
+                        else player.sendMessage(this.plugin.lang(player).message("messages.integration-config-saved"));
+            }));
         } else {
             player.sendMessage(this.plugin.lang(player).message("messages.integration-config-saved"));
         }

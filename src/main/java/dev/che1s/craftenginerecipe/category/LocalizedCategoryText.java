@@ -10,11 +10,11 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * A category entry text value that can be plain or contain locale-specific branches.
+ * 分类条目的文本值，可使用普通文本，也可包含按语言区分的分支。
  *
- * <p>Supported YAML forms are plain strings/lists and locale maps such as
- * {@code {zh_CN: "...", en_US: "..."}}. Maps use the player's selected locale,
- * then English, then the first configured fallback.</p>
+ * <p>支持普通字符串、列表，以及按语言区分的 YAML 映射，例如
+ * {@code {zh_CN: "...", en_US: "..."}}。映射优先使用玩家选择的语言，
+ * 其次回退到英语，最后使用首个已配置的回退值。</p>
  */
 public final class LocalizedCategoryText {
     private static final String FALLBACK = "*";

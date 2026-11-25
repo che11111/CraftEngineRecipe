@@ -9,6 +9,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ExtensionResourceTest {
     @Test
+    void craftEngineDependencyUsesTheStablePluginNameOnly() {
+        var provider = new CraftEngineRecipeSourceProvider();
+        assertEquals("CraftEngine", provider.requiredPluginName());
+        assertEquals("", provider.requiredPluginMainClass());
+    }
+
+    @Test
     void bundlesOnlyMissingDefaultItemLanguages() throws Exception {
         Map<String, Map<String, String>> names = PackagedNameOverrides.read(
                 getClass().getClassLoader(), "item-name-overrides/default.json");

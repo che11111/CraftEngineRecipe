@@ -5,20 +5,22 @@ import dev.che1s.craftenginerecipe.integration.extension.ExtensionManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Installs and replenishes bundled CraftEngine resource packs. */
+/** 安装并补齐内置的 CraftEngine 资源包。 */
 public final class BundledResourceService {
-    private static final String RECIPE_BOOK_RECIPE_FILE = "configuration/recipes.yml";
     private final JavaPlugin plugin;
     private final Path jarPath;
     private final MenuPackManager menuPacks;
     private final LanguageManager language;
-    private boolean recipeBookCraftingChanged;
+
+    public record ExtensionPack(Path jar, String pack, String owner, String version) {}
+
+    public record ResourcePlan(MenuPackManager.InstallPlan menuPlan, List<ExtensionPack> extensionPacks) {
+        public ResourcePlan { extensionPacks = List.copyOf(extensionPacks); }
+    }
 
     public BundledResourceService(JavaPlugin plugin, Path jarPath,
                                   MenuPackManager menuPacks, LanguageManager language) {
@@ -29,47 +31,54 @@ public final class BundledResourceService {
     }
 
     public void install() {
-        Path localRoot = this.localRoot();
         try {
-            for (String pack : ResourcePackInstaller.REQUIRED_CORE_PACKS) {
-                this.populate(localRoot, pack);
-            }
-            for (String menuPack : ResourcePackInstaller.bundledMenuPacks(this.jarPath)) {
-                this.populate(localRoot, menuPack);
-            }
-            this.syncRecipeBookCraftingFile();
-            this.recipeBookCraftingChanged = false;
-            this.menuPacks.installEnabled();
+            this.install(this.prepareReload(null));
+            this.menuPacks.consumeRecipeBookCraftingChanged();
         } catch (IOException error) {
             this.plugin.getLogger().severe(this.language.text(
                     "logs.pack-install-failed", "error", error.getMessage()));
         }
     }
 
-    public void replenish() {
-        Path localRoot = this.localRoot();
-        List<String> packs = new ArrayList<>(ResourcePackInstaller.REQUIRED_CORE_PACKS);
-        Path recipe = this.recipeBookRecipe(localRoot);
-        boolean recipeWasPresent = Files.isRegularFile(recipe, LinkOption.NOFOLLOW_LINKS);
-        try {
-            packs.addAll(ResourcePackInstaller.bundledMenuPacks(this.jarPath));
-        } catch (IOException error) {
-            this.plugin.getLogger().warning("Cannot list bundled menu packs: " + error.getMessage());
-        }
-        for (String pack : packs) {
-            Path local = localRoot.resolve(pack);
-            try {
-                int count = ResourcePackInstaller.replenishBundled(this.jarPath, local, pack,
-                        this.plugin.getName(), this.plugin.getDescription().getVersion());
-                this.logCopy(local, count);
-            } catch (IOException error) {
-                this.plugin.getLogger().severe(this.language.text(
-                        "logs.pack-install-failed", "error", error.getMessage()));
+    /** 开始 I/O 前，先在全局调度器上采集扩展声明和配置快照。 */
+    public ResourcePlan prepareReload(ExtensionManager extensions) {
+        List<ExtensionPack> packs = new ArrayList<>();
+        if (extensions != null) {
+            for (var provider : extensions.providers()) {
+                var loaded = extensions.extension(provider.id());
+                if (loaded == null) continue;
+                for (String pack : extensions.resourcePacks(provider.id())) {
+                    packs.add(new ExtensionPack(loaded.jar(), pack,
+                            loaded.jar().getFileName().toString(), loaded.version()));
+                }
             }
         }
+        return new ResourcePlan(this.menuPacks.prepareInstall(), packs);
+    }
+
+    /** 所有资源 I/O 与管理页面修改共用同一个写入器。 */
+    public boolean install(ResourcePlan plan) throws IOException {
+        var menu = plan.menuPlan();
+        return this.menuPacks.install(menu, current -> {
+            List<String> corePacks = new ArrayList<>(ResourcePackInstaller.REQUIRED_CORE_PACKS);
+            corePacks.addAll(ResourcePackInstaller.bundledMenuPacks(menu.jar()));
+            for (String pack : corePacks) {
+                if (!current.getAsBoolean()) return;
+                ResourcePackInstaller.replenishBundled(menu.jar(), menu.localRoot().resolve(pack), pack,
+                        menu.owner(), menu.version());
+            }
+            for (ExtensionPack pack : plan.extensionPacks()) {
+                if (!current.getAsBoolean()) return;
+                ResourcePackInstaller.replenishPrefix(pack.jar(), menu.localRoot().resolve(pack.pack()),
+                        "resourcepack/" + pack.pack(), pack.owner(), pack.version());
+            }
+        }, true);
+    }
+
+    /** 保留的同步兼容入口；运行时重载应异步执行已准备的计划。 */
+    public void replenish() {
         try {
-            boolean recipeIsPresent = this.syncRecipeBookCraftingFile();
-            this.recipeBookCraftingChanged = recipeWasPresent != recipeIsPresent;
+            this.install(this.prepareReload(null));
         } catch (IOException error) {
             this.plugin.getLogger().severe(this.language.text(
                     "logs.pack-install-failed", "error", error.getMessage()));
@@ -77,9 +86,7 @@ public final class BundledResourceService {
     }
 
     public boolean consumeRecipeBookCraftingChanged() {
-        boolean changed = this.recipeBookCraftingChanged;
-        this.recipeBookCraftingChanged = false;
-        return changed;
+        return this.menuPacks.consumeRecipeBookCraftingChanged();
     }
 
     public void installExtensionPacks(ExtensionManager extensions) {
@@ -103,35 +110,6 @@ public final class BundledResourceService {
                 }
             }
         }
-    }
-
-    private void populate(Path localRoot, String pack) throws IOException {
-        Path local = localRoot.resolve(pack);
-        int count = ResourcePackInstaller.replenishBundled(this.jarPath, local, pack,
-                this.plugin.getName(), this.plugin.getDescription().getVersion());
-        this.logCopy(local, count);
-    }
-
-    private boolean syncRecipeBookCraftingFile() throws IOException {
-        Path root = this.localRoot();
-        Path recipe = this.recipeBookRecipe(root);
-        boolean enabled = this.plugin.getConfig().getBoolean("recipe-book.enabled", true)
-                && this.plugin.getConfig().getBoolean("recipe-book.crafting-enabled", true);
-        boolean present = Files.isRegularFile(recipe, LinkOption.NOFOLLOW_LINKS);
-        if (enabled && !present) {
-            ResourcePackInstaller.replenishBundled(this.jarPath,
-                    root.resolve(ResourcePackInstaller.RECIPE_BOOK_PACK_DIRECTORY),
-                    ResourcePackInstaller.RECIPE_BOOK_PACK_DIRECTORY,
-                    this.plugin.getName(), this.plugin.getDescription().getVersion());
-        } else if (!enabled) {
-            Files.deleteIfExists(recipe);
-        }
-        return Files.isRegularFile(recipe, LinkOption.NOFOLLOW_LINKS);
-    }
-
-    private Path recipeBookRecipe(Path localRoot) {
-        return localRoot.resolve(ResourcePackInstaller.RECIPE_BOOK_PACK_DIRECTORY)
-                .resolve(RECIPE_BOOK_RECIPE_FILE);
     }
 
     private void logCopy(Path local, int count) {

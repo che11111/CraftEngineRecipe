@@ -8,9 +8,9 @@ import net.momirealms.craftengine.core.util.Key;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
-import xyz.xenondevs.invui.item.BoundItem;
-import xyz.xenondevs.invui.item.Item;
-import xyz.xenondevs.invui.item.ItemWrapper;
+import dev.che1s.craftenginerecipe.platform.menu.item.BoundItem;
+import dev.che1s.craftenginerecipe.platform.menu.item.Item;
+import dev.che1s.craftenginerecipe.platform.menu.item.ItemWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,7 +49,7 @@ final class BrowserActionItems {
     }
 
     Item searchItem() {
-        return this.searchItem(player -> this.plugin.dialogs().search().open(player));
+        return this.searchItem(player -> this.plugin.dialogs().search().open(player, this.browser));
     }
 
     Item searchItem(Consumer<Player> action) {

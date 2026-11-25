@@ -2,24 +2,29 @@ package dev.che1s.craftenginerecipe.dialog;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.config.PluginConfigEditor;
-import io.papermc.paper.dialog.Dialog;
-import io.papermc.paper.dialog.DialogResponseView;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.action.DialogAction;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
-import io.papermc.paper.registry.data.dialog.input.TextDialogInput;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
+import dev.che1s.craftenginerecipe.dialog.form.Dialog;
+import dev.che1s.craftenginerecipe.dialog.form.DialogResponseView;
+import dev.che1s.craftenginerecipe.dialog.form.ActionButton;
+import dev.che1s.craftenginerecipe.dialog.form.DialogBase;
+import dev.che1s.craftenginerecipe.dialog.form.DialogAction;
+import dev.che1s.craftenginerecipe.dialog.form.DialogBody;
+import dev.che1s.craftenginerecipe.dialog.form.DialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.SingleOptionDialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.TextDialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.DialogType;
+import dev.che1s.craftenginerecipe.i18n.LanguageManager;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.kyori.adventure.text.event.ClickCallback;
 import org.bukkit.entity.Player;
 
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/** In-game editor for the commonly managed values in the primary config.yml. */
+/** 用于编辑主 config.yml 常用配置项的游戏内编辑器。 */
 public final class ConfigEditorDialogService {
     private enum Page {
         HOME,
@@ -45,6 +50,11 @@ public final class ConfigEditorDialogService {
     private static final String BOOK_CRAFTING_ENABLED = "cer_config_book_crafting_enabled";
     private static final String BOOK_NAME = "cer_config_book_name";
     private static final String BOOK_LORE = "cer_config_book_lore";
+    private static final Map<String, ConfigEditorDraft.NumberRange> NUMBER_RANGES = Map.of(
+            POLL_INTERVAL, new ConfigEditorDraft.NumberRange(10, 200),
+            ROTATE_INTERVAL, new ConfigEditorDraft.NumberRange(5, 200),
+            SEARCH_MAX_LENGTH, new ConfigEditorDraft.NumberRange(1, 64),
+            SEARCH_MAX_RESULTS, new ConfigEditorDraft.NumberRange(1, 1000));
 
     private final CraftEngineRecipePlugin plugin;
 
@@ -57,16 +67,28 @@ public final class ConfigEditorDialogService {
     }
 
     private boolean open(Player player, Page page) {
+        return this.open(player, page, null, List.of());
+    }
+
+    private boolean open(Player player, Page page, ConfigEditorDraft draft,
+                         List<ConfigEditorDraft.ValidationError> errors) {
         if (player == null || !player.isOnline()
                 || !player.hasPermission("craftenginerecipe.admin")
                 || !this.plugin.data().isReady()) return false;
         var language = this.plugin.lang(player);
         long generation = this.plugin.data().generation();
+        List<DialogInput> defaults = switch (page) {
+            case HOME -> List.of();
+            case GENERAL -> this.generalInputs(player);
+            case DATA -> this.dataInputs(player);
+            case RECIPE_BOOK -> this.bookInputs(player);
+        };
+        List<DialogInput> inputs = draft == null ? defaults : draft.restore(defaults);
         ActionButton save = ActionButton.create(
                 language.component("ui.config-editor.save"),
                 language.component("ui.config-editor.save-tooltip"),
                 100,
-                DialogAction.customClick((view, audience) -> this.save(player, page, view, generation),
+                DialogAction.customClick((view, audience) -> this.save(player, page, inputs, view, generation),
                         ClickCallback.Options.builder().uses(1)
                                 .lifetime(Duration.ofMinutes(10L)).build()));
         ActionButton cancel = ActionButton.create(
@@ -100,12 +122,12 @@ public final class ConfigEditorDialogService {
                             ClickCallback.Options.builder().uses(1)
                                     .lifetime(Duration.ofMinutes(10L)).build())));
         }
-        List<DialogInput> inputs = switch (page) {
-            case HOME -> List.of();
-            case GENERAL -> this.generalInputs(player);
-            case DATA -> this.dataInputs(player);
-            case RECIPE_BOOK -> this.bookInputs(player);
-        };
+        List<DialogBody> body = new ArrayList<>();
+        body.add(DialogBody.plainMessage(language.component(this.pageDescription(page))));
+        if (draft != null) {
+            body.add(DialogBody.plainMessage(language.component("messages.config-draft-retained")));
+            for (var error : errors) body.add(DialogBody.plainMessage(this.validationMessage(player, inputs, error, false)));
+        }
         DialogType dialogType = page == Page.HOME
                 ? DialogType.multiAction(actions).columns(actions.size()).build()
                 : DialogType.multiAction(actions).exitAction(cancel).columns(actions.size()).build();
@@ -114,15 +136,12 @@ public final class ConfigEditorDialogService {
                                 this.pageTitle(page)))
                         .canCloseWithEscape(true)
                         .pause(false)
-                        .body(List.of(DialogBody.plainMessage(
-                                language.component(page == Page.HOME
-                                        ? "ui.config-editor.home-description"
-                                        : "ui.config-editor.description"))))
+                        .body(body)
                         .inputs(inputs)
                         .build())
                 .type(dialogType));
         this.plugin.browser(player).leaveForDialog(player);
-        player.showDialog(dialog);
+        dialog.show(this.plugin, player);
         return true;
     }
 
@@ -154,11 +173,11 @@ public final class ConfigEditorDialogService {
         var config = this.plugin.getConfig();
         return List.of(
                 this.boolInput(player, CRAFTENGINE, "ui.config-editor.source-craftengine",
-                        config.getBoolean("sources.craftengine", true)),
+                        this.plugin.extensions().sourceEnabled("craftengine")),
                 this.boolInput(player, MINECRAFT_CULTIVATION, "ui.config-editor.source-minecraft-cultivation",
-                        config.getBoolean("sources.minecraft-cultivation", true)),
+                        this.plugin.extensions().sourceEnabled("minecraft_cultivation")),
                 this.boolInput(player, CRAFTENGINE_CULTIVATION, "ui.config-editor.source-craftengine-cultivation",
-                        config.getBoolean("sources.craftengine-cultivation", true)),
+                        this.plugin.extensions().sourceEnabled("craftengine_cultivation")),
                 this.boolInput(player, AUTO_RELOAD, "ui.config-editor.auto-reload",
                         config.getBoolean("recipes.auto-reload", true)),
                 this.numberInput(player, POLL_INTERVAL, "ui.config-editor.poll-interval",
@@ -196,22 +215,61 @@ public final class ConfigEditorDialogService {
                         .build());
     }
 
-    private void save(Player player, Page page, DialogResponseView view, long generation) {
-        boolean generalSaved = page != Page.GENERAL || this.saveGeneral(view);
-        boolean dataSaved = page != Page.DATA || this.saveData(view);
-        boolean bookSaved = page != Page.RECIPE_BOOK || this.saveBook(player, view);
+    private void save(Player player, Page page, List<DialogInput> inputs,
+                      DialogResponseView view, long generation) {
+        // 立即复制响应，延后处理时不会依赖已关闭的原生 Dialog 或可继续编辑的旧版表单。
+        ConfigEditorDraft draft = ConfigEditorDraft.capture(inputs, view);
+        this.schedule(player, generation, () -> this.saveCurrent(player, page, inputs, draft, generation));
+    }
+
+    private void saveCurrent(Player player, Page page, List<DialogInput> inputs,
+                             ConfigEditorDraft draft, long generation) {
+        List<ConfigEditorDraft.ValidationError> errors = draft.errors(inputs, NUMBER_RANGES,
+                Set.of(BOOK_NAME), Set.of(BOOK_LORE));
+        if (!errors.isEmpty()) {
+            for (var error : errors) player.sendMessage(this.validationMessage(player, inputs, error, true));
+            this.schedule(player, generation, () -> this.open(player, page, draft, errors));
+            return;
+        }
+        PluginConfigEditor.RuntimeSnapshot before =
+                PluginConfigEditor.runtimeSnapshot(this.plugin.getConfig(), this.plugin.extensions()::sourceEnabled);
+        boolean generalSaved = page != Page.GENERAL || this.saveGeneral(draft);
+        boolean dataSaved = page != Page.DATA || this.saveData(draft);
+        boolean bookSaved = page != Page.RECIPE_BOOK || this.saveBook(player, draft);
         if (!generalSaved || !dataSaved || !bookSaved) {
-            player.sendMessage(this.plugin.lang(player).message("messages.config-invalid"));
-            this.schedule(player, generation, () -> this.open(player, page));
+            player.sendMessage(this.plugin.lang(player).message("messages.config-save-failed"));
+            this.schedule(player, generation, () -> this.open(player, page, draft, List.of()));
             return;
         }
         this.plugin.saveConfig();
-        player.sendMessage(this.plugin.lang(player).message("messages.config-save-started"));
-        this.plugin.reloadSelf(ok -> this.plugin.tasks().player(player, () -> {
+        PluginConfigEditor.ReloadScope scope = PluginConfigEditor.reloadScope(
+                before, PluginConfigEditor.runtimeSnapshot(this.plugin.getConfig(), this.plugin.extensions()::sourceEnabled));
+        String startedMessage = scope.reloadsRecipeIndex()
+                ? "messages.config-recipe-save-started"
+                : "messages.config-plugin-save-started";
+        String completedMessage = scope.reloadsRecipeIndex()
+                ? "messages.config-recipe-saved"
+                : "messages.config-plugin-saved";
+        player.sendMessage(this.plugin.lang(player).message(startedMessage));
+        this.plugin.reloadConfigChanges(scope.reloadsRecipeIndex(), ok -> this.plugin.tasks().player(player, () -> {
+            if (!player.isOnline() || !player.hasPermission("craftenginerecipe.admin")) return;
             player.sendMessage(this.plugin.lang(player).message(
-                    ok ? "messages.config-saved" : "messages.config-save-failed"));
+                    ok ? completedMessage : "messages.config-save-failed"));
             if (ok) this.plugin.browser(player).reopenManagement(player);
         }));
+    }
+
+    private Component validationMessage(Player player, List<DialogInput> inputs,
+                                         ConfigEditorDraft.ValidationError error, boolean prefix) {
+        String field = inputs.stream().filter(input -> input.key().equals(error.field()))
+                .findFirst().map(DialogInput::label)
+                .map(PlainTextComponentSerializer.plainText()::serialize)
+                .orElse(this.plugin.lang(player).text("ui.common.unknown"));
+        String key = error.min() == null ? "messages.config-required-field" : "messages.config-invalid-number";
+        String[] arguments = error.min() == null ? new String[]{"field", field}
+                : new String[]{"field", field, "min", error.min().toString(), "max", error.max().toString()};
+        return prefix ? this.plugin.lang(player).message(key, arguments)
+                : this.plugin.lang(player).component(key, arguments);
     }
 
     private boolean saveGeneral(DialogResponseView view) {
@@ -232,19 +290,25 @@ public final class ConfigEditorDialogService {
         Boolean minecraftCultivation = view.getBoolean(MINECRAFT_CULTIVATION);
         Boolean craftEngineCultivation = view.getBoolean(CRAFTENGINE_CULTIVATION);
         Boolean autoReload = view.getBoolean(AUTO_RELOAD);
-        Integer poll = PluginConfigEditor.parseWithinRange(view.getText(POLL_INTERVAL), 10, 200);
-        Integer rotate = PluginConfigEditor.parseWithinRange(view.getText(ROTATE_INTERVAL), 5, 200);
-        Integer length = PluginConfigEditor.parseWithinRange(view.getText(SEARCH_MAX_LENGTH), 1, 64);
-        Integer results = PluginConfigEditor.parseWithinRange(view.getText(SEARCH_MAX_RESULTS), 1, 1000);
+        Integer poll = parsedNumber(view, POLL_INTERVAL);
+        Integer rotate = parsedNumber(view, ROTATE_INTERVAL);
+        Integer length = parsedNumber(view, SEARCH_MAX_LENGTH);
+        Integer results = parsedNumber(view, SEARCH_MAX_RESULTS);
         if (craftEngine == null || minecraftCultivation == null
                 || craftEngineCultivation == null || autoReload == null
                 || poll == null || rotate == null || length == null || results == null) {
             return false;
         }
-        return PluginConfigEditor.apply(this.plugin.getConfig(),
-                new PluginConfigEditor.DataSettings(
-                        craftEngine, minecraftCultivation, craftEngineCultivation,
-                        autoReload, poll, rotate, length, results));
+        PluginConfigEditor.DataSettings settings = new PluginConfigEditor.DataSettings(
+                craftEngine, minecraftCultivation, craftEngineCultivation,
+                autoReload, poll, rotate, length, results);
+        return this.plugin.integrations().setCoreSources(settings)
+                && PluginConfigEditor.apply(this.plugin.getConfig(), settings);
+    }
+
+    private static Integer parsedNumber(DialogResponseView view, String key) {
+        ConfigEditorDraft.NumberRange range = NUMBER_RANGES.get(key);
+        return PluginConfigEditor.parseWithinRange(view.getText(key), range.min(), range.max());
     }
 
     private boolean saveBook(Player player, DialogResponseView view) {
@@ -265,9 +329,17 @@ public final class ConfigEditorDialogService {
         var language = this.plugin.lang(player);
         return DialogInput.bool(key, language.component(label))
                 .initial(initial)
-                .onTrue(language.text("ui.personalization.on"))
-                .onFalse(language.text("ui.personalization.off"))
+                .onTrue(booleanText(language, true))
+                .onFalse(booleanText(language, false))
                 .build();
+    }
+
+    /** 自定义语言缺少开关文本时保留可读状态，避免表单显示原始语言键。 */
+    static String booleanText(LanguageManager.Localized language, boolean value) {
+        boolean chinese = language.locale().toLowerCase(java.util.Locale.ROOT).startsWith("zh");
+        return language.textOr(
+                value ? "ui.personalization.on" : "ui.personalization.off",
+                value ? (chinese ? "开启" : "Enabled") : (chinese ? "关闭" : "Disabled"));
     }
 
     private DialogInput numberInput(Player player, String key, String label, int initial) {
@@ -294,6 +366,14 @@ public final class ConfigEditorDialogService {
         };
     }
 
+    private String pageDescription(Page page) {
+        return switch (page) {
+            case HOME -> "ui.config-editor.home-description";
+            case GENERAL -> "ui.config-editor.description-plugin";
+            case DATA, RECIPE_BOOK -> "ui.config-editor.description-recipe";
+        };
+    }
+
     private String pageButton(Page page) {
         return switch (page) {
             case HOME -> "ui.config-editor.home-title";
@@ -312,7 +392,8 @@ public final class ConfigEditorDialogService {
 
     private void schedule(Player player, long generation, Runnable action) {
         this.plugin.tasks().player(player, () -> {
-            if (player.isOnline() && this.plugin.data().isReady()
+            if (player.isOnline() && player.hasPermission("craftenginerecipe.admin")
+                    && this.plugin.data().isReady()
                     && this.plugin.data().generation() == generation) action.run();
         });
     }

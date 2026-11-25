@@ -3,6 +3,7 @@ package dev.che1s.craftenginerecipe.recipe;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
+import dev.che1s.craftenginerecipe.util.Pinyin;
 import net.momirealms.craftengine.core.util.Key;
 
 import java.nio.charset.StandardCharsets;
@@ -18,8 +19,16 @@ import java.util.Map;
 public record ExternalRecipeSnapshot(Map<Key, RecipeItem> items, Map<Key, List<RecipeEntry>> results,
                                      Map<Key, List<RecipeEntry>> usages, Map<String, List<RecipeEntry>> stations,
                                      Map<String, RecipeWorkstation> workstations, List<RecipeEntry> entries,
-                                     SearchIndex search) {
+                                     SearchIndex search, ItemIdentityIndex identities) {
     public static final ExternalRecipeSnapshot EMPTY = compile(List.of());
+
+    /** 保留构造兼容性；物品图标必须在调用方所属线程中采集。 */
+    public ExternalRecipeSnapshot(Map<Key, RecipeItem> items, Map<Key, List<RecipeEntry>> results,
+                                  Map<Key, List<RecipeEntry>> usages, Map<String, List<RecipeEntry>> stations,
+                                  Map<String, RecipeWorkstation> workstations, List<RecipeEntry> entries,
+                                  SearchIndex search) {
+        this(items, results, usages, stations, workstations, entries, search, ItemIdentityIndex.capture(items));
+    }
 
     public static Key key(RecipeItem item) {
         if (item.provider().equals("craftengine") || item.provider().equals("minecraft")) return Key.of(item.id());
@@ -30,59 +39,117 @@ public record ExternalRecipeSnapshot(Map<Key, RecipeItem> items, Map<Key, List<R
     }
 
     public static ExternalRecipeSnapshot compile(List<RecipeEntry> entries) {
-        Map<Key, RecipeItem> items = new LinkedHashMap<>();
-        Map<Key, List<RecipeEntry>> results = new LinkedHashMap<>();
-        Map<Key, List<RecipeEntry>> usages = new LinkedHashMap<>();
-        Map<String, List<RecipeEntry>> stations = new LinkedHashMap<>();
-        Map<String, RecipeWorkstation> workstations = new LinkedHashMap<>();
-        Map<Key, String> names = new LinkedHashMap<>();
-        Map<Key, String> aliases = new LinkedHashMap<>();
-        for (RecipeEntry entry : entries) {
+        Builder builder = new Builder();
+        entries.forEach(builder::add);
+        return builder.prepare().compile();
+    }
+
+    /** 在物品所属线程中采集快照；add() 可分散到多个 tick 执行。 */
+    public static final class Builder {
+        private final Map<Key, RecipeItem> items = new LinkedHashMap<>();
+        private final Map<Key, List<RecipeEntry>> results = new LinkedHashMap<>();
+        private final Map<Key, List<RecipeEntry>> usages = new LinkedHashMap<>();
+        private final Map<String, List<RecipeEntry>> stations = new LinkedHashMap<>();
+        private final Map<String, RecipeWorkstation> workstations = new LinkedHashMap<>();
+        private final Map<Key, String> names = new LinkedHashMap<>();
+        private final Map<Key, LinkedHashSet<String>> nameAliases = new LinkedHashMap<>();
+        private final List<RecipeEntry> entries = new ArrayList<>();
+        private final ItemIdentityIndex.Builder identities = new ItemIdentityIndex.Builder();
+
+        public void add(RecipeEntry entry) {
             var recipe = entry.display();
-            workstations.putIfAbsent(recipe.workstation().id(), recipe.workstation());
-            stations.computeIfAbsent(recipe.workstation().id(), ignored -> new ArrayList<>()).add(entry);
+            this.entries.add(entry);
+            this.workstations.putIfAbsent(recipe.workstation().id(), recipe.workstation());
+            this.stations.computeIfAbsent(recipe.workstation().id(), ignored -> new ArrayList<>()).add(entry);
             var outputKeys = new LinkedHashSet<Key>();
             for (var result : recipe.results()) {
                 Key key = key(result.item());
-                catalogItem(items, names, key, result.item());
+                catalogItem(this.items, this.names, this.nameAliases, this.identities, key, result.item());
                 outputKeys.add(key);
             }
-            outputKeys.forEach(key -> results.computeIfAbsent(key, ignored -> new ArrayList<>()).add(entry));
+            outputKeys.forEach(key -> this.results.computeIfAbsent(key, ignored -> new ArrayList<>()).add(entry));
             var inputKeys = new LinkedHashSet<Key>();
             for (var ingredient : recipe.ingredients()) {
                 if (ingredient.role() == RecipeIngredient.Role.INFO) continue;
                 for (var item : ingredient.choices()) {
                     Key key = key(item);
-                    catalogItem(items, names, key, item);
+                    catalogItem(this.items, this.names, this.nameAliases, this.identities, key, item);
                     inputKeys.add(key);
                 }
             }
-            inputKeys.forEach(key -> usages.computeIfAbsent(key, ignored -> new ArrayList<>()).add(entry));
+            inputKeys.forEach(key -> this.usages.computeIfAbsent(key, ignored -> new ArrayList<>()).add(entry));
         }
-        Map<Key, String> searchNames = new LinkedHashMap<>();
-        items.forEach((key, item) -> {
-            String name = names.get(key);
-            searchNames.put(key, name == null ? item.id() : name.replaceAll("<[^>]*>", ""));
-            aliases.put(key, item.id());
-        });
-        return new ExternalRecipeSnapshot(immutable(items), lists(results), lists(usages), lists(stations),
-                immutable(workstations), List.copyOf(entries), SearchIndex.fromNames(searchNames, aliases));
+
+        public Prepared prepare() {
+            Map<Key, String> searchNames = new LinkedHashMap<>();
+            Map<Key, String> aliases = new LinkedHashMap<>();
+            this.items.forEach((key, item) -> {
+                String name = this.names.get(key);
+                searchNames.put(key, name == null ? item.id() : name.replaceAll("<[^>]*>", ""));
+                LinkedHashSet<String> searchable = new LinkedHashSet<>();
+                searchable.add(item.id());
+                // 保留主名称的匹配等级，同时利用现有别名通道检索所有查看者语言。
+                // 此阶段在构建器交给工作线程后执行，拼音计算不会增加 tick 线程负担。
+                for (String alias : this.nameAliases.getOrDefault(key, new LinkedHashSet<>())) {
+                    String plain = alias.replaceAll("<[^>]*>", "");
+                    if (plain.isBlank()) continue;
+                    searchable.add(plain);
+                    searchable.add(Pinyin.full(plain));
+                    searchable.add(Pinyin.initials(plain));
+                    searchable.add(Pinyin.perCharJoined(plain));
+                }
+                aliases.put(key, String.join("\n", searchable));
+            });
+            return new Prepared(immutable(this.items), lists(this.results), lists(this.usages),
+                    lists(this.stations), immutable(this.workstations), List.copyOf(this.entries),
+                    immutable(searchNames), immutable(aliases), this.identities.build());
+        }
     }
 
-    private static void catalogItem(Map<Key, RecipeItem> items, Map<Key, String> names, Key key, RecipeItem item) {
+    /** Bukkit 物品复制已全部完成；耗时的文本与拼音索引阶段仅处理纯数据。 */
+    public record Prepared(Map<Key, RecipeItem> items, Map<Key, List<RecipeEntry>> results,
+                           Map<Key, List<RecipeEntry>> usages, Map<String, List<RecipeEntry>> stations,
+                           Map<String, RecipeWorkstation> workstations, List<RecipeEntry> entries,
+                           Map<Key, String> searchNames, Map<Key, String> aliases, ItemIdentityIndex identities) {
+        public Prepared(Map<Key, RecipeItem> items, Map<Key, List<RecipeEntry>> results,
+                        Map<Key, List<RecipeEntry>> usages, Map<String, List<RecipeEntry>> stations,
+                        Map<String, RecipeWorkstation> workstations, List<RecipeEntry> entries,
+                        Map<Key, String> searchNames, Map<Key, String> aliases) {
+            this(items, results, usages, stations, workstations, entries, searchNames, aliases, ItemIdentityIndex.capture(items));
+        }
+
+        public ExternalRecipeSnapshot compile() {
+            return new ExternalRecipeSnapshot(items, results, usages, stations, workstations,
+                    entries, SearchIndex.fromNames(searchNames, aliases), identities);
+        }
+    }
+
+    private static void catalogItem(Map<Key, RecipeItem> items, Map<Key, String> names,
+                                    Map<Key, LinkedHashSet<String>> nameAliases,
+                                    ItemIdentityIndex.Builder identities, Key key, RecipeItem item) {
+        identities.encounter(key);
         RecipeItem previous = items.get(key);
         String provider = canonicalProvider(item);
         if (previous != null && (!previous.provider().equals(provider) || !previous.id().equals(item.id()))) {
             throw new IllegalArgumentException("Item identity collision at " + key + ": " + previous.provider() + "/" + previous.id()
                     + " and " + item.provider() + "/" + item.id());
         }
-        var icon = item.icon();
-        if (previous == null || previous.icon() == null && icon != null) {
+        if (previous == null || !previous.hasIcon() && item.hasIcon()) {
+            var icon = item.icon();
             // 名称和 lore 覆盖只属于特定配方；分类图标保留来源元数据。
             items.put(key, new RecipeItem(provider, item.id(), icon, null, null));
+            identities.capture(key, icon);
         }
         String name = item.localizedName("en_US");
         if (name != null) names.putIfAbsent(key, name);
+        if (item.name() != null && !item.name().isBlank()) {
+            nameAliases.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(item.name());
+        }
+        for (String localized : item.localizedNames().values()) {
+            if (localized != null && !localized.isBlank()) {
+                nameAliases.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).add(localized);
+            }
+        }
     }
 
     private static String canonicalProvider(RecipeItem item) {

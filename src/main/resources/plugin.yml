@@ -5,12 +5,12 @@ api-version: '${mc.api.version}'
 authors: [che1s]
 description: Recipe browser for CraftEngine with categories and search
 depend: [ CraftEngine ]
-softdepend: [ FarmersDelight, KaleidoscopeCookeryPlugin, CustomCrops ]
-folia-supported: true
+softdepend: [ FarmersDelight, Farmersdelight-Plugin-Pro, KaleidoscopeCookeryPlugin, CustomCrops ]
+folia-supported: ${platform.foliaSupported}
 commands:
   cer:
     description: Open the CraftEngineRecipe recipe browser
-    usage: /cer [craft|items|manage|open <menu>|search|hand|target|export <source|all>|reload|unapplied|menu|debug]
+    usage: /cer [craft|items|manage [applied|unapplied|work-station|integrations|menu-packs [enable <cer_menu_*|all>|disable <cer_menu_*>|default <cer_menu_*>]]|open <menu>|search|hand|target|getbook|givebook|export|reload <all|config|recipe>|debug]
     aliases: [ cg, browser ]
 permissions:
   craftenginerecipe.admin:

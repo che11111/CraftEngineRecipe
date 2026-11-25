@@ -1,57 +1,57 @@
 package dev.che1s.craftenginerecipe.api.extension;
 
 /**
- * Entry point implemented by every CraftEngineRecipe extension JAR.
+ * 每个 CraftEngineRecipe 扩展 JAR 都需要实现的入口。
  *
- * <p>The provider class is named by the {@code CraftEngineRecipe-Provider-Class} manifest field.
- * The provider must have a public no-argument constructor and may be created before its optional
- * source plugin is available. Only {@link #create(SourceContext)} is called after dependency and
- * configuration checks pass. The extension JAR may also contain an {@code extension.yml} file
- * declaring ordered integration-button icon candidates.</p>
+ * <p>清单中的 {@code CraftEngineRecipe-Provider-Class} 字段指定提供器类。
+ * 提供器必须具有公共无参构造器，并且可能在可选来源插件就绪前创建。
+ * 只有依赖和配置检查都通过后，核心才会调用
+ * {@link #create(SourceContext)}。扩展 JAR 还可包含 {@code extension.yml}，
+ * 用于声明适配按钮候选图标的优先顺序。</p>
  */
 public interface RecipeSourceProvider {
-    /** Binary and semantic version of this extension contract. */
+    /** 此扩展契约的二进制兼容版本和语义版本。 */
     int API_VERSION = 1;
 
-    /** Inclusive source API version accepted by this extension. */
+    /** 此扩展接受的来源 API 版本（包含边界版本）。 */
     default int requiredApiVersion() {
         return API_VERSION;
     }
 
-    /** Stable provider ID, also used as the plugins/CraftEngineRecipe/recipes subdirectory. */
+    /** 稳定的提供器 ID，同时用作 plugins/CraftEngineRecipe/recipes 下的子目录名。 */
     String id();
 
-    /** Human-readable provider name used by administrator diagnostics. */
+    /** 供管理员诊断信息显示的可读提供器名称。 */
     default String displayName() {
         return id();
     }
 
-    /** Optional exact Bukkit plugin name required by the source. */
+    /** 来源可选依赖的 Bukkit 插件完整名称。 */
     default String requiredPluginName() {
         return "";
     }
 
-    /** Optional exact main class used to reject plugins that merely reuse the expected name. */
+    /** 可选的主类完整名称，用于排除仅名称相同的其他插件。 */
     default String requiredPluginMainClass() {
         return "";
     }
 
     /**
-     * Relative recipes/ directory owned by this provider.
+     * 此提供器拥有的 recipes/ 相对目录。
      *
-     * <p>This is declared at provider level so the core can keep filtering a disabled source
-     * even when its runtime source plugin is unavailable. Versioned directories are allowed.</p>
+     * <p>在提供器层声明目录后，即使来源插件运行时不可用，
+     * 核心仍可过滤已停用的来源；允许使用带版本的目录。</p>
      */
     default String outputDirectory() {
         return id();
     }
 
-    /** Initial integrations.yml mode for a newly discovered provider. */
+    /** 新发现的提供器在 integrations.yml 中使用的初始模式。 */
     default String defaultMode() {
         return "ask";
     }
 
-    /** Whether this provider supplies a core default and should not appear in integration prompts. */
+    /** 此提供器是否提供核心默认内容，并应从适配提示中隐藏。 */
     default boolean promptable() {
         return !defaultMode().equalsIgnoreCase("enabled");
     }

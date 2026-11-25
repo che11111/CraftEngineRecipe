@@ -8,6 +8,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PluginFingerprintsTest {
     @Test
+    void craftEngineCultivationDependencyUsesTheStablePluginNameOnly() {
+        var provider = new CraftEngineCultivationSourceProvider();
+        assertEquals("CraftEngine", provider.requiredPluginName());
+        assertEquals("", provider.requiredPluginMainClass());
+    }
+
+    @Test
     void everySupportedSourceRequiresBothExactNameAndMainClass() {
         assertEquals("farmersdelight", identify("FarmersDelight",
                 "com.huidu.farmersdelight.FarmersDelightPlugin"));

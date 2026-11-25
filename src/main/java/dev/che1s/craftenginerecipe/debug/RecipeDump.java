@@ -6,6 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
+import dev.che1s.craftenginerecipe.platform.Platform;
 import dev.che1s.craftenginerecipe.recipe.RecipeEntry;
 import net.momirealms.craftengine.core.item.recipe.*;
 import net.momirealms.craftengine.core.item.recipe.result.CustomRecipeResult;
@@ -51,11 +52,14 @@ final class RecipeDump {
             if (recipe instanceof SmithingTransformRecipe transform) out.add("template", choice(transform.getTemplate()));
             if (recipe instanceof SmithingTrimRecipe trim) {
                 out.add("template", choice(trim.getTemplate()));
-                if (trim.getTrimPattern() != null) out.addProperty("pattern", trim.getTrimPattern().getKey().toString());
+                var pattern = Platform.current().recipes().trimPattern(trim);
+                if (pattern != null) out.addProperty("pattern", pattern.toString());
             }
-        } else if (recipe instanceof TransmuteRecipe transmute) {
-            out.add("input", choice(transmute.getInput()));
-            out.add("material", choice(transmute.getMaterial()));
+        } else if (Platform.current().recipes().isTransmute(recipe)) {
+            RecipeChoice input = Platform.current().recipes().transmuteInput(recipe);
+            RecipeChoice material = Platform.current().recipes().transmuteMaterial(recipe);
+            if (input != null) out.add("input", choice(input));
+            if (material != null) out.add("material", choice(material));
         } else {
             out.addProperty("details", "Dynamic or third-party recipe: Bukkit does not expose its full ingredient/behavior data through the standard API.");
         }
@@ -127,12 +131,18 @@ final class RecipeDump {
             out.addProperty("mergeComponents", smithing.mergeComponents());
         }
         if (recipe instanceof CustomSmithingTrimRecipe smithing) {
-            out.add("template", ingredient(smithing.template()));
-            out.add("base", ingredient(smithing.base()));
-            out.add("addition", ingredient(smithing.addition()));
-            out.addProperty("pattern", smithing.pattern().toString());
+            smithingTrimFields(out, smithing.template(), smithing.base(), smithing.addition(), smithing.pattern());
         }
         return out;
+    }
+
+    /** 旧版原版纹饰配方允许没有固定图案；空字段仍与完整材料快照一起保留。 */
+    static void smithingTrimFields(JsonObject out, Ingredient template, Ingredient base, Ingredient addition,
+                                   net.momirealms.craftengine.core.util.Key pattern) {
+        out.add("template", ingredient(template));
+        out.add("base", ingredient(base));
+        out.add("addition", ingredient(addition));
+        out.addProperty("pattern", pattern == null ? null : pattern.toString());
     }
 
     private static com.google.gson.JsonElement result(CustomRecipeResult result) {

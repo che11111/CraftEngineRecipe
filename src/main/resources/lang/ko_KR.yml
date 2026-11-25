@@ -1,7 +1,22 @@
 # Generated ko_KR translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
-  debug-usage: '<#E4D397>Usage: /cer 디버그 레시피 | /cer 디버그 성능 [재설정]</#E4D397>'
+  debug-usage: '<#E4D397>사용법: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
+  debug-status-environment: '<#B8C0CC>CER {cer} | CraftEngine {craftEngine} | {paper} | Java {java}</#B8C0CC>'
+  debug-status-runtime: '<#B8C0CC>데이터 준비={ready}, 레시피 로드 중={loading}, 소스 안정={settled}, Folia={folia}, 메모리 {memory}/{maxMemory} MiB</#B8C0CC>'
+  debug-status-index: '<#B8C0CC>세대: 데이터={dataGeneration}, 파일 레시피={externalGeneration}, 통합 인덱스={indexGeneration}; 아이템 {items}, 카테고리 {categories}, 네이티브 레시피 {native}, 파일 레시피 {external}, 파일 아이템 {externalItems}</#B8C0CC>'
+  debug-status-resources: '<#B8C0CC>로드된 확장 {extensions}, 사용 불가 {unavailable}; 언어 {language}, 기본 팩 {defaultPack}; 활성 메뉴 팩: {menuPacks}; 브라우저 {browsers}; 소스 실패 {failures}</#B8C0CC>'
+  debug-sources-header: '<#79CFC9>레시피 소스({count})</#79CFC9>'
+  debug-source: '<#B8C0CC>{id} v{version}: 모드={mode}, 설치={installed}, 파일={files}, 문제={problem}</#B8C0CC>'
+  debug-source-unavailable: '<#E58B8B>{id} v{version}: 사용 불가: {problem}</#E58B8B>'
+  debug-integrity: '<#B8C0CC>항목 {entries}; 중복 ID {duplicates}; 결과 없음 {noResults}; 재료 없음 {noIngredients}; 결과 키 {resultKeys}; 용도 키 {usageKeys}; 결과 카탈로그 누락 {missingResults}; 용도 카탈로그 누락 {missingUsages}; 워크스테이션 {workstations}; 소스 실패 {failures}</#B8C0CC>'
+  debug-report-busy: '<#E4D397>진단 보고서를 이미 생성 중입니다. 기다려 주세요.</#E4D397>'
+  debug-report-start: '<#E4D397>진단 보고서를 생성하는 중...</#E4D397>'
+  debug-report-success: '<#98C69A>진단 보고서가 저장되었습니다: {path}</#98C69A>'
+  debug-report-failed: '<#E58B8B>진단 보고서 생성에 실패했습니다: {error}</#E58B8B>'
+  debug-performance-environment: '<#B8C0CC>환경: CER {cer}, CraftEngine {craftEngine}, {paper}, Java {java}</#B8C0CC>'
+  debug-performance-status: '<#B8C0CC>세대: 데이터={dataGeneration}, 파일 레시피={externalGeneration}; 로드 중={loading}, 소스 안정={settled}, 워크스테이션 {workstations}</#B8C0CC>'
+  debug-performance-recent: '<#B8C0CC>{name} 최근 {window}분({samples}개 샘플): P50 {p50} ms, P95 {p95} ms, P99 {p99} ms, 최대 {max} ms</#B8C0CC>'
   debug-export-start: <#E4D397>모든 레시피를 작은 배치로 캡처합니다. 스냅샷은 플러그인 디버그 폴더에 비동기적으로 저장됩니다.</#E4D397>
   debug-export-busy: <#E4D397>A 레시피 내보내기가 이미 실행 중입니다. 잠시 기다려 주십시오.</#E4D397>
   debug-export-cooldown: <#E4D397>다시 내보내기 전에 {seconds}초 동안 기다려 주십시오.</#E4D397>
@@ -39,22 +54,29 @@ messages:
   management-saved: <#98C69A>관리 변경사항이 저장되고 메뉴가 새로고침되었습니다.</#98C69A>
   management-save-failed: <#E58B8B>대상 항목을 찾을 수 없거나 구성을 저장할 수 없습니다.</#E58B8B>
   config-invalid: <#E58B8B>잘못된 구성 값; 숫자가 범위를 벗어났거나 옵션이 누락되었습니다. config.yml이 변경되지 않았습니다.</#E58B8B>
+  config-invalid-number: '<#E58B8B>{field} 값이 잘못되었습니다. {min}~{max} 사이의 정수를 입력하세요. 다른 변경 사항은 유지됩니다.</#E58B8B>'
+  config-required-field: '<#E58B8B>{field}에 올바른 값을 입력하거나 선택하세요. 다른 변경 사항은 유지됩니다.</#E58B8B>'
+  config-draft-retained: '<#E4D397>변경 사항이 유지되었습니다. 안내된 항목을 수정한 뒤 다시 저장하세요.</#E4D397>'
   config-save-started: <#E4D397>config.yml이 저장되었습니다. 인덱스 재구축 및 새 설정 적용...</#E4D397>
   config-saved: <#98C69A>config.yml이 성공적으로 저장되고 다시 로드되었습니다.</#98C69A>
   config-save-failed: <#E58B8B>config.yml이 저장되었지만 다시 로드에 실패했거나 최신 요청으로 대체되었습니다. 콘솔을 확인하세요.</#E58B8B>
-  menu-default-usage: '<#E4D397>Usage: /cer 메뉴 기본값 \<cer_menu_*></#E4D397>'
+  config-plugin-save-started: <#E4D397>config.yml을 저장했습니다. 레시피 인덱스를 재구축하지 않고 플러그인 설정만 다시 로드합니다...</#E4D397>
+  config-plugin-saved: <#98C69A>플러그인 설정을 다시 로드했습니다. 레시피 인덱스는 재구축되지 않았습니다.</#98C69A>
+  config-recipe-save-started: <#E4D397>config.yml을 저장했습니다. 플러그인 설정을 다시 로드하고 레시피 인덱스만 재구축합니다...</#E4D397>
+  config-recipe-saved: <#98C69A>플러그인 설정과 레시피 인덱스를 다시 로드했습니다.</#98C69A>
+  menu-packs-usage: '<#E4D397>사용법: /cer manage menu-packs [enable \<cer_menu_*|all>|disable \<cer_menu_*>|default \<cer_menu_*>]</#E4D397>'
+  menu-default-usage: '<#E4D397>사용법: /cer manage menu-packs default \<cer_menu_*></#E4D397>'
   menu-default-set: <#98C69A>기본 기본 메뉴 스타일이 {menu}.</#98C69A>로 설정되었습니다.
   menu-unknown: '<#E58B8B>알 수 없거나 불완전한 메뉴 스타일: {menu}</#E58B8B>'
-  menu-enable-usage: '<#E4D397>Usage: /cer 메뉴 활성화 \<cer_menu_*|all></#E4D397>'
+  menu-enable-usage: '<#E4D397>사용법: /cer manage menu-packs enable \<cer_menu_*|all></#E4D397>'
   menu-enabled-updated: <#98C69A>사용 가능한 메뉴 스타일이 업데이트되었습니다.</#98C69A>
   menu-enable-failed: <#E58B8B>해당 메뉴 스타일을 활성화할 수 없습니다.</#E58B8B>
-  menu-disable-usage: '<#E4D397>Usage: /cer 메뉴 비활성화 \<cer_menu_*></#E4D397>'
+  menu-disable-usage: '<#E4D397>사용법: /cer manage menu-packs disable \<cer_menu_*></#E4D397>'
   menu-disabled: '<#98C69A>비활성화된 메뉴 스타일: {menu}</#98C69A>'
   menu-disable-failed: <#E58B8B>해당 스타일을 비활성화할 수 없습니다. 기본 스타일은 활성화된 상태로 유지되어야 합니다.</#E58B8B>
-  menu-status-default: '<#B8C0CC>기본 스타일: {menu}</#B8C0CC>'
-  menu-status-enabled: '<#B8C0CC>활성화됨: {menus}</#B8C0CC>'
-  menu-status-available: '<#B8C0CC> 사용 가능: {menus}</#B8C0CC>'
   menu-unavailable: '<#E58B8B>해당 메뉴 스타일은 활성화되어 있지 않거나 사용할 수 없습니다: {menu}</#E58B8B>'
+  menu-pack-default-changed: '<#D8B278>이전 기본 메뉴 팩이 비활성화되어 기본값이 {menu}(으)로 변경되었습니다.</#D8B278>'
+  menu-pack-reload-required: '<#E4D397>리소스 팩을 다시 로드하려면 /ce reload all을 직접 실행하세요.</#E4D397>'
   management-applied: <#98C69A>{namespace}가 카테고리.yml에 적용되었습니다. 목록에서 순서를 계속 조정할 수 있습니다.</#98C69A>
   management-applied-entry: <#98C69A>{entry}가 카테고리.yml에 적용되었습니다. 계속해서 주문을 조정할 수 있습니다.</#98C69A>
   management-unapplied: <#98C69A>{entry}가 카테고리-unapplied.yml.</#98C69A>로 이동되었습니다.
@@ -86,11 +108,13 @@ messages:
   recipe-export-started: <#E4D397>소스 플러그인을 읽고 레시피 파일을 재생성하는 중입니다. 잠시 기다려 주십시오.</#E4D397>
   recipe-export-complete: '<#98C69A>레시피 내보내기 완료: {sources} 소스, {files} 파일 및 {recipes} 레시피. 실패: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>레시피 소스를 성공적으로 내보낸 적이 없습니다: {failures}</#E58B8B>'
-  reload-start: <#E4D397>다시 로드하는 중입니다. 인덱스가 준비되면 알림을 받게 됩니다.</#E4D397>
-  reload-success: <#98C69A>구성, 언어 및 데이터 인덱스가 다시 로드되었습니다.</#98C69A>
+  reload-start: <#E4D397>다시 로드를 시작했습니다. 완료되면 알려드립니다.</#E4D397>
+  reload-success: <#98C69A>다시 로드가 완료되었습니다.</#98C69A>
   reload-failed: <#E58B8B>Rebuild가 실패했거나 최신 다시 로드가 이 요청을 대체했습니다. 콘솔을 확인하세요.</#E58B8B>
+  reload-usage: '<#E4D397>사용법: /cer reload &lt;all|config|recipe></#E4D397>'
+  manage-usage: '<#E4D397>사용법: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>데이터가 준비되지 않았습니다: {reason}</#E4D397>'
-  not-ready-reason: 데이터가 초기화 중이거나 재구축 중이거나 마지막 재구축이 실패했습니다. 기다리세요; 필요한 경우 /cer reload를 실행하고 콘솔을 확인하십시오.
+  not-ready-reason: 데이터가 초기화 중이거나 재구축 중이거나 마지막 재구축이 실패했습니다. 기다리세요; 필요한 경우 /cer reload all를 실행하고 콘솔을 확인하십시오.
   category-not-found: '<#E58B8B>범주를 찾을 수 없음: {id}</#E58B8B>'
   hand-empty: <#E4D397>주 손에 아이템을 쥐고 제작 방법을 알아보세요.</#E4D397>
   hand-item-unavailable: <#E58B8B>주무기 아이템은 적용된 메뉴에서 사용할 수 없거나 권한 또는 숨기기 규칙으로 인해 제한되어 있습니다.</#E58B8B>
@@ -103,6 +127,15 @@ messages:
 command:
   description: CraftEngineRecipe 아이템 카테고리 메뉴 열기
 ui:
+  legacy-form:
+    edit-hint: '클릭하여 편집하고 우클릭하여 역순으로 전환하세요.'
+    enter-text: '채팅에 새 값을 입력하세요. /clear 비우기, /cancel 취소.'
+    enter-lines: '한 줄씩 보내세요. /done 제출, /clear 비우기, /cancel 취소.'
+    too-long: '최대 {max}자까지 입력할 수 있습니다.'
+    line-added: '{lines}줄을 입력했습니다. /done 명령으로 제출하세요.'
+    expired: '양식이 만료되었습니다. 다시 열어 주세요.'
+    previous-page: '이전 페이지'
+    next-page: '다음 페이지'
   default-categories:
     vanilla-name: <white>바닐라 항목</white>
     vanilla-click: <gray>모든 바닐라 항목을 보려면 클릭하세요.</gray>
@@ -232,8 +265,8 @@ ui:
     get-book-tooltip: <#B8C0CC>CER 레시피 북을 인벤토리에 추가합니다</#B8C0CC>
     restore-defaults: <#E58B8B>기본 개인 설정 복원</#E58B8B>
     restore-defaults-tooltip: <#B8C0CC>메뉴, 언어, 탐색 위치 및 레시피 북 설정을 초기화합니다</#B8C0CC>
-    true: 활성화됨
-    false: 장애인
+    'on': 활성화됨
+    'off': 비활성화됨
     save: <#98C69A>기본 설정 저장</#98C69A>
     save-tooltip: <#B8C0CC>이 개인 설정을 저장하세요</#B8C0CC>
     cancel: <#E58B8B>취소</#E58B8B>
@@ -246,23 +279,38 @@ ui:
     title: <bold><#374151>관리</#374151></bold>
     return-name: <#79CFC9>항목 카테고리로 돌아가기</#79CFC9>
     return-lore: <#B8C0CC>항목 카테고리 페이지로 돌아가려면 클릭하세요.</#B8C0CC>
-    categories-name: <#D8B278>categories.yml</#D8B278>
-    categories-lore: <#B8C0CC>적용된 네임스페이스 및 사용자 정의 버튼 관리</#B8C0CC>
+    categories-name: '<#D8B278>분류 입구</#D8B278>'
+    categories-lore: '<#B8C0CC>플레이어 메뉴의 분류와 사용자 지정 버튼 관리</#B8C0CC>'
+    categories-file: '<#8793A5>설정 위치: categories.yml</#8793A5>'
     categories-summary: '<#8793A5>{entries} 항목: {namespaces} 네임스페이스 및 {buttons} 버튼</#8793A5>'
-    unapplied-name: <#D8B278>카테고리-미적용.yml</#D8B278>
-    unapplied-nav-lore: <#B8C0CC>활성 메뉴에 아직 없는 항목을 검토, 편집 및 적용합니다.</#B8C0CC>
+    unapplied-name: '<#D8B278>미적용 분류</#D8B278>'
+    unapplied-nav-lore: '<#B8C0CC>아직 표시되지 않은 분류를 검토하고 편집 및 적용</#B8C0CC>'
+    unapplied-file: '<#8793A5>설정 위치: categories-unapplied.yml</#8793A5>'
     unapplied-summary: 검토 대기 중인 <#8793A5>{count} 항목</#8793A5>
-    workstations-name: <#D8B278>workstations.yml</#D8B278>
-    workstations-lore: <#B8C0CC>워크스테이션 및 사용자 정의 버튼 표시 순서 조정</#B8C0CC>
+    workstations-name: '<#D8B278>작업대 관리</#D8B278>'
+    workstations-lore: '<#B8C0CC>작업대 페이지와 사용자 지정 버튼의 표시 순서 조정</#B8C0CC>'
+    workstations-file: '<#8793A5>설정 위치: workstations.yml</#8793A5>'
     workstations-summary: <#8793A5>{count} 워크스테이션 페이지 항목</#8793A5>
-    integrations-name: <#D8B278>integrations.yml</#D8B278>
+    integrations-name: '<#D8B278>레시피 제공원</#D8B278>'
     integrations-unsupported-name: <#D8B278>지원되지 않는 확장</#D8B278>
-    integrations-lore: <#B8C0CC>플러그인 및 리소스 팩에 대한 특별 지원 구성</#B8C0CC>
+    integrations-lore: '<#B8C0CC>레시피 제공원과 리소스 팩 분류 프리셋 활성화</#B8C0CC>'
+    integrations-file: '<#8793A5>설정 위치: integrations.yml</#8793A5>'
     integrations-summary: <#8793A5>{plugins} 지원 플러그인 및 {presets} 리소스 팩 사전 설정 감지</#8793A5>
+    menu-packs-name: '<#D8B278>메뉴 스타일</#D8B278>'
+    menu-packs-lore: '<#B8C0CC>플레이어 메뉴 스타일을 켜거나 끄고 미리 보기</#B8C0CC>'
+    menu-packs-file: '<#8793A5>설정 위치: config.yml · menu-packs</#8793A5>'
+    menu-packs-summary: '<#8793A5>{total}개 중 {enabled}개 활성화</#8793A5>'
+    menu-pack-state: '<#B8C0CC>상태: {state}</#B8C0CC>'
+    menu-pack-preference-hint: <#8793A5>플레이어 설정에서는 활성화된 메뉴 팩만 선택할 수 있습니다</#8793A5>
+    menu-pack-left-click: '<#79CFC9>왼쪽 클릭: 활성화 / 비활성화</#79CFC9>'
+    menu-pack-right-click: '<#79CFC9>오른쪽 클릭: 미리보기</#79CFC9>'
+    menu-packs-preview-title: '미리보기: {menu}'
+    menu-packs-preview-back: <#79CFC9>menu-packs로 돌아가기</#79CFC9>
     integrations-left-click: '<#79CFC9>왼쪽 클릭: 사용 가능한 통합 설정</#79CFC9>'
     integrations-right-click: '<#E4D397>오른쪽 클릭: 이 서버에서 지원하지 않는 확장 프로그램</#E4D397>'
-    config-name: <#D8B278>config.yml</#D8B278>
-    config-lore: <#B8C0CC>언어, 데이터 소스, 검색, 단축키 및 워크플로 동작 구성</#B8C0CC>
+    config-name: '<#D8B278>플러그인 설정</#D8B278>'
+    config-lore: '<#B8C0CC>검색, 단축키, 레시피 북 및 플러그인 동작 설정</#B8C0CC>'
+    config-file: '<#8793A5>설정 위치: config.yml</#8793A5>'
     config-summary: <#8793A5>언어 {language} · CER {version}</#8793A5>
     workstations-shortcut: <#79CFC9>워크스테이션을 관리하려면 클릭하세요.</#79CFC9>
     hidden-name: <#D8B278>카테고리 & 항목</#D8B278>
@@ -308,16 +356,18 @@ ui:
   config-editor:
     home-title: <bold><#D8B278>config.yml · 설정 홈</#D8B278></bold>
     home-description: <#B8C0CC>설정 분류를 선택하세요.</#B8C0CC>
-    general-title: <bold><#D8B278>config.yml · 일반</#D8B278></bold>
-    data-title: <bold><#D8B278>config.yml · 데이터 및 성능</#D8B278></bold>
+    general-title: <bold><#D8B278>config.yml · 플러그인 설정</#D8B278></bold>
+    data-title: <bold><#D8B278>config.yml · 레시피 관련 설정</#D8B278></bold>
     recipe-book-title: <bold><#D8B278>CER 레시피 북 설정</#D8B278></bold>
     description: <#B8C0CC>여기서 config.yml의 자주 사용하는 설정 항목을 변경할 수 있습니다.</#B8C0CC>
+    description-plugin: '<#B8C0CC>플러그인 설정: 저장 시 메뉴, 검색, 단축키 및 실행 설정만 다시 로드하며 레시피 인덱스는 재구축하지 않습니다.</#B8C0CC>'
+    description-recipe: '<#B8C0CC>레시피 관련: 레시피 소스 또는 레시피북 활성화·제작 설정을 변경할 때만 레시피 인덱스를 재구축합니다. 이름과 Lore 변경은 플러그인 설정만 다시 로드합니다.</#B8C0CC>'
     save: <#98C69A>저장하고 다시 로드</#98C69A>
-    save-tooltip: <#B8C0CC>config.yml을 작성하고 메뉴 및 데이터 인덱스를 다시 작성합니다.</#B8C0CC>
+    save-tooltip: <#B8C0CC>config.yml을 저장하고 이번 변경으로 영향을 받는 부분만 다시 로드합니다.</#B8C0CC>
     cancel: <#E58B8B>취소</#E58B8B>
     cancel-tooltip: <#B8C0CC>이 변경 사항을 취소하고 관리로 돌아가십시오.</#B8C0CC>
-    open-data: <#79CFC9>데이터 및 성능</#79CFC9>
-    open-general: <#79CFC9>일반 설정</#79CFC9>
+    open-data: <#79CFC9>레시피 관련 설정</#79CFC9>
+    open-general: <#79CFC9>플러그인 설정</#79CFC9>
     open-page-tooltip: <#B8C0CC>이 대화 상자를 저장하지 않고 다른 설정 페이지로 전환</#B8C0CC>
     open-recipe-book: <#79CFC9>레시피 북 설정</#79CFC9>
     back-home: <#79CFC9>설정 홈으로 돌아가기</#79CFC9>
@@ -401,6 +451,7 @@ ui:
     unsupported-version: '<#8793A5>확장 버전: {version}</#8793A5>'
     unsupported-readonly: <#B8C0CC>이 진단 항목은 현재 서버에서 활성화할 수 없습니다.</#B8C0CC>
     source-label: <#79CFC9>{plugin}</#79CFC9>
+    source-file: '<#8793A5>출처: {file}</#8793A5>'
     preset-label: <#79CFC9>{namespace}</#79CFC9>
     plugin-heading: <#98C69A>CER는 특별히 지원되는 플러그인을 감지했습니다. 활성화하려면 버튼을 클릭하세요:</#98C69A>
     resource-heading: <#98C69A>CER는 특별히 적용된 리소스 팩을 감지했습니다. 활성화하려면 버튼을 클릭하세요:</#98C69A>
@@ -450,7 +501,8 @@ ui:
     dialog-title: <bold><#D8B278>항목 검색</#D8B278></bold>
     dialog-label: 키워드를 입력하세요
     dialog-hint: 항목 ID, 표시 이름으로 검색
-    result-title: <bold><#374151>검색 결과</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>
+    scope-global: '<#8793A5>검색 범위: 볼 수 있는 모든 아이템</#8793A5>'
+    result-title: '<bold><#374151>전체 검색 결과</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>'
     confirm: <#98C69A>검색</#98C69A>
     confirm-tooltip: <#B8C0CC>키워드로 항목 찾기</#B8C0CC>
     cancel: <#E58B8B>취소</#E58B8B>
@@ -460,13 +512,14 @@ ui:
     unknown: 지정되지 않음
     first-page: <#8793A5>이미 첫 페이지에 있습니다</#8793A5>
     last-page: <#8793A5>이미 마지막 페이지에 있습니다</#8793A5>
-    no-recipe: <#B8C0CC>이 항목에는 레시피가 없습니다.</#B8C0CC>
-    no-usage: <#B8C0CC>이 항목은 용도가 없습니다.</#B8C0CC>
+    no-recipe: '<#B8C0CC>제작 레시피가 없습니다</#B8C0CC>'
+    no-usage: '<#B8C0CC>사용처가 없습니다</#B8C0CC>'
     dynamic-result: <#B8C0CC>실제 입력 항목에 따라 결과가 달라집니다.</#B8C0CC>
   vanilla-items:
     name: 바닐라 아이템
 logs:
   debug-export-failed: 레시피 진단 파일을 내보내지 못했습니다.
+  debug-report-failed: CER 진단 보고서 쓰기에 실패했습니다
   recipe-source-ready: '레시피 소스 {source} 업데이트됨: {count} 레시피 표시; 파일: {files}'
   recipe-source-exported: '{count} {source} 레시피를 {files} 워크스테이션 파일로 내보냈습니다. recipe/는 이제 유일한 런타임 소스입니다.'
   recipe-files-reloaded: '변경된 레시피 파일: {files}; {count} 디스플레이 레시피가 자동으로 다시 로드되었습니다.'
@@ -486,7 +539,7 @@ logs:
   config-missing-category: '구성된 CraftEngine 카테고리가 존재하지 않습니다: {path} = {value}; 구성을 유지합니다. 철자를 확인하고 해당 팩이 로드되었는지 확인하세요.'
   config-update-failed: '누락된 config.yml 기본값을 추가하지 못했습니다. 원본 파일 보관: {error}'
   search-pack-ready: '로드된 리소스 팩 번역: {count} 키, {files} 언어 파일, 경로 {path}'
-  search-pack-failed: '리소스 팩 번역을 읽지 못했습니다: {path} ({error}); 기존 이름 및 ID 검색을 사용합니다. 팩을 생성한 후 /cer reload를 실행합니다.'
+  search-pack-failed: '리소스 팩 번역을 읽지 못했습니다: {path} ({error}); 기존 이름 및 ID 검색을 사용합니다. 팩을 생성한 후 /cer reload all를 실행합니다.'
   search-pack-skipped: '잘못된 리소스 팩 언어 파일을 건너뛰었습니다: {error}'
   hand-resolve-failed: '주요 아이템 식별 실패: {error}'
   target-block-resolve-failed: '대상 블록 식별 실패: {error}'
@@ -520,9 +573,9 @@ headers:
 
     카테고리.yml에 없는 네임스페이스 및 사용자 정의 버튼을 나열합니다.
 
-    将需要的条目复到범주.yml 의 항목 中，调整可见性后 /cer reload
+    将需要的条目复到범주.yml 의 항목 中，调整可见性后 /cer reload all
 
-    원하는 항목을 Navigation/categories.yml에 복사하고 가시성을 조정한 다음 /cer reload를 실행합니다.
+    원하는 항목을 Navigation/categories.yml에 복사하고 가시성을 조정한 다음 /cer reload all를 실행합니다.
 
     已应用 条目는 重载后移除, 其他条目保留원유를 가지고 있습니다.
 

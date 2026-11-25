@@ -32,7 +32,7 @@
         <dependency>
             <groupId>dev.che1s</groupId>
             <artifactId>craftenginerecipe</artifactId>
-            <version>1.2.0-alpha4</version>
+            <version>1.2.0-alpha5</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -92,6 +92,7 @@
         <module>craftengine-cultivation</module>
         <module>minecraft-cultivation</module>
         <module>farmersdelight</module>
+        <module>farmersdelightpro</module>
         <module>trailtalesdelight</module>
         <module>kaleidoscope</module>
         <module>customcrops</module>

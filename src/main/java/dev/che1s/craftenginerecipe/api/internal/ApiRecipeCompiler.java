@@ -44,7 +44,7 @@ public final class ApiRecipeCompiler {
         RecipeItem stationIcon = item(station, locale);
         String stationName = resolve(station.name(), locale);
         RecipeWorkstation workstation = new RecipeWorkstation(station.id(), stationIcon,
-                stationName == null || stationName.isBlank() ? station.id() : stationName);
+                stationName == null || stationName.isBlank() ? station.id() : stationName, station.name());
 
         List<RecipeIngredient> ingredients = new ArrayList<>();
         for (ApiItem ingredient : source.ingredients()) {
@@ -77,7 +77,8 @@ public final class ApiRecipeCompiler {
         List<String> lore = resolve(source.lore(), locale);
         return new RecipeItem(identity.provider(), identity.id(), null,
                 name == null || name.isBlank() ? null : name,
-                lore == null || lore.isEmpty() ? null : lore);
+                lore == null || lore.isEmpty() ? null : lore,
+                source.name() == null ? java.util.Map.of() : source.name().translations(), source.lore());
     }
 
     private static RecipeItem note(ApiNote note, String locale) {
@@ -86,7 +87,8 @@ public final class ApiRecipeCompiler {
         // 仅提供 Lore 时显式使用空名称，避免透明 PAPER 载体在悬浮提示中显示“纸”。
         return new RecipeItem(NOTE_PROVIDER, NOTE_ID, null,
                 name == null || name.isBlank() ? "" : name,
-                lore == null || lore.isEmpty() ? null : lore);
+                lore == null || lore.isEmpty() ? null : lore,
+                note.name() == null ? java.util.Map.of() : note.name().translations(), note.lore());
     }
 
     private static String resolve(LocalizedText text, String locale) {

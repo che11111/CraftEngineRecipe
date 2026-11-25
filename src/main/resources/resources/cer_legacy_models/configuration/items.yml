@@ -1,0 +1,12 @@
+items:
+  cer_legacy_models:blank:
+    material: paper
+    data:
+      item_name: ' '
+    model:
+      type: minecraft:model
+      path: cer_legacy_models:item/blank
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: cer_legacy_models:item/blank

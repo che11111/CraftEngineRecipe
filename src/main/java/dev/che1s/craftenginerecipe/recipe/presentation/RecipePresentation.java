@@ -13,6 +13,10 @@ public final class RecipePresentation {
     public static String backgroundImage(String recipeId, String workstationId) {
         // API 工作站 ID 由来源插件决定，不能逐一声明背景；内部 cer_api 配方统一使用 API 页面。
         if (recipeId != null && recipeId.startsWith(API_RECIPE_PREFIX)) return API_BACKGROUND;
+        if (recipeId != null && recipeId.startsWith("farmersdelightpro:")
+                && "farmersdelight:skillet".equals(workstationId)) {
+            return "cer_fdpro_gui:fd_pot_menu";
+        }
         return backgroundImage(workstationId);
     }
 
@@ -62,11 +66,14 @@ public final class RecipePresentation {
     }
 
     public static boolean usesSourceLoreOnly(String recipeId) {
-        return recipeId != null && (recipeId.startsWith("kc:") || recipeId.startsWith("farmersdelight:"));
+        return recipeId != null && (recipeId.startsWith("kc:")
+                || recipeId.startsWith("farmersdelight:")
+                || recipeId.startsWith("farmersdelightpro:"));
     }
 
     public static String title(String background, String label) {
-        boolean farmersDelight = background.startsWith("cer_fd_gui:");
+        boolean farmersDelight = background.startsWith("cer_fd_gui:")
+                || background.startsWith("cer_fdpro_gui:");
         int offset = farmersDelight ? -2 : -8;
         int shift = farmersDelight ? -163 : -168;
         return "<#FFFFFF><shift:" + offset + "><image:" + background
@@ -74,7 +81,8 @@ public final class RecipePresentation {
     }
 
     public static String title(String background, String label, String namePrefix) {
-        boolean farmersDelight = background.startsWith("cer_fd_gui:");
+        boolean farmersDelight = background.startsWith("cer_fd_gui:")
+                || background.startsWith("cer_fdpro_gui:");
         int offset = farmersDelight ? -2 : -8;
         int shift = farmersDelight ? -163 : -168;
         return "<#FFFFFF><shift:" + offset + "><image:" + background

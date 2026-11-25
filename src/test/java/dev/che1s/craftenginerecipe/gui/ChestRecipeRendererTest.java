@@ -43,6 +43,10 @@ class ChestRecipeRendererTest {
         assertEquals("cer_api_gui:default_recipe_gui",
                 dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                         .backgroundImage("cer_api:addon/recipe", "minecraft:crafting_table"));
+        assertEquals("cer_fdpro_gui:fd_pot_menu",
+                dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
+                        .backgroundImage("farmersdelightpro:skillet/default/example",
+                                "farmersdelight:skillet"));
     }
 
     @Test
@@ -61,6 +65,7 @@ class ChestRecipeRendererTest {
     void integrationRecipeItemsKeepOnlyTheirSourceLore() {
         assertTrue(ChestRecipeRenderer.usesSourceLoreOnly("kc:accurate/pot:_example"));
         assertTrue(ChestRecipeRenderer.usesSourceLoreOnly("farmersdelight:cooking_pot/default/example"));
+        assertTrue(ChestRecipeRenderer.usesSourceLoreOnly("farmersdelightpro:cooking_pot/default/example"));
         assertFalse(ChestRecipeRenderer.usesSourceLoreOnly("example:custom_recipe"));
         assertFalse(ChestRecipeRenderer.usesSourceLoreOnly(null));
         assertTrue(ChestRecipeRenderer.hiddenSourceLore(

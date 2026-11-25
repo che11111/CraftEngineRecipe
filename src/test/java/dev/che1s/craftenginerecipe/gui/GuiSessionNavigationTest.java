@@ -155,6 +155,107 @@ class GuiSessionNavigationTest {
     }
 
     @Test
+    void cancellingEditedSearchRestoresTheOldResultsPageWithoutOverwritingTheDraft()
+            throws ReflectiveOperationException {
+        GuiSession session = newSession();
+        session.enter(null, 2, null, 4);
+        session.itemSearchKeyword("鳕鱼");
+        GuiSession.SearchOrigin origin = session.searchOrigin();
+
+        session.searchDraft("鲑鱼");
+        session.enter(CATEGORY, 0, PARENT, 0);
+        session.restoreSearchOrigin(origin, item -> null, 10L);
+
+        assertEquals("鳕鱼", session.itemSearchKeyword());
+        assertEquals(4, session.contentPage());
+        assertEquals(2, session.categoryPage());
+        assertEquals("鲑鱼", session.searchDraft());
+    }
+
+    @Test
+    void searchReturnRestoresCategoryAndBothPageOffsetsAfterNavigationChanges()
+            throws ReflectiveOperationException {
+        GuiSession session = newSession();
+        session.enter(CATEGORY, 3, PARENT, 4);
+        session.unapplied(true);
+        GuiSession.SearchOrigin origin = session.searchOrigin();
+
+        session.enter(Key.of("test:other"), 0, null, 0);
+        session.unapplied(false);
+        session.restoreSearchOrigin(origin, item -> null, 10L);
+
+        assertCategoryNavigation(session, CATEGORY, 3, PARENT);
+        assertEquals(4, session.contentPage());
+        assertTrue(session.unapplied());
+    }
+
+    @Test
+    void searchReturnRestoresWorkstationDirectoryPageAndRecipeSelection()
+            throws ReflectiveOperationException {
+        GuiSession session = newSession();
+        RecipeEntry.Output output = new RecipeEntry.Output(ITEM, List.of());
+        session.enter(CATEGORY, 3, PARENT, 4);
+        session.workstation("minecraft:smithing", 2, "armor");
+        session.workstationCategoryOffset(7);
+        session.recipeContext(ITEM, 1, false);
+        session.entrySelection(output, 9L);
+        GuiSession.SearchOrigin origin = session.searchOrigin();
+
+        session.enter(Key.of("test:other"), 0, null, 0);
+        session.restoreSearchOrigin(origin, item -> output, 10L);
+
+        assertEquals("minecraft:smithing", session.workstationId());
+        assertEquals(2, session.workstationPage());
+        assertEquals(7, session.workstationCategoryOffset());
+        assertEquals("armor", session.workstationKeyword());
+        assertEquals(ITEM, session.recipeItem());
+        assertEquals(1, session.recipeIndex());
+        assertSame(output, session.entrySelection());
+        assertEquals(10L, session.recipeGeneration());
+    }
+
+    @Test
+    void searchReturnKeepsTemporaryCraftableAndManagementViewsOutOfPersistentSnapshots()
+            throws ReflectiveOperationException {
+        GuiSession session = newSession();
+        session.enter(null, 0, null, 3);
+        session.craftableMode(true);
+        GuiSession.SearchOrigin craftable = session.searchOrigin();
+
+        session.enter(CATEGORY, 0, null, 0);
+        session.restoreSearchOrigin(craftable, item -> null, 10L);
+        assertTrue(session.craftableMode());
+        assertEquals(3, session.contentPage());
+
+        session.enter(null, 0, null, 2);
+        session.managerMode(true);
+        GuiSession.SearchOrigin management = session.searchOrigin();
+        session.enter(CATEGORY, 0, null, 0);
+        session.restoreSearchOrigin(management, item -> null, 10L);
+        assertTrue(session.managerMode());
+        assertEquals(2, session.contentPage());
+
+        GuiSession restoredFromDisk = newSession();
+        restoredFromDisk.restore(management.position());
+        assertFalse(restoredFromDisk.managerMode());
+        assertFalse(restoredFromDisk.craftableMode());
+    }
+
+    @Test
+    void rememberedDraftCanBeClearedWithoutRevivingTheOldResultsKeyword()
+            throws ReflectiveOperationException {
+        GuiSession session = newSession();
+        session.itemSearchKeyword("stone");
+        assertEquals("stone", session.searchDraft());
+
+        session.searchDraft("iron");
+        session.searchDraft("");
+
+        assertEquals("", session.searchDraft());
+        assertEquals("stone", session.itemSearchKeyword());
+    }
+
+    @Test
     void capturedHistoryKeepsWorkstationSelectionAfterTheNextQueryClearsIt()
             throws ReflectiveOperationException {
         GuiSession session = newSession();

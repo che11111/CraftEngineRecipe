@@ -1,6 +1,7 @@
 package dev.che1s.craftenginerecipe.debug;
 
 import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -11,9 +12,17 @@ import java.util.concurrent.atomic.LongAdder;
 public final class Diagnostics {
     public enum Operation {
         MENU_ACTION, BROWSER_OPEN, RECIPE_OPEN, RECIPE_QUERY, VISIBLE_ITEMS, WORKSTATION_OPEN,
-        HOTKEY, SOURCE_REFRESH, EXPORT_SNAPSHOT, EXPORT_WRITE
+        HOTKEY, SOURCE_REFRESH, RECIPE_PARSE, RECIPE_INDEX_PUBLISH, DATA_REBUILD, CONFIG_RELOAD,
+        RESOURCE_PACK_INSTALL, EXPORT_SNAPSHOT, EXPORT_WRITE
     }
-    public enum Counter { MENU_CLICKS, CLICK_THROTTLED }
+    public enum Counter {
+        MENU_CLICKS, CLICK_THROTTLED, DATA_NOT_READY, RECIPE_LOAD_FAILED,
+        PACK_TRANSLATION_FAILED, MENU_OPEN_FAILED
+    }
+
+    private static final long MINUTE_NANOS = 60_000_000_000L;
+    private static final long FIVE_MINUTES_NANOS = 5 * MINUTE_NANOS;
+    private static final int MAX_RECENT_SAMPLES = 8_192;
 
     private volatile State state = new State();
 
@@ -39,7 +48,16 @@ public final class Diagnostics {
         });
         Map<Counter, Long> counters = new EnumMap<>(Counter.class);
         current.counters.forEach((counter, value) -> counters.put(counter, value.sum()));
-        return new Snapshot(Math.max(0, System.nanoTime() - current.started), List.copyOf(timings), Map.copyOf(counters));
+        long now = System.nanoTime();
+        List<RecentTiming> recent = new ArrayList<>();
+        current.timings.forEach((operation, aggregate) -> {
+            RecentStats oneMinute = aggregate.recent.stats(now, MINUTE_NANOS);
+            if (oneMinute.samples() > 0) recent.add(new RecentTiming(operation, 1, oneMinute));
+            RecentStats fiveMinutes = aggregate.recent.stats(now, FIVE_MINUTES_NANOS);
+            if (fiveMinutes.samples() > 0) recent.add(new RecentTiming(operation, 5, fiveMinutes));
+        });
+        return new Snapshot(Math.max(0, now - current.started), List.copyOf(timings),
+                Map.copyOf(counters), List.copyOf(recent));
     }
 
     public record Timing(Operation operation, long count, long totalNanos, long maxNanos) {
@@ -47,7 +65,11 @@ public final class Diagnostics {
         public double averageMillis() { return this.count == 0 ? 0 : this.totalMillis() / this.count; }
         public double maximumMillis() { return this.maxNanos / 1_000_000.0; }
     }
-    public record Snapshot(long elapsedNanos, List<Timing> timings, Map<Counter, Long> counters) {}
+    public record RecentStats(int samples, double p50Millis, double p95Millis,
+                              double p99Millis, double maximumMillis) {}
+    public record RecentTiming(Operation operation, int windowMinutes, RecentStats stats) {}
+    public record Snapshot(long elapsedNanos, List<Timing> timings, Map<Counter, Long> counters,
+                           List<RecentTiming> recent) {}
 
     public static final class Scope implements AutoCloseable {
         private final Aggregate aggregate;
@@ -67,14 +89,59 @@ public final class Diagnostics {
         private final LongAdder count = new LongAdder();
         private final LongAdder nanos = new LongAdder();
         private final AtomicLong max = new AtomicLong();
+        private final RecentSamples recent = new RecentSamples();
 
         private void record(long duration) {
             long nanos = Math.max(0, duration);
             this.count.increment();
             this.nanos.add(nanos);
             this.max.accumulateAndGet(nanos, Math::max);
+            this.recent.record(nanos);
         }
     }
+
+    private static final class RecentSamples {
+        private final ArrayDeque<Sample> samples = new ArrayDeque<>();
+
+        private synchronized void record(long nanos) {
+            long now = System.nanoTime();
+            this.expire(now);
+            if (this.samples.size() >= MAX_RECENT_SAMPLES) this.samples.removeFirst();
+            this.samples.addLast(new Sample(now, nanos));
+        }
+
+        private synchronized RecentStats stats(long now, long windowNanos) {
+            this.expire(now);
+            long cutoff = now - windowNanos;
+            long[] values = this.samples.stream()
+                    .filter(sample -> sample.recordedAt() >= cutoff)
+                    .mapToLong(Sample::nanos).sorted().toArray();
+            if (values.length == 0) return new RecentStats(0, 0, 0, 0, 0);
+            return new RecentStats(values.length,
+                    millis(percentile(values, 0.50)),
+                    millis(percentile(values, 0.95)),
+                    millis(percentile(values, 0.99)),
+                    millis(values[values.length - 1]));
+        }
+
+        private void expire(long now) {
+            long cutoff = now - FIVE_MINUTES_NANOS;
+            while (!this.samples.isEmpty() && this.samples.getFirst().recordedAt() < cutoff) {
+                this.samples.removeFirst();
+            }
+        }
+
+        private static long percentile(long[] sorted, double percentile) {
+            int index = (int) Math.ceil(percentile * sorted.length) - 1;
+            return sorted[Math.max(0, Math.min(sorted.length - 1, index))];
+        }
+
+        private static double millis(long nanos) {
+            return nanos / 1_000_000.0;
+        }
+    }
+
+    private record Sample(long recordedAt, long nanos) {}
 
     private static final class State {
         private final long started = System.nanoTime();

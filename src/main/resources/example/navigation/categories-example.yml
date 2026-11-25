@@ -8,7 +8,7 @@
 #    entries:        # 有序列表，顺序即菜单显示顺序，命名空间与按钮可自由混排 / Ordered list; mix namespaces and buttons in display order
 #  按钮条目通过 display 区分，不使用 id；id 只属于命名空间条目。 / Buttons are identified by display and never use id; id belongs only to namespaces.
 #  未写进 categories.yml 的命名空间会自动写入 categories-unapplied.yml； / Unconfigured namespaces are written to categories-unapplied.yml.
-#  管理员用 /cer unapplied 预览，正式 /cer 菜单仅显示 categories.yml 的条目。 / Admins preview with /cer unapplied; /cer shows only applied entries.
+#  管理员用 /cer manage unapplied 预览，正式 /cer 菜单仅显示 categories.yml 的条目。 / Admins preview with /cer manage unapplied; /cer shows only applied entries.
 #  如需启用某个命名空间，把它从 categories-unapplied.yml 复制到 categories.yml 的 entries 即可。 / To apply a namespace, copy it into entries in categories.yml.
 #  可选 hide-inaccessible：写在单个命名空间或按钮条目内；true 时无权查看就隐藏且不占位，默认 false。
 #  Optional hide-inaccessible: set on one namespace or button entry; true hides it without occupying a slot when inaccessible.

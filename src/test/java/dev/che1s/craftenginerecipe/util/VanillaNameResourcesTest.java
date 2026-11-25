@@ -6,6 +6,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class VanillaNameResourcesTest {
     @Test
@@ -19,6 +20,29 @@ class VanillaNameResourcesTest {
         assertEquals("リンゴ", names.get("ja_JP").get("item.minecraft.apple"));
         assertEquals("耕地", names.get("zh_CN").get("block.minecraft.farmland"));
         assertTrue(names.get("ru_RU").containsKey("item.minecraft.wheat"));
+    }
+
+    @Test
+    void olderVersionsHaveTheirOwnNineLanguageSnapshots() throws Exception {
+        for (String version : java.util.List.of("1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6")) {
+            Map<String, Map<String, String>> names = VanillaNameResources.read(getClass().getClassLoader(), version);
+            assertEquals(9, names.size(), version);
+            assertEquals("Wheat", names.get("en_US").get("item.minecraft.wheat"), version);
+            assertEquals("小麦", names.get("zh_CN").get("item.minecraft.wheat"), version);
+        }
+        var old = VanillaNameResources.read(getClass().getClassLoader(), "1.21.1");
+        assertFalse(old.get("en_US").containsKey("block.minecraft.pale_oak_log"));
+        var later = VanillaNameResources.read(getClass().getClassLoader(), "1.21.4");
+        assertTrue(later.get("en_US").containsKey("block.minecraft.pale_oak_log"));
+    }
+
+    @Test
+    void patchVersionAndServerSuffixResolveWithoutCrossingMinecraftFamilies() throws Exception {
+        assertEquals(VanillaNameResources.read(getClass().getClassLoader(), "26.1"),
+                VanillaNameResources.read(getClass().getClassLoader(), "26.1.2"));
+        assertEquals(VanillaNameResources.read(getClass().getClassLoader(), "1.21.1"),
+                VanillaNameResources.read(getClass().getClassLoader(), "1.21.1-R0.1-SNAPSHOT"));
+        assertTrue(VanillaNameResources.read(getClass().getClassLoader(), "1.20.1").isEmpty());
     }
 
 }

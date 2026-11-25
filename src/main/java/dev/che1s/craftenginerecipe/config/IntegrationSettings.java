@@ -3,16 +3,21 @@ package dev.che1s.craftenginerecipe.config;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.configuration.InvalidConfigurationException;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 /** 外部适配插件的持久化启用策略。 */
 public final class IntegrationSettings {
@@ -26,7 +31,12 @@ public final class IntegrationSettings {
     private final File file;
     private final File legacyCategoryPresets;
     private final File legacyCategoryPresetState;
-    private FileConfiguration config;
+    private FileConfiguration config = new YamlConfiguration();
+    private String persistedContent;
+    private static final Map<String, String> LEGACY_CORE_SOURCES = Map.of(
+            "craftengine", "sources.craftengine",
+            "minecraft_cultivation", "sources.minecraft-cultivation",
+            "craftengine_cultivation", "sources.craftengine-cultivation");
 
     public IntegrationSettings(CraftEngineRecipePlugin plugin) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
@@ -41,20 +51,83 @@ public final class IntegrationSettings {
     /** 重载独立的 integrations.yml，并迁移旧版 config.yml 中的 integrations 配置。 */
     public void reload() {
         if (!this.file.exists()) this.plugin.saveResource("integrations.yml", false);
-        this.config = YamlConfiguration.loadConfiguration(this.file);
+        try {
+            String content = Files.readString(this.file.toPath(), StandardCharsets.UTF_8);
+            YamlConfiguration loaded = new YamlConfiguration();
+            loaded.loadFromString(content);
+            this.config = loaded;
+            this.persistedContent = content;
+        } catch (IOException | InvalidConfigurationException error) {
+            this.plugin.getLogger().warning("Cannot load integrations.yml: " + error.getMessage());
+            return;
+        }
         boolean migrateIntegrations = this.plugin.getConfig().isConfigurationSection("integrations");
         boolean changed = this.migrateLegacyConfig();
+        boolean migrateSources = migrateLegacySources(this.plugin.getConfig(), this.config);
+        changed |= migrateSources;
         boolean migratePresets = this.migrateLegacyCategoryPresets();
         boolean migratePresetState = this.migrateLegacyCategoryPresetState();
         changed |= migratePresets || migratePresetState;
         if (changed && this.save()) {
-            if (migrateIntegrations) {
-                this.plugin.getConfig().set("integrations", null);
+            if (migrateIntegrations || migrateSources) {
+                if (migrateIntegrations) this.plugin.getConfig().set("integrations", null);
+                if (migrateSources) LEGACY_CORE_SOURCES.values().forEach(
+                        key -> this.plugin.getConfig().set(key, null));
                 this.plugin.saveConfig();
             }
             if (migratePresets) this.archiveLegacyCategoryPresets();
             if (migratePresetState) this.archiveLegacyCategoryPresetState();
         }
+    }
+
+    /** 仅迁移明确配置的旧值；已持久化的适配选项始终优先。 */
+    static boolean migrateLegacySources(FileConfiguration main, FileConfiguration integrations) {
+        boolean found = false;
+        for (var legacy : LEGACY_CORE_SOURCES.entrySet()) {
+            if (!main.isSet(legacy.getValue())) continue;
+            found = true;
+            String modePath = path(legacy.getKey()) + ".mode";
+            if (!integrations.isSet(modePath)) {
+                integrations.set(modePath, main.getBoolean(legacy.getValue(), true)
+                        ? "enabled" : "disabled");
+            }
+        }
+        return found;
+    }
+
+    /** 将配置编辑器中的三个开关保存到运行时实际使用的同一份状态。 */
+    public boolean setCoreSources(PluginConfigEditor.DataSettings settings) {
+        if (!PluginConfigEditor.valid(settings)) return false;
+        Map<String, Object> previous = new java.util.LinkedHashMap<>();
+        LEGACY_CORE_SOURCES.keySet().forEach(source -> {
+            String key = path(source) + ".mode";
+            previous.put(key, this.config.get(key));
+        });
+        if (!setCoreSourceModes(this.config, settings, this.plugin.extensions()::sourceEnabled)) return true;
+        if (this.save()) return true;
+        previous.forEach(this.config::set);
+        return false;
+    }
+
+    static boolean setCoreSourceModes(FileConfiguration integrations, PluginConfigEditor.DataSettings settings) {
+        return setCoreSourceModes(integrations, settings,
+                source -> mode(integrations, source, Mode.ENABLED) == Mode.ENABLED);
+    }
+
+    private static boolean setCoreSourceModes(FileConfiguration integrations,
+                                              PluginConfigEditor.DataSettings settings,
+                                              Predicate<String> effectiveEnabled) {
+        Map<String, Boolean> requested = Map.of(
+                "craftengine", settings.craftEngine(),
+                "minecraft_cultivation", settings.minecraftCultivation(),
+                "craftengine_cultivation", settings.craftEngineCultivation());
+        boolean changed = false;
+        for (var entry : requested.entrySet()) {
+            if (effectiveEnabled.test(entry.getKey()) == entry.getValue()) continue;
+            integrations.set(path(entry.getKey()) + ".mode", entry.getValue() ? "enabled" : "disabled");
+            changed = true;
+        }
+        return changed;
     }
 
     public List<Map<?, ?>> categoryPresets() {
@@ -186,7 +259,7 @@ public final class IntegrationSettings {
         return java.util.Collections.unmodifiableSet(linked);
     }
 
-    /** All source IDs currently declared under integrations, including extension-only IDs. */
+    /** 当前在 integrations 下声明的所有来源 ID，包括仅由扩展提供的 ID。 */
     public List<String> configuredSources() {
         java.util.LinkedHashSet<String> sources =
                 new java.util.LinkedHashSet<>(this.plugin.extensions().ids());
@@ -311,13 +384,36 @@ public final class IntegrationSettings {
         }
     }
 
-    private boolean save() {
+    private synchronized boolean save() {
         try {
-            this.config.save(this.file);
+            String updated = this.config.saveToString();
+            this.persistedContent = writeIfUnchanged(this.file.toPath(), this.persistedContent, updated);
             return true;
         } catch (IOException error) {
             this.plugin.getLogger().warning("Cannot save integrations.yml: " + error.getMessage());
             return false;
+        }
+    }
+
+    static String writeIfUnchanged(Path file, String expected, String updated) throws IOException {
+        Path target = file.toAbsolutePath().normalize();
+        if (expected == null || !Files.readString(target, StandardCharsets.UTF_8).equals(expected)) {
+            throw new IOException("integrations.yml changed externally; reload before saving");
+        }
+        Path temporary = Files.createTempFile(target.getParent(), ".cer-integrations-", ".tmp");
+        try {
+            Files.writeString(temporary, updated, StandardCharsets.UTF_8);
+            if (!Files.readString(target, StandardCharsets.UTF_8).equals(expected)) {
+                throw new IOException("integrations.yml changed while saving");
+            }
+            try {
+                Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+            return updated;
+        } finally {
+            Files.deleteIfExists(temporary);
         }
     }
 

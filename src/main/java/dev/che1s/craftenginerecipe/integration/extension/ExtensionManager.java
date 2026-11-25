@@ -36,12 +36,12 @@ import java.util.jar.JarFile;
 import java.util.jar.Manifest;
 
 /**
- * Discovers optional recipe-source extensions from {@code plugins/CraftEngineRecipe/extensions}.
+ * 从 {@code plugins/CraftEngineRecipe/extensions} 发现可选的配方来源扩展。
  *
- * <p>Each JAR is loaded with its own class loader whose parent is the core plugin loader. The
- * provider class is selected by manifest metadata, validated before instantiation, and retained
- * until plugin shutdown. A replacement JAR requires a server restart; closing a URL class loader
- * does not hot-unload classes already referenced by providers.</p>
+ * <p>每个 JAR 使用独立的类加载器，其父加载器为核心插件类加载器。
+ * 根据清单元数据选择提供器类，实例化前进行校验，并保留到插件停用。
+ * 替换 JAR 后需要重启服务器；关闭 URL 类加载器并不会卸载
+ * 已经被提供器引用的类。</p>
  */
 public final class ExtensionManager {
     public static final String DIRECTORY_NAME = "extensions";
@@ -75,7 +75,7 @@ public final class ExtensionManager {
     }
 
     /**
-     * Reloads providers only when the extension directory's JAR set or contents changed.
+     * 仅在扩展目录中的 JAR 集合或内容发生变化时重新加载提供器。
      */
     public boolean refreshIfChanged() {
         try {
@@ -384,9 +384,14 @@ public final class ExtensionManager {
     }
 
     private ExtensionDefinition loadDefinition(URLClassLoader loader, Path jar, String providerId) {
+        return loadDefinition(loader, jar, providerId, this.plugin.getLogger());
+    }
+
+    static ExtensionDefinition loadDefinition(URLClassLoader loader, Path jar, String providerId,
+                                               java.util.logging.Logger logger) {
         try (var stream = loader.getResourceAsStream(DEFINITION_RESOURCE)) {
             if (stream == null) {
-                this.plugin.getLogger().warning("Extension " + jar.getFileName()
+                logger.warning("Extension " + jar.getFileName()
                         + " has no " + DEFINITION_RESOURCE + "; using core icon fallback");
                 return ExtensionDefinition.EMPTY;
             }
@@ -427,6 +432,7 @@ public final class ExtensionManager {
                         stringList(raw.get("main-classes")),
                         stringList(raw.get("package-prefixes")),
                         stringList(raw.get("authors")),
+                        stringList(raw.get("actual-names")),
                         string(raw.get("version")),
                         bool(raw.get("primary"))));
             }
@@ -436,20 +442,19 @@ public final class ExtensionManager {
                     .filter(value -> value.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"))
                     .distinct()
                     .toList();
-            IntegrationDefaults integrationDefaults = this.loadIntegrationDefaults(yaml);
+            IntegrationDefaults integrationDefaults = loadIntegrationDefaults(yaml);
             WorkstationPresentation presentation = loadWorkstationPresets(loader, jar);
             List<Map<String, Object>> categoryPresets = loadCategoryPresets(loader, jar);
             return new ExtensionDefinition(declaredId, names, descriptions, authors,
                     supportedLanguages, languageSource, resourcePacks, dependencies, icons,
                     integrationDefaults, presentation, categoryPresets);
         } catch (IOException | InvalidConfigurationException | RuntimeException error) {
-            this.plugin.getLogger().warning("Cannot read " + DEFINITION_RESOURCE + " from "
-                    + jar.getFileName() + ": " + error.getMessage());
-            return ExtensionDefinition.EMPTY;
+            throw new IllegalArgumentException("Cannot read " + DEFINITION_RESOURCE + " from "
+                    + jar.getFileName() + ": " + error.getMessage(), error);
         }
     }
 
-    private IntegrationDefaults loadIntegrationDefaults(YamlConfiguration yaml) {
+    private static IntegrationDefaults loadIntegrationDefaults(YamlConfiguration yaml) {
         var section = yaml.getConfigurationSection("integration-defaults");
         if (section == null) return IntegrationDefaults.EMPTY;
         String mode = section.getString("mode", "").trim().toLowerCase(Locale.ROOT);
@@ -480,7 +485,7 @@ public final class ExtensionManager {
         return best == null ? WorkstationTitleStyle.DEFAULT : best.style(locale);
     }
 
-    private WorkstationPresentation loadWorkstationPresets(URLClassLoader loader, Path jar) {
+    private static WorkstationPresentation loadWorkstationPresets(URLClassLoader loader, Path jar) {
         try (var stream = loader.getResourceAsStream(WORKSTATION_PRESETS_RESOURCE)) {
             if (stream == null) return WorkstationPresentation.EMPTY;
             YamlConfiguration yaml = new YamlConfiguration();
@@ -511,13 +516,12 @@ public final class ExtensionManager {
             }
             return new WorkstationPresentation(navigation, prefixes, styles);
         } catch (IOException | InvalidConfigurationException | RuntimeException error) {
-            this.plugin.getLogger().warning("Cannot read " + WORKSTATION_PRESETS_RESOURCE + " from "
-                    + jar.getFileName() + ": " + error.getMessage());
-            return WorkstationPresentation.EMPTY;
+            throw new IllegalArgumentException("Cannot read " + WORKSTATION_PRESETS_RESOURCE + " from "
+                    + jar.getFileName() + ": " + error.getMessage(), error);
         }
     }
 
-    private List<Map<String, Object>> loadCategoryPresets(URLClassLoader loader, Path jar) {
+    private static List<Map<String, Object>> loadCategoryPresets(URLClassLoader loader, Path jar) {
         try (var stream = loader.getResourceAsStream(CATEGORY_PRESETS_RESOURCE)) {
             if (stream == null) return List.of();
             YamlConfiguration yaml = new YamlConfiguration();
@@ -534,9 +538,8 @@ public final class ExtensionManager {
             }
             return List.copyOf(presets);
         } catch (IOException | InvalidConfigurationException | RuntimeException error) {
-            this.plugin.getLogger().warning("Cannot read " + CATEGORY_PRESETS_RESOURCE + " from "
-                    + jar.getFileName() + ": " + error.getMessage());
-            return List.of();
+            throw new IllegalArgumentException("Cannot read " + CATEGORY_PRESETS_RESOURCE + " from "
+                    + jar.getFileName() + ": " + error.getMessage(), error);
         }
     }
 
@@ -575,14 +578,14 @@ public final class ExtensionManager {
     }
 
     /**
-     * Finds the active extension owning a workstation. Explicit navigation entries win over
-     * presentation prefixes, and the longest matching prefix wins between extensions.
+     * 查找拥有合成器的已启用扩展；显式导航条目优先于展示前缀，
+     * 多个扩展之间以匹配前缀最长者优先。
      */
     public String managedByForWorkstation(String stationId) {
         return this.workstationOwner(stationId, true);
     }
 
-    /** Ownership including disabled extensions, used to avoid re-adding their discovered stations. */
+    /** 查询包含已停用扩展在内的归属，避免重新加入这些扩展发现的合成器。 */
     public String configuredOwnerForWorkstation(String stationId) {
         return this.workstationOwner(stationId, false);
     }
@@ -624,8 +627,8 @@ public final class ExtensionManager {
     }
 
     /**
-     * Removes the release version suffix while retaining the stable extension filename used by
-     * managed category and workstation ownership markers.
+     * 移除发布版本后缀，保留稳定的扩展文件名，
+     * 供受管分类和合成器的归属标记使用。
      */
     static String canonicalJarName(String fileName) {
         if (fileName == null || fileName.isBlank()) return "";
@@ -691,22 +694,32 @@ public final class ExtensionManager {
     }
 
     /**
-     * Collects language fallbacks bundled by installed source extensions. Extensions should only
-     * provide keys missing from the source pack; core applies them after the source translations.
+     * 收集已安装来源扩展内置的语言回退值；扩展仅应提供来源资源包缺失的键，
+     * 核心会在应用来源翻译后再补入这些值。
      */
     public Map<String, Map<String, String>> itemNameOverrides() {
+        return this.readItemNameOverrides(this.itemNameOverrideJars());
+    }
+
+    /** 将翻译任务交给异步工作线程前，先在全局调度器上采集快照。 */
+    public List<Path> itemNameOverrideJars() {
+        return this.extensions.values().stream().map(LoadedExtension::jar).toList();
+    }
+
+    /** 仅独立打开并读取 JAR 文件，不访问可变的提供器或类加载器状态。 */
+    public Map<String, Map<String, String>> readItemNameOverrides(List<Path> jars) {
         Map<String, Map<String, String>> merged = new LinkedHashMap<>();
-        for (LoadedExtension extension : List.copyOf(this.extensions.values())) {
+        for (Path jar : List.copyOf(jars)) {
             try {
                 Map<String, Map<String, String>> values = PackagedNameOverrides.readJar(
-                        extension.jar(), "item-name-overrides/default.json");
+                        jar, "item-name-overrides/default.json");
                 for (var locale : values.entrySet()) {
                     merged.computeIfAbsent(locale.getKey(), ignored -> new LinkedHashMap<>())
                             .putAll(locale.getValue());
                 }
             } catch (IOException | RuntimeException error) {
                 this.plugin.getLogger().warning("Cannot read item name overrides from "
-                        + extension.jar().getFileName() + ": " + error.getMessage());
+                        + jar.getFileName() + ": " + error.getMessage());
             }
         }
         Map<String, Map<String, String>> immutable = new LinkedHashMap<>();
@@ -790,6 +803,11 @@ public final class ExtensionManager {
                     + source.getDescription().getAuthors() + " do not match "
                     + dependency.authors();
         }
+        if (!dependency.actualNames().isEmpty()
+                && dependency.actualNames().stream().noneMatch(source.getName()::equalsIgnoreCase)) {
+            return "Plugin alias " + dependency.name() + " resolves to actual plugin "
+                    + source.getName() + " instead of " + dependency.actualNames();
+        }
         String actualVersion = source.getDescription().getVersion();
         if (!versionMatches(actualVersion, dependency.version())) {
             return "Plugin " + dependency.name() + " version " + actualVersion
@@ -825,8 +843,8 @@ public final class ExtensionManager {
     }
 
     static int compareVersions(String left, String right) {
-        String[] leftVersion = normalizedVersion(left).split("[-+]", 2);
-        String[] rightVersion = normalizedVersion(right).split("[-+]", 2);
+        String[] leftVersion = normalizedVersion(left).split("\\+", 2)[0].split("-", 2);
+        String[] rightVersion = normalizedVersion(right).split("\\+", 2)[0].split("-", 2);
         String[] leftParts = leftVersion[0].split("\\.");
         String[] rightParts = rightVersion[0].split("\\.");
         int length = Math.max(leftParts.length, rightParts.length);
@@ -843,8 +861,8 @@ public final class ExtensionManager {
         if (leftQualifier.isEmpty() && rightQualifier.isEmpty()) return 0;
         if (leftQualifier.isEmpty()) return 1;
         if (rightQualifier.isEmpty()) return -1;
-        String[] leftIdentifiers = leftQualifier.split("[.-]");
-        String[] rightIdentifiers = rightQualifier.split("[.-]");
+        String[] leftIdentifiers = qualifierIdentifiers(leftQualifier);
+        String[] rightIdentifiers = qualifierIdentifiers(rightQualifier);
         int qualifierLength = Math.max(leftIdentifiers.length, rightIdentifiers.length);
         for (int index = 0; index < qualifierLength; index++) {
             if (index >= leftIdentifiers.length) return -1;
@@ -865,6 +883,10 @@ public final class ExtensionManager {
             if (result != 0) return result;
         }
         return 0;
+    }
+
+    private static String[] qualifierIdentifiers(String value) {
+        return value.replaceAll("(?<=\\D)(?=\\d)|(?<=\\d)(?=\\D)", ".").split("[.-]+");
     }
 
     private static String releaseEquivalentQualifier(String qualifier) {
@@ -932,18 +954,6 @@ public final class ExtensionManager {
         if (this.plugin.integrations().isConfigured(sourceId)) {
             return this.plugin.integrations().mode(sourceId);
         }
-        String legacy = switch (sourceId) {
-            case "craftengine" -> "sources.craftengine";
-            case "craftengine_cultivation" -> "sources.craftengine-cultivation";
-            case "minecraft_cultivation" -> "sources.minecraft-cultivation";
-            default -> null;
-        };
-        if (legacy != null && this.integrationDefaults(sourceId).mode().isBlank()
-                && this.plugin.getConfig().isSet(legacy)) {
-            return this.plugin.getConfig().getBoolean(legacy, true)
-                    ? dev.che1s.craftenginerecipe.config.IntegrationSettings.Mode.ENABLED
-                    : dev.che1s.craftenginerecipe.config.IntegrationSettings.Mode.DISABLED;
-        }
         return defaultMode(sourceId);
     }
 
@@ -972,12 +982,17 @@ public final class ExtensionManager {
     }
 
     public static String minecraftVersion() {
-        String version = Bukkit.getMinecraftVersion();
-        if (version != null && !version.isBlank()) return version.trim();
-        String bukkit = Bukkit.getBukkitVersion();
-        if (bukkit == null || bukkit.isBlank()) return "unknown";
-        int separator = bukkit.indexOf('-');
-        return separator < 0 ? bukkit : bukkit.substring(0, separator);
+        String version = normalizeMinecraftVersion(Bukkit.getMinecraftVersion());
+        return version == null ? java.util.Objects.requireNonNullElse(
+                normalizeMinecraftVersion(Bukkit.getBukkitVersion()), "unknown") : version;
+    }
+
+    /** 旧Paper有时返回Bukkit版本后缀，扩展清单与资源文件只使用游戏版本。 */
+    static String normalizeMinecraftVersion(String version) {
+        if (version == null || version.isBlank()) return null;
+        var match = java.util.regex.Pattern.compile("^(\\d+\\.\\d+(?:\\.\\d+)?)(?:[-+ ].*)?$")
+                .matcher(version.trim());
+        return match.matches() ? match.group(1) : null;
     }
 
     public void close() {
@@ -1127,11 +1142,12 @@ public final class ExtensionManager {
 
     public record PluginDependency(String name, List<String> mainClasses,
                                    List<String> packagePrefixes, List<String> authors,
-                                   String version, boolean primary) {
+                                   List<String> actualNames, String version, boolean primary) {
         public PluginDependency {
             mainClasses = List.copyOf(mainClasses);
             packagePrefixes = List.copyOf(packagePrefixes);
             authors = List.copyOf(authors);
+            actualNames = List.copyOf(actualNames);
             version = version == null ? "" : version.trim();
         }
     }

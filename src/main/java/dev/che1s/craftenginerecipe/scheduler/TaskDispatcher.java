@@ -1,5 +1,6 @@
 package dev.che1s.craftenginerecipe.scheduler;
 
+import dev.che1s.craftenginerecipe.platform.Platform;
 import io.papermc.paper.threadedregions.scheduler.AsyncScheduler;
 import io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
@@ -216,19 +217,6 @@ public final class TaskDispatcher {
     }
 
     public static boolean isFolia() {
-        return FoliaHolder.PRESENT;
-    }
-
-    private static final class FoliaHolder {
-        private static final boolean PRESENT = detect();
-
-        private static boolean detect() {
-            try {
-                Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
-                return true;
-            } catch (ClassNotFoundException ignored) {
-                return false;
-            }
-        }
+        return Platform.current().capabilities().folia();
     }
 }

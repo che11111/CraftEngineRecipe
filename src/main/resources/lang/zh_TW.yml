@@ -1,7 +1,22 @@
 # Generated zh_TW translation from en_US.yml.
 prefix: '<#79CFC9>[<bold>CER</bold>]</#79CFC9> '
 messages:
-  debug-usage: <#E4D397>用法：/cer debug recipes | /cer debug performance [reset]</#E4D397>
+  debug-usage: '<#E4D397>用法：/cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
+  debug-status-environment: '<#B8C0CC>CER {cer} | CraftEngine {craftEngine} | {paper} | Java {java}</#B8C0CC>'
+  debug-status-runtime: '<#B8C0CC>資料就緒={ready}，配方載入中={loading}，來源穩定={settled}，Folia={folia}，記憶體 {memory}/{maxMemory} MiB</#B8C0CC>'
+  debug-status-index: '<#B8C0CC>版本：資料={dataGeneration}，檔案配方={externalGeneration}，組合索引={indexGeneration}；物品 {items}、分類 {categories}、原生配方 {native}、檔案配方 {external}、檔案物品 {externalItems}</#B8C0CC>'
+  debug-status-resources: '<#B8C0CC>已載入擴充 {extensions}、不可用 {unavailable}；語言 {language}，預設包 {defaultPack}；啟用的選單包：{menuPacks}；瀏覽器 {browsers}；來源失敗 {failures}</#B8C0CC>'
+  debug-sources-header: '<#79CFC9>配方來源（{count}）</#79CFC9>'
+  debug-source: '<#B8C0CC>{id} v{version}：模式={mode}，已安裝={installed}，檔案={files}，問題={problem}</#B8C0CC>'
+  debug-source-unavailable: '<#E58B8B>{id} v{version}：不可用：{problem}</#E58B8B>'
+  debug-integrity: '<#B8C0CC>條目 {entries}；重複 ID {duplicates}；無結果 {noResults}；無材料 {noIngredients}；結果鍵 {resultKeys}；用途鍵 {usageKeys}；缺少結果目錄鍵 {missingResults}；缺少用途目錄鍵 {missingUsages}；工作站 {workstations}；來源失敗 {failures}</#B8C0CC>'
+  debug-report-busy: '<#E4D397>已有診斷報告正在產生，請稍候。</#E4D397>'
+  debug-report-start: '<#E4D397>正在產生診斷報告…</#E4D397>'
+  debug-report-success: '<#98C69A>診斷報告已儲存：{path}</#98C69A>'
+  debug-report-failed: '<#E58B8B>診斷報告產生失敗：{error}</#E58B8B>'
+  debug-performance-environment: '<#B8C0CC>環境：CER {cer}，CraftEngine {craftEngine}，{paper}，Java {java}</#B8C0CC>'
+  debug-performance-status: '<#B8C0CC>版本：資料={dataGeneration}，檔案配方={externalGeneration}；載入中={loading}，來源穩定={settled}，工作站 {workstations}</#B8C0CC>'
+  debug-performance-recent: '<#B8C0CC>{name} 最近 {window} 分鐘（{samples} 個樣本）：P50 {p50} ms，P95 {p95} ms，P99 {p99} ms，最高 {max} ms</#B8C0CC>'
   debug-export-start: <#E4D397>正在分批採集全部配方，完成後會非同步儲存到外掛 debug 資料夾。</#E4D397>
   debug-export-busy: <#E4D397>已有配方匯出正在進行，請等待完成。</#E4D397>
   debug-export-cooldown: <#E4D397>請在 {seconds} 秒後再次匯出配方。</#E4D397>
@@ -39,22 +54,29 @@ messages:
   management-saved: <#98C69A>管理修改已儲存，選單已立即重新整理。</#98C69A>
   management-save-failed: <#E58B8B>沒有找到目標條目，或配置儲存失敗。</#E58B8B>
   config-invalid: <#E58B8B>配置值無效；數值超出允許範圍或選項缺失，config.yml 未修改。</#E58B8B>
+  config-invalid-number: '<#E58B8B>「{field}」無效，請輸入 {min}～{max} 之間的整數。其他修改已保留。</#E58B8B>'
+  config-required-field: '<#E58B8B>請為「{field}」填寫或選擇有效值。其他修改已保留。</#E58B8B>'
+  config-draft-retained: '<#E4D397>本次修改已保留，請修正提示的欄位後再次儲存。</#E4D397>'
   config-save-started: <#E4D397>config.yml 已儲存，正在重建索引並應用新配置…</#E4D397>
   config-saved: <#98C69A>config.yml 已儲存並完成過載。</#98C69A>
   config-save-failed: <#E58B8B>config.yml 已儲存，但過載失敗或請求被新過載替代；請檢查控制檯。</#E58B8B>
-  menu-default-usage: <#E4D397>用法：/cer menu default \<cer_menu_*></#E4D397>
+  config-plugin-save-started: <#E4D397>config.yml 已儲存，正在僅過載外掛配置，不重建配方索引…</#E4D397>
+  config-plugin-saved: <#98C69A>外掛配置已過載，未重建配方索引。</#98C69A>
+  config-recipe-save-started: <#E4D397>config.yml 已儲存，正在過載外掛配置並僅重建配方索引…</#E4D397>
+  config-recipe-saved: <#98C69A>外掛配置與配方索引已過載。</#98C69A>
+  menu-packs-usage: <#E4D397>用法：/cer manage menu-packs [enable \<cer_menu_*|all>|disable \<cer_menu_*>|default \<cer_menu_*>]</#E4D397>
+  menu-default-usage: <#E4D397>用法：/cer manage menu-packs default \<cer_menu_*></#E4D397>
   menu-default-set: <#98C69A>預設主選單樣式已設定為 {menu}。</#98C69A>
   menu-unknown: <#E58B8B>未知或不完整的選單樣式：{menu}</#E58B8B>
-  menu-enable-usage: <#E4D397>用法：/cer menu enable \<cer_menu_*|all></#E4D397>
+  menu-enable-usage: <#E4D397>用法：/cer manage menu-packs enable \<cer_menu_*|all></#E4D397>
   menu-enabled-updated: <#98C69A>已更新啟用的選單樣式。</#98C69A>
   menu-enable-failed: <#E58B8B>無法啟用該選單樣式。</#E58B8B>
-  menu-disable-usage: <#E4D397>用法：/cer menu disable \<cer_menu_*></#E4D397>
+  menu-disable-usage: <#E4D397>用法：/cer manage menu-packs disable \<cer_menu_*></#E4D397>
   menu-disabled: <#98C69A>已停用選單樣式：{menu}</#98C69A>
   menu-disable-failed: <#E58B8B>無法停用該樣式；預設樣式必須保持啟用。</#E58B8B>
-  menu-status-default: <#B8C0CC>預設樣式：{menu}</#B8C0CC>
-  menu-status-enabled: <#B8C0CC>已啟用：{menus}</#B8C0CC>
-  menu-status-available: <#B8C0CC>全部可用：{menus}</#B8C0CC>
   menu-unavailable: <#E58B8B>該選單樣式未啟用或不可用：{menu}</#E58B8B>
+  menu-pack-default-changed: '<#D8B278>原預設選單包已關閉，預設樣式已切換為 {menu}。</#D8B278>'
+  menu-pack-reload-required: '<#E4D397>請使用 /ce reload all 指令，自行重載資源包。</#E4D397>'
   management-applied: <#98C69A>已將 {namespace} 應用到 categories.yml，可在列表中繼續調整順序。</#98C69A>
   management-applied-entry: <#98C69A>已將 {entry} 應用到 categories.yml，可繼續調整順序。</#98C69A>
   management-unapplied: <#98C69A>已將 {entry} 移動到 categories-unapplied.yml。</#98C69A>
@@ -86,11 +108,13 @@ messages:
   recipe-export-started: <#E4D397>正在讀取來源外掛並重新生成配方檔案，請稍候。</#E4D397>
   recipe-export-complete: <#98C69A>配方匯出完成：成功 {sources} 個來源，共 {files} 個檔案、{recipes} 個配方。失敗：{failures}</#98C69A>
   recipe-export-failed: <#E58B8B>沒有成功匯出任何配方來源：{failures}</#E58B8B>
-  reload-start: <#E4D397>正在過載，索引構建完成後會通知你。</#E4D397>
-  reload-success: <#98C69A>配置、語言與資料索引已過載完成。</#98C69A>
+  reload-start: <#E4D397>已開始過載，完成後會通知你。</#E4D397>
+  reload-success: <#98C69A>過載完成。</#98C69A>
   reload-failed: <#E58B8B>構建失敗或請求被新的過載替代，請檢視控制檯。</#E58B8B>
+  reload-usage: '<#E4D397>用法：/cer reload &lt;all|config|recipe></#E4D397>'
+  manage-usage: '<#E4D397>用法：/cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: <#E4D397>資料尚未就緒：{reason}</#E4D397>
-  not-ready-reason: 資料正在初始化、重建或上次構建失敗，請稍候；仍未就緒時執行 /cer reload 並檢查控制檯
+  not-ready-reason: 資料正在初始化、重建或上次構建失敗，請稍候；仍未就緒時執行 /cer reload all 並檢查控制檯
   category-not-found: <#E58B8B>分類不存在：{id}</#E58B8B>
   hand-empty: <#E4D397>請先在主手拿著要查詢合成配方的物品。</#E4D397>
   hand-item-unavailable: <#E58B8B>主手物品未在正式選單中開放，或被許可權、隱藏規則限制。</#E58B8B>
@@ -103,6 +127,15 @@ messages:
 command:
   description: 開啟 CraftEngineRecipe 物品分類選單
 ui:
+  legacy-form:
+    edit-hint: '點擊編輯；右鍵反向切換。'
+    enter-text: '在聊天中輸入新值；/clear 清空，/cancel 取消。'
+    enter-lines: '逐條傳送多行內容；/done 提交，/clear 清空，/cancel 取消。'
+    too-long: '最多允許 {max} 個字元。'
+    line-added: '已收集 {lines} 行；輸入 /done 提交。'
+    expired: '表單已過期，請重新開啟。'
+    previous-page: '上一頁'
+    next-page: '下一頁'
   default-categories:
     vanilla-name: <white>原版物品</white>
     vanilla-click: <gray>點選檢視所有原版物品</gray>
@@ -117,7 +150,7 @@ ui:
     integrations-name: '&#D8B278開啟「CER的適配外掛頁面」'
     integrations-lore-1: '&#B8C0CC在頁面中會顯示當前伺服器中有哪些CER特殊適配內容'
     integrations-lore-2: '&#B8C0CC需要管理員手動開啟，適配內容方可工作'
-    integrations-lore-3: '&#B8C0CC透過/cer integrations指令也可以進入'
+    integrations-lore-3: '&#B8C0CC透過/cer manage integrations指令也可以進入'
     integrations-lore-4: '&#B8C0CC此按鈕僅管理員可見'
     integrations-lore-5: '&#B8C0CC可以試試將這個按鈕隱藏/刪掉？'
   browser:
@@ -232,8 +265,8 @@ ui:
     get-book-tooltip: <#B8C0CC>將一本 CER 配方書加入背包</#B8C0CC>
     restore-defaults: <#E58B8B>恢復預設偏好</#E58B8B>
     restore-defaults-tooltip: <#B8C0CC>重設選單、語言、瀏覽位置和配方書手勢偏好</#B8C0CC>
-    true: 開啟
-    false: 關閉
+    'on': 開啟
+    'off': 關閉
     save: <#98C69A>儲存設定</#98C69A>
     save-tooltip: <#B8C0CC>儲存本次個性化選擇</#B8C0CC>
     cancel: <#E58B8B>取消</#E58B8B>
@@ -246,23 +279,38 @@ ui:
     title: <bold><#374151>管理</#374151></bold>
     return-name: <#79CFC9>返回物品分類</#79CFC9>
     return-lore: <#B8C0CC>點選返回物品分類頁面</#B8C0CC>
-    categories-name: <#D8B278>categories.yml</#D8B278>
-    categories-lore: <#B8C0CC>管理已應用的名稱空間與自定義按鈕</#B8C0CC>
+    categories-name: '<#D8B278>分類入口</#D8B278>'
+    categories-lore: '<#B8C0CC>管理玩家選單中的分類入口與自訂按鈕</#B8C0CC>'
+    categories-file: '<#8793A5>設定位置：categories.yml</#8793A5>'
     categories-summary: <#8793A5>共 {entries} 項：{namespaces} 個名稱空間、{buttons} 個按鈕</#8793A5>
-    unapplied-name: <#D8B278>categories-unapplied.yml</#D8B278>
-    unapplied-nav-lore: <#B8C0CC>檢查、編輯並應用尚未進入正式選單的條目</#B8C0CC>
+    unapplied-name: '<#D8B278>待套用分類</#D8B278>'
+    unapplied-nav-lore: '<#B8C0CC>檢查、編輯並套用尚未顯示於玩家選單的分類</#B8C0CC>'
+    unapplied-file: '<#8793A5>設定位置：categories-unapplied.yml</#8793A5>'
     unapplied-summary: <#8793A5>共 {count} 個待應用條目</#8793A5>
-    workstations-name: <#D8B278>workstations.yml</#D8B278>
-    workstations-lore: <#B8C0CC>調整合成器與自定義按鈕的顯示順序</#B8C0CC>
+    workstations-name: '<#D8B278>合成器管理</#D8B278>'
+    workstations-lore: '<#B8C0CC>調整合成器頁面與自訂按鈕的顯示順序</#B8C0CC>'
+    workstations-file: '<#8793A5>設定位置：workstations.yml</#8793A5>'
     workstations-summary: <#8793A5>共 {count} 個合成器頁條目</#8793A5>
-    integrations-name: <#D8B278>integrations.yml</#D8B278>
+    integrations-name: '<#D8B278>配方來源</#D8B278>'
     integrations-unsupported-name: <#D8B278>不支援的擴充套件</#D8B278>
-    integrations-lore: <#B8C0CC>配置外掛與資源包的特別適配</#B8C0CC>
+    integrations-lore: '<#B8C0CC>啟用配方來源並套用資源包的分類預設</#B8C0CC>'
+    integrations-file: '<#8793A5>設定位置：integrations.yml</#8793A5>'
     integrations-summary: <#8793A5>檢測到 {plugins} 個適配外掛、{presets} 個資源包預設</#8793A5>
+    menu-packs-name: '<#D8B278>選單樣式</#D8B278>'
+    menu-packs-lore: '<#B8C0CC>啟用、停用並預覽玩家選單樣式</#B8C0CC>'
+    menu-packs-file: '<#8793A5>設定位置：config.yml · menu-packs</#8793A5>'
+    menu-packs-summary: '<#8793A5>已啟用 {enabled}/{total}</#8793A5>'
+    menu-pack-state: '<#B8C0CC>狀態：{state}</#B8C0CC>'
+    menu-pack-preference-hint: <#8793A5>只有開啟的選單包才會出現在玩家偏好頁面中</#8793A5>
+    menu-pack-left-click: '<#79CFC9>左鍵：開啟 / 關閉</#79CFC9>'
+    menu-pack-right-click: '<#79CFC9>右鍵：預覽</#79CFC9>'
+    menu-packs-preview-title: '預覽：{menu}'
+    menu-packs-preview-back: <#79CFC9>返回 menu-packs</#79CFC9>
     integrations-left-click: <#79CFC9>左鍵：檢視當前可啟用的適配項</#79CFC9>
     integrations-right-click: <#E4D397>右鍵：檢視當前伺服器不支援的擴充套件</#E4D397>
-    config-name: <#D8B278>config.yml</#D8B278>
-    config-lore: <#B8C0CC>配置語言、資料來源、搜尋、快捷鍵與流程行為</#B8C0CC>
+    config-name: '<#D8B278>外掛設定</#D8B278>'
+    config-lore: '<#B8C0CC>設定搜尋、快捷鍵、配方書與外掛行為</#B8C0CC>'
+    config-file: '<#8793A5>設定位置：config.yml</#8793A5>'
     config-summary: <#8793A5>語言 {language}  ·  CER {version}</#8793A5>
     workstations-shortcut: <#79CFC9>點選進入合成器配置</#79CFC9>
     hidden-name: <#D8B278>分類與物品</#D8B278>
@@ -308,16 +356,18 @@ ui:
   config-editor:
     home-title: <bold><#D8B278>config.yml · 配置首頁</#D8B278></bold>
     home-description: <#B8C0CC>請選擇一個設定分類進入子頁面。</#B8C0CC>
-    general-title: <bold><#D8B278>config.yml · 通用設定</#D8B278></bold>
-    data-title: <bold><#D8B278>config.yml · 資料與效能</#D8B278></bold>
+    general-title: <bold><#D8B278>config.yml · 外掛配置</#D8B278></bold>
+    data-title: <bold><#D8B278>config.yml · 配方相關設定</#D8B278></bold>
     recipe-book-title: <bold><#D8B278>CER 配方書設定</#D8B278></bold>
     description: <#B8C0CC>這裡可以修改 config.yml 一些常用的配置項。</#B8C0CC>
+    description-plugin: '<#B8C0CC>外掛配置：儲存後僅過載選單、搜尋、快捷鍵和執行參數，不重建配方索引。</#B8C0CC>'
+    description-recipe: '<#B8C0CC>配方相關：切換配方來源或配方書啟用/合成時會僅重建配方索引；名稱、Lore 等僅過載外掛配置。</#B8C0CC>'
     save: <#98C69A>儲存並過載</#98C69A>
-    save-tooltip: <#B8C0CC>寫入 config.yml 並重建選單與資料索引</#B8C0CC>
+    save-tooltip: <#B8C0CC>寫入 config.yml，並依本次修改僅過載對應部分</#B8C0CC>
     cancel: <#E58B8B>取消</#E58B8B>
     cancel-tooltip: <#B8C0CC>放棄修改並返回管理頁</#B8C0CC>
-    open-data: <#79CFC9>資料與效能</#79CFC9>
-    open-general: <#79CFC9>通用設定</#79CFC9>
+    open-data: <#79CFC9>配方相關設定</#79CFC9>
+    open-general: <#79CFC9>外掛配置</#79CFC9>
     open-page-tooltip: <#B8C0CC>切換到另一組配置，不儲存當前 Dialog</#B8C0CC>
     open-recipe-book: <#79CFC9>配方書設定</#79CFC9>
     back-home: <#79CFC9>返回配置首頁</#79CFC9>
@@ -401,6 +451,7 @@ ui:
     unsupported-version: <#8793A5>擴充套件版本：{version}</#8793A5>
     unsupported-readonly: <#B8C0CC>此條目僅用於診斷，當前伺服器無法啟用它</#B8C0CC>
     source-label: <#79CFC9>{plugin}</#79CFC9>
+    source-file: '<#8793A5>來源：{file}</#8793A5>'
     preset-label: <#79CFC9>{namespace}</#79CFC9>
     plugin-heading: <#98C69A>檢測到CER特殊支援的外掛，點選按鈕以啟用：</#98C69A>
     resource-heading: <#98C69A>檢測到CER特別適配的資源包，點選按鈕以啟用：</#98C69A>
@@ -450,7 +501,8 @@ ui:
     dialog-title: <bold><#D8B278>搜尋物品</#D8B278></bold>
     dialog-label: 請輸入關鍵字
     dialog-hint: 支援物品 ID、顯示名與拼音（如 茄子 / qie / zi / qiez / qz）
-    result-title: <bold><#374151>搜尋結果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>
+    scope-global: '<#8793A5>搜尋範圍：全部可見物品</#8793A5>'
+    result-title: '<bold><#374151>全域搜尋結果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>'
     confirm: <#98C69A>搜尋</#98C69A>
     confirm-tooltip: <#B8C0CC>按關鍵字查詢物品</#B8C0CC>
     cancel: <#E58B8B>取消</#E58B8B>
@@ -460,13 +512,14 @@ ui:
     unknown: 未填寫
     first-page: <#8793A5>已是第一頁</#8793A5>
     last-page: <#8793A5>已是最後一頁</#8793A5>
-    no-recipe: <#B8C0CC>該物品暫無配方</#B8C0CC>
-    no-usage: <#B8C0CC>該物品暫無用途</#B8C0CC>
+    no-recipe: '<#B8C0CC>暫無製作配方</#B8C0CC>'
+    no-usage: '<#B8C0CC>暫無用途</#B8C0CC>'
     dynamic-result: <#B8C0CC>結果取決於實際投入物品</#B8C0CC>
   vanilla-items:
     name: 原版物品
 logs:
   debug-export-failed: 配方除錯檔案匯出失敗
+  debug-report-failed: CER 診斷報告寫入失敗
   recipe-source-ready: 配方來源 {source} 已更新：{count} 個展示配方；檔案：{files}
   recipe-source-exported: '{source} 配方已匯出為 {files} 個合成器檔案，共 {count} 個配方；以後只讀取 recipes/。'
   recipe-files-reloaded: 檢測到 recipes/ 變更檔案：{files}；已自動過載 {count} 個展示配方。
@@ -484,7 +537,7 @@ logs:
   config-missing-category: 配置引用的 CraftEngine 分類不存在：{path} = {value}；保留配置，請檢查拼寫或資源包是否已載入。
   config-update-failed: 補齊 config.yml 缺失配置失敗，保留原檔案：{error}
   search-pack-ready: 已讀取資源包翻譯：{count} 個鍵，{files} 個語言檔案，路徑 {path}
-  search-pack-failed: 讀取資源包翻譯失敗：{path}（{error}）；繼續使用原有名稱與 ID 搜尋。生成資源包後可執行 /cer reload。
+  search-pack-failed: 讀取資源包翻譯失敗：{path}（{error}）；繼續使用原有名稱與 ID 搜尋。生成資源包後可執行 /cer reload all。
   search-pack-skipped: 已跳過資源包中的異常語言檔案：{error}
   hand-resolve-failed: 識別主手物品失敗：{error}
   target-block-resolve-failed: 識別目標方塊失敗：{error}
@@ -520,9 +573,9 @@ headers:
 
     Lists namespaces and custom buttons not present in categories.yml
 
-    將需要的條目複製到 navigation/categories.yml 的 entries 中，調整可見性後 /cer reload
+    將需要的條目複製到 navigation/categories.yml 的 entries 中，調整可見性後 /cer reload all
 
-    Copy desired entries into categories.yml, adjust visibility, then run /cer reload
+    Copy desired entries into categories.yml, adjust visibility, then run /cer reload all
 
     已應用的條目在過載後移除，其他條目保留原有屬性
 

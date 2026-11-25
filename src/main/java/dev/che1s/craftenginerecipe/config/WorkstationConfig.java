@@ -6,10 +6,8 @@ import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.IOException;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -17,6 +15,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.logging.Logger;
 
@@ -39,13 +38,20 @@ public final class WorkstationConfig {
     private final Path legacyFile;
     private Path file;
     private final Logger logger;
+    private final NavigationPersistence persistence;
+    private volatile CompletableFuture<Void> pendingWrite = CompletableFuture.completedFuture(null);
     private volatile List<Entry> entries = List.of();
 
     public WorkstationConfig(Path dataFolder, Logger logger) {
+        this(dataFolder, logger, NavigationPersistence.direct(logger));
+    }
+
+    public WorkstationConfig(Path dataFolder, Logger logger, NavigationPersistence persistence) {
         this.targetFile = dataFolder.resolve("navigation/workstations.yml");
         this.legacyFile = dataFolder.resolve("workstations.yml");
         this.file = this.resolveSource();
         this.logger = logger;
+        this.persistence = persistence;
     }
 
     public void load() {
@@ -96,8 +102,8 @@ public final class WorkstationConfig {
     }
 
     /**
-     * Applies extension navigation, assigns ownership, and removes entries owned by unavailable
-     * JARs. Existing local entries stay in place; only missing entries are appended.
+     * 应用扩展导航、标记归属，并移除归属于不可用 JAR 的条目。
+     * 现有本地条目保持原位，仅追加缺失条目。
      */
     public synchronized Reconciliation reconcile(
             Collection<String> discovered,
@@ -238,15 +244,38 @@ public final class WorkstationConfig {
         return this.save();
     }
 
+    public synchronized boolean moveEntry(int index, int offset, Entry expected) {
+        return expected != null && index >= 0 && index < this.entries.size()
+                && this.entries.get(index) == expected && this.moveEntry(index, offset);
+    }
+
+    public synchronized boolean updateButton(int index, CategoryNamespaces.ButtonEntry button,
+                                             CategoryNamespaces.ButtonEntry expected) {
+        return expected != null && index >= 0 && index < this.entries.size()
+                && this.entries.get(index) instanceof ButtonEntry current && current.button() == expected
+                && this.updateButton(index, button);
+    }
+
+    public CompletableFuture<Void> pendingWrites() {
+        return this.pendingWrite;
+    }
+
     public boolean usesLegacyFile() {
         return !this.file.equals(this.targetFile);
     }
 
     private boolean save() {
+        List<Entry> snapshot = this.entries;
+        this.pendingWrite = this.persistence.write(this.targetFile, () -> yaml(snapshot));
+        this.file = this.targetFile;
+        return !this.pendingWrite.isCompletedExceptionally();
+    }
+
+    private static YamlConfiguration yaml(List<Entry> snapshot) {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.options().header(HEADER);
         List<Map<String, Object>> list = new ArrayList<>();
-        for (Entry entry : this.entries) {
+        for (Entry entry : snapshot) {
             if (entry instanceof StationEntry station) {
                 Map<String, Object> map = new LinkedHashMap<>();
                 map.put("id", station.id());
@@ -259,14 +288,7 @@ public final class WorkstationConfig {
             }
         }
         yaml.set("entries", list);
-        try {
-            writeYaml(yaml, this.targetFile);
-            this.file = this.targetFile;
-            return true;
-        } catch (IOException error) {
-            this.logger.warning("Cannot save workstations.yml: " + error.getMessage());
-            return false;
-        }
+        return yaml;
     }
 
     private static List<Entry> deduplicateStations(List<Entry> input) {
@@ -304,25 +326,4 @@ public final class WorkstationConfig {
     public record Reconciliation(int added, int removed) {
     }
 
-    /** 保留上一版 workstations.yml，并通过同目录临时文件原子替换。 */
-    private static void writeYaml(YamlConfiguration yaml, Path target) throws IOException {
-        Path parent = target.toAbsolutePath().getParent();
-        Files.createDirectories(parent);
-        if (Files.isRegularFile(target)) {
-            Files.copy(target, target.resolveSibling(target.getFileName() + ".bak"),
-                    StandardCopyOption.REPLACE_EXISTING);
-        }
-        Path temporary = Files.createTempFile(parent, target.getFileName().toString(), ".tmp");
-        try {
-            yaml.save(temporary.toFile());
-            try {
-                Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING,
-                        StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException ignored) {
-                Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
-            }
-        } finally {
-            Files.deleteIfExists(temporary);
-        }
-    }
 }

@@ -3,14 +3,22 @@ package dev.che1s.craftenginerecipe.api;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.List;
-import java.util.Locale;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /** 物品身份及可选的显示覆盖信息。显示覆盖和图标均不会改变物品身份。 */
 public record RecipeItem(String provider, String id, ItemStack icon, String name, List<String> lore,
-                         Map<String, String> localizedNames) {
+                         Map<String, String> localizedNames, List<LocalizedText> localizedLore) {
     public RecipeItem(String provider, String id, ItemStack icon, String name, List<String> lore) {
-        this(provider, id, icon, name, lore, Map.of());
+        this(provider, id, icon, name, lore, Map.of(), List.of());
+    }
+
+    /** 保留现有扩展构造器，同时允许 API 说明文字延迟本地化。 */
+    public RecipeItem(String provider, String id, ItemStack icon, String name, List<String> lore,
+                      Map<String, String> localizedNames) {
+        this(provider, id, icon, name, lore, localizedNames, List.of());
     }
 
     public RecipeItem {
@@ -28,39 +36,40 @@ public record RecipeItem(String provider, String id, ItemStack icon, String name
         icon = icon == null ? null : icon.clone();
         // null 会保留来源 lore；空列表会显式清除 lore。
         lore = lore == null ? null : List.copyOf(lore);
-        localizedNames = localizedNames == null ? Map.of() : Map.copyOf(localizedNames);
+        if (localizedNames == null || localizedNames.isEmpty()) localizedNames = Map.of();
+        else {
+            Map<String, String> copy = new LinkedHashMap<>();
+            localizedNames.forEach((locale, value) -> copy.put(Objects.requireNonNull(locale), Objects.requireNonNull(value)));
+            localizedNames = Collections.unmodifiableMap(copy);
+        }
+        localizedLore = localizedLore == null ? List.of() : List.copyOf(localizedLore);
     }
 
     @Override
     public ItemStack icon() { return this.icon == null ? null : this.icon.clone(); }
 
-    /** Resolves a language-specific display-name override with English and plain-name fallbacks. */
+    public boolean hasIcon() { return this.icon != null; }
+
+    /** 按查看者的语言解析，同时保留其他语言的翻译。 */
     public String localizedName(String locale) {
         if (this.localizedNames.isEmpty()) return this.name;
-        if (locale != null && !locale.isBlank()) {
-            String normalized = locale.replace('-', '_');
-            for (var entry : this.localizedNames.entrySet()) {
-                if (entry.getKey().equalsIgnoreCase(normalized)) return entry.getValue();
-            }
-            String language = normalized.toLowerCase(Locale.ROOT).split("_", 2)[0];
-            for (var entry : this.localizedNames.entrySet()) {
-                if (entry.getKey().toLowerCase(Locale.ROOT).startsWith(language + "_")) {
-                    return entry.getValue();
-                }
-            }
-        }
-        for (var entry : this.localizedNames.entrySet()) {
-            if (entry.getKey().equalsIgnoreCase("en_US")) return entry.getValue();
-        }
-        return this.localizedNames.values().stream().findFirst().orElse(this.name);
+        String resolved = LocalizedText.resolveTranslations(this.localizedNames, locale);
+        return resolved == null ? this.name : resolved;
+    }
+
+    /** null 表示保留来源说明文字；解析结果为空列表时，明确清除当前查看者的说明文字。 */
+    public List<String> localizedLore(String locale) {
+        if (this.localizedLore.isEmpty()) return this.lore;
+        return this.localizedLore.stream().map(line -> line.resolve(locale))
+                .filter(line -> line != null && !line.isBlank()).toList();
     }
 
     public RecipeItem withName(String name) {
-        return new RecipeItem(this.provider, this.id, this.icon, name, this.lore, this.localizedNames);
+        return new RecipeItem(this.provider, this.id, this.icon, name, this.lore, this.localizedNames, this.localizedLore);
     }
 
     public RecipeItem withLore(List<String> lore) {
-        return new RecipeItem(this.provider, this.id, this.icon, this.name, lore, this.localizedNames);
+        return new RecipeItem(this.provider, this.id, this.icon, this.name, lore, this.localizedNames, this.localizedLore);
     }
 
     public static RecipeItem of(String id) {

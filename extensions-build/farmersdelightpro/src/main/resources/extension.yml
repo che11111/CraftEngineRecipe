@@ -1,0 +1,58 @@
+schema: 1
+id: farmersdelightpro
+version: "1.2.0.0"
+requires-cer: ">=1.2.0-alpha5"
+names:
+  en_US: Farmer's Delight Pro
+  zh_CN: 农夫乐事
+  zh_TW: 農夫樂事
+  ja_JP: Farmer's Delight Pro
+  ko_KR: Farmer's Delight Pro
+  de_DE: Farmer's Delight Pro
+  fr_FR: Farmer's Delight Pro
+  es_ES: Farmer's Delight Pro
+  ru_RU: Farmer's Delight Pro
+descriptions:
+  en_US: Imports Farmer's Delight Pro recipes, including Pro custom cooking-pot groups.
+  zh_CN: 导入农夫乐事 Pro 的配方，包括 Pro 专用烹饪锅组。
+  zh_TW: 匯入農夫樂事 Pro 的配方，包括 Pro 專用烹飪鍋組。
+  ja_JP: Farmer's Delight Pro のレシピと専用調理鍋グループをインポートします。
+  ko_KR: Farmer's Delight Pro 레시피와 전용 조리 냄비 그룹을 가져옵니다.
+  de_DE: Importiert Farmer's Delight Pro-Rezepte einschließlich benutzerdefinierter Kochtopfgruppen.
+  fr_FR: Importe les recettes de Farmer's Delight Pro, y compris ses groupes de marmites personnalisés.
+  es_ES: Importa recetas de Farmer's Delight Pro, incluidos sus grupos personalizados de olla.
+  ru_RU: Импортирует рецепты и пользовательские группы котлов Farmer's Delight Pro.
+authors:
+  - che1s
+supported-languages:
+  - en_US
+  - zh_CN
+  - zh_TW
+  - ja_JP
+  - ko_KR
+  - de_DE
+  - fr_FR
+  - es_ES
+  - ru_RU
+language-source: farmersdelightpro
+resource-packs:
+  - cer_fdpro_gui
+dependencies:
+  plugins:
+    - name: Farmersdelight-Plugin-Pro
+      actual-names:
+        - Farmersdelight-Plugin-Pro
+      main-classes:
+        - com.huidu.farmersdelight.FarmersDelightPlugin
+      version: ">=1.2.9"
+      primary: true
+integration-defaults:
+  mode: ask
+  cultivation: true
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: true
+integration-button:
+  icons:
+    - farmersdelight:cooking_pot
+    - minecraft:cauldron

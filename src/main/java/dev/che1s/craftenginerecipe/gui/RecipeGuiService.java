@@ -33,17 +33,17 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
-import xyz.xenondevs.invui.ClickEvent;
-import xyz.xenondevs.invui.gui.Gui;
-import xyz.xenondevs.invui.gui.SlotElement;
-import xyz.xenondevs.invui.item.Item;
-import xyz.xenondevs.invui.window.BrewingWindow;
-import xyz.xenondevs.invui.window.CraftingWindow;
-import xyz.xenondevs.invui.window.FurnaceWindow;
-import xyz.xenondevs.invui.window.SmithingWindow;
-import xyz.xenondevs.invui.window.StonecutterWindow;
-import xyz.xenondevs.invui.window.Window;
-import xyz.xenondevs.invui.window.WindowManager;
+import dev.che1s.craftenginerecipe.platform.menu.ClickEvent;
+import dev.che1s.craftenginerecipe.platform.menu.gui.Gui;
+import dev.che1s.craftenginerecipe.platform.menu.gui.SlotElement;
+import dev.che1s.craftenginerecipe.platform.menu.item.Item;
+import dev.che1s.craftenginerecipe.platform.menu.window.BrewingWindow;
+import dev.che1s.craftenginerecipe.platform.menu.window.CraftingWindow;
+import dev.che1s.craftenginerecipe.platform.menu.window.FurnaceWindow;
+import dev.che1s.craftenginerecipe.platform.menu.window.SmithingWindow;
+import dev.che1s.craftenginerecipe.platform.menu.window.StonecutterWindow;
+import dev.che1s.craftenginerecipe.platform.menu.window.Window;
+import dev.che1s.craftenginerecipe.platform.Platform;
 
 import java.util.ArrayList;
 import java.util.concurrent.ConcurrentHashMap;
@@ -320,14 +320,14 @@ public final class RecipeGuiService {
         }
         // 多配方轮播：每个间隔后重开下一份配方。通过窗口身份比较判断
         // 玩家是否还停留在同一页面，否则停止轮播而不是跳转。
-        Window window = WindowManager.getInstance().getOpenWindow(player);
+        Window window = Platform.current().menus().getOpenWindow(player);
         if (window == null) {
             return;
         }
         int next = (index + 1) % recipes.size();
         long interval = this.config.recipeRotateInterval();
         ScheduledTask task = this.plugin.tasks().playerLater(player, () -> {
-            if (WindowManager.getInstance().getOpenWindow(player) != window) {
+            if (Platform.current().menus().getOpenWindow(player) != window) {
                 this.cancelRotation(player);
                 return;
             }
@@ -376,6 +376,15 @@ public final class RecipeGuiService {
         return visibility.canQuery(itemId) && !this.recipeIndex.entries(itemId, usageMode, visibility).isEmpty();
     }
 
+    /** 查询失败只给出当前语言的明确反馈，保留玩家正在查看的页面与返回历史。 */
+    public void showQueryFailure(Player player, boolean usageMode) {
+        Component feedback = this.plugin.lang(player).component(
+                usageMode ? "ui.common.no-usage" : "ui.common.no-recipe");
+        player.sendActionBar(feedback);
+        player.sendMessage(feedback);
+        Sounds.play(player, this.config.sounds().queryFailure());
+    }
+
     private Item clickable(Key target, ItemStack icon) {
         List<Component> lore = new ArrayList<>();
         for (String line : this.config.itemLore()) {
@@ -395,12 +404,16 @@ public final class RecipeGuiService {
                 if (this.openWorkstation(p, selection, 0, session.recipeGeneration())) {
                     session.pushRecipePage(previous);
                     Sounds.play(p, this.config.sounds().click());
+                } else {
+                    this.showQueryFailure(p, false);
                 }
                 return;
             }
             if (this.open(p, target, usage, 0)) {
                 session.pushRecipePage(previous);
                 Sounds.play(p, this.config.sounds().click());
+            } else {
+                this.showQueryFailure(p, usage);
             }
         })).build();
     }

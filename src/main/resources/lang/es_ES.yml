@@ -1,7 +1,22 @@
 # Generated es_ES translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
-  debug-usage: '<#E4D397>Uso: /cer recetas de depuración | /cer rendimiento de depuración [restablecer]</#E4D397>'
+  debug-usage: '<#E4D397>Uso: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
+  debug-status-environment: '<#B8C0CC>CER {cer} | CraftEngine {craftEngine} | {paper} | Java {java}</#B8C0CC>'
+  debug-status-runtime: '<#B8C0CC>Datos listos={ready}, cargando recetas={loading}, fuentes estables={settled}, Folia={folia}, memoria {memory}/{maxMemory} MiB</#B8C0CC>'
+  debug-status-index: '<#B8C0CC>Generaciones: datos={dataGeneration}, recetas de archivo={externalGeneration}, índice combinado={indexGeneration}; objetos {items}, categorías {categories}, recetas nativas {native}, recetas de archivo {external}, objetos de archivo {externalItems}</#B8C0CC>'
+  debug-status-resources: '<#B8C0CC>Extensiones cargadas {extensions}, no disponibles {unavailable}; idioma {language}, paquete predeterminado {defaultPack}; paquetes de menú activos: {menuPacks}; navegadores {browsers}; fallos de fuentes {failures}</#B8C0CC>'
+  debug-sources-header: '<#79CFC9>Fuentes de recetas ({count})</#79CFC9>'
+  debug-source: '<#B8C0CC>{id} v{version}: modo={mode}, instalado={installed}, archivos={files}, problema={problem}</#B8C0CC>'
+  debug-source-unavailable: '<#E58B8B>{id} v{version}: no disponible: {problem}</#E58B8B>'
+  debug-integrity: '<#B8C0CC>Entradas {entries}; IDs duplicados {duplicates}; sin resultados {noResults}; sin ingredientes {noIngredients}; claves de resultado {resultKeys}; claves de uso {usageKeys}; claves faltantes del catálogo de resultados {missingResults}; claves faltantes del catálogo de usos {missingUsages}; estaciones {workstations}; fallos de fuentes {failures}</#B8C0CC>'
+  debug-report-busy: '<#E4D397>Ya se está generando un informe de diagnóstico.</#E4D397>'
+  debug-report-start: '<#E4D397>Generando informe de diagnóstico...</#E4D397>'
+  debug-report-success: '<#98C69A>Informe de diagnóstico guardado: {path}</#98C69A>'
+  debug-report-failed: '<#E58B8B>No se pudo generar el informe de diagnóstico: {error}</#E58B8B>'
+  debug-performance-environment: '<#B8C0CC>Entorno: CER {cer}, CraftEngine {craftEngine}, {paper}, Java {java}</#B8C0CC>'
+  debug-performance-status: '<#B8C0CC>Generaciones: datos={dataGeneration}, recetas de archivo={externalGeneration}; cargando={loading}, estable={settled}, estaciones {workstations}</#B8C0CC>'
+  debug-performance-recent: '<#B8C0CC>{name} últimos {window} min ({samples} muestras): P50 {p50} ms, P95 {p95} ms, P99 {p99} ms, máx. {max} ms</#B8C0CC>'
   debug-export-start: <#E4D397>Capturando todas las recetas en lotes pequeños; la instantánea se guardará de forma asincrónica en la carpeta de depuración del complemento.</#E4D397>
   debug-export-busy: <#E4D397>A La exportación de recetas ya se está ejecutando. Espere por favor.</#E4D397>
   debug-export-cooldown: <#E4D397>Espere {seconds} segundos antes de volver a exportar.</#E4D397>
@@ -39,22 +54,29 @@ messages:
   management-saved: <#98C69A>Se guardó el cambio de gestión y se actualizó el menú.</#98C69A>
   management-save-failed: <#E58B8B>No se encontró la entrada de destino o no se pudo guardar la configuración.</#E58B8B>
   config-invalid: <#E58B8B>Valor de configuración no válido; un número está fuera de rango o falta una opción. config.yml no fue cambiado.</#E58B8B>
+  config-invalid-number: '<#E58B8B>Valor no válido para {field}. Introduce un entero de {min} a {max}. Se conservan los demás cambios.</#E58B8B>'
+  config-required-field: '<#E58B8B>Introduce o selecciona un valor válido para {field}. Se conservan los demás cambios.</#E58B8B>'
+  config-draft-retained: '<#E4D397>Se han conservado tus cambios. Corrige el campo indicado y vuelve a guardar.</#E4D397>'
   config-save-started: <#E4D397>config.yml guardado; reconstruyendo índices y aplicando la nueva configuración...</#E4D397>
   config-saved: <#98C69A>config.yml guardado y recargado exitosamente.</#98C69A>
   config-save-failed: Se guardó <#E58B8B>config.yml, pero la recarga falló o fue reemplazada por una solicitud más nueva. Verifique la consola.</#E58B8B>
-  menu-default-usage: '<#E4D397>Uso: /cer menú predeterminado \<cer_menu_*></#E4D397>'
+  config-plugin-save-started: <#E4D397>config.yml guardado; recargando solo la configuración del plugin, sin reconstruir el índice de recetas...</#E4D397>
+  config-plugin-saved: <#98C69A>Configuración del plugin recargada; el índice de recetas no se reconstruyó.</#98C69A>
+  config-recipe-save-started: <#E4D397>config.yml guardado; recargando la configuración del plugin y reconstruyendo solo el índice de recetas...</#E4D397>
+  config-recipe-saved: <#98C69A>Configuración del plugin e índice de recetas recargados.</#98C69A>
+  menu-packs-usage: '<#E4D397>Uso: /cer manage menu-packs [enable \<cer_menu_*|all>|disable \<cer_menu_*>|default \<cer_menu_*>]</#E4D397>'
+  menu-default-usage: '<#E4D397>Uso: /cer manage menu-packs default \<cer_menu_*></#E4D397>'
   menu-default-set: <#98C69A>Estilo de menú principal predeterminado establecido en {menu}.</#98C69A>
   menu-unknown: '<#E58B8B>Utilo de menú desconocido o incompleto: {menu}</#E58B8B>'
-  menu-enable-usage: '<#E4D397>Usage: /cer menú habilitado \<cer_menu_*|all></#E4D397>'
+  menu-enable-usage: '<#E4D397>Uso: /cer manage menu-packs enable \<cer_menu_*|all></#E4D397>'
   menu-enabled-updated: <#98C69A>Estilos de menú habilitados actualizados.</#98C69A>
   menu-enable-failed: <#E58B8B>No se pudo habilitar ese estilo de menú.</#E58B8B>
-  menu-disable-usage: '<#E4D397>Usage: /cer menú deshabilitar \<cer_menu_*></#E4D397>'
+  menu-disable-usage: '<#E4D397>Uso: /cer manage menu-packs disable \<cer_menu_*></#E4D397>'
   menu-disabled: '<#98C69A>Estilo de menú deshabilitado: {menu}</#98C69A>'
   menu-disable-failed: <#E58B8B>No se pudo desactivar ese estilo; el estilo predeterminado debe permanecer habilitado.</#E58B8B>
-  menu-status-default: '<#B8C0CC>Estilo predeterminado: {menu}</#B8C0CC>'
-  menu-status-enabled: '<#B8C0CC>Enabled: {menus}</#B8C0CC>'
-  menu-status-available: '<#B8C0CC>Disponible: {menus}</#B8C0CC>'
   menu-unavailable: '<#E58B8B>Ese estilo de menú no está habilitado o no está disponible: {menu}</#E58B8B>'
+  menu-pack-default-changed: '<#D8B278>El paquete de menús predeterminado anterior se desactivó; ahora el predeterminado es {menu}.</#D8B278>'
+  menu-pack-reload-required: '<#E4D397>Ejecuta /ce reload all manualmente para recargar los paquetes de recursos.</#E4D397>'
   management-applied: <#98C69A>{namespace} se aplicó a categorías.yml. Puedes seguir ajustando su orden en la lista.</#98C69A>
   management-applied-entry: <#98C69A>{entry} se aplicó a categorías.yml. Puedes seguir ajustando su orden.</#98C69A>
   management-unapplied: <#98C69A>{entry} se movió a categorías-unapplied.yml.</#98C69A>
@@ -86,11 +108,13 @@ messages:
   recipe-export-started: <#E4D397>Leyendo complementos fuente y regenerando archivos de recetas, espere.</#E4D397>
   recipe-export-complete: '<#98C69A>Rexportación de recetas completa: fuentes {sources}, archivos {files} y recetas {recipes}. Fallos: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>Ninguna fuente de receta se exportó correctamente: {failures}</#E58B8B>'
-  reload-start: <#E4D397>Recargando. Se le notificará cuando los índices estén listos.</#E4D397>
-  reload-success: <#98C69A>Configuración, idioma e índices de datos recargados.</#98C69A>
+  reload-start: <#E4D397>Recarga iniciada. Se le notificará cuando termine.</#E4D397>
+  reload-success: <#98C69A>Recarga completada.</#98C69A>
   reload-failed: <#E58B8B>La reconstrucción falló o una recarga más reciente reemplazó esta solicitud. Verifique la consola.</#E58B8B>
+  reload-usage: '<#E4D397>Uso: /cer reload &lt;all|config|recipe></#E4D397>'
+  manage-usage: '<#E4D397>Uso: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>Los datos no están listos: {reason}</#E4D397>'
-  not-ready-reason: Los datos se están inicializando, reconstruyendo o la última reconstrucción falló. Espere por favor; si es necesario, ejecute /cer reload y verifique la consola.
+  not-ready-reason: Los datos se están inicializando, reconstruyendo o la última reconstrucción falló. Espere por favor; si es necesario, ejecute /cer reload all y verifique la consola.
   category-not-found: '<#E58B8B>Categoría no encontrada: {id}</#E58B8B>'
   hand-empty: <#E4D397>Sostén el objeto en tu mano principal para saber cómo crearlo.</#E4D397>
   hand-item-unavailable: <#E58B8B>Su elemento principal no está disponible en el menú aplicado o está restringido por permisos o reglas de ocultación.</#E58B8B>
@@ -103,6 +127,15 @@ messages:
 command:
   description: Abra el menú de categoría de elementos de CraftEngineRecipe
 ui:
+  legacy-form:
+    edit-hint: 'Haz clic para editar; clic derecho para cambiar en sentido inverso.'
+    enter-text: 'Escribe el nuevo valor en el chat; /clear borra y /cancel cancela.'
+    enter-lines: 'Envía una línea cada vez; /done confirma, /clear borra y /cancel cancela.'
+    too-long: 'Se permiten hasta {max} caracteres.'
+    line-added: 'Se han recibido {lines} líneas. Usa /done para confirmar.'
+    expired: 'Este formulario ha caducado. Vuelve a abrirlo.'
+    previous-page: 'Página anterior'
+    next-page: 'Página siguiente'
   default-categories:
     vanilla-name: <white>Artículos vainilla</white>
     vanilla-click: <gray>Haga clic para ver todos los artículos básicos</gray>
@@ -232,8 +265,8 @@ ui:
     get-book-tooltip: <#B8C0CC>Añadir un libro de recetas CER al inventario</#B8C0CC>
     restore-defaults: <#E58B8B>Restaurar preferencias predeterminadas</#E58B8B>
     restore-defaults-tooltip: <#B8C0CC>Restablecer preferencias de menú, idioma, sesión y libro de recetas</#B8C0CC>
-    true: Habilitado
-    false: Discapacitado
+    'on': Habilitado
+    'off': Desactivado
     save: <#98C69A>Guardar preferencias</#98C69A>
     save-tooltip: <#B8C0CC>Guardar estas configuraciones de personalización</#B8C0CC>
     cancel: <#E58B8B>Cancelar</#E58B8B>
@@ -246,23 +279,38 @@ ui:
     title: <bold><#374151>Administración</#374151></bold>
     return-name: <#79CFC9>Volver a las categorías de artículos</#79CFC9>
     return-lore: <#B8C0CC>Haga clic para regresar a la página de categorías de artículos</#B8C0CC>
-    categories-name: <#D8B278>categorías.yml</#D8B278>
-    categories-lore: <#B8C0CC>Administrar espacios de nombres aplicados y botones personalizados</#B8C0CC>
+    categories-name: '<#D8B278>Entradas de categorías</#D8B278>'
+    categories-lore: '<#B8C0CC>Gestionar categorías y botones del menú de los jugadores</#B8C0CC>'
+    categories-file: '<#8793A5>Configuración: categories.yml</#8793A5>'
     categories-summary: 'Entradas <#8793A5>{entries}: espacios de nombres {namespaces} y botones {buttons}</#8793A5>'
-    unapplied-name: <#D8B278>categorías-no aplicadas.yml</#D8B278>
-    unapplied-nav-lore: <#B8C0CC>Revisar, editar y aplicar entradas que aún no están presentes en el menú activo</#B8C0CC>
+    unapplied-name: '<#D8B278>Categorías pendientes</#D8B278>'
+    unapplied-nav-lore: '<#B8C0CC>Revisar, editar y aplicar categorías que aún no se muestran</#B8C0CC>'
+    unapplied-file: '<#8793A5>Configuración: categories-unapplied.yml</#8793A5>'
     unapplied-summary: <#8793A5>{count} entradas en espera de revisión</#8793A5>
-    workstations-name: <#D8B278>estaciones de trabajo.yml</#D8B278>
-    workstations-lore: <#B8C0CC>Ajustar el orden de visualización de la estación de trabajo y los botones personalizados</#B8C0CC>
+    workstations-name: '<#D8B278>Gestión de estaciones</#D8B278>'
+    workstations-lore: '<#B8C0CC>Ordenar las páginas de estaciones y los botones personalizados</#B8C0CC>'
+    workstations-file: '<#8793A5>Configuración: workstations.yml</#8793A5>'
     workstations-summary: <#8793A5>{count} entradas de página de estación de trabajo</#8793A5>
-    integrations-name: <#D8B278>integraciones.yml</#D8B278>
+    integrations-name: '<#D8B278>Fuentes de recetas</#D8B278>'
     integrations-unsupported-name: <#D8B278>Unextensiones no compatibles</#D8B278>
-    integrations-lore: <#B8C0CC>Configurar soporte especial para complementos y paquetes de recursos</#B8C0CC>
+    integrations-lore: '<#B8C0CC>Activar fuentes de recetas y categorías de paquetes de recursos</#B8C0CC>'
+    integrations-file: '<#8793A5>Configuración: integrations.yml</#8793A5>'
     integrations-summary: Se detectaron complementos compatibles con <#8793A5>{plugins} y ajustes preestablecidos del paquete de recursos {presets}</#8793A5>
+    menu-packs-name: '<#D8B278>Estilos del menú</#D8B278>'
+    menu-packs-lore: '<#B8C0CC>Activar, desactivar y previsualizar estilos del menú</#B8C0CC>'
+    menu-packs-file: '<#8793A5>Configuración: config.yml · menu-packs</#8793A5>'
+    menu-packs-summary: '<#8793A5>{enabled} de {total} activados</#8793A5>'
+    menu-pack-state: '<#B8C0CC>Estado: {state}</#B8C0CC>'
+    menu-pack-preference-hint: <#8793A5>Solo los paquetes de menús activados pueden elegirse en las preferencias de los jugadores</#8793A5>
+    menu-pack-left-click: '<#79CFC9>Clic izquierdo: activar / desactivar</#79CFC9>'
+    menu-pack-right-click: '<#79CFC9>Clic derecho: vista previa</#79CFC9>'
+    menu-packs-preview-title: 'Vista previa: {menu}'
+    menu-packs-preview-back: <#79CFC9>Volver a menu-packs</#79CFC9>
     integrations-left-click: '<#79CFC9>Clic izquierdo: configuraciones de integración disponibles</#79CFC9>'
     integrations-right-click: '<#E4D397>Clic derecho: extensiones no admitidas por este servidor</#E4D397>'
-    config-name: <#D8B278>config.yml</#D8B278>
-    config-lore: <#B8C0CC>Configurar idioma, fuentes de datos, búsqueda, teclas de acceso rápido y comportamiento del flujo de trabajo</#B8C0CC>
+    config-name: '<#D8B278>Ajustes del plugin</#D8B278>'
+    config-lore: '<#B8C0CC>Configurar búsqueda, atajos, libros de recetas y comportamiento</#B8C0CC>'
+    config-file: '<#8793A5>Configuración: config.yml</#8793A5>'
     config-summary: <#8793A5>Idioma {language} · CER {version}</#8793A5>
     workstations-shortcut: <#79CFC9>Haga clic para administrar estaciones de trabajo</#79CFC9>
     hidden-name: <#D8B278>Categorías y artículos</#D8B278>
@@ -308,16 +356,18 @@ ui:
   config-editor:
     home-title: <bold><#D8B278>config.yml · Inicio de ajustes</#D8B278></bold>
     home-description: <#B8C0CC>Elige una categoría de ajustes.</#B8C0CC>
-    general-title: <bold><#D8B278>config.yml · General</#D8B278></bold>
-    data-title: <bold><#D8B278>config.yml · Datos y rendimiento</#D8B278></bold>
+    general-title: <bold><#D8B278>config.yml · Configuración del plugin</#D8B278></bold>
+    data-title: <bold><#D8B278>config.yml · Ajustes de recetas</#D8B278></bold>
     recipe-book-title: <bold><#D8B278>Ajustes del libro de recetas CER</#D8B278></bold>
     description: <#B8C0CC>Aquí puedes modificar algunos ajustes habituales de config.yml.</#B8C0CC>
+    description-plugin: '<#B8C0CC>Solo configuración del plugin: al guardar se recargan menús, búsqueda, atajos y opciones de ejecución sin reconstruir el índice de recetas.</#B8C0CC>'
+    description-recipe: '<#B8C0CC>Relacionado con recetas: cambiar las fuentes o la activación y receta del libro solo reconstruye el índice de recetas; los cambios visuales solo recargan la configuración del plugin.</#B8C0CC>'
     save: <#98C69A>Guardar y recargar</#98C69A>
-    save-tooltip: <#B8C0CC>Escriba config.yml y reconstruya el menú y los índices de datos</#B8C0CC>
+    save-tooltip: <#B8C0CC>Guardar config.yml y recargar solo las partes afectadas por estos cambios</#B8C0CC>
     cancel: <#E58B8B>Cancelar</#E58B8B>
     cancel-tooltip: <#B8C0CC>Descartar estos cambios y volver a administración</#B8C0CC>
-    open-data: <#79CFC9>Datos y rendimiento</#79CFC9>
-    open-general: <#79CFC9>Configuración general</#79CFC9>
+    open-data: <#79CFC9>Ajustes de recetas</#79CFC9>
+    open-general: <#79CFC9>Configuración del plugin</#79CFC9>
     open-page-tooltip: <#B8C0CC>Cambiar a la otra página de configuración sin guardar este cuadro de diálogo</#B8C0CC>
     open-recipe-book: <#79CFC9>Ajustes del libro de recetas</#79CFC9>
     back-home: <#79CFC9>Volver al inicio de ajustes</#79CFC9>
@@ -401,6 +451,7 @@ ui:
     unsupported-version: '<#8793A5>Ersión de extensión: {version}</#8793A5>'
     unsupported-readonly: <#B8C0CC>Esta entrada de diagnóstico no se puede habilitar en el servidor actual</#B8C0CC>
     source-label: <#79CFC9>{plugin}</#79CFC9>
+    source-file: '<#8793A5>Origen: {file}</#8793A5>'
     preset-label: <#79CFC9>{namespace}</#79CFC9>
     plugin-heading: '<#98C69A>CER detectó estos complementos especialmente compatibles; haga clic en un botón para habilitar: </#98C69A>'
     resource-heading: '<#98C69A>CER detectó estos paquetes de recursos especialmente adaptados; haga clic en un botón para habilitar: </#98C69A>'
@@ -450,7 +501,8 @@ ui:
     dialog-title: <bold><#D8B278>Buscar artículos</#D8B278></bold>
     dialog-label: Introduzca una palabra clave
     dialog-hint: Buscar por ID de artículo, nombre para mostrar
-    result-title: <bold><#374151>Resultados de la búsqueda</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>
+    scope-global: '<#8793A5>Ámbito: todos los objetos visibles</#8793A5>'
+    result-title: '<bold><#374151>Resultados de búsqueda global</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>'
     confirm: <#98C69A>Buscar</#98C69A>
     confirm-tooltip: <#B8C0CC>Buscar artículos por palabra clave</#B8C0CC>
     cancel: <#E58B8B>Cancelar</#E58B8B>
@@ -460,13 +512,14 @@ ui:
     unknown: No especificado
     first-page: <#8793A5>Ya en la primera página</#8793A5>
     last-page: <#8793A5>Aya en la última página</#8793A5>
-    no-recipe: <#B8C0CC>Este artículo no tiene recetas</#B8C0CC>
-    no-usage: <#B8C0CC>Este artículo no tiene usos</#B8C0CC>
+    no-recipe: '<#B8C0CC>No hay receta de fabricación disponible</#B8C0CC>'
+    no-usage: '<#B8C0CC>No hay usos disponibles</#B8C0CC>'
     dynamic-result: <#B8C0CC>El resultado depende de los elementos de entrada reales</#B8C0CC>
   vanilla-items:
     name: Artículos de vainilla
 logs:
   debug-export-failed: No se pudo exportar el archivo de diagnóstico de recetas
+  debug-report-failed: No se pudo escribir el informe de diagnóstico CER
   recipe-source-ready: 'Fuente de receta {source} actualizada: {count} muestra recetas; archivos: {files}'
   recipe-source-exported: Se exportaron recetas {count} {source} a archivos de estación de trabajo {files}; recetas/ es ahora la única fuente de tiempo de ejecución.
   recipe-files-reloaded: 'Archivos de recetas modificados: {files}; Recetas de visualización {count} recargadas automáticamente.'
@@ -486,7 +539,7 @@ logs:
   config-missing-category: 'La categoría CraftEngine configurada no existe: {path} = {value}; manteniendo la configuración. Verifique la ortografía y si su paquete está cargado.'
   config-update-failed: 'No se pudieron agregar los valores predeterminados de config.yml faltantes; manteniendo el archivo original: {error}'
   search-pack-ready: 'Traducciones del paquete de recursos cargadas: claves {count}, archivos de idioma {files}, ruta {path}'
-  search-pack-failed: 'No se pudieron leer las traducciones del paquete de recursos: {path} ({error}); utilizando la búsqueda de nombre e identificación existente. Ejecute /cer reload después de generar el paquete.'
+  search-pack-failed: 'No se pudieron leer las traducciones del paquete de recursos: {path} ({error}); utilizando la búsqueda de nombre e identificación existente. Ejecute /cer reload all después de generar el paquete.'
   search-pack-skipped: 'Se omitió un archivo de idioma de paquete de recursos no válido: {error}'
   hand-resolve-failed: 'No se pudo identificar el artículo principal: {error}'
   target-block-resolve-failed: 'No se pudo identificar el bloque de destino: {error}'
@@ -522,7 +575,7 @@ headers:
 
     将需要的条目复制到 categorías.yml 的 entradas 中，调整可见性后 /cer recarga
 
-    Copie las entradas deseadas en Navigation/categories.yml, ajuste la visibilidad y luego ejecute /cer reload
+    Copie las entradas deseadas en Navigation/categories.yml, ajuste la visibilidad y luego ejecute /cer reload all
 
     已应用的条目在重载后移除,其他条目保留原有属性
 

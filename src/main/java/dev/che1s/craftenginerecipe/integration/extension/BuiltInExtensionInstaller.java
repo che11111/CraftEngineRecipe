@@ -19,11 +19,11 @@ import java.util.logging.Logger;
 import java.util.stream.Stream;
 
 /**
- * Installs the small source extensions embedded in the core JAR.
+ * 安装核心 JAR 中内嵌的小型来源扩展。
  *
- * <p>The extensions directory itself is the first-run marker. If it already exists, even when
- * empty, this installer deliberately does nothing. A temporary sibling directory prevents a
- * partial extension directory from being created when an embedded resource is missing.</p>
+ * <p>extensions 目录本身就是首次运行标记；只要目录已存在，
+ * 即使目录为空也跳过安装。使用同级临时目录暂存内容，
+ * 避免内嵌资源缺失时留下不完整的扩展目录。</p>
  */
 public final class BuiltInExtensionInstaller {
     static final String RESOURCE_DIRECTORY = "META-INF/cer-embedded-extensions/";
@@ -33,9 +33,9 @@ public final class BuiltInExtensionInstaller {
     }
 
     /**
-     * Creates and populates the extension directory only when the directory does not yet exist.
+     * 仅在扩展目录尚不存在时创建目录并填入扩展文件。
      *
-     * @return true when this invocation created the directory and installed bundled extensions
+     * @return 本次调用创建目录并安装内嵌扩展时返回 true
      */
     public static boolean installOnFirstRun(
             Path dataFolder,
@@ -66,7 +66,7 @@ public final class BuiltInExtensionInstaller {
                     + embeddedExtensions.size() + " bundled CraftEngineRecipe extension(s)");
             return true;
         } catch (FileAlreadyExistsException ignored) {
-            // Another initializer created the directory first; it remains the first-run marker.
+            // 其他初始化流程已先创建目录；该目录继续作为首次运行标记。
             return false;
         } catch (IOException | RuntimeException error) {
             logger.warning("Cannot install bundled CraftEngineRecipe extensions into "
@@ -124,11 +124,11 @@ public final class BuiltInExtensionInstaller {
                 try {
                     Files.deleteIfExists(path);
                 } catch (IOException ignored) {
-                    // Best-effort cleanup of this invocation's private staging directory.
+                    // 尽力清理本次调用专用的暂存目录。
                 }
             });
         } catch (IOException ignored) {
-            // Best-effort cleanup; the staging path is never used as the extension directory.
+            // 尽力清理暂存路径；该路径不会用作正式扩展目录。
         }
     }
 }

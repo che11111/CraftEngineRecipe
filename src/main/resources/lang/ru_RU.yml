@@ -1,7 +1,22 @@
 # Generated ru_RU translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
-  debug-usage: '<#E4D397>Использование: рецепты отладки /cer | /cer производительность отладки [сброс] </#E4D397>'
+  debug-usage: '<#E4D397>Использование: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
+  debug-status-environment: '<#B8C0CC>CER {cer} | CraftEngine {craftEngine} | {paper} | Java {java}</#B8C0CC>'
+  debug-status-runtime: '<#B8C0CC>Данные готовы={ready}, загрузка рецептов={loading}, источники стабильны={settled}, Folia={folia}, память {memory}/{maxMemory} MiB</#B8C0CC>'
+  debug-status-index: '<#B8C0CC>Поколения: данные={dataGeneration}, файловые рецепты={externalGeneration}, общий индекс={indexGeneration}; предметы {items}, категории {categories}, встроенные рецепты {native}, файловые рецепты {external}, файловые предметы {externalItems}</#B8C0CC>'
+  debug-status-resources: '<#B8C0CC>Загружено расширений {extensions}, недоступно {unavailable}; язык {language}, набор по умолчанию {defaultPack}; активные наборы меню: {menuPacks}; браузеры {browsers}; ошибки источников {failures}</#B8C0CC>'
+  debug-sources-header: '<#79CFC9>Источники рецептов ({count})</#79CFC9>'
+  debug-source: '<#B8C0CC>{id} v{version}: режим={mode}, установлен={installed}, файлы={files}, проблема={problem}</#B8C0CC>'
+  debug-source-unavailable: '<#E58B8B>{id} v{version}: недоступен: {problem}</#E58B8B>'
+  debug-integrity: '<#B8C0CC>Записей {entries}; дубликатов ID {duplicates}; без результатов {noResults}; без ингредиентов {noIngredients}; ключей результатов {resultKeys}; ключей использования {usageKeys}; отсутствующих ключей каталога результатов {missingResults}; отсутствующих ключей каталога использования {missingUsages}; рабочих мест {workstations}; ошибок источников {failures}</#B8C0CC>'
+  debug-report-busy: '<#E4D397>Диагностический отчёт уже создаётся.</#E4D397>'
+  debug-report-start: '<#E4D397>Создание диагностического отчёта...</#E4D397>'
+  debug-report-success: '<#98C69A>Диагностический отчёт сохранён: {path}</#98C69A>'
+  debug-report-failed: '<#E58B8B>Не удалось создать диагностический отчёт: {error}</#E58B8B>'
+  debug-performance-environment: '<#B8C0CC>Среда: CER {cer}, CraftEngine {craftEngine}, {paper}, Java {java}</#B8C0CC>'
+  debug-performance-status: '<#B8C0CC>Поколения: данные={dataGeneration}, файловые рецепты={externalGeneration}; загрузка={loading}, стабильно={settled}, рабочие места {workstations}</#B8C0CC>'
+  debug-performance-recent: '<#B8C0CC>{name} последние {window} мин ({samples} выборок): P50 {p50} мс, P95 {p95} мс, P99 {p99} мс, максимум {max} мс</#B8C0CC>'
   debug-export-start: <#E4D397>Сбор всех рецептов небольшими партиями; снимок будет сохранен асинхронно в папке отладки плагина.</#E4D397>
   debug-export-busy: Экспорт рецептов <#E4D397>A уже запущен. Пожалуйста, подождите.</#E4D397>
   debug-export-cooldown: <#E4D397>Подождите {seconds} секунд перед повторным экспортом. </#E4D397>
@@ -39,22 +54,29 @@ messages:
   management-saved: <#98C69A>Изменение управления сохранено, меню обновлено.</#98C69A>
   management-save-failed: <#E58B8B>Целевая запись не найдена или не удалось сохранить конфигурацию.</#E58B8B>
   config-invalid: <#E58B8B>Недопустимое значение конфигурации; Число выходит за пределы диапазона или отсутствует опция. config.yml не был изменен.</#E58B8B>
+  config-invalid-number: '<#E58B8B>Неверное значение поля {field}. Введите целое число от {min} до {max}. Остальные изменения сохранены.</#E58B8B>'
+  config-required-field: '<#E58B8B>Введите или выберите допустимое значение поля {field}. Остальные изменения сохранены.</#E58B8B>'
+  config-draft-retained: '<#E4D397>Ваши изменения сохранены. Исправьте указанное поле и сохраните снова.</#E4D397>'
   config-save-started: <#E4D397>config.yml сохранен; восстановление индексов и применение новых настроек... </#E4D397>
   config-saved: <#98C69A>config.yml сохранен и успешно перезагружен. </#98C69A>
   config-save-failed: <#E58B8B>config.yml был сохранен, но перезагрузка не удалась или была заменена более новым запросом. Проверьте консоль.</#E58B8B>
-  menu-default-usage: '<#E4D397>Использование: /cer меню по умолчанию \<cer_menu_*></#E4D397>'
+  config-plugin-save-started: <#E4D397>config.yml сохранен; перезагружаются только настройки плагина без перестроения индекса рецептов... </#E4D397>
+  config-plugin-saved: <#98C69A>Настройки плагина перезагружены; индекс рецептов не перестраивался.</#98C69A>
+  config-recipe-save-started: <#E4D397>config.yml сохранен; перезагрузка настроек плагина и перестроение только индекса рецептов... </#E4D397>
+  config-recipe-saved: <#98C69A>Настройки плагина и индекс рецептов перезагружены.</#98C69A>
+  menu-packs-usage: '<#E4D397>Использование: /cer manage menu-packs [enable \<cer_menu_*|all>|disable \<cer_menu_*>|default \<cer_menu_*>]</#E4D397>'
+  menu-default-usage: '<#E4D397>Использование: /cer manage menu-packs default \<cer_menu_*></#E4D397>'
   menu-default-set: <#98C69A>Стиль главного меню по умолчанию установлен на {menu}.</#98C69A>
   menu-unknown: '<#E58B8B>Неизвестный или неполный стиль меню: {menu}</#E58B8B>'
-  menu-enable-usage: '<#E4D397>Использование: включение меню /cer \<cer_menu_*|all></#E4D397>'
+  menu-enable-usage: '<#E4D397>Использование: /cer manage menu-packs enable \<cer_menu_*|all></#E4D397>'
   menu-enabled-updated: <#98C69A>Обновлены включенные стили меню. </#98C69A>
   menu-enable-failed: <#E58B8B>Не удалось включить этот стиль меню. </#E58B8B>
-  menu-disable-usage: '<#E4D397>Использование: /cer отключить меню \<cer_menu_*></#E4D397>'
+  menu-disable-usage: '<#E4D397>Использование: /cer manage menu-packs disable \<cer_menu_*></#E4D397>'
   menu-disabled: '<#98C69A>Отключенный стиль меню: {menu}</#98C69A>'
   menu-disable-failed: <#E58B8B>Невозможно отключить этот стиль; стиль по умолчанию должен оставаться включенным.</#E58B8B>
-  menu-status-default: '<#B8C0CC>Стиль по умолчанию: {menu}</#B8C0CC>'
-  menu-status-enabled: '<#B8C0CC>Включено: {menus}</#B8C0CC>'
-  menu-status-available: '<#B8C0CC>Доступно: {menus}</#B8C0CC>'
   menu-unavailable: '<#E58B8B>Этот стиль меню не включен или недоступен: {menu}</#E58B8B>'
+  menu-pack-default-changed: '<#D8B278>Предыдущий стандартный пакет меню отключен; теперь по умолчанию используется {menu}.</#D8B278>'
+  menu-pack-reload-required: '<#E4D397>Вручную выполните /ce reload all, чтобы перезагрузить пакеты ресурсов.</#E4D397>'
   management-applied: <#98C69A>{namespace} был применен к файлу категории.yml. Вы можете продолжить настройку порядка в списке. </#98C69A>
   management-applied-entry: <#98C69A>{entry} был применен к файлу категории.yml. Вы можете продолжить настройку порядка.</#98C69A>
   management-unapplied: <#98C69A>{entry} был перемещен в категории-unapplied.yml.</#98C69A>.
@@ -86,11 +108,13 @@ messages:
   recipe-export-started: <#E4D397>Чтение исходных плагинов и восстановление файлов рецептов, подождите. </#E4D397>
   recipe-export-complete: '<#98C69A>Экспорт рецептов завершен: исходные коды {sources}, файлы {files} и рецепты {recipes}. Сбои: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>Исходный код рецепта не экспортирован успешно: {failures}</#E58B8B>'
-  reload-start: <#E4D397>Перезагрузка. Вы будете уведомлены, когда индексы будут готовы. </#E4D397>
-  reload-success: <#98C69A>Конфигурация, язык и индексы данных перезагружены.</#98C69A>
+  reload-start: <#E4D397>Перезагрузка запущена. Вы будете уведомлены о завершении.</#E4D397>
+  reload-success: <#98C69A>Перезагрузка завершена.</#98C69A>
   reload-failed: <#E58B8B>Rebuild не удалось выполнить, или этот запрос был заменен новой перезагрузкой. Проверьте консоль.</#E58B8B>
+  reload-usage: '<#E4D397>Использование: /cer reload &lt;all|config|recipe></#E4D397>'
+  manage-usage: '<#E4D397>Использование: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>Данные не готовы: {reason}</#E4D397>'
-  not-ready-reason: Данные инициализируются, перестраиваются, или последнее перестроение не удалось. Пожалуйста, подождите; при необходимости запустите /cer reload и проверьте консоль.
+  not-ready-reason: Данные инициализируются, перестраиваются, или последнее перестроение не удалось. Пожалуйста, подождите; при необходимости запустите /cer reload all и проверьте консоль.
   category-not-found: '<#E58B8B>Категория не найдена: {id}</#E58B8B>'
   hand-empty: <#E4D397>Держите предмет в основной руке, чтобы узнать, как его изготовить. </#E4D397>
   hand-item-unavailable: <#E58B8B>Ваш основной элемент недоступен в прикладном меню или ограничен разрешениями или правилами скрытия.</#E58B8B>
@@ -103,6 +127,15 @@ messages:
 command:
   description: Откройте меню категории предметов CraftEngineRecipe.
 ui:
+  legacy-form:
+    edit-hint: 'Нажмите для изменения; правая кнопка переключает в обратном порядке.'
+    enter-text: 'Введите значение в чат; /clear — очистить, /cancel — отменить.'
+    enter-lines: 'Отправляйте строки по одной; /done — сохранить, /clear — очистить, /cancel — отменить.'
+    too-long: 'Допускается не более {max} символов.'
+    line-added: 'Введено строк: {lines}. Отправьте /done для сохранения.'
+    expired: 'Срок действия формы истёк. Откройте её заново.'
+    previous-page: 'Предыдущая страница'
+    next-page: 'Следующая страница'
   default-categories:
     vanilla-name: <white>Ванильные элементы</white>
     vanilla-click: <gray>Нажмите, чтобы просмотреть все стандартные предметы</gray>
@@ -232,8 +265,8 @@ ui:
     get-book-tooltip: <#B8C0CC>Добавить книгу рецептов CER в инвентарь</#B8C0CC>
     restore-defaults: <#E58B8B>Восстановить настройки по умолчанию</#E58B8B>
     restore-defaults-tooltip: <#B8C0CC>Сбросить настройки меню, языка, сеанса и книги рецептов</#B8C0CC>
-    true: Включено
-    false: Отключено
+    'on': Включено
+    'off': Отключено
     save: <#98C69A>Сохранить настройки</#98C69A>
     save-tooltip: <#B8C0CC>Сохраните эти настройки персонализации</#B8C0CC>
     cancel: <#E58B8B>Отмена</#E58B8B>
@@ -246,23 +279,38 @@ ui:
     title: <bold><#374151>Управление</#374151></bold>
     return-name: <#79CFC9>Вернуться к категориям товаров</#79CFC9>
     return-lore: <#B8C0CC>Нажмите, чтобы вернуться на страницу категории товара</#B8C0CC>
-    categories-name: <#D8B278>categories.yml</#D8B278>
-    categories-lore: <#B8C0CC>Управление прикладными пространствами имен и пользовательскими кнопками</#B8C0CC>
+    categories-name: '<#D8B278>Входы в категории</#D8B278>'
+    categories-lore: '<#B8C0CC>Управление категориями и кнопками в меню игроков</#B8C0CC>'
+    categories-file: '<#8793A5>Настройки: categories.yml</#8793A5>'
     categories-summary: 'Записи <#8793A5>{entries}: пространства имен {namespaces} и кнопки {buttons}</#8793A5>'
-    unapplied-name: <#D8B278>categories-unapplied.yml</#D8B278>
-    unapplied-nav-lore: <#B8C0CC>Просмотр, редактирование и применение записей, которых еще нет в активном меню</#B8C0CC>
+    unapplied-name: '<#D8B278>Ожидающие категории</#D8B278>'
+    unapplied-nav-lore: '<#B8C0CC>Просмотр, изменение и применение ещё не показанных категорий</#B8C0CC>'
+    unapplied-file: '<#8793A5>Настройки: categories-unapplied.yml</#8793A5>'
     unapplied-summary: <#8793A5>{count} записи, ожидающие рассмотрения </#8793A5>
-    workstations-name: <#D8B278>workstations.yml</#D8B278>
-    workstations-lore: <#B8C0CC>Настройка рабочей станции и порядка отображения пользовательских кнопок</#B8C0CC>
+    workstations-name: '<#D8B278>Управление станциями</#D8B278>'
+    workstations-lore: '<#B8C0CC>Настройка порядка страниц станций и пользовательских кнопок</#B8C0CC>'
+    workstations-file: '<#8793A5>Настройки: workstations.yml</#8793A5>'
     workstations-summary: <#8793A5>{count} Записи страницы рабочей станции</#8793A5>
-    integrations-name: <#D8B278>integrations.yml</#D8B278>
+    integrations-name: '<#D8B278>Источники рецептов</#D8B278>'
     integrations-unsupported-name: <#D8B278>Неподдерживаемые расширения</#D8B278>
-    integrations-lore: <#B8C0CC>Настроить специальную поддержку плагинов и пакетов ресурсов</#B8C0CC>
+    integrations-lore: '<#B8C0CC>Включение источников рецептов и категорий наборов ресурсов</#B8C0CC>'
+    integrations-file: '<#8793A5>Настройки: integrations.yml</#8793A5>'
     integrations-summary: Обнаружены поддерживаемые плагины <#8793A5>{plugins} и пресеты пакетов ресурсов {presets}</#8793A5>
+    menu-packs-name: '<#D8B278>Стили меню</#D8B278>'
+    menu-packs-lore: '<#B8C0CC>Включение, отключение и просмотр стилей меню игроков</#B8C0CC>'
+    menu-packs-file: '<#8793A5>Настройки: config.yml · menu-packs</#8793A5>'
+    menu-packs-summary: '<#8793A5>Включено {enabled} из {total}</#8793A5>'
+    menu-pack-state: '<#B8C0CC>Состояние: {state}</#B8C0CC>'
+    menu-pack-preference-hint: <#8793A5>В настройках игроков можно выбрать только включенные пакеты меню</#8793A5>
+    menu-pack-left-click: '<#79CFC9>Левый клик: включить / отключить</#79CFC9>'
+    menu-pack-right-click: '<#79CFC9>Правый клик: предпросмотр</#79CFC9>'
+    menu-packs-preview-title: 'Предпросмотр: {menu}'
+    menu-packs-preview-back: <#79CFC9>Назад к menu-packs</#79CFC9>
     integrations-left-click: '<#79CFC9>Кликните левой кнопкой мыши: доступные настройки интеграции</#79CFC9>'
     integrations-right-click: '<#E4D397>Правой кнопкой мыши: расширения, не поддерживаемые этим сервером</#E4D397>'
-    config-name: <#D8B278>config.yml</#D8B278>
-    config-lore: <#B8C0CC>Настройка языка, источников данных, поиска, горячих клавиш и поведения рабочего процесса</#B8C0CC>
+    config-name: '<#D8B278>Настройки плагина</#D8B278>'
+    config-lore: '<#B8C0CC>Настройка поиска, горячих клавиш и книг рецептов</#B8C0CC>'
+    config-file: '<#8793A5>Настройки: config.yml</#8793A5>'
     config-summary: <#8793A5>Язык {language} · CER {version}</#8793A5>
     workstations-shortcut: <#79CFC9>Нажмите, чтобы управлять рабочими станциями</#79CFC9>
     hidden-name: <#D8B278>Категории и предметы</#D8B278>
@@ -308,16 +356,18 @@ ui:
   config-editor:
     home-title: <bold><#D8B278>config.yml · Главная настроек</#D8B278></bold>
     home-description: <#B8C0CC>Выберите категорию настроек.</#B8C0CC>
-    general-title: <bold><#D8B278>config.yml · General</#D8B278></bold>
-    data-title: <bold><#D8B278>config.yml · Данные и производительность</#D8B278></bold>
+    general-title: <bold><#D8B278>config.yml · Настройки плагина</#D8B278></bold>
+    data-title: <bold><#D8B278>config.yml · Настройки рецептов</#D8B278></bold>
     recipe-book-title: <bold><#D8B278>Настройки книги рецептов CER</#D8B278></bold>
     description: <#B8C0CC>Здесь можно изменить некоторые часто используемые параметры config.yml.</#B8C0CC>
+    description-plugin: '<#B8C0CC>Только настройки плагина: при сохранении перезагружаются меню, поиск, горячие клавиши и рабочие параметры без перестроения индекса рецептов.</#B8C0CC>'
+    description-recipe: '<#B8C0CC>Связано с рецептами: изменение источников или включения и рецепта книги перестраивает только индекс рецептов; изменения отображения перезагружают только настройки плагина.</#B8C0CC>'
     save: <#98C69A>Сохранить и перезагрузить</#98C69A>
-    save-tooltip: <#B8C0CC>Запишите config.yml и перестройте индексы меню и данных.</#B8C0CC>
+    save-tooltip: <#B8C0CC>Сохранить config.yml и перезагрузить только затронутые изменениями части</#B8C0CC>
     cancel: <#E58B8B>Отмена</#E58B8B>
     cancel-tooltip: <#B8C0CC>Отменить эти изменения и вернуться к управлению</#B8C0CC>
-    open-data: <#79CFC9>Данные и производительность</#79CFC9>
-    open-general: <#79CFC9>Общие настройки</#79CFC9>
+    open-data: <#79CFC9>Настройки рецептов</#79CFC9>
+    open-general: <#79CFC9>Настройки плагина</#79CFC9>
     open-page-tooltip: <#B8C0CC>Перейти на другую страницу настроек без сохранения этого диалога</#B8C0CC>
     open-recipe-book: <#79CFC9>Настройки книги рецептов</#79CFC9>
     back-home: <#79CFC9>Вернуться к выбору настроек</#79CFC9>
@@ -401,6 +451,7 @@ ui:
     unsupported-version: '<#8793A5>Версия расширения: {version}</#8793A5>'
     unsupported-readonly: <#B8C0CC>Эту диагностическую запись невозможно включить на текущем сервере</#B8C0CC>
     source-label: <#79CFC9>{plugin}</#79CFC9>
+    source-file: '<#8793A5>Источник: {file}</#8793A5>'
     preset-label: <#79CFC9>{namespace}</#79CFC9>
     plugin-heading: '<#98C69A>CER обнаружил эти специально поддерживаемые плагины; нажмите кнопку, чтобы включить: </#98C69A>'
     resource-heading: '<#98C69A>CER обнаружил эти специально адаптированные пакеты ресурсов; нажмите кнопку, чтобы включить: </#98C69A>'
@@ -450,7 +501,8 @@ ui:
     dialog-title: <bold><#D8B278>Поиск элементов</#D8B278></bold>
     dialog-label: Введите ключевое слово
     dialog-hint: Поиск по идентификатору элемента, отображаемому имени
-    result-title: <bold><#374151>Результаты поиска</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>
+    scope-global: '<#8793A5>Область поиска: все видимые предметы</#8793A5>'
+    result-title: '<bold><#374151>Результаты общего поиска</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>'
     confirm: <#98C69A>Поиск</#98C69A>
     confirm-tooltip: <#B8C0CC>Найти элементы по ключевому слову</#B8C0CC>
     cancel: <#E58B8B>Отмена</#E58B8B>
@@ -460,13 +512,14 @@ ui:
     unknown: Не указано
     first-page: <#8793A5>Уже на первой странице</#8793A5>
     last-page: <#8793A5>Уже на последней странице</#8793A5>
-    no-recipe: <#B8C0CC>У этого предмета нет рецептов</#B8C0CC>
-    no-usage: <#B8C0CC>Этот предмет не используется</#B8C0CC>
+    no-recipe: '<#B8C0CC>Нет рецепта изготовления</#B8C0CC>'
+    no-usage: '<#B8C0CC>Нет доступного применения</#B8C0CC>'
     dynamic-result: <#B8C0CC>Результат зависит от фактических входных элементов</#B8C0CC>
   vanilla-items:
     name: Ванильные предметы
 logs:
   debug-export-failed: Не удалось экспортировать диагностический файл рецепта.
+  debug-report-failed: Не удалось записать диагностический отчёт CER
   recipe-source-ready: 'Источник рецептов {source} обновлен: {count} отображает рецепты; файлы: {files}'
   recipe-source-exported: Экспортированы рецепты {count} {source} в файлы рабочей станции {files}; рецепты/ теперь являются единственным источником среды выполнения.
   recipe-files-reloaded: 'Изменены файлы рецептов: {files}; автоматически перезагружается отображение рецептов {count}.'
@@ -486,7 +539,7 @@ logs:
   config-missing-category: 'Настроенная категория CraftEngine не существует: {path} = {value}; сохраняя конфигурацию. Проверьте правильность написания и загружен ли его пакет.'
   config-update-failed: 'Не удалось добавить отсутствующие значения по умолчанию в config.yml; сохраняя исходный файл: {error}'
   search-pack-ready: 'Загружены переводы пакетов ресурсов: ключи {count}, языковые файлы {files}, путь {path}.'
-  search-pack-failed: 'Не удалось прочитать переводы пакетов ресурсов: {path} ({error}); используя существующее имя и поиск по идентификатору. Запустите /cer reload после создания пакета.'
+  search-pack-failed: 'Не удалось прочитать переводы пакетов ресурсов: {path} ({error}); используя существующее имя и поиск по идентификатору. Запустите /cer reload all после создания пакета.'
   search-pack-skipped: 'Пропущен недопустимый языковой файл пакета ресурсов: {error}.'
   hand-resolve-failed: 'Не удалось идентифицировать основной предмет: {error}.'
   target-block-resolve-failed: 'Не удалось определить целевой блок: {error}.'
@@ -520,9 +573,9 @@ headers:
 
     Перечисляет пространства имен и пользовательские кнопки, отсутствующие в категории.yml.
 
-    将需要的条目复制到 категории.yml 的 записей 中，调整可见性后 /cer reload
+    将需要的条目复制到 категории.yml 的 записей 中，调整可见性后 /cer reload all
 
-    Скопируйте нужные записи в файл Navigation/categories.yml, настройте видимость, затем запустите /cer reload.
+    Скопируйте нужные записи в файл Navigation/categories.yml, настройте видимость, затем запустите /cer reload all.
 
     已应用的条目在重载后移除, 其他条目保留原有属性
 

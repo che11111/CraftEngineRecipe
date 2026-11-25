@@ -1,7 +1,22 @@
 # Generated en_US translation.
 prefix: '<#79CFC9>[<bold>CER</bold>]</#79CFC9> '
 messages:
-  debug-usage: '<#E4D397>Usage: /cer debug recipes | /cer debug performance [reset]</#E4D397>'
+  debug-usage: '<#E4D397>Usage: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
+  debug-status-environment: '<#B8C0CC>CER {cer} | CraftEngine {craftEngine} | {paper} | Java {java}</#B8C0CC>'
+  debug-status-runtime: '<#B8C0CC>Data ready={ready}, recipes loading={loading}, sources settled={settled}, Folia={folia}, memory {memory}/{maxMemory} MiB</#B8C0CC>'
+  debug-status-index: '<#B8C0CC>Generations: data={dataGeneration}, recipes={externalGeneration}, index={indexGeneration}; items {items}, categories {categories}, native recipes {native}, file recipes {external}, file items {externalItems}</#B8C0CC>'
+  debug-status-resources: '<#B8C0CC>Loaded extensions {extensions}, unavailable {unavailable}; language {language}, default pack {defaultPack}; enabled menu packs: {menuPacks}; browsers {browsers}; source failures {failures}</#B8C0CC>'
+  debug-sources-header: '<#79CFC9>Recipe sources ({count})</#79CFC9>'
+  debug-source: '<#B8C0CC>{id} v{version}: mode={mode}, installed={installed}, files={files}, problem={problem}</#B8C0CC>'
+  debug-source-unavailable: '<#E58B8B>{id} v{version}: unavailable: {problem}</#E58B8B>'
+  debug-integrity: '<#B8C0CC>Entries {entries}; duplicate IDs {duplicates}; no results {noResults}; no ingredients {noIngredients}; result keys {resultKeys}; usage keys {usageKeys}; missing result catalog keys {missingResults}; missing usage catalog keys {missingUsages}; workstations {workstations}; source failures {failures}</#B8C0CC>'
+  debug-report-busy: '<#E4D397>A diagnostic report is already being generated.</#E4D397>'
+  debug-report-start: '<#E4D397>Generating a diagnostic report...</#E4D397>'
+  debug-report-success: '<#98C69A>Diagnostic report saved: {path}</#98C69A>'
+  debug-report-failed: '<#E58B8B>Could not generate the diagnostic report: {error}</#E58B8B>'
+  debug-performance-environment: '<#B8C0CC>Environment: CER {cer}, CraftEngine {craftEngine}, {paper}, Java {java}</#B8C0CC>'
+  debug-performance-status: '<#B8C0CC>Generations: data={dataGeneration}, recipes={externalGeneration}; loading={loading}, settled={settled}, workstations={workstations}</#B8C0CC>'
+  debug-performance-recent: '<#B8C0CC>{name} recent {window}m ({samples} samples): P50 {p50} ms, P95 {p95} ms, P99 {p99} ms, max {max} ms</#B8C0CC>'
   debug-export-start: <#E4D397>Capturing all recipes in small batches; the snapshot will be saved asynchronously in the plugin debug folder.</#E4D397>
   debug-export-busy: <#E4D397>A recipe export is already running. Please wait.</#E4D397>
   debug-export-cooldown: <#E4D397>Please wait {seconds} seconds before exporting again.</#E4D397>
@@ -39,22 +54,29 @@ messages:
   management-saved: <#98C69A>Management change saved and the menu was refreshed.</#98C69A>
   management-save-failed: <#E58B8B>The target entry was not found or the configuration could not be saved.</#E58B8B>
   config-invalid: <#E58B8B>Invalid configuration value; a number is out of range or an option is missing. config.yml was not changed.</#E58B8B>
+  config-invalid-number: '<#E58B8B>Invalid value for {field}. Enter an integer from {min} to {max}. Your other changes have been kept.</#E58B8B>'
+  config-required-field: '<#E58B8B>Fill in or select a valid value for {field}. Your other changes have been kept.</#E58B8B>'
+  config-draft-retained: '<#E4D397>Your changes have been kept. Correct the indicated field and save again.</#E4D397>'
   config-save-started: <#E4D397>config.yml saved; rebuilding indexes and applying the new settings...</#E4D397>
   config-saved: <#98C69A>config.yml saved and reloaded successfully.</#98C69A>
   config-save-failed: <#E58B8B>config.yml was saved, but the reload failed or was replaced by a newer request. Check the console.</#E58B8B>
-  menu-default-usage: '<#E4D397>Usage: /cer menu default \<cer_menu_*></#E4D397>'
+  config-plugin-save-started: <#E4D397>config.yml saved; applying plugin settings only, without rebuilding the recipe index...</#E4D397>
+  config-plugin-saved: <#98C69A>Plugin settings reloaded; the recipe index was not rebuilt.</#98C69A>
+  config-recipe-save-started: <#E4D397>config.yml saved; reloading plugin settings and rebuilding only the recipe index...</#E4D397>
+  config-recipe-saved: <#98C69A>Plugin settings and recipe index reloaded.</#98C69A>
+  menu-packs-usage: '<#E4D397>Usage: /cer manage menu-packs [enable \<cer_menu_*|all>|disable \<cer_menu_*>|default \<cer_menu_*>]</#E4D397>'
+  menu-default-usage: '<#E4D397>Usage: /cer manage menu-packs default \<cer_menu_*></#E4D397>'
   menu-default-set: <#98C69A>Default main menu style set to {menu}.</#98C69A>
   menu-unknown: '<#E58B8B>Unknown or incomplete menu style: {menu}</#E58B8B>'
-  menu-enable-usage: '<#E4D397>Usage: /cer menu enable \<cer_menu_*|all></#E4D397>'
+  menu-enable-usage: '<#E4D397>Usage: /cer manage menu-packs enable \<cer_menu_*|all></#E4D397>'
   menu-enabled-updated: <#98C69A>Enabled menu styles updated.</#98C69A>
   menu-enable-failed: <#E58B8B>Could not enable that menu style.</#E58B8B>
-  menu-disable-usage: '<#E4D397>Usage: /cer menu disable \<cer_menu_*></#E4D397>'
+  menu-disable-usage: '<#E4D397>Usage: /cer manage menu-packs disable \<cer_menu_*></#E4D397>'
   menu-disabled: '<#98C69A>Disabled menu style: {menu}</#98C69A>'
   menu-disable-failed: <#E58B8B>Could not disable that style; the default style must stay enabled.</#E58B8B>
-  menu-status-default: '<#B8C0CC>Default style: {menu}</#B8C0CC>'
-  menu-status-enabled: '<#B8C0CC>Enabled: {menus}</#B8C0CC>'
-  menu-status-available: '<#B8C0CC>Available: {menus}</#B8C0CC>'
   menu-unavailable: '<#E58B8B>That menu style is not enabled or unavailable: {menu}</#E58B8B>'
+  menu-pack-default-changed: '<#D8B278>The previous default menu pack was disabled; the default is now {menu}.</#D8B278>'
+  menu-pack-reload-required: '<#E4D397>Run /ce reload all manually to reload the resource packs.</#E4D397>'
   management-applied: <#98C69A>{namespace} was applied to categories.yml. You can continue adjusting its order in the list.</#98C69A>
   management-applied-entry: <#98C69A>{entry} was applied to categories.yml. You can continue adjusting its order.</#98C69A>
   management-unapplied: <#98C69A>{entry} was moved to categories-unapplied.yml.</#98C69A>
@@ -86,11 +108,13 @@ messages:
   recipe-export-started: <#E4D397>Reading source plugins and regenerating recipe files, please wait.</#E4D397>
   recipe-export-complete: '<#98C69A>Recipe export complete: {sources} sources, {files} files and {recipes} recipes. Failures: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>No recipe source was exported successfully: {failures}</#E58B8B>'
-  reload-start: <#E4D397>Reloading. You will be notified when the indexes are ready.</#E4D397>
-  reload-success: <#98C69A>Configuration, language and data indexes reloaded.</#98C69A>
+  reload-start: <#E4D397>Reload started. You will be notified when it completes.</#E4D397>
+  reload-success: <#98C69A>Reload completed.</#98C69A>
   reload-failed: <#E58B8B>Rebuild failed or a newer reload replaced this request. Check the console.</#E58B8B>
+  reload-usage: '<#E4D397>Usage: /cer reload &lt;all|config|recipe></#E4D397>'
+  manage-usage: '<#E4D397>Usage: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>Data is not ready: {reason}</#E4D397>'
-  not-ready-reason: Data is initializing, rebuilding, or the last rebuild failed. Please wait; if needed, run /cer reload and check the console.
+  not-ready-reason: Data is initializing, rebuilding, or the last rebuild failed. Please wait; if needed, run /cer reload all and check the console.
   category-not-found: '<#E58B8B>Category not found: {id}</#E58B8B>'
   hand-empty: <#E4D397>Hold the item in your main hand to look up how to craft it.</#E4D397>
   hand-item-unavailable: <#E58B8B>Your main-hand item is not available in the applied menu, or is restricted by permissions or hiding rules.</#E58B8B>
@@ -103,6 +127,15 @@ messages:
 command:
   description: Open the CraftEngineRecipe item category menu
 ui:
+  legacy-form:
+    edit-hint: 'Click to edit; right-click to cycle backwards.'
+    enter-text: 'Enter a new value in chat; /clear clears it and /cancel cancels.'
+    enter-lines: 'Send one line at a time; /done submits, /clear clears, /cancel cancels.'
+    too-long: 'Use at most {max} characters.'
+    line-added: 'Collected {lines} lines. Use /done to submit.'
+    expired: 'This form has expired. Please open it again.'
+    previous-page: 'Previous page'
+    next-page: 'Next page'
   default-categories:
     vanilla-name: <white>Vanilla Items</white>
     vanilla-click: <gray>Click to view all vanilla items</gray>
@@ -117,7 +150,7 @@ ui:
     integrations-name: '&#B8C278Open CER Integrations'
     integrations-lore-1: '&#B8C0CCThis page shows the special CraftEngine integrations detected on the server'
     integrations-lore-2: '&#B8C0CCAn administrator must enable an integration before it becomes active'
-    integrations-lore-3: '&#B8C0CCYou can also open it with /cer integrations'
+    integrations-lore-3: '&#B8C0CCYou can also open it with /cer manage integrations'
     integrations-lore-4: '&#B8C0CCThis button is visible to administrators only'
     integrations-lore-5: '&#B8C0CCFeel free to hide or remove this button'
   browser:
@@ -232,8 +265,8 @@ ui:
     get-book-tooltip: <#B8C0CC>Add a CER recipe book to your inventory</#B8C0CC>
     restore-defaults: <#E58B8B>Restore default preferences</#E58B8B>
     restore-defaults-tooltip: <#B8C0CC>Reset your menu, language, session, and recipe-book preferences</#B8C0CC>
-    true: Enabled
-    false: Disabled
+    'on': Enabled
+    'off': Disabled
     save: <#98C69A>Save preferences</#98C69A>
     save-tooltip: <#B8C0CC>Save these personalization settings</#B8C0CC>
     cancel: <#E58B8B>Cancel</#E58B8B>
@@ -246,23 +279,38 @@ ui:
     title: <bold><#374151>Management</#374151></bold>
     return-name: <#79CFC9>Return to item categories</#79CFC9>
     return-lore: <#B8C0CC>Click to return to the item category page</#B8C0CC>
-    categories-name: <#D8B278>categories.yml</#D8B278>
-    categories-lore: <#B8C0CC>Manage applied namespaces and custom buttons</#B8C0CC>
+    categories-name: '<#D8B278>Category Entries</#D8B278>'
+    categories-lore: '<#B8C0CC>Manage player menu categories and custom buttons</#B8C0CC>'
+    categories-file: '<#8793A5>Configuration: categories.yml</#8793A5>'
     categories-summary: '<#8793A5>{entries} entries: {namespaces} namespaces and {buttons} buttons</#8793A5>'
-    unapplied-name: <#D8B278>categories-unapplied.yml</#D8B278>
-    unapplied-nav-lore: <#B8C0CC>Review, edit and apply entries not yet present in the active menu</#B8C0CC>
+    unapplied-name: '<#D8B278>Pending Categories</#D8B278>'
+    unapplied-nav-lore: '<#B8C0CC>Review, edit and apply categories not yet shown to players</#B8C0CC>'
+    unapplied-file: '<#8793A5>Configuration: categories-unapplied.yml</#8793A5>'
     unapplied-summary: <#8793A5>{count} entries awaiting review</#8793A5>
-    workstations-name: <#D8B278>workstations.yml</#D8B278>
-    workstations-lore: <#B8C0CC>Adjust workstation and custom button display order</#B8C0CC>
+    workstations-name: '<#D8B278>Workstation Management</#D8B278>'
+    workstations-lore: '<#B8C0CC>Arrange workstation pages and custom buttons</#B8C0CC>'
+    workstations-file: '<#8793A5>Configuration: workstations.yml</#8793A5>'
     workstations-summary: <#8793A5>{count} workstation-page entries</#8793A5>
-    integrations-name: <#D8B278>integrations.yml</#D8B278>
+    integrations-name: '<#D8B278>Recipe Sources</#D8B278>'
     integrations-unsupported-name: <#D8B278>Unsupported Extensions</#D8B278>
-    integrations-lore: <#B8C0CC>Configure special support for plugins and resource packs</#B8C0CC>
+    integrations-lore: '<#B8C0CC>Enable recipe sources and apply resource pack category presets</#B8C0CC>'
+    integrations-file: '<#8793A5>Configuration: integrations.yml</#8793A5>'
     integrations-summary: <#8793A5>{plugins} supported plugins and {presets} resource-pack presets detected</#8793A5>
+    menu-packs-name: '<#D8B278>Menu Styles</#D8B278>'
+    menu-packs-lore: '<#B8C0CC>Enable, disable and preview player menu styles</#B8C0CC>'
+    menu-packs-file: '<#8793A5>Configuration: config.yml · menu-packs</#8793A5>'
+    menu-packs-summary: '<#8793A5>{enabled} of {total} enabled</#8793A5>'
+    menu-pack-state: '<#B8C0CC>State: {state}</#B8C0CC>'
+    menu-pack-preference-hint: <#8793A5>Only enabled menu packs can be selected in player preferences</#8793A5>
+    menu-pack-left-click: '<#79CFC9>Left-click: enable / disable</#79CFC9>'
+    menu-pack-right-click: '<#79CFC9>Right-click: preview</#79CFC9>'
+    menu-packs-preview-title: 'Preview: {menu}'
+    menu-packs-preview-back: <#79CFC9>Back to menu-packs</#79CFC9>
     integrations-left-click: '<#79CFC9>Left click: available integration settings</#79CFC9>'
     integrations-right-click: '<#E4D397>Right click: extensions unsupported by this server</#E4D397>'
-    config-name: <#D8B278>config.yml</#D8B278>
-    config-lore: <#B8C0CC>Configure language, data sources, search, hotkeys and workflow behavior</#B8C0CC>
+    config-name: '<#D8B278>Plugin Settings</#D8B278>'
+    config-lore: '<#B8C0CC>Configure search, hotkeys, recipe books and plugin behavior</#B8C0CC>'
+    config-file: '<#8793A5>Configuration: config.yml</#8793A5>'
     config-summary: <#8793A5>Language {language}  ·  CER {version}</#8793A5>
     workstations-shortcut: <#79CFC9>Click to manage workstations</#79CFC9>
     hidden-name: <#D8B278>Categories & Items</#D8B278>
@@ -308,16 +356,18 @@ ui:
   config-editor:
     home-title: <bold><#D8B278>config.yml · Settings</#D8B278></bold>
     home-description: <#B8C0CC>Choose a settings category to continue.</#B8C0CC>
-    general-title: <bold><#D8B278>config.yml · General</#D8B278></bold>
-    data-title: <bold><#D8B278>config.yml · Data & Performance</#D8B278></bold>
+    general-title: <bold><#D8B278>config.yml · Plugin Settings</#D8B278></bold>
+    data-title: <bold><#D8B278>config.yml · Recipe-related Settings</#D8B278></bold>
     recipe-book-title: <bold><#D8B278>CER Recipe Book</#D8B278></bold>
     description: <#B8C0CC>Some commonly used config.yml settings can be modified here.</#B8C0CC>
+    description-plugin: '<#B8C0CC>Plugin settings only: saving reloads menus, search, hotkeys and runtime options without rebuilding the recipe index.</#B8C0CC>'
+    description-recipe: '<#B8C0CC>Recipe-related: source or recipe-book enablement changes rebuild only the recipe index; display-only changes reload plugin settings only.</#B8C0CC>'
     save: <#98C69A>Save and reload</#98C69A>
-    save-tooltip: <#B8C0CC>Write config.yml and rebuild the menu and data indexes</#B8C0CC>
+    save-tooltip: <#B8C0CC>Write config.yml and reload only the parts affected by these changes</#B8C0CC>
     cancel: <#E58B8B>Cancel</#E58B8B>
     cancel-tooltip: <#B8C0CC>Discard these changes and return to management</#B8C0CC>
-    open-data: <#79CFC9>Data & Performance</#79CFC9>
-    open-general: <#79CFC9>General Settings</#79CFC9>
+    open-data: <#79CFC9>Recipe-related Settings</#79CFC9>
+    open-general: <#79CFC9>Plugin Settings</#79CFC9>
     open-page-tooltip: <#B8C0CC>Switch to the other settings page without saving this dialog</#B8C0CC>
     open-recipe-book: <#79CFC9>Recipe Book Settings</#79CFC9>
     back-home: <#79CFC9>Back to settings home</#79CFC9>
@@ -401,6 +451,7 @@ ui:
     unsupported-version: '<#8793A5>Extension version: {version}</#8793A5>'
     unsupported-readonly: <#B8C0CC>This diagnostic entry cannot be enabled on the current server</#B8C0CC>
     source-label: <#79CFC9>{plugin}</#79CFC9>
+    source-file: '<#8793A5>Source: {file}</#8793A5>'
     preset-label: <#79CFC9>{namespace}</#79CFC9>
     plugin-heading: <#98C69A>CER detected these specially supported plugins; click a button to enable:</#98C69A>
     resource-heading: <#98C69A>CER detected these specially adapted resource packs; click a button to enable:</#98C69A>
@@ -450,7 +501,8 @@ ui:
     dialog-title: <bold><#D8B278>Search Items</#D8B278></bold>
     dialog-label: Enter a keyword
     dialog-hint: Search by item ID, display name
-    result-title: <bold><#374151>Search Results</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>
+    scope-global: '<#8793A5>Search scope: all visible items</#8793A5>'
+    result-title: '<bold><#374151>Global search results</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>'
     confirm: <#98C69A>Search</#98C69A>
     confirm-tooltip: <#B8C0CC>Find items by keyword</#B8C0CC>
     cancel: <#E58B8B>Cancel</#E58B8B>
@@ -460,13 +512,14 @@ ui:
     unknown: Not specified
     first-page: <#8793A5>Already on the first page</#8793A5>
     last-page: <#8793A5>Already on the last page</#8793A5>
-    no-recipe: <#B8C0CC>This item has no recipes</#B8C0CC>
-    no-usage: <#B8C0CC>This item has no uses</#B8C0CC>
+    no-recipe: '<#B8C0CC>No crafting recipe available</#B8C0CC>'
+    no-usage: '<#B8C0CC>No uses available</#B8C0CC>'
     dynamic-result: <#B8C0CC>Result depends on the actual input items</#B8C0CC>
   vanilla-items:
     name: Vanilla Items
 logs:
   debug-export-failed: Failed to export the recipe diagnostic file
+  debug-report-failed: Failed to write the CraftEngineRecipe diagnostic report
   recipe-source-ready: 'Recipe source {source} updated: {count} display recipes; files: {files}'
   recipe-source-exported: Exported {count} {source} recipes into {files} workstation files; recipes/ is now the only runtime source.
   recipe-files-reloaded: 'Changed recipe files: {files}; automatically reloaded {count} display recipes.'
@@ -486,7 +539,7 @@ logs:
   config-missing-category: 'Configured CraftEngine category does not exist: {path} = {value}; keeping the configuration. Check the spelling and whether its pack is loaded.'
   config-update-failed: 'Failed to add missing config.yml defaults; keeping the original file: {error}'
   search-pack-ready: 'Resource pack translations loaded: {count} keys, {files} language files, path {path}'
-  search-pack-failed: 'Failed to read resource pack translations: {path} ({error}); using existing name and ID search. Run /cer reload after generating the pack.'
+  search-pack-failed: 'Failed to read resource pack translations: {path} ({error}); using existing name and ID search. Run /cer reload all after generating the pack.'
   search-pack-skipped: 'Skipped an invalid resource pack language file: {error}'
   hand-resolve-failed: 'Failed to identify the main-hand item: {error}'
   target-block-resolve-failed: 'Failed to identify the target block: {error}'
@@ -520,9 +573,9 @@ headers:
 
     Lists namespaces and custom buttons not present in categories.yml
 
-    将需要的条目复制到 categories.yml 的 entries 中，调整可见性后 /cer reload
+    将需要的条目复制到 categories.yml 的 entries 中，调整可见性后 /cer reload all
 
-    Copy desired entries into navigation/categories.yml, adjust visibility, then run /cer reload
+    Copy desired entries into navigation/categories.yml, adjust visibility, then run /cer reload all
 
     已应用的条目在重载后移除，其他条目保留原有属性
 

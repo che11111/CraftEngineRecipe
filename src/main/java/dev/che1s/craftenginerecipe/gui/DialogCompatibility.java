@@ -1,26 +1,13 @@
 package dev.che1s.craftenginerecipe.gui;
 
+import dev.che1s.craftenginerecipe.dialog.form.Dialog;
 import org.bukkit.entity.Player;
 
-import java.lang.reflect.InvocationTargetException;
-
-/** Calls Paper's dialog closer only when the running API exposes it. */
+/** 关闭当前平台的表单，并使尚未完成的旧版聊天输入失效。 */
 final class DialogCompatibility {
-    private DialogCompatibility() {
-    }
+    private DialogCompatibility() { }
 
     static void closeDialog(Player player) {
-        if (player == null) return;
-        try {
-            Player.class.getMethod("closeDialog").invoke(player);
-        } catch (NoSuchMethodException ignored) {
-            // Paper versions before dialogs have no open dialog to close.
-        } catch (IllegalAccessException | InvocationTargetException error) {
-            if (error instanceof InvocationTargetException invocation
-                    && invocation.getCause() != null) {
-                throw new IllegalStateException("Cannot close player dialog", invocation.getCause());
-            }
-            throw new IllegalStateException("Cannot close player dialog", error);
-        }
+        if (player != null) Dialog.close(player);
     }
 }

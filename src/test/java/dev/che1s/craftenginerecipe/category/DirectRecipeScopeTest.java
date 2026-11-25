@@ -24,6 +24,7 @@ import java.util.logging.Logger;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -369,6 +370,28 @@ class DirectRecipeScopeTest {
     }
 
     @Test
+    void cleanupKeepsUnappliedNamespacesAddressableForManagementActions() throws IOException {
+        Path navigation = this.dataFolder.resolve("navigation");
+        Files.createDirectories(navigation);
+        Files.writeString(navigation.resolve("categories.yml"), "entries: []");
+        Files.writeString(navigation.resolve("categories-unapplied.yml"), """
+                entries:
+                  - id: pending
+                    visibility: admin
+                """);
+        CategoryNamespaces namespaces = new CategoryNamespaces(this.dataFolder.toFile(), this.language,
+                Logger.getLogger(DirectRecipeScopeTest.class.getName()));
+        namespaces.load();
+        namespaces.sync(Set.of("pending"));
+        CategoryNamespaces.NamespaceEntry pending = namespaces.unappliedEntry("pending");
+
+        assertEquals(0, namespaces.cleanupManagedBy(Set.of()));
+        assertSame(pending, namespaces.findNamespace("pending"));
+        assertTrue(namespaces.applyUnapplied("pending", pending));
+        assertTrue(namespaces.isApplied("pending"));
+    }
+
+    @Test
     void namespacePresetIsAppliedWithItsPluginSpecificHidingRules() throws IOException {
         Path navigation = this.dataFolder.resolve("navigation");
         Files.createDirectories(navigation);
@@ -483,6 +506,41 @@ class DirectRecipeScopeTest {
         assertTrue(scope.namespaces().isCategoryHidden("test:gui"));
         assertTrue(scope.namespaces().setCategoryHidden("test", "test:gui", false));
         assertFalse(scope.namespaces().isCategoryHidden("test:gui"));
+    }
+
+    @Test
+    void oldManagementCallbacksCannotEditOrMoveAnEntryAfterAnotherAdministratorReordersIt() throws IOException {
+        CategoryNamespaces namespaces = this.scope(List.of(), List.of(), """
+                entries:
+                  - display:
+                      material: minecraft:book
+                      name: First
+                  - display:
+                      material: minecraft:compass
+                      name: Second
+                """, "entries: []").namespaces();
+        var first = (CategoryNamespaces.ButtonEntry) namespaces.entries().get(0);
+        var second = namespaces.entries().get(1);
+        assertTrue(namespaces.moveEntry(1, -1, second));
+        assertFalse(namespaces.updateButton(0, first, first));
+        assertFalse(namespaces.unapplyEntry(0, first));
+        assertFalse(namespaces.moveEntry(0, 1, first));
+        assertEquals(second, namespaces.entries().getFirst());
+    }
+
+    @Test
+    void oldUnappliedCallbackCannotApplyTheNextEntryAtTheSameIndex() throws IOException {
+        CategoryNamespaces namespaces = this.scope(List.of(), List.of(), "entries: []", """
+                entries:
+                  - id: first
+                    visibility: player
+                  - id: second
+                    visibility: player
+                """).namespaces();
+        var first = namespaces.unappliedAllEntries().getFirst();
+        assertTrue(namespaces.applyUnappliedEntry(0, first));
+        assertFalse(namespaces.applyUnappliedEntry(0, first));
+        assertEquals("second", ((CategoryNamespaces.NamespaceEntry) namespaces.unappliedAllEntries().getFirst()).id());
     }
 
     private Scope scope(List<Category> roots, List<Category> categoryList,

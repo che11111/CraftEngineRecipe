@@ -11,14 +11,14 @@ import java.util.function.Function;
 import java.util.logging.Logger;
 
 /**
- * Services available to an extension while it builds a recipe source.
+ * 扩展构建配方来源时可使用的服务。
  *
- * <p>This context deliberately exposes no internal core services. Extensions receive the source
- * plugin, display-name callbacks and localization, while indexing and GUI rendering remain under
- * the core's control.</p>
+ * <p>此上下文仅向扩展提供来源插件、显示名称回调和本地化能力，
+ * 核心内部服务不向外暴露；索引和 GUI 渲染继续由
+ * 核心统一管理。</p>
  */
 public interface SourceContext {
-    /** The exact source plugin instance selected by the core, or null if none is required. */
+    /** 核心选中的来源插件实例；无需依赖插件时为 null。 */
     Plugin sourcePlugin();
 
     Path coreDataFolder();
@@ -39,7 +39,7 @@ public interface SourceContext {
 
     Function<String, String> itemDisplayName();
 
-    /** Returns display names for every installed UI language when the core can resolve them. */
+    /** 核心可以解析时，返回所有已安装界面语言的显示名称。 */
     default Map<String, String> localizedItemNames(String id) {
         String name = itemDisplayName().apply(id);
         return name == null || name.isBlank() ? Map.of() : Map.of("en_US", name);
@@ -51,27 +51,27 @@ public interface SourceContext {
 
     boolean sourceEnabled(String sourceId);
 
-    /** Reads a boolean option below the selected source's integrations.yml entry. */
+    /** 读取所选来源在 integrations.yml 配置项下的布尔选项。 */
     default boolean sourceOption(String sourceId, String option, boolean fallback) {
         return fallback;
     }
 
-    /** Reads a boolean option from the core config.yml without exposing its implementation. */
+    /** 读取核心 config.yml 中的布尔选项，同时隐藏内部实现。 */
     default boolean coreOption(String path, boolean fallback) {
         return fallback;
     }
 
-    /** Whether the core's immutable CraftEngine data snapshot is ready. */
+    /** 核心的不可变 CraftEngine 数据快照是否已就绪。 */
     default boolean craftEngineDataReady() {
         return true;
     }
 
-    /** Monotonic revision of the core's CraftEngine data snapshot. */
+    /** 核心 CraftEngine 数据快照单调递增的修订号。 */
     default long craftEngineDataGeneration() {
         return 0L;
     }
 
-    /** Loads recipe documents using the core's supported recipe schema. */
+    /** 按照核心支持的配方格式加载配方文档。 */
     default List<DisplayRecipe> loadRecipes(Path dataFolder) throws IOException {
         throw new UnsupportedOperationException("Recipe document loading is unavailable");
     }

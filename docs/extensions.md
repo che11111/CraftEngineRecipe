@@ -2,6 +2,26 @@
 
 CER 核心负责配方索引、搜索、分类、GUI 和资源包；需要访问其他插件或私有数据模型时，可通过扩展 JAR 提供来源适配器。扩展与核心分开发布，来源插件 API 变化时不需要重新发布整个 CER。
 
+来源启用状态统一保存在 `integrations.yml` 的 `integrations.<来源 ID>.mode`，管理页显示并修改同一状态。旧 `config.yml` 中的 `sources.craftengine`、`sources.minecraft-cultivation` 和 `sources.craftengine-cultivation` 会在升级时自动迁移；已有的 `integrations.yml` 显式选择优先保留。
+
+## 扩展版本约定
+
+扩展采用四段版本号 `<CER 基准版本>.<扩展修订号>`。前三段表示发布时对应的 CER 基准版本，第四段从 `0` 开始，由各扩展独立递增：
+
+| 扩展版本 | 含义 |
+| --- | --- |
+| `1.2.0.0` | 以 CER `1.2.0` 为基准的扩展第一版 |
+| `1.2.0.1` | 同一基准下，该扩展单独更新一次 |
+| `1.2.0.2` | 该扩展再次更新 |
+
+例如，农夫乐事扩展可以发布为 `cer-ext-farmersdelight_v1.2.0.1.jar`，其他扩展继续使用 `1.2.0.0`。修订一个扩展不要求同时更新其余扩展或 CER 核心。
+
+这是一项项目发布约定，不属于标准三段式 SemVer，也不强制扩展版本的前三段与正在运行的核心版本完全相同。实际兼容范围由 `extension.yml` 的 `requires-cer` 声明；CER 更新到 `1.2.1` 后，只要原扩展仍兼容且满足声明，就可以继续使用，无需仅为对齐编号重新发布。
+
+当前随包扩展统一使用 `1.2.0.0`，核心仍为 `1.2.0-alpha5`，扩展的 `requires-cer: ">=1.2.0-alpha5"` 保持不变。版本命名约定不会自动提高最低核心要求。
+
+从原来的 `1.2.0` 文件迁移时，请用新的 `1.2.0.0` JAR 替换旧文件，每个扩展只保留一个版本，然后完整重启。版本比较将省略的末尾零视为相同，即 `1.2.0` 与 `1.2.0.0` 等价；不要依赖同时保留两份文件来完成这次命名迁移。已有扩展目录不会因替换核心 JAR 而自动更新。
+
 ## 安装结构
 
 ```text
@@ -11,6 +31,7 @@ plugins/CraftEngineRecipe/
 │   ├── cer-ext-craftengine-cultivation_v<版本>.jar
 │   ├── cer-ext-minecraft-cultivation_v<版本>.jar
 │   ├── cer-ext-farmersdelight_v<版本>.jar
+│   ├── cer-ext-farmersdelightpro_v<版本>.jar
 │   ├── cer-ext-trailtalesdelight_v<版本>.jar
 │   ├── cer-ext-kaleidoscope_v<版本>.jar
 │   ├── cer-ext-customcrops_v<版本>.jar
@@ -33,17 +54,21 @@ plugins/CraftEngineRecipe/
 `plugins/CraftEngineRecipe/extensions/` 时释放它们。目录已经存在时，即使为空或缺少
 其中某个文件，也不会自动补齐或覆盖。
 
-发布文件名包含版本号，格式为 `cer-ext-<来源>_v<版本>.jar`。扩展版本和最低 CER 版本分别由 `extension.yml` 的 `version`、`requires-cer` 声明。加载器会按去除 `_v<版本>` 后的规范文件名分组；同一扩展存在多个 JAR 时，只加载 `version` 最高的一个并忽略其余版本。没有 `version` 时会回退使用文件名中的版本进行选择。`/cer reload` 会重新扫描扩展目录；新增或删除 JAR 后会重建 Provider 及其依赖状态。替换扩展二进制后仍建议完整重启，因为 Java 不保证旧类立即卸载。
+发布文件名包含版本号，格式为 `cer-ext-<来源>_v<版本>.jar`。扩展版本和最低 CER 版本分别由 `extension.yml` 的 `version`、`requires-cer` 声明。加载器会按去除 `_v<版本>` 后的规范文件名分组；同一扩展存在多个 JAR 时，只加载 `version` 最高的一个并忽略其余版本。没有 `version` 时会回退使用文件名中的版本进行选择。`/cer reload all` 会重新扫描扩展目录；新增或删除 JAR 后会重建 Provider 及其依赖状态。替换扩展二进制后仍建议完整重启，因为 Java 不保证旧类立即卸载。
 
 扩展声明的 `requires-cer` 不满足当前核心版本时，该 JAR 会进入不支持列表而不会实例化。不同规范文件名的扩展如果声明了相同 Provider ID，仍会被拒绝并记录重复来源 ID 错误。
+
+`cer-ext-craftengine_v<版本>.jar` 和 `cer-ext-craftengine-cultivation_v<版本>.jar` 只按插件名 `CraftEngine` 检查依赖，不匹配主类名称。这样可以兼容 CraftEngine 的不同发行版，只要插件名称、启用状态和版本约束满足即可；其他扩展仍可通过 `main-classes` 或 `package-prefixes` 做更严格的校验。
+
+存在但无效的 `extension.yml`、`workstation-presets.yml` 或 `category-presets.yml` 会使扩展加载失败并显示原因，避免以缺少依赖、资源或预设的空定义继续运行。
 
 每个扩展 JAR 根目录都应包含格式统一的 `extension.yml`，作用类似 Bukkit 的 `plugin.yml`。它声明扩展 ID、多语言名称与描述、扩展作者、支持语言、来源插件依赖和 `integrations.yml` 管理页按钮图标：
 
 ```yaml
 schema: 1
 id: farmersdelight
-version: "1.2.0"
-requires-cer: ">=1.2.0-alpha4"
+version: "1.2.0.0"
+requires-cer: ">=1.2.0-alpha5"
 names:
   en_US: Farmer's Delight
   zh_CN: 农夫乐事
@@ -82,6 +107,8 @@ resource-packs:
 dependencies:
   plugins:
     - name: FarmersDelight
+      actual-names:
+        - FarmersDelight
       main-classes:
         - com.huidu.farmersdelight.FarmersDelightPlugin
       version: ">=1.0.3"
@@ -94,7 +121,7 @@ integration-button:
 
 内置扩展统一提供 `en_US`、`zh_CN`、`zh_TW`、`ja_JP`、`ko_KR`、`de_DE`、`fr_FR`、`es_ES`、`ru_RU`。`names` 和 `descriptions` 必须包含 `supported-languages` 中的每种语言。`language-source` 指定该 JAR 的 `lang/<locale>.yml` 属于哪个集成的文案；核心会把它们复制到服务器的 `lang/integrations/<source>/`，之后服主可直接编辑该本地文件。
 
-`dependencies.plugins` 可校验插件名、主类、包名前缀、作者和版本；版本约束支持空格分隔的 `>=`、`>`、`<=`、`<`、`=` 组合，例如 `>=26.9.2 <27.0.0`。`primary` 标记的依赖是传给扩展 API 的来源插件。内置扩展只使用精确的 `main-classes`；`package-prefixes` 仍受核心支持，供第三方扩展在需要覆盖多个主类时作为较宽松的包路径校验。
+`dependencies.plugins` 可校验插件名、实际插件名（`actual-names`）、主类、包名前缀、作者和版本；版本约束支持空格分隔的 `>=`、`>`、`<=`、`<`、`=` 组合，例如 `>=26.9.2 <27.0.0`。`actual-names` 用于区分 Paper 的 `provides` 别名，例如 Farmer's Delight 与 Farmersdelight-Plugin-Pro 共用 `FarmersDelight` 别名但实际插件名不同。`primary` 标记的依赖是传给扩展 API 的来源插件。内置扩展只使用精确的 `main-classes`；`package-prefixes` 仍受核心支持，供第三方扩展在需要覆盖多个主类时作为较宽松的包路径校验。
 
 `resource-packs` 列出 JAR 内 `resourcepack/<packId>/` 的资源包。核心会在启动时从中补齐本地资源副本，再合并进 CraftEngineRecipe 的统一资源包。每个扩展维护 `.cer-resource-state.yml` 版本与文件哈希状态：普通重启不会覆盖本地编辑；扩展版本变化时只更新上一版未被服主修改的文件。pack ID 在所有已加载扩展之间必须唯一。扩展 JAR 采用以下结构：
 
@@ -120,6 +147,8 @@ cer-ext-farmersdelight_v<版本>.jar
         ├── configuration/
         └── resourcepack/assets/
 ```
+
+Farmer's Delight Pro 使用独立的 `cer-ext-farmersdelightpro_v<版本>.jar`、Provider ID `farmersdelightpro`、资源包 `cer_fdpro_gui` 和配方目录 `recipes/farmersdelightpro/`。它要求实际插件名 `Farmersdelight-Plugin-Pro`，并优先读取 Pro 的 `getCustomRecipeGroups()`；原版扩展要求实际插件名 `FarmersDelight`，因此两个扩展不会互相误识别。不要同时安装原版 Farmer's Delight 与 Pro。
 
 保留 `cer_fd_gui` 等现有 pack ID，是因为生成的配方和菜单背景已经引用这些命名空间。JAR 内的 `resourcepack/` 不会自动发送给客户端，必须由核心提取并合并；直接塞进扩展 JAR 并不会让客户端加载贴图。
 
@@ -280,7 +309,7 @@ presets:
 ## JAR Manifest
 
 ```text
-Implementation-Version: 1.0.0
+Implementation-Version: 1.2.0.0
 CraftEngineRecipe-Provider-Class: com.example.MyRecipeSourceProvider
 CraftEngineRecipe-Api-Version: 1
 CraftEngineRecipe-Minecraft: 1.21.7,1.21.8,1.21.9,1.21.10,1.21.11,26.1,26.2,26.3
@@ -290,7 +319,7 @@ CraftEngineRecipe-Minecraft: 1.21.7,1.21.8,1.21.9,1.21.10,1.21.11,26.1,26.2,26.3
 
 ## 启用与权限
 
-可选扩展发现后显示在 `/cer integrations`，默认模式为 `ask`。四个基础扩展默认 `enabled`，不显示询问。启用后首次导出到来源声明的输出目录；之后的启动、查询和文件自动重载只读取导出文件；执行 `/cer export <provider-id>` 可重新采集来源。
+可选扩展发现后显示在 `/cer manage integrations`，默认模式为 `ask`。四个基础扩展默认 `enabled`，不显示询问。启用后首次导出到来源声明的输出目录；之后的启动、查询和文件自动重载只读取导出文件；执行 `/cer export <provider-id>` 可重新采集来源。
 
 私有集成仍使用同一套管理员权限 `craftenginerecipe.admin`。扩展代码是在服务器进程内运行的受信任代码；不要从不可信来源下载 JAR。
 
@@ -303,14 +332,15 @@ CraftEngineRecipe-Minecraft: 1.21.7,1.21.8,1.21.9,1.21.10,1.21.11,26.1,26.2,26.3
 完整构建会生成：
 
 ```text
-dist/CraftEngineRecipe-1.1.0-mc1.21.7-1.21.11.jar
-dist/CraftEngineRecipe-1.1.0-mc26.1.jar
-dist/CraftEngineRecipe-1.1.0-mc26.2.jar
-dist/CraftEngineRecipe-1.1.0-mc26.3.jar
+dist/CraftEngineRecipe-<版本>-mc1.21-1.21.11.jar
+dist/CraftEngineRecipe-<版本>-mc26.1.jar
+dist/CraftEngineRecipe-<版本>-mc26.2.jar
+dist/CraftEngineRecipe-<版本>-mc26.3.jar
 dist/extensions/cer-ext-craftengine_v<版本>.jar
 dist/extensions/cer-ext-craftengine-cultivation_v<版本>.jar
 dist/extensions/cer-ext-minecraft-cultivation_v<版本>.jar
 dist/extensions/cer-ext-farmersdelight_v<版本>.jar
+dist/extensions/cer-ext-farmersdelightpro_v<版本>.jar
 dist/extensions/cer-ext-trailtalesdelight_v<版本>.jar
 dist/extensions/cer-ext-kaleidoscope_v<版本>.jar
 dist/extensions/cer-ext-customcrops_v<版本>.jar
@@ -323,6 +353,8 @@ dist/extensions/cer-ext-private-alchemy_v<版本>.jar
 mvn install
 mvn -f extensions-build/pom.xml clean package
 ```
+
+每个子模块在自己的 `pom.xml` 中显式声明扩展版本。单独发布修订时，同时更新该模块的 `<version>` 和 `src/main/resources/extension.yml` 的 `version`；JAR 文件名与 Manifest 的 `Implementation-Version` 会根据模块的 `project.version` 自动生成。共享父 POM `extensions-build/pom.xml` 的 `1.2.0` 是构建配置版本，无需随单个扩展的修订递增。
 
 每个内建扩展都在自己的 Maven 模块中拥有完整源码和资源，不再从核心的 `target/classes` 或 `src/main/resources` 复制文件：
 

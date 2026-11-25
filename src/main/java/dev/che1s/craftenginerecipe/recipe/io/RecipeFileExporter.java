@@ -1,5 +1,7 @@
 package dev.che1s.craftenginerecipe.recipe.io;
 
+import dev.che1s.craftenginerecipe.platform.Platform;
+
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
@@ -21,6 +23,12 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import java.util.function.BooleanSupplier;
+import java.util.function.Function;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -40,59 +48,66 @@ public final class RecipeFileExporter {
 
     public static Result export(Path recipesDirectory, String source, String outputDirectory,
                                 List<DisplayRecipe> recipes) throws IOException {
-        Path target = target(recipesDirectory, outputDirectory);
-        if (Files.exists(target)) return new Result(false, 0, 0);
-        Files.createDirectories(recipesDirectory);
-
-        Map<String, String> files = render(source, recipes);
-
-        Path staging = recipesDirectory.resolve("." + source.replaceAll("[^a-z0-9_.-]+", "_")
-                + "-export-" + UUID.randomUUID());
-        Files.createDirectories(staging);
-        try {
-            for (var entry : files.entrySet()) {
-                Files.writeString(staging.resolve(entry.getKey()), entry.getValue(), StandardCharsets.UTF_8);
-            }
-            try {
-                Files.move(staging, target, StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException ignored) {
-                Files.move(staging, target);
-            }
-        } catch (IOException error) {
-            deleteRecursively(staging);
-            throw error;
-        }
-        return new Result(true, files.size(), recipes.size());
+        if (Files.exists(target(recipesDirectory, outputDirectory))) return new Result(false, 0, 0);
+        return install(recipesDirectory, outputDirectory, prepareAll(source, recipes), false, () -> true);
     }
 
-    /** Replaces a source directory only after the complete new export is ready on disk. */
     public static Result exportReplacing(Path recipesDirectory, String source,
                                          List<DisplayRecipe> recipes) throws IOException {
         return exportReplacing(recipesDirectory, source, source, recipes);
     }
 
-    /** Replaces a source directory only after the complete new export is ready on disk. */
     public static Result exportReplacing(Path recipesDirectory, String source, String outputDirectory,
                                          List<DisplayRecipe> recipes) throws IOException {
+        return exportPreparedReplacing(recipesDirectory, outputDirectory, prepareAll(source, recipes), () -> true);
+    }
+
+    /** 在来源物品所属的调度器上开始准备，并在该调度器上分批推进。 */
+    public static Preparation beginPrepare(String source, List<DisplayRecipe> recipes) {
+        return new Preparation(source, recipes);
+    }
+
+    private static Prepared prepareAll(String source, List<DisplayRecipe> recipes) {
+        Preparation preparation = beginPrepare(source, recipes);
+        while (!preparation.advance(Integer.MAX_VALUE, Long.MAX_VALUE)) { }
+        return preparation.prepared();
+    }
+
+    /** YAML 渲染和所有文件系统操作仅使用已脱离来源对象的准备文档。 */
+    public static Result exportPreparedReplacing(Path recipesDirectory, String outputDirectory,
+                                                 Prepared prepared, BooleanSupplier stillCurrent) throws IOException {
+        return install(recipesDirectory, outputDirectory, prepared, true, stillCurrent);
+    }
+
+    private static Result install(Path recipesDirectory, String outputDirectory, Prepared prepared,
+                                   boolean replace, BooleanSupplier stillCurrent) throws IOException {
         Path target = target(recipesDirectory, outputDirectory);
+        if (!replace && Files.exists(target)) return new Result(false, 0, 0);
+        checkCurrent(stillCurrent);
+        Map<String, String> files = render(prepared);
+        checkCurrent(stillCurrent);
         Files.createDirectories(recipesDirectory);
-        Map<String, String> files = render(source, recipes);
-        Path staging = recipesDirectory.resolve("." + source.replaceAll("[^a-z0-9_.-]+", "_")
-                + "-export-" + UUID.randomUUID());
-        Path backup = recipesDirectory.resolve("." + source.replaceAll("[^a-z0-9_.-]+", "_")
-                + "-backup-" + UUID.randomUUID());
+        String prefix = prepared.source.replaceAll("[^a-z0-9_.-]+", "_");
+        Path staging = recipesDirectory.resolve("." + prefix + "-export-" + UUID.randomUUID());
+        Path backup = recipesDirectory.resolve("." + prefix + "-backup-" + UUID.randomUUID());
         Files.createDirectories(staging);
         try {
             for (var entry : files.entrySet()) {
+                checkCurrent(stillCurrent);
                 Files.writeString(staging.resolve(entry.getKey()), entry.getValue(), StandardCharsets.UTF_8);
             }
+            checkCurrent(stillCurrent);
             if (!Files.exists(target)) {
                 moveDirectory(staging, target);
+            } else if (!replace) {
+                return new Result(false, 0, 0);
             } else {
                 moveDirectory(target, backup);
                 try {
+                    // 原目录移动期间可能收到更新请求或发生停用。
+                    checkCurrent(stillCurrent);
                     moveDirectory(staging, target);
-                } catch (IOException error) {
+                } catch (IOException | RuntimeException error) {
                     if (Files.exists(backup) && !Files.exists(target)) {
                         try {
                             moveDirectory(backup, target);
@@ -104,11 +119,119 @@ public final class RecipeFileExporter {
                 }
                 deleteRecursively(backup);
             }
-        } catch (IOException error) {
+            return new Result(true, files.size(), prepared.recipes);
+        } finally {
             deleteRecursively(staging);
-            throw error;
         }
-        return new Result(true, files.size(), recipes.size());
+    }
+
+    private static void checkCurrent(BooleanSupplier stillCurrent) {
+        if (!stillCurrent.getAsBoolean() || Thread.currentThread().isInterrupted()) throw new CancellationException();
+    }
+
+    /** 持有来源模型，直到所有物品堆都在其所属调度器上完成序列化。 */
+    public static final class Preparation {
+        private final String source;
+        private final List<DisplayRecipe> recipes;
+        private final List<RecipeItem> items = new ArrayList<>();
+        private final Map<RecipeItem, Map<String, Object>> serialized = new IdentityHashMap<>();
+        private final Map<String, Integer> rows = new LinkedHashMap<>();
+        private final Map<String, Integer> remaining = new LinkedHashMap<>();
+        private final Map<String, Map<String, Object>> documents = new LinkedHashMap<>();
+        private int itemIndex;
+        private int recipeIndex;
+        private Prepared result;
+
+        private Preparation(String source, List<DisplayRecipe> recipes) {
+            this.source = java.util.Objects.requireNonNull(source);
+            this.recipes = recipes.stream().sorted(Comparator.comparing(DisplayRecipe::id)).toList();
+            Set<RecipeItem> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+            for (DisplayRecipe recipe : this.recipes) {
+                String station = recipe.workstation().id();
+                this.rows.merge(station, recipe.layout().rows(), Math::max);
+                this.remaining.merge(station, 1, Integer::sum);
+                this.addItem(recipe.workstation().icon(), seen);
+                for (var ingredient : recipe.ingredients()) for (var item : ingredient.choices()) this.addItem(item, seen);
+                for (var output : recipe.results()) this.addItem(output.item(), seen);
+            }
+        }
+
+        private void addItem(RecipeItem item, Set<RecipeItem> seen) {
+            if (seen.add(item)) this.items.add(item);
+        }
+
+        /** 每步序列化一个物品或装配一条配方，并在步骤之间检查时间预算。 */
+        public boolean advance(int maxItems, long budgetNanos) {
+            if (this.isComplete()) return true;
+            if (maxItems <= 0 || budgetNanos <= 0) throw new IllegalArgumentException("preparation budget must be positive");
+            long started = System.nanoTime();
+            int steps = 0;
+            do {
+                if (this.itemIndex < this.items.size()) {
+                    RecipeItem item = this.items.get(this.itemIndex++);
+                    this.serialized.put(item, immutable(item(item)));
+                } else if (this.recipeIndex < this.recipes.size()) {
+                    DisplayRecipe recipe = this.recipes.get(this.recipeIndex++);
+                    String id = recipe.workstation().id();
+                    Map<String, Object> document = this.documents.computeIfAbsent(id,
+                            ignored -> document(recipe, this.rows.get(id), this.serialized::get));
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> menus = (Map<String, Object>) document.get("Recipes");
+                    menus.put(recipe.id(), immutable(menu(recipe, this.serialized::get)));
+                    if (this.remaining.merge(id, -1, Integer::sum) == 0) {
+                        document.put("Recipes", Collections.unmodifiableMap(new LinkedHashMap<>(menus)));
+                        this.documents.put(id, Collections.unmodifiableMap(document));
+                    }
+                } else {
+                    this.result = new Prepared(this.source, Collections.unmodifiableMap(new LinkedHashMap<>(this.documents)), this.recipes.size());
+                    return true;
+                }
+            } while (++steps < maxItems && System.nanoTime() - started < budgetNanos);
+            if (this.itemIndex == this.items.size() && this.recipeIndex == this.recipes.size()) {
+                this.result = new Prepared(this.source, Collections.unmodifiableMap(new LinkedHashMap<>(this.documents)), this.recipes.size());
+            }
+            return this.isComplete();
+        }
+
+        public boolean isComplete() { return this.result != null; }
+        public boolean complete() { return this.isComplete(); }
+        public Prepared prepared() {
+            if (!this.isComplete()) throw new IllegalStateException("export preparation is incomplete");
+            return this.result;
+        }
+    }
+
+    /** 仅包含脱离来源对象的文档映射、字符串、数值和已序列化字节数组。 */
+    public static final class Prepared {
+        private final String source;
+        private final Map<String, Map<String, Object>> documents;
+        private final int recipes;
+        private Prepared(String source, Map<String, Map<String, Object>> documents, int recipes) {
+            this.source = source;
+            this.documents = documents;
+            this.recipes = recipes;
+        }
+        public String source() { return this.source; }
+        public int files() { return this.documents.size(); }
+        public int recipes() { return this.recipes; }
+    }
+
+    private static Map<String, Object> immutable(Map<String, Object> values) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        values.forEach((key, value) -> result.put(key, immutableValue(value)));
+        return Collections.unmodifiableMap(result);
+    }
+
+    private static Object immutableValue(Object value) {
+        if (value instanceof Map<?, ?> map) {
+            Map<String, Object> result = new LinkedHashMap<>();
+            map.forEach((key, child) -> result.put(String.valueOf(key), immutableValue(child)));
+            return Collections.unmodifiableMap(result);
+        }
+        if (value instanceof List<?> list) return list.stream().map(RecipeFileExporter::immutableValue).toList();
+        if (value instanceof byte[] bytes) return bytes.clone();
+        if (value == null || value instanceof String || value instanceof Number || value instanceof Boolean) return value;
+        throw new IllegalArgumentException("unsupported prepared document value: " + value.getClass().getName());
     }
 
     private static Path target(Path recipesDirectory, String outputDirectory) throws IOException {
@@ -124,15 +247,10 @@ public final class RecipeFileExporter {
         return target;
     }
 
-    private static Map<String, String> render(String source, List<DisplayRecipe> recipes) {
-        Map<String, List<DisplayRecipe>> grouped = new LinkedHashMap<>();
-        recipes.stream().sorted(Comparator.comparing(DisplayRecipe::id)).forEach(recipe ->
-                grouped.computeIfAbsent(recipe.workstation().id(), ignored -> new ArrayList<>()).add(recipe));
+    private static Map<String, String> render(Prepared prepared) {
         Map<String, String> files = new LinkedHashMap<>();
-        for (var entry : grouped.entrySet()) {
-            String fileName = uniqueFile(entry.getKey(), files);
-            files.put(fileName, dump(source, entry.getKey(), entry.getValue()));
-        }
+        prepared.documents.forEach((station, document) ->
+                files.put(uniqueFile(station, files), dump(prepared.source, document)));
         return files;
     }
 
@@ -162,23 +280,24 @@ public final class RecipeFileExporter {
         return sanitized.isBlank() ? "workstation" : sanitized;
     }
 
-    private static String dump(String source, String workstation, List<DisplayRecipe> recipes) {
+    private static Map<String, Object> document(DisplayRecipe first, int rows,
+                                                 Function<RecipeItem, Map<String, Object>> items) {
         Map<String, Object> root = new LinkedHashMap<>();
-        putTitle(root, recipes.getFirst().layout().title() == null
-                ? recipes.getFirst().workstation().name() : recipes.getFirst().layout().title());
-        root.put("Layout", transparentLayout(recipes.stream().mapToInt(recipe -> recipe.layout().rows()).max().orElse(6)));
-
+        putTitle(root, first.layout().title() == null ? first.workstation().name() : first.layout().title());
+        root.put("Layout", List.copyOf(transparentLayout(rows)));
         Map<String, Object> station = new LinkedHashMap<>();
-        station.put("id", workstation);
-        if (recipes.getFirst().workstation().name() != null) {
-            station.put("name", recipes.getFirst().workstation().name());
+        station.put("id", first.workstation().id());
+        if (first.workstation().name() != null) station.put("name", first.workstation().name());
+        if (first.workstation().localizedText() != null) {
+            station.put("Name-Translations", first.workstation().localizedText().translations());
         }
-        station.put("icon", item(recipes.getFirst().workstation().icon()));
-        root.put("Workstation", station);
+        station.put("icon", items.apply(first.workstation().icon()));
+        root.put("Workstation", immutable(station));
+        root.put("Recipes", new LinkedHashMap<String, Object>());
+        return root;
+    }
 
-        Map<String, Object> menus = new LinkedHashMap<>();
-        for (DisplayRecipe recipe : recipes) menus.put(recipe.id(), menu(recipe));
-        root.put("Recipes", menus);
+    private static String dump(String source, Map<String, Object> root) {
         DumperOptions options = new DumperOptions();
         options.setDefaultFlowStyle(DumperOptions.FlowStyle.BLOCK);
         options.setIndent(2);
@@ -197,7 +316,7 @@ public final class RecipeFileExporter {
         return result;
     }
 
-    private static Map<String, Object> menu(DisplayRecipe recipe) {
+    private static Map<String, Object> menu(DisplayRecipe recipe, Function<RecipeItem, Map<String, Object>> items) {
         Map<String, Object> menu = new LinkedHashMap<>();
         if (recipe.layout().title() != null) putTitle(menu, recipe.layout().title());
         if (!recipe.description().isEmpty()) menu.put("Description", recipe.description());
@@ -215,7 +334,7 @@ public final class RecipeFileExporter {
         if (layout.workstationSlot() >= 0) {
             String symbol = nextSymbol(nextSymbol++);
             putControl(rows, layout.workstationSlot(), symbol.charAt(0));
-            Map<String, Object> icon = new LinkedHashMap<>(displayItem(recipe.workstation().icon()));
+            Map<String, Object> icon = new LinkedHashMap<>(Map.of("Display", items.apply(recipe.workstation().icon())));
             icon.put("Usage", "button");
             icon.put("Button", "workstation");
             icons.put(symbol, icon);
@@ -261,7 +380,8 @@ public final class RecipeFileExporter {
             Map<String, Object> icon = new LinkedHashMap<>();
             icon.put("Usage", ingredient.role() == RecipeIngredient.Role.INFO ? "decoration" : "ingredient");
             icon.put("Amount", ingredient.amount());
-            boolean transparentDescription = recipe.id().startsWith("farmersdelight:special/")
+            boolean transparentDescription = (recipe.id().startsWith("farmersdelight:special/")
+                    || recipe.id().startsWith("farmersdelightpro:special/"))
                     && ingredient.slot() == 4 && ingredient.role() == RecipeIngredient.Role.INFO;
             if (ingredient.role() != RecipeIngredient.Role.INGREDIENT
                     && ingredient.role() != RecipeIngredient.Role.INFO) {
@@ -270,13 +390,13 @@ public final class RecipeFileExporter {
             if (ingredient.choices().size() > 1) {
                 List<Map<String, Object>> choices = new ArrayList<>();
                 for (RecipeItem choice : ingredient.choices()) {
-                    choices.add(Map.of("Display", transparentDescription ? transparentItem(choice) : item(choice)));
+                    choices.add(Map.of("Display", transparentDescription ? transparentItem(choice) : items.apply(choice)));
                 }
                 icon.put("Choices", choices);
             } else if (!ingredient.choices().isEmpty()) {
                 icon.put("Display", transparentDescription
                         ? transparentItem(ingredient.choices().getFirst())
-                        : item(ingredient.choices().getFirst()));
+                        : items.apply(ingredient.choices().getFirst()));
             }
             icons.put(symbol, icon);
         }
@@ -285,7 +405,7 @@ public final class RecipeFileExporter {
             String symbol = nextSymbol(nextSymbol++);
             if (result.slot() >= 0) putControl(rows, result.slot(), symbol.charAt(0));
             Map<String, Object> icon = new LinkedHashMap<>();
-            icon.put("Display", item(result.item()));
+            icon.put("Display", items.apply(result.item()));
             icon.put("Usage", "result");
             icon.put("Amount", result.amount());
             if (result.note() != null && !result.note().isBlank()) icon.put("Note", result.note());
@@ -338,10 +458,6 @@ public final class RecipeFileExporter {
         return Map.of("Display", display);
     }
 
-    private static Map<String, Object> displayItem(RecipeItem item) {
-        return Map.of("Display", item(item));
-    }
-
     private static Map<String, Object> item(RecipeItem item) {
         Map<String, Object> display = new LinkedHashMap<>();
         display.put("Material", item.id());
@@ -349,12 +465,15 @@ public final class RecipeFileExporter {
         if (!item.provider().equals(inferred)) display.put("Provider", item.provider());
         putName(display, item);
         if (item.lore() != null) display.put("Lore", item.lore());
+        if (!item.localizedLore().isEmpty()) {
+            display.put("Lore-Translations", item.localizedLore().stream()
+                    .map(dev.che1s.craftenginerecipe.api.LocalizedText::translations).toList());
+        }
         ItemStack icon = item.icon();
         if (icon != null) {
             ItemMeta meta = icon.getItemMeta();
-            if (meta != null && meta.hasItemModel()) {
-                display.put("Item-Model", meta.getItemModel().toString());
-            }
+            String model = meta == null ? null : Platform.current().items().get(meta);
+            if (model != null) display.put("Item-Model", model);
         }
         if (icon == null && item.id().equals("minecraft:air")
                 && !item.provider().equals("craftengine") && !item.provider().equals("minecraft")) {
@@ -377,6 +496,10 @@ public final class RecipeFileExporter {
         display.put("Material", "minecraft:air");
         putName(display, item);
         if (item.lore() != null) display.put("Lore", item.lore());
+        if (!item.localizedLore().isEmpty()) {
+            display.put("Lore-Translations", item.localizedLore().stream()
+                    .map(dev.che1s.craftenginerecipe.api.LocalizedText::translations).toList());
+        }
         return display;
     }
 

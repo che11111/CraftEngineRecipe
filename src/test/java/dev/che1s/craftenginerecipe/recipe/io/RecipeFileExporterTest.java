@@ -1,6 +1,9 @@
 package dev.che1s.craftenginerecipe.recipe.io;
 
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.LocalizedText;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
 import dev.che1s.craftenginerecipe.api.RecipeResult;
@@ -10,10 +13,15 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RecipeFileExporterTest {
@@ -64,6 +72,110 @@ class RecipeFileExporterTest {
         String contents = Files.readString(file);
         assertTrue(contents.contains("en_US: Wheat"));
         assertTrue(contents.contains("zh_CN: 小麦"));
+    }
+
+    @Test
+    void incrementalPreparationProducesTheSameCompleteDocumentsAsTheSynchronousApi() throws Exception {
+        List<DisplayRecipe> source = List.of(recipe("private:third"), recipe("private:first"), recipe("private:second"));
+        Path synchronous = this.directory.resolve("sync");
+        Path staged = this.directory.resolve("staged");
+        RecipeFileExporter.exportReplacing(synchronous, "private", source);
+        var preparation = RecipeFileExporter.beginPrepare("private", source);
+        assertThrows(IllegalStateException.class, preparation::prepared);
+        int batches = 0;
+        while (!preparation.advance(1, 2_000_000L)) batches++;
+        assertTrue(batches > 1);
+        assertEquals(3, preparation.prepared().recipes());
+        assertEquals(1, preparation.prepared().files());
+        RecipeFileExporter.exportPreparedReplacing(staged, "private", preparation.prepared(), () -> true);
+        assertEquals(contents(synchronous.resolve("private")), contents(staged.resolve("private")));
+    }
+
+    @Test
+    void completedPreparationCanRenderAndInstallOnAWorkerWithoutTouchingSourceStacks() throws Exception {
+        Guard guard = new Guard();
+        RecipeItem icon = new RecipeItem("audit", "source_item", new GuardStack(guard), "Item", List.of("Details"));
+        DisplayRecipe recipe = new DisplayRecipe("private:guarded",
+                new RecipeWorkstation("private:station", icon, "Station"), RecipeLayout.defaults(), List.of(),
+                List.of(new RecipeResult(icon, 1, 16, null)), List.of(), null, null);
+        guard.reads.set(0);
+        var preparation = RecipeFileExporter.beginPrepare("private", List.of(recipe));
+        assertEquals(0, guard.reads.get());
+        while (!preparation.advance(1, 2_000_000L)) { }
+        int capturedReads = guard.reads.get();
+        assertTrue(capturedReads > 0);
+        var result = CompletableFuture.supplyAsync(() -> {
+            try {
+                return RecipeFileExporter.exportPreparedReplacing(this.directory.resolve("worker"), "private",
+                        preparation.prepared(), () -> true);
+            } catch (Exception error) {
+                throw new RuntimeException(error);
+            }
+        }).get();
+        assertTrue(result.installed());
+        assertEquals(capturedReads, guard.reads.get());
+    }
+
+    @Test
+    void cancellationAfterMovingTheOldDirectoryRestoresItAndCleansStaging() throws Exception {
+        Path recipes = this.directory.resolve("cancel");
+        RecipeFileExporter.exportReplacing(recipes, "private", List.of(recipe("private:old")));
+        Map<String, String> previous = contents(recipes.resolve("private"));
+        var preparation = RecipeFileExporter.beginPrepare("private", List.of(recipe("private:new")));
+        while (!preparation.advance(32, 2_000_000L)) { }
+        assertThrows(CancellationException.class, () -> RecipeFileExporter.exportPreparedReplacing(recipes, "private",
+                preparation.prepared(), () -> {
+                    try (var paths = Files.list(recipes)) {
+                        return paths.noneMatch(path -> path.getFileName().toString().startsWith(".private-backup-"));
+                    } catch (java.io.IOException error) { throw new RuntimeException(error); }
+                }));
+        assertEquals(previous, contents(recipes.resolve("private")));
+        try (var paths = Files.list(recipes)) {
+            assertEquals(List.of("private"), paths.map(path -> path.getFileName().toString()).toList());
+        }
+    }
+
+    @Test
+    void exportsDeferredLoreAndWorkstationTranslationsWithoutDroppingFallbacks() throws Exception {
+        LocalizedText names = LocalizedText.of(Map.of("en_US", "Workbench", "zh_CN", "工作台"));
+        RecipeItem item = new RecipeItem("minecraft", "minecraft:stick", null, "Stick", List.of("Details"),
+                Map.of(), List.of(LocalizedText.of(Map.of("en_US", "Details", "zh_CN", "说明"))));
+        DisplayRecipe recipe = new DisplayRecipe("private:localized",
+                new RecipeWorkstation("private:station", item, "Workbench", names), RecipeLayout.defaults(), List.of(),
+                List.of(new RecipeResult(item, 1, 16, null)), List.of(), null, null);
+        RecipeFileExporter.exportReplacing(this.directory.resolve("localized"), "private", List.of(recipe));
+        String yaml = contents(this.directory.resolve("localized/private")).values().iterator().next();
+        assertTrue(yaml.contains("Name-Translations:"));
+        assertTrue(yaml.contains("Lore-Translations:"));
+        assertTrue(yaml.contains("工作台"));
+        assertTrue(yaml.contains("说明"));
+    }
+
+    private static Map<String, String> contents(Path directory) throws Exception {
+        Map<String, String> contents = new LinkedHashMap<>();
+        try (var paths = Files.walk(directory)) {
+            for (Path file : paths.filter(Files::isRegularFile).sorted().toList()) {
+                contents.put(directory.relativize(file).toString(), Files.readString(file));
+            }
+        }
+        return contents;
+    }
+
+    private static final class Guard {
+        private final Thread owner = Thread.currentThread();
+        private final AtomicInteger reads = new AtomicInteger();
+        private void touch() {
+            assertSame(this.owner, Thread.currentThread(), "source stack used outside its owning scheduler");
+            this.reads.incrementAndGet();
+        }
+    }
+    private static final class GuardStack extends ItemStack {
+        private final Guard guard;
+        private GuardStack(Guard guard) { this.guard = guard; }
+        @Override public GuardStack clone() { this.guard.touch(); return new GuardStack(this.guard); }
+        @Override public ItemMeta getItemMeta() { this.guard.touch(); return null; }
+        @Override public ItemStack asOne() { this.guard.touch(); return this; }
+        @Override public byte[] serializeAsBytes() { this.guard.touch(); return new byte[]{1, 2, 3}; }
     }
 
     private static DisplayRecipe recipe(String id) {

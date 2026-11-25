@@ -19,18 +19,18 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
-import xyz.xenondevs.invui.gui.Gui;
-import xyz.xenondevs.invui.gui.SlotElement;
-import xyz.xenondevs.invui.item.BoundItem;
-import xyz.xenondevs.invui.item.Item;
-import xyz.xenondevs.invui.item.ItemBuilder;
+import dev.che1s.craftenginerecipe.platform.menu.gui.Gui;
+import dev.che1s.craftenginerecipe.platform.menu.gui.SlotElement;
+import dev.che1s.craftenginerecipe.platform.menu.item.BoundItem;
+import dev.che1s.craftenginerecipe.platform.menu.item.Item;
+import dev.che1s.craftenginerecipe.platform.menu.item.ItemBuilder;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Category-bar entries and their item rendering, independent from page navigation. */
+/** 分类栏条目及其物品渲染，与页面导航逻辑分离。 */
 final class BrowserCategoryView {
     sealed interface BarEntry permits CategoryEntry, ButtonEntry, VanillaItemsEntry {
     }

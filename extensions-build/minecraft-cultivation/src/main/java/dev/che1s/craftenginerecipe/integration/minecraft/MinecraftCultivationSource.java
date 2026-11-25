@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.List;
 
-/** Default vanilla cultivation bundled for the exact running Minecraft version. */
+/** 为当前运行的 Minecraft 版本提供随包附带的默认原版栽培数据。 */
 public final class MinecraftCultivationSource implements RecipeSource {
     public static final String SOURCE_ID = "minecraft_cultivation";
     private static final String RESOURCE = "cultivation/vanilla.json";

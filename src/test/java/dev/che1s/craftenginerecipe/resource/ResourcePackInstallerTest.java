@@ -21,6 +21,51 @@ class ResourcePackInstallerTest {
     @TempDir Path temporary;
 
     @Test
+    void stalePublicationRestoresThePreviousBundleAfterEitherRename() throws Exception {
+        for (int invalidateAt : List.of(2, 3)) {
+            Path root = this.temporary.resolve("replace-" + invalidateAt);
+            Path target = root.resolve("bundle");
+            Path staging = root.resolve("staging");
+            Path backup = root.resolve("backup");
+            Files.createDirectories(target);
+            Files.createDirectories(staging);
+            Files.writeString(target.resolve("old.txt"), "previous bundle");
+            Files.writeString(staging.resolve("new.txt"), "superseded bundle");
+            var checks = new java.util.concurrent.atomic.AtomicInteger();
+
+            ResourcePackInstaller.replaceDirectory(staging, target, backup,
+                    () -> checks.incrementAndGet() < invalidateAt);
+
+            assertEquals("previous bundle", Files.readString(target.resolve("old.txt")));
+            assertFalse(Files.exists(target.resolve("new.txt")));
+            assertFalse(Files.exists(backup));
+            assertTrue(Files.exists(staging.resolve("new.txt")));
+        }
+    }
+
+    @Test
+    void cancelledBundleCopyKeepsThePublishedBundleAndSkipsStageEditing() throws Exception {
+        Path local = this.temporary.resolve("cancel-local");
+        Path pack = local.resolve("cer_test");
+        Files.createDirectories(pack);
+        Files.writeString(pack.resolve("pack.yml"), "namespace: cer_test\n");
+        Files.writeString(pack.resolve("first.txt"), "first");
+        Files.writeString(pack.resolve("second.txt"), "second");
+        Path published = this.temporary.resolve("cancel-target/CraftEngineRecipe");
+        Files.createDirectories(published);
+        Files.writeString(published.resolve("old.txt"), "previous bundle");
+        var checks = new java.util.concurrent.atomic.AtomicInteger();
+        var edited = new java.util.concurrent.atomic.AtomicBoolean();
+
+        ResourcePackInstaller.installBundle(local, published.getParent(), List.of("cer_test"), "1",
+                () -> checks.incrementAndGet() < 3, staging -> edited.set(true));
+
+        assertFalse(edited.get());
+        assertEquals("previous bundle", Files.readString(published.resolve("old.txt")));
+        assertFalse(Files.exists(published.resolve("subpacks")));
+    }
+
+    @Test
     void installsPacksAndRemainsIdempotent() throws IOException {
         Path jar = this.packJar();
         Path pluginData = this.temporary.resolve("plugins/CraftEngineRecipe");
@@ -141,15 +186,14 @@ class ResourcePackInstallerTest {
                 ResourcePackInstaller.REQUIRED_CORE_PACKS,
                 List.of("cer_menu_cute"),
                 List.of("cer_fd_gui", "cer_kc_gui", "cer_fd_gui", "../invalid"));
-        assertEquals(List.of(
+        java.util.ArrayList<String> expected = new java.util.ArrayList<>(List.of(
                         "cer_cultivation_gui",
                         "cer_api_gui",
                         "cer_manage_gui",
-                        "cer_recipe_book",
-                        "cer_menu_cute",
-                        "cer_fd_gui",
-                        "cer_kc_gui"),
-                selected);
+                        "cer_recipe_book"));
+        if (!dev.che1s.craftenginerecipe.platform.Platform.current().capabilities().itemModels()) expected.add("cer_legacy_models");
+        expected.addAll(List.of("cer_menu_cute", "cer_fd_gui", "cer_kc_gui"));
+        assertEquals(expected, selected);
 
         Path local = this.temporary.resolve("selected-local");
         for (String pack : selected) {

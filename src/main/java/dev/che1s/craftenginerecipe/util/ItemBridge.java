@@ -4,7 +4,7 @@ import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.book.RecipeBookService;
 
-import io.papermc.paper.datacomponent.DataComponentTypes;
+import dev.che1s.craftenginerecipe.platform.Platform;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import net.momirealms.craftengine.bukkit.api.BukkitAdaptor;
@@ -19,7 +19,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import xyz.xenondevs.invui.item.ItemBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -134,9 +133,9 @@ public final class ItemBridge {
                     meta.displayName(plugin.config().mm(fallback));
                 }
             }
-            if (item.name() != null) {
-                String localized = item.localizedName(player == null ? "en_US"
-                        : plugin.lang(player).locale());
+            String locale = player == null ? plugin.lang().locale() : plugin.lang(player).locale();
+            if (item.name() != null || !item.localizedNames().isEmpty()) {
+                String localized = item.localizedName(locale);
                 if ((localized == null || localized.isBlank()) && plugin.data() != null) {
                     localized = plugin.data().itemDisplayName(player, item.id());
                 }
@@ -148,8 +147,9 @@ public final class ItemBridge {
                         ? DisplayNames.expandTranslations(item.name(), translations, player) : localized;
                 meta.displayName(plugin.config().mm(displayName));
             }
-            if (item.lore() != null) {
-                meta.lore(item.lore().stream()
+            List<String> lore = item.localizedLore(locale);
+            if (lore != null) {
+                meta.lore(lore.stream()
                         .map(line -> plugin.config().mm(
                                 DisplayNames.expandTranslations(line, translations, player)))
                         .toList());
@@ -230,17 +230,10 @@ public final class ItemBridge {
     }
 
     public static ItemStack icon(String itemModel, Material fallback, Component name, List<Component> lore) {
-        ItemBuilder builder = new ItemBuilder(fallback == null ? Material.STONE : fallback);
-        if (itemModel != null && !itemModel.isBlank()) {
-            builder.set(DataComponentTypes.ITEM_MODEL, net.kyori.adventure.key.Key.key(itemModel));
-        }
-        if (name != null) {
-            builder.setName(name);
-        }
-        if (lore != null && !lore.isEmpty()) {
-            builder.setLore(lore);
-        }
-        return builder.build();
+        ItemStack stack = new ItemStack(fallback == null ? Material.STONE : fallback);
+        if (itemModel != null && !itemModel.isBlank()) stack = Platform.current().items().apply(stack, itemModel);
+        applyMeta(stack, name, lore);
+        return stack;
     }
 
     public static ItemStack decorate(ItemStack stack, Component name, List<Component> lore) {

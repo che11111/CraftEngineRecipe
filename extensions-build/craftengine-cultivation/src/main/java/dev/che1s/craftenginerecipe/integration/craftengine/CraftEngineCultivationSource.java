@@ -8,7 +8,7 @@ import dev.che1s.craftenginerecipe.api.extension.CultivationRecipeConverter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Independent source for cultivation metadata found in CraftEngine packs. */
+/** 读取 CraftEngine 资源包栽培元数据的独立来源。 */
 public final class CraftEngineCultivationSource implements RecipeSource {
     public static final String SOURCE_ID = "craftengine_cultivation";
     private final SourceContext context;

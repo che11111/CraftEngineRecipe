@@ -12,7 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.jar.JarFile;
 
-/** Loads language maps that fill translation gaps left by bundled CraftEngine packs. */
+/** 加载语言映射，补足内置 CraftEngine 资源包缺失的翻译。 */
 public final class PackagedNameOverrides {
     private PackagedNameOverrides() {
     }

@@ -35,6 +35,7 @@ public final class GuiSession {
     private int workstationCategoryOffset;
     private String workstationKeyword;
     private String itemSearchKeyword;
+    private String searchDraft;
     private WorkstationRecipes.Output recipeSelection;
     private RecipeEntry.Output entrySelection;
     private long recipeGeneration;
@@ -44,6 +45,9 @@ public final class GuiSession {
 
     public record HistoryPage(String item, boolean usageMode, int index, boolean workstationSelection) {
     }
+
+    /** 搜索取消只需临时恢复本次发起位置，不把管理或可合成视图写入持久化快照。 */
+    public record SearchOrigin(Snapshot position, boolean craftable, boolean manager, int workstationOffset) { }
 
     public record Snapshot(String category, int categoryPage, String parentCategory, boolean unapplied,
                            String workstationId, int workstationPage, String workstationKeyword,
@@ -60,6 +64,10 @@ public final class GuiSession {
 
     public static GuiSession of(Player player) {
         return SESSIONS.computeIfAbsent(player.getUniqueId(), k -> new GuiSession());
+    }
+
+    static GuiSession existing(UUID player) {
+        return SESSIONS.get(player);
     }
 
     public static void clear(Player player) {
@@ -202,6 +210,19 @@ public final class GuiSession {
                 this.itemSearchKeyword);
     }
 
+    public SearchOrigin searchOrigin() {
+        return new SearchOrigin(this.snapshot(), this.craftableMode, this.managerMode,
+                this.workstationCategoryOffset);
+    }
+
+    public void restoreSearchOrigin(SearchOrigin origin, Function<String, RecipeEntry.Output> selectionResolver,
+                                    long generation) {
+        this.restore(origin.position(), selectionResolver, generation);
+        this.craftableMode = origin.craftable();
+        this.managerMode = origin.manager();
+        this.workstationCategoryOffset = Math.max(0, origin.workstationOffset());
+    }
+
     public void restore(Snapshot snapshot) {
         this.restore(snapshot, item -> null, 0L);
     }
@@ -292,6 +313,15 @@ public final class GuiSession {
     public String itemSearchKeyword() { return this.itemSearchKeyword; }
     public void itemSearchKeyword(String keyword) {
         this.itemSearchKeyword = keyword == null || keyword.isBlank() ? null : keyword;
+    }
+    /** 输入草稿独立于结果页关键词，取消修改不会改变发起页面显示的结果。 */
+    public String searchDraft() {
+        if (this.searchDraft != null) return this.searchDraft;
+        if (this.itemSearchKeyword != null) return this.itemSearchKeyword;
+        return this.workstationKeyword == null ? "" : this.workstationKeyword;
+    }
+    public void searchDraft(String keyword) {
+        this.searchDraft = keyword == null ? "" : keyword;
     }
     public WorkstationRecipes.Output recipeSelection() { return this.recipeSelection; }
     public long recipeGeneration() { return this.recipeGeneration; }

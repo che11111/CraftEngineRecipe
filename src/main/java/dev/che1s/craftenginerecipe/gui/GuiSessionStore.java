@@ -17,7 +17,11 @@ public final class GuiSessionStore {
     private final Map<UUID, Remembered> sessions = new ConcurrentHashMap<>();
 
     public GuiSessionStore(CraftEngineRecipePlugin plugin) {
-        this.database = plugin.playerPreferences();
+        this(plugin.playerPreferences());
+    }
+
+    GuiSessionStore(PlayerPreferences database) {
+        this.database = database;
         this.loadDatabase();
     }
 
@@ -42,6 +46,11 @@ public final class GuiSessionStore {
         long savedAt = System.currentTimeMillis();
         this.sessions.put(player, new Remembered(snapshot, savedAt));
         this.database.saveSession(player, snapshotYaml(snapshot), savedAt);
+    }
+
+    void rememberExisting(UUID player) {
+        GuiSession session = GuiSession.existing(player);
+        if (session != null) this.remember(player, session.snapshot());
     }
 
     public void clear(UUID player) {

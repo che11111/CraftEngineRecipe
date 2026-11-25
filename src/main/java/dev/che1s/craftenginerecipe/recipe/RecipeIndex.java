@@ -122,7 +122,9 @@ public final class RecipeIndex {
         }
         this.plugin.externalRecipes().snapshot().workstations().forEach((id, station) ->
                 stations.putIfAbsent(id, new RecipeWorkstation(id, station.icon(),
-                        StationNames.resolve(id, language, station.name()))));
+                        station.localizedText() == null
+                                ? StationNames.resolve(id, language, station.localizedName(language.locale()))
+                                : station.localizedName(language.locale()), station.localizedText())));
         return stations;
     }
 

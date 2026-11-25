@@ -17,12 +17,12 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Reads CraftEngine pack translations stored in
+ * 读取 CraftEngine 资源包中存放于以下位置的翻译：
  * {@code resources/<namespace>/configuration/lang/<locale>.yml}.
  *
- * <p>CraftEngine exposes these keys through its locale-aware manager, but does not
- * copy them into the generated resource-pack ZIP. CER therefore loads the player
- * locale files directly so item display names do not fall back to the server locale.</p>
+ * <p>CraftEngine 通过支持语言选择的管理器提供这些键，
+ * 但不会将其复制到生成的资源包 ZIP；因此 CER 直接加载玩家语言文件，
+ * 避免物品显示名称回退到服务端语言。</p>
  */
 public final class CraftEngineConfigTranslations {
     private static final long MAX_FILE_BYTES = 16L * 1024L * 1024L;

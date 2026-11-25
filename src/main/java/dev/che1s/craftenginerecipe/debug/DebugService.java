@@ -3,7 +3,10 @@ package dev.che1s.craftenginerecipe.debug;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
+import dev.che1s.craftenginerecipe.config.IntegrationSettings;
+import dev.che1s.craftenginerecipe.integration.extension.ExtensionManager;
 import dev.che1s.craftenginerecipe.recipe.RecipeEntry;
+import dev.che1s.craftenginerecipe.scheduler.TaskDispatcher;
 import net.momirealms.craftengine.core.item.recipe.Recipe;
 import net.momirealms.craftengine.core.item.recipe.RecipeType;
 import net.momirealms.craftengine.core.plugin.CraftEngine;
@@ -23,11 +26,14 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -40,6 +46,7 @@ public final class DebugService {
     private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("uuuuMMdd-HHmmss-SSS").withZone(ZoneOffset.UTC);
     private final CraftEngineRecipePlugin plugin;
     private final AtomicBoolean exporting = new AtomicBoolean();
+    private final AtomicBoolean reporting = new AtomicBoolean();
     private final Map<String, LongSupplier> gauges = new LinkedHashMap<>();
     private long lastExport;
     private boolean hasExported;
@@ -58,9 +65,22 @@ public final class DebugService {
             this.reply(sender, "messages.no-permission");
             return;
         }
-        if (arguments.length == 1 && arguments[0].equalsIgnoreCase("recipes")) {
+        if (arguments.length < 1) {
+            this.reply(sender, "messages.debug-usage");
+            return;
+        }
+        String subcommand = arguments[0].toLowerCase(Locale.ROOT);
+        if (arguments.length == 1 && subcommand.equals("recipes")) {
             this.exportRecipes(sender);
-        } else if (arguments.length >= 1 && arguments[0].equalsIgnoreCase("performance")
+        } else if (arguments.length == 1 && subcommand.equals("status")) {
+            this.global(() -> this.status(sender));
+        } else if (arguments.length == 1 && subcommand.equals("sources")) {
+            this.global(() -> this.sources(sender));
+        } else if (arguments.length == 1 && subcommand.equals("integrity")) {
+            this.global(() -> this.integrity(sender));
+        } else if (arguments.length == 1 && subcommand.equals("report")) {
+            this.exportReport(sender);
+        } else if (subcommand.equals("performance")
                 && (arguments.length == 1 || arguments.length == 2 && arguments[1].equalsIgnoreCase("reset"))) {
             if (arguments.length == 2) {
                 this.plugin.diagnostics().reset();
@@ -93,8 +113,344 @@ public final class DebugService {
         });
     }
 
+    private void status(CommandSender sender) {
+        JsonObject status = this.statusData();
+        JsonObject environment = status.getAsJsonObject("environment");
+        JsonObject runtime = status.getAsJsonObject("runtime");
+        JsonObject data = status.getAsJsonObject("data");
+        JsonObject resources = status.getAsJsonObject("resources");
+        this.reply(sender, "messages.debug-status-environment",
+                "cer", environment.get("cerVersion").getAsString(),
+                "craftEngine", environment.get("craftEngineVersion").getAsString(),
+                "paper", environment.get("serverVersion").getAsString(),
+                "java", environment.get("javaVersion").getAsString());
+        this.reply(sender, "messages.debug-status-runtime",
+                "ready", runtime.get("dataReady").getAsString(),
+                "loading", runtime.get("recipesLoading").getAsString(),
+                "settled", runtime.get("sourcesSettled").getAsString(),
+                "folia", runtime.get("folia").getAsString(),
+                "memory", runtime.get("usedMemoryMiB").getAsString(),
+                "maxMemory", runtime.get("maxMemoryMiB").getAsString());
+        this.reply(sender, "messages.debug-status-index",
+                "dataGeneration", data.get("dataGeneration").getAsString(),
+                "externalGeneration", data.get("externalGeneration").getAsString(),
+                "indexGeneration", data.get("indexGeneration").getAsString(),
+                "items", data.get("items").getAsString(),
+                "categories", data.get("categories").getAsString(),
+                "native", data.get("nativeRecipes").getAsString(),
+                "external", data.get("externalRecipes").getAsString(),
+                "externalItems", data.get("externalItems").getAsString());
+        this.reply(sender, "messages.debug-status-resources",
+                "extensions", resources.get("loadedExtensions").getAsString(),
+                "unavailable", resources.get("unavailableExtensions").getAsString(),
+                "language", this.plugin.lang().locale(),
+                "defaultPack", this.plugin.menuPacks().defaultPack(),
+                "menuPacks", resources.get("enabledMenuPacks").getAsString(),
+                "browsers", resources.get("menuBrowsers").getAsString(),
+                "failures", resources.get("sourceFailures").getAsString());
+    }
+
+    private void sources(CommandSender sender) {
+        JsonObject report = this.sourcesData();
+        JsonArray sources = report.getAsJsonArray("sources");
+        this.reply(sender, "messages.debug-sources-header",
+                "count", Integer.toString(sources.size()));
+        for (var element : sources) {
+            JsonObject source = element.getAsJsonObject();
+            String problem = source.has("problem") ? source.get("problem").getAsString() : "";
+            this.reply(sender, "messages.debug-source",
+                    "id", source.get("id").getAsString(),
+                    "version", source.get("version").getAsString(),
+                    "mode", source.get("mode").getAsString(),
+                    "installed", source.get("installed").getAsString(),
+                    "files", source.get("recipeFiles").getAsString(),
+                    "problem", problem.isBlank() ? "-" : problem);
+        }
+        JsonArray unavailable = report.getAsJsonArray("unavailable");
+        for (var element : unavailable) {
+            JsonObject source = element.getAsJsonObject();
+            this.reply(sender, "messages.debug-source-unavailable",
+                    "id", source.get("id").getAsString(),
+                    "version", source.get("version").getAsString(),
+                    "problem", source.get("problem").getAsString());
+        }
+    }
+
+    private void integrity(CommandSender sender) {
+        JsonObject integrity = this.integrityData();
+        this.reply(sender, "messages.debug-integrity",
+                "entries", integrity.get("entries").getAsString(),
+                "duplicates", integrity.get("duplicateRecipeIds").getAsString(),
+                "noResults", integrity.get("entriesWithoutResults").getAsString(),
+                "noIngredients", integrity.get("entriesWithoutIngredients").getAsString(),
+                "resultKeys", integrity.get("resultKeys").getAsString(),
+                "usageKeys", integrity.get("usageKeys").getAsString(),
+                "missingResults", integrity.get("missingResultCatalogKeys").getAsString(),
+                "missingUsages", integrity.get("missingUsageCatalogKeys").getAsString(),
+                "workstations", integrity.get("workstations").getAsString(),
+                "failures", integrity.get("sourceFailures").getAsString());
+    }
+
+    private void exportReport(CommandSender sender) {
+        if (!this.reporting.compareAndSet(false, true)) {
+            this.reply(sender, "messages.debug-report-busy");
+            return;
+        }
+        this.reply(sender, "messages.debug-report-start");
+        this.global(() -> {
+            JsonObject document;
+            try {
+                document = new JsonObject();
+                document.addProperty("schemaVersion", 1);
+                document.addProperty("generatedAtUtc", Instant.now().toString());
+                document.add("status", this.statusData());
+                document.add("sources", this.sourcesData());
+                document.add("integrity", this.integrityData());
+                document.add("performance", this.performanceData());
+                document.add("config", this.configData());
+            } catch (RuntimeException | LinkageError error) {
+                this.reporting.set(false);
+                this.failReport(sender, error);
+                return;
+            }
+            Path directory = this.plugin.getDataFolder().toPath().resolve("debug");
+            this.plugin.tasks().async(() -> {
+                try {
+                    Path file = writeDocument(directory, "diagnostics", document);
+                    this.reply(sender, "messages.debug-report-success",
+                            "path", file.toAbsolutePath().toString());
+                } catch (IOException | RuntimeException | LinkageError error) {
+                    this.failReport(sender, error);
+                } finally {
+                    this.reporting.set(false);
+                }
+            });
+        });
+    }
+
+    private void failReport(CommandSender sender, Throwable error) {
+        this.plugin.getLogger().log(Level.WARNING,
+                this.plugin.lang().text("logs.debug-report-failed"), error);
+        this.reply(sender, "messages.debug-report-failed",
+                "error", RecipeDump.error(error));
+    }
+
+    private JsonObject statusData() {
+        JsonObject root = new JsonObject();
+        JsonObject environment = new JsonObject();
+        environment.addProperty("cerVersion", this.plugin.getPluginMeta().getVersion());
+        environment.addProperty("craftEngineVersion", CraftEngine.instance().pluginVersion());
+        environment.addProperty("serverVersion", Bukkit.getVersion());
+        environment.addProperty("minecraftVersion", Bukkit.getMinecraftVersion());
+        environment.addProperty("javaVersion", System.getProperty("java.version", "unknown"));
+        environment.addProperty("javaVendor", System.getProperty("java.vendor", "unknown"));
+        environment.addProperty("os", System.getProperty("os.name", "unknown") + " "
+                + System.getProperty("os.arch", "unknown"));
+        root.add("environment", environment);
+
+        Runtime memory = Runtime.getRuntime();
+        JsonObject runtime = new JsonObject();
+        runtime.addProperty("dataReady", this.plugin.data().isReady());
+        runtime.addProperty("recipesLoading", this.plugin.externalRecipes().loadInProgress());
+        runtime.addProperty("sourcesSettled", this.plugin.externalRecipes().sourcesSettled());
+        runtime.addProperty("folia", TaskDispatcher.isFolia());
+        runtime.addProperty("onlinePlayers", Bukkit.getOnlinePlayers().size());
+        runtime.addProperty("usedMemoryMiB", (memory.totalMemory() - memory.freeMemory()) / 1024 / 1024);
+        runtime.addProperty("maxMemoryMiB", memory.maxMemory() / 1024 / 1024);
+        root.add("runtime", runtime);
+
+        int nativeRecipes = 0;
+        for (RecipeType type : RecipeType.values()) {
+            nativeRecipes += this.plugin.data().recipeSnapshot().byType(type).size();
+        }
+        var external = this.plugin.externalRecipes().snapshot();
+        JsonObject data = new JsonObject();
+        data.addProperty("dataGeneration", this.plugin.data().generation());
+        data.addProperty("externalGeneration", this.plugin.externalRecipes().generation());
+        data.addProperty("indexGeneration", this.plugin.recipeIndex().generation());
+        data.addProperty("items", this.plugin.data().items().size());
+        data.addProperty("categories", this.plugin.data().categoriesById().size());
+        data.addProperty("nativeRecipes", nativeRecipes);
+        data.addProperty("externalRecipes", external.entries().size());
+        data.addProperty("externalItems", external.items().size());
+        data.addProperty("workstations", external.workstations().size());
+        root.add("data", data);
+
+        JsonObject resources = new JsonObject();
+        resources.addProperty("loadedExtensions", this.plugin.extensions().ids().size());
+        resources.addProperty("unavailableExtensions",
+                this.plugin.extensions().unavailableExtensions().size());
+        resources.addProperty("enabledMenuPacks",
+                String.join(",", this.plugin.menuPacks().enabled()));
+        resources.addProperty("availableMenuPacks",
+                String.join(",", this.plugin.menuPacks().available()));
+        resources.addProperty("menuBrowsers", this.plugin.browsers().size());
+        resources.addProperty("sourceFailures", this.plugin.externalRecipes().failures().size());
+        root.add("resources", resources);
+
+        return root;
+    }
+
+    private JsonObject sourcesData() {
+        JsonObject root = new JsonObject();
+        JsonArray sources = new JsonArray();
+        Set<String> loadedIds = new LinkedHashSet<>(this.plugin.extensions().ids());
+        Map<String, String> failures = this.plugin.externalRecipes().failures();
+        for (String id : loadedIds) {
+            ExtensionManager.LoadedExtension extension = this.plugin.extensions().extension(id);
+            JsonObject source = new JsonObject();
+            source.addProperty("id", id);
+            source.addProperty("displayName", this.plugin.extensions().displayName(id));
+            source.addProperty("version", extension == null ? "-" : extension.version());
+            source.addProperty("mode", effectiveMode(id).name().toLowerCase(Locale.ROOT));
+            source.addProperty("installed", extension != null
+                    && this.plugin.extensions().isInstalled(extension.provider()));
+            source.addProperty("recipeFiles", extension == null ? 0
+                    : this.recipeFileCount(extension.provider().outputDirectory()));
+            String problem = extension == null ? "extension not loaded"
+                    : this.plugin.extensions().installationProblem(extension.provider());
+            if (problem == null) problem = failures.get(id);
+            if (problem != null && !problem.isBlank()) source.addProperty("problem", problem);
+            sources.add(source);
+        }
+        root.add("sources", sources);
+        JsonArray unavailable = new JsonArray();
+        for (ExtensionManager.UnavailableExtension extension
+                : this.plugin.extensions().unavailableExtensions()) {
+            if (loadedIds.contains(extension.id())) continue;
+            JsonObject source = new JsonObject();
+            source.addProperty("id", extension.id());
+            source.addProperty("displayName", extension.displayName());
+            source.addProperty("version", extension.version());
+            source.addProperty("problem", extension.reason());
+            unavailable.add(source);
+        }
+        root.add("unavailable", unavailable);
+        return root;
+    }
+
+    private IntegrationSettings.Mode effectiveMode(String id) {
+        return this.plugin.extensions().effectiveMode(id);
+    }
+
+    private int recipeFileCount(String outputDirectory) {
+        Path directory = this.plugin.getDataFolder().toPath().resolve("recipes")
+                .resolve(outputDirectory);
+        if (!Files.isDirectory(directory)) return 0;
+        try (var paths = Files.walk(directory)) {
+            return (int) paths.filter(Files::isRegularFile)
+                    .filter(path -> {
+                        String name = path.getFileName().toString().toLowerCase(Locale.ROOT);
+                        return name.endsWith(".yml") || name.endsWith(".yaml");
+                    }).count();
+        } catch (IOException | RuntimeException ignored) {
+            return -1;
+        }
+    }
+
+    private JsonObject integrityData() {
+        var snapshot = this.plugin.externalRecipes().snapshot();
+        Set<String> ids = new HashSet<>();
+        int duplicates = 0;
+        int noResults = 0;
+        int noIngredients = 0;
+        for (RecipeEntry entry : snapshot.entries()) {
+            if (entry.display() == null) continue;
+            if (!ids.add(entry.display().id())) duplicates++;
+            if (entry.display().results().isEmpty()) noResults++;
+            if (entry.display().ingredients().isEmpty()) noIngredients++;
+        }
+        JsonObject integrity = new JsonObject();
+        integrity.addProperty("entries", snapshot.entries().size());
+        integrity.addProperty("duplicateRecipeIds", duplicates);
+        integrity.addProperty("entriesWithoutResults", noResults);
+        integrity.addProperty("entriesWithoutIngredients", noIngredients);
+        integrity.addProperty("resultKeys", snapshot.results().size());
+        integrity.addProperty("usageKeys", snapshot.usages().size());
+        integrity.addProperty("missingResultCatalogKeys", snapshot.results().keySet().stream()
+                .filter(key -> !snapshot.items().containsKey(key)).count());
+        integrity.addProperty("missingUsageCatalogKeys", snapshot.usages().keySet().stream()
+                .filter(key -> !snapshot.items().containsKey(key)).count());
+        integrity.addProperty("stations", snapshot.stations().size());
+        integrity.addProperty("workstations", snapshot.workstations().size());
+        integrity.addProperty("sourceFailures", this.plugin.externalRecipes().failures().size());
+        integrity.addProperty("recipeFileSources",
+                this.plugin.externalRecipes().enabledSourceDirectories().size());
+        return integrity;
+    }
+
+    private JsonObject performanceData() {
+        Diagnostics.Snapshot snapshot = this.plugin.diagnostics().snapshot();
+        JsonObject performance = new JsonObject();
+        String tps = "N/A";
+        String mspt = "N/A";
+        try {
+            double[] values = Bukkit.getTPS();
+            if (values.length >= 3) {
+                tps = number(values[0]) + "/" + number(values[1]) + "/" + number(values[2]);
+            }
+            mspt = number(Bukkit.getAverageTickTime());
+        } catch (RuntimeException | LinkageError ignored) {
+        }
+        performance.addProperty("tps", tps);
+        performance.addProperty("mspt", mspt);
+        performance.addProperty("elapsedSeconds",
+                snapshot.elapsedNanos() / 1_000_000_000.0);
+        JsonArray timings = new JsonArray();
+        for (var timing : snapshot.timings()) {
+            JsonObject value = new JsonObject();
+            value.addProperty("operation", timing.operation().name());
+            value.addProperty("count", timing.count());
+            value.addProperty("totalMillis", timing.totalMillis());
+            value.addProperty("averageMillis", timing.averageMillis());
+            value.addProperty("maximumMillis", timing.maximumMillis());
+            timings.add(value);
+        }
+        performance.add("timings", timings);
+        JsonArray recent = new JsonArray();
+        for (var timing : snapshot.recent()) {
+            JsonObject value = new JsonObject();
+            value.addProperty("operation", timing.operation().name());
+            value.addProperty("windowMinutes", timing.windowMinutes());
+            value.addProperty("samples", timing.stats().samples());
+            value.addProperty("p50Millis", timing.stats().p50Millis());
+            value.addProperty("p95Millis", timing.stats().p95Millis());
+            value.addProperty("p99Millis", timing.stats().p99Millis());
+            value.addProperty("maximumMillis", timing.stats().maximumMillis());
+            recent.add(value);
+        }
+        performance.add("recent", recent);
+        JsonObject counters = new JsonObject();
+        snapshot.counters().forEach((counter, value) ->
+                counters.addProperty(counter.name(), value));
+        performance.add("counters", counters);
+        return performance;
+    }
+
+    private JsonObject configData() {
+        JsonObject config = new JsonObject();
+        config.addProperty("language", this.plugin.lang().locale());
+        config.addProperty("menuPackDefault", this.plugin.menuPacks().defaultPack());
+        config.addProperty("menuPacksEnabled", String.join(",",
+                this.plugin.menuPacks().enabled()));
+        config.addProperty("searchMaxLength", this.plugin.getConfig()
+                .getInt("search.max-length", 32));
+        config.addProperty("searchMaxResults", this.plugin.getConfig()
+                .getInt("search.max-results", 200));
+        config.addProperty("recipePollInterval", this.plugin.getConfig()
+                .getInt("recipes.poll-interval", 20));
+        return config;
+    }
+
     private void performance(CommandSender sender) {
         Diagnostics.Snapshot report = this.plugin.diagnostics().snapshot();
+        JsonObject status = this.statusData();
+        JsonObject environment = status.getAsJsonObject("environment");
+        this.reply(sender, "messages.debug-performance-environment",
+                "cer", environment.get("cerVersion").getAsString(),
+                "craftEngine", environment.get("craftEngineVersion").getAsString(),
+                "paper", environment.get("serverVersion").getAsString(),
+                "java", environment.get("javaVersion").getAsString());
         this.reply(sender, "messages.debug-performance-header", "seconds", number(report.elapsedNanos() / 1_000_000_000.0));
         String tps = "N/A", mspt = "N/A";
         try {
@@ -115,6 +471,12 @@ public final class DebugService {
                 "categories", Integer.toString(this.plugin.data().categoriesById().size()),
                 "native", Integer.toString(nativeRecipes), "external", Integer.toString(external.entries().size()),
                 "externalItems", Integer.toString(external.items().size()));
+        this.reply(sender, "messages.debug-performance-status",
+                "dataGeneration", Long.toString(this.plugin.data().generation()),
+                "externalGeneration", Long.toString(this.plugin.externalRecipes().generation()),
+                "loading", Boolean.toString(this.plugin.externalRecipes().loadInProgress()),
+                "settled", Boolean.toString(this.plugin.externalRecipes().sourcesSettled()),
+                "workstations", Integer.toString(external.workstations().size()));
         synchronized (this) {
             this.gauges.forEach((name, supplier) -> {
                 try { this.reply(sender, "messages.debug-performance-gauge", "name", name, "value", Long.toString(supplier.getAsLong())); }
@@ -128,6 +490,17 @@ public final class DebugService {
                 this.reply(sender, "messages.debug-performance-operation", "name", timing.operation().name(),
                         "count", Long.toString(timing.count()), "total", number(timing.totalMillis()),
                         "average", number(timing.averageMillis()), "max", number(timing.maximumMillis())));
+        report.recent().stream()
+                .sorted(Comparator.comparing(Diagnostics.RecentTiming::operation)
+                        .thenComparingInt(Diagnostics.RecentTiming::windowMinutes))
+                .forEach(timing -> this.reply(sender, "messages.debug-performance-recent",
+                        "name", timing.operation().name(),
+                        "window", Integer.toString(timing.windowMinutes()),
+                        "samples", Integer.toString(timing.stats().samples()),
+                        "p50", number(timing.stats().p50Millis()),
+                        "p95", number(timing.stats().p95Millis()),
+                        "p99", number(timing.stats().p99Millis()),
+                        "max", number(timing.stats().maximumMillis())));
         this.reply(sender, "messages.debug-performance-note");
     }
 
@@ -240,10 +613,15 @@ public final class DebugService {
     }
 
     static Path write(Path directory, JsonObject document) throws IOException {
+        return writeDocument(directory, "recipes", document);
+    }
+
+    static Path writeDocument(Path directory, String prefix, JsonObject document) throws IOException {
         Files.createDirectories(directory);
-        String name = "recipes-" + FILE_TIME.format(Instant.now()) + "-" + UUID.randomUUID().toString().substring(0, 8) + ".json";
+        String name = prefix + "-" + FILE_TIME.format(Instant.now()) + "-"
+                + UUID.randomUUID().toString().substring(0, 8) + ".json";
         Path target = directory.resolve(name);
-        Path temporary = Files.createTempFile(directory, "recipes-", ".tmp");
+        Path temporary = Files.createTempFile(directory, prefix + "-", ".tmp");
         try {
             try (var writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8)) { RecipeDump.JSON.toJson(document, writer); }
             try { Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE); }
@@ -274,7 +652,11 @@ public final class DebugService {
         else action.run();
     }
 
-    public void shutdown() { this.stopped = true; this.exporting.set(false); }
+    public void shutdown() {
+        this.stopped = true;
+        this.exporting.set(false);
+        this.reporting.set(false);
+    }
 
     private synchronized void releaseExport() {
         this.lastExport = System.nanoTime();

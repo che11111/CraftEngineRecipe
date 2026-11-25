@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** Pure YAML mapping conversion for categories.yml and categories-unapplied.yml. */
+/** 为 categories.yml 和 categories-unapplied.yml 提供纯数据 YAML 映射转换。 */
 final class CategoryNamespaceCodec {
     private CategoryNamespaceCodec() {
     }

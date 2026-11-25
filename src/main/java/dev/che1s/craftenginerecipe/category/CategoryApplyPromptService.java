@@ -48,8 +48,8 @@ public final class CategoryApplyPromptService implements Listener {
     }
 
     /**
-     * Removes entries owned by unavailable JARs and adopts unmarked legacy entries only when the
-     * same extension preset is currently active.
+     * 移除归属于不可用 JAR 的条目；仅在同一扩展预设当前已启用时，
+     * 才接管尚未标记归属的历史条目。
      */
     private void reconcileManagedEntries() {
         CategoryNamespaces namespaces = this.plugin.data().namespaces();
@@ -144,7 +144,9 @@ public final class CategoryApplyPromptService implements Listener {
                     this.plugin.data().namespaces().appliedEntry(namespace) != null,
                     !this.authorsMatch(preset),
                     List.copyOf(actual),
-                    preset.authors()));
+                    preset.authors(),
+                    preset.sourceId(),
+                    preset.jarName()));
         }
         return List.copyOf(values);
     }
@@ -210,18 +212,20 @@ public final class CategoryApplyPromptService implements Listener {
             if (this.applyPreset(preset)) applied.add(namespace);
         }
         if (!applied.isEmpty()) {
-            this.plugin.getLogger().info(this.plugin.lang().text(
-                    "logs.category-preset-linked-applied",
-                    "namespaces", String.join(", ", applied)));
+            this.logAppliedAfterSave(applied);
         }
     }
 
     private void applyLinkedEnabledPresets() {
         List<String> applied = this.applyLinkedPresets(this.plugin.integrations().enabledSources());
         if (applied.isEmpty()) return;
-        this.plugin.getLogger().info(this.plugin.lang().text(
-                "logs.category-preset-linked-applied",
-                "namespaces", String.join(", ", applied)));
+        this.logAppliedAfterSave(applied);
+    }
+
+    private void logAppliedAfterSave(List<String> applied) {
+        String message = this.plugin.lang().text("logs.category-preset-linked-applied",
+                "namespaces", String.join(", ", applied));
+        this.plugin.data().namespaces().pendingWrites().thenRun(() -> this.plugin.getLogger().info(message));
     }
 
     private boolean isDialogCandidate(Preset preset, Set<String> detected) {
@@ -274,10 +278,13 @@ public final class CategoryApplyPromptService implements Listener {
 
     public record IntegrationPreset(String namespace, IntegrationSettings.Mode mode,
                                     boolean detected, boolean applied, boolean authorMismatch,
-                                    List<String> actualAuthors, List<String> expectedAuthors) {
+                                    List<String> actualAuthors, List<String> expectedAuthors,
+                                    String sourceId, String jarName) {
         public IntegrationPreset {
             actualAuthors = List.copyOf(actualAuthors);
             expectedAuthors = List.copyOf(expectedAuthors);
+            sourceId = sourceId == null ? "" : sourceId;
+            jarName = jarName == null ? "" : jarName;
         }
     }
 

@@ -1,9 +1,11 @@
 package dev.che1s.craftenginerecipe.data;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
+import dev.che1s.craftenginerecipe.platform.Platform;
 import dev.che1s.craftenginerecipe.category.CategoryGraph;
 import dev.che1s.craftenginerecipe.category.CategoryIndex;
 import dev.che1s.craftenginerecipe.category.CategoryNamespaces;
+import dev.che1s.craftenginerecipe.debug.Diagnostics;
 import dev.che1s.craftenginerecipe.recipe.RecipeSnapshot;
 import dev.che1s.craftenginerecipe.recipe.SearchIndex;
 import dev.che1s.craftenginerecipe.util.DisplayNames;
@@ -86,8 +88,11 @@ public final class CraftEngineData implements Listener {
         ++this.generation;
         this.ready = false;
         this.cancelTasks();
-        this.completion = null;
-        HandlerList.unregisterAll(this);
+        try {
+            this.finish(false);
+        } finally {
+            HandlerList.unregisterAll(this);
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -110,7 +115,7 @@ public final class CraftEngineData implements Listener {
      * 失败而退出。</p>
      */
     public void rebuild(boolean reloadSettings, Consumer<Boolean> callback) {
-        if (!Bukkit.isGlobalTickThread()) throw new IllegalStateException("rebuild must run on the global scheduler");
+        if (!Platform.current().capabilities().isGlobalTickThread()) throw new IllegalStateException("rebuild must run on the global scheduler");
         if (this.stopped) return;
         this.ready = false;
         this.cancelTasks();
@@ -118,7 +123,9 @@ public final class CraftEngineData implements Listener {
         long version = ++this.generation;
         long started = System.nanoTime();
         this.completion = callback;
-        this.plugin.closeAllBrowsers().whenComplete((ignored, error) -> {
+        this.plugin.closeAllBrowsers()
+                .thenCompose(ignored -> this.plugin.navigationPersistence().flushAsync())
+                .whenComplete((ignored, error) -> {
             if (!this.isCurrent(version) || !this.plugin.isEnabled()) return;
             this.plugin.tasks().global(() -> {
                 if (!this.isCurrent(version)) return;
@@ -130,7 +137,14 @@ public final class CraftEngineData implements Listener {
 
     private void capture(long version, long started, boolean reloadSettings) {
         try {
-            if (reloadSettings) this.plugin.reloadSettings();
+            if (reloadSettings) {
+                this.plugin.reloadSettings(ok -> {
+                    if (!this.isCurrent(version)) return;
+                    if (ok) this.capture(version, started, false);
+                    else this.fail(version, new IllegalStateException("Configuration reload failed"));
+                });
+                return;
+            }
             if (CraftEngine.instance().isReloading()) {
                 // CE 重载期间其管理器只处于半完成状态，等下一个全局 tick 再试。
                 this.retryCapture(version, started);
@@ -141,8 +155,8 @@ public final class CraftEngineData implements Listener {
             namespaces.load();
             Map<Key, ItemDefinition> items = Collections.unmodifiableMap(new LinkedHashMap<>(CraftEngineItems.loadedItems()));
             Map<Key, Category> categories = this.captureCategories(namespaces);
-            Map<String, Set<String>> packAuthors = PackMetadataIndex.scan(
-                    PackMetadataIndex.resourcesDirectory(this.plugin.getDataFolder().toPath()));
+            // 采集 CE 对象后，由工作线程在加载翻译时一并读取资源包元数据。
+            Map<String, Set<String>> packAuthors = Map.of();
             CategoryGraph graph = CategoryGraph.compile(categories);
             Set<Key> recipeKeys = new HashSet<>(items.keySet());
             for (Key category : categories.keySet()) {
@@ -262,105 +276,125 @@ public final class CraftEngineData implements Listener {
         // 在这里解析 CraftEngine 配置；工作线程只接收路径和普通语言名称。
         Path zip = this.resourcePackPath();
         List<String> languages = searchLanguages(this.plugin.config().searchLanguages());
+        List<Path> nameOverrideJars = this.plugin.extensions().itemNameOverrideJars();
+        String minecraftVersion = dev.che1s.craftenginerecipe.integration.extension.ExtensionManager.minecraftVersion();
         this.indexTask = this.plugin.tasks().async(() -> {
-            ResourcePackTranslations.ReadResult result;
-            Map<String, Map<String, String>> localized = new LinkedHashMap<>();
-            Map<String, Map<String, String>> vanilla = new LinkedHashMap<>();
-            Map<String, Map<String, String>> packagedVanilla;
-            Map<String, Map<String, String>> nameOverrides;
-            String problem;
             try {
-                result = ResourcePackTranslations.read(zip, languages);
-                problem = null;
-            } catch (IOException | RuntimeException e) {
-                result = new ResourcePackTranslations.ReadResult(Map.of(), 0, List.of());
-                problem = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
-            }
-            try {
-                packagedVanilla = VanillaNameResources.read(this.plugin.getClass().getClassLoader(),
-                        dev.che1s.craftenginerecipe.integration.extension.ExtensionManager.minecraftVersion());
-            } catch (IOException | RuntimeException error) {
-                packagedVanilla = Map.of();
-                CompatibilityWarnings.warn("VanillaNameResources.read", error);
-            }
-            nameOverrides = this.plugin.extensions().itemNameOverrides();
-            Path craftEngineResources = this.plugin.getDataFolder().toPath().getParent()
-                    .resolve("CraftEngine").resolve("resources");
-            Map<String, String> englishPack = new LinkedHashMap<>();
-            Map<String, String> englishConfig = new LinkedHashMap<>();
-            Map<String, String> englishVanilla = new LinkedHashMap<>();
-            try {
-                englishPack.putAll(ResourcePackTranslations.read(zip, List.of("en_us")).translations());
-            } catch (IOException | RuntimeException error) {
-                CompatibilityWarnings.warn("ResourcePackTranslations.readEnglish", error);
-            }
-            try {
-                englishConfig.putAll(CraftEngineConfigTranslations.read(craftEngineResources, "en_US"));
-            } catch (IOException | RuntimeException error) {
-                CompatibilityWarnings.warn("CraftEngineConfigTranslations.readEnglish", error);
-            }
-            englishVanilla.putAll(englishPack);
-            for (String locale : dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales()) {
-                Map<String, String> merged = new LinkedHashMap<>(englishPack);
-                merged.putAll(englishConfig);
-                Map<String, String> mergedVanilla = new LinkedHashMap<>(englishVanilla);
-                mergedVanilla.putAll(packagedVanilla.getOrDefault("en_US", Map.of()));
-                if (!"en_US".equals(locale)) {
-                    Map<String, String> localePack = Map.of();
-                    Map<String, String> localeConfig = Map.of();
-                    try {
-                        localePack = ResourcePackTranslations.read(
-                                zip, List.of(locale.toLowerCase(java.util.Locale.ROOT))).translations();
-                        merged.putAll(localePack);
-                    } catch (IOException | RuntimeException error) {
-                        CompatibilityWarnings.warn("ResourcePackTranslations.read", error);
-                    }
-                    try {
-                        localeConfig = CraftEngineConfigTranslations.read(craftEngineResources, locale);
-                        merged.putAll(localeConfig);
-                    } catch (IOException | RuntimeException error) {
-                        CompatibilityWarnings.warn("CraftEngineConfigTranslations.read", error);
-                    }
-                    for (var override : nameOverrides.getOrDefault(locale, Map.of()).entrySet()) {
-                        if (!localePack.containsKey(override.getKey())
-                                && !localeConfig.containsKey(override.getKey())) {
-                            merged.put(override.getKey(), override.getValue());
+                Map<String, Set<String>> packAuthors = PackMetadataIndex.scan(
+                        PackMetadataIndex.resourcesDirectory(this.plugin.getDataFolder().toPath()));
+                Captured withMetadata = new Captured(captured.items(), captured.categories(), captured.graph(),
+                        captured.recipes(), captured.tops(), captured.parents(), captured.namespaces(),
+                        packAuthors, captured.revision());
+                ResourcePackTranslations.ReadResult result;
+                Map<String, Map<String, String>> localized = new LinkedHashMap<>();
+                Map<String, Map<String, String>> vanilla = new LinkedHashMap<>();
+                Map<String, Map<String, String>> packagedVanilla;
+                Map<String, Map<String, String>> nameOverrides;
+                String problem;
+                try {
+                    result = ResourcePackTranslations.read(zip, languages);
+                    problem = null;
+                } catch (IOException | RuntimeException e) {
+                    this.plugin.diagnostics().increment(Diagnostics.Counter.PACK_TRANSLATION_FAILED);
+                    result = new ResourcePackTranslations.ReadResult(Map.of(), 0, List.of());
+                    problem = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                }
+                try {
+                    packagedVanilla = VanillaNameResources.read(this.plugin.getClass().getClassLoader(),
+                            minecraftVersion);
+                } catch (IOException | RuntimeException error) {
+                    packagedVanilla = Map.of();
+                    CompatibilityWarnings.warn("VanillaNameResources.read", error);
+                }
+                nameOverrides = this.plugin.extensions().readItemNameOverrides(nameOverrideJars);
+                Path craftEngineResources = this.plugin.getDataFolder().toPath().getParent()
+                        .resolve("CraftEngine").resolve("resources");
+                Map<String, String> englishPack = new LinkedHashMap<>();
+                Map<String, String> englishConfig = new LinkedHashMap<>();
+                Map<String, String> englishVanilla = new LinkedHashMap<>();
+                try {
+                    englishPack.putAll(ResourcePackTranslations.read(zip, List.of("en_us")).translations());
+                } catch (IOException | RuntimeException error) {
+                    CompatibilityWarnings.warn("ResourcePackTranslations.readEnglish", error);
+                }
+                try {
+                    englishConfig.putAll(CraftEngineConfigTranslations.read(craftEngineResources, "en_US"));
+                } catch (IOException | RuntimeException error) {
+                    CompatibilityWarnings.warn("CraftEngineConfigTranslations.readEnglish", error);
+                }
+                englishVanilla.putAll(englishPack);
+                for (String locale : dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales()) {
+                    Map<String, String> merged = new LinkedHashMap<>(englishPack);
+                    merged.putAll(englishConfig);
+                    Map<String, String> mergedVanilla = new LinkedHashMap<>(englishVanilla);
+                    mergedVanilla.putAll(packagedVanilla.getOrDefault("en_US", Map.of()));
+                    if (!"en_US".equals(locale)) {
+                        Map<String, String> localePack = Map.of();
+                        Map<String, String> localeConfig = Map.of();
+                        try {
+                            localePack = ResourcePackTranslations.read(
+                                    zip, List.of(locale.toLowerCase(java.util.Locale.ROOT))).translations();
+                            merged.putAll(localePack);
+                        } catch (IOException | RuntimeException error) {
+                            this.plugin.diagnostics().increment(Diagnostics.Counter.PACK_TRANSLATION_FAILED);
+                            CompatibilityWarnings.warn("ResourcePackTranslations.read", error);
+                        }
+                        try {
+                            localeConfig = CraftEngineConfigTranslations.read(craftEngineResources, locale);
+                            merged.putAll(localeConfig);
+                        } catch (IOException | RuntimeException error) {
+                            this.plugin.diagnostics().increment(Diagnostics.Counter.PACK_TRANSLATION_FAILED);
+                            CompatibilityWarnings.warn("CraftEngineConfigTranslations.read", error);
+                        }
+                        for (var override : nameOverrides.getOrDefault(locale, Map.of()).entrySet()) {
+                            if (!localePack.containsKey(override.getKey())
+                                    && !localeConfig.containsKey(override.getKey())) {
+                                merged.put(override.getKey(), override.getValue());
+                            }
+                        }
+                        for (String sourceLocale : List.of(locale, locale.toLowerCase(java.util.Locale.ROOT))) {
+                            mergedVanilla.putAll(packagedVanilla.getOrDefault(sourceLocale, Map.of()));
                         }
                     }
-                    for (String sourceLocale : List.of(locale, locale.toLowerCase(java.util.Locale.ROOT))) {
-                        mergedVanilla.putAll(packagedVanilla.getOrDefault(sourceLocale, Map.of()));
+                    localized.put(locale, Map.copyOf(merged));
+                    vanilla.put(locale, Map.copyOf(mergedVanilla));
+                }
+                var loaded = result;
+                var localizedLoaded = Map.copyOf(localized);
+                var vanillaLoaded = Map.copyOf(vanilla);
+                var failure = problem;
+                if (!this.isCurrent(version)) return;
+                try {
+                    this.plugin.tasks().global(() -> {
+                        if (!this.isCurrent(version)) return;
+                        if (failure != null) {
+                            this.plugin.getLogger().warning(this.plugin.lang().text("logs.search-pack-failed",
+                                    "path", zip.toString(), "error", failure));
+                        } else {
+                            this.plugin.getLogger().info(this.plugin.lang().text("logs.search-pack-ready",
+                                    "count", String.valueOf(loaded.translations().size()),
+                                    "files", String.valueOf(loaded.files()), "path", zip.toString()));
+                            for (String skipped : loaded.problems()) {
+                                this.plugin.getLogger().warning(this.plugin.lang().text("logs.search-pack-skipped", "error", skipped));
+                            }
+                        }
+                        this.resourcePackTranslations = loaded.translations();
+                        this.localizedResourcePackTranslations = localizedLoaded;
+                        this.vanillaTranslations = vanillaLoaded;
+                        ++this.translationRevision;
+                        this.captureNames(version, started, withMetadata, loaded.translations());
+                    });
+                } catch (IllegalPluginAccessException ignored) {
+                    // 停用时由 detachListener 终结尚未完成的回调。
+                }
+            } catch (RuntimeException | LinkageError error) {
+                if (this.isCurrent(version)) {
+                    try {
+                        this.plugin.tasks().global(() -> this.fail(version, error));
+                    } catch (IllegalPluginAccessException ignored) {
+                        // 由停用流程负责终结尚未完成的回调。
                     }
                 }
-                localized.put(locale, Map.copyOf(merged));
-                vanilla.put(locale, Map.copyOf(mergedVanilla));
-            }
-            var loaded = result;
-            var localizedLoaded = Map.copyOf(localized);
-            var vanillaLoaded = Map.copyOf(vanilla);
-            var failure = problem;
-            if (!this.isCurrent(version)) return;
-            try {
-                this.plugin.tasks().global(() -> {
-                    if (!this.isCurrent(version)) return;
-                    if (failure != null) {
-                        this.plugin.getLogger().warning(this.plugin.lang().text("logs.search-pack-failed",
-                                "path", zip.toString(), "error", failure));
-                    } else {
-                        this.plugin.getLogger().info(this.plugin.lang().text("logs.search-pack-ready",
-                                "count", String.valueOf(loaded.translations().size()),
-                                "files", String.valueOf(loaded.files()), "path", zip.toString()));
-                        for (String skipped : loaded.problems()) {
-                            this.plugin.getLogger().warning(this.plugin.lang().text("logs.search-pack-skipped", "error", skipped));
-                        }
-                    }
-                    this.resourcePackTranslations = loaded.translations();
-                    this.localizedResourcePackTranslations = localizedLoaded;
-                    this.vanillaTranslations = vanillaLoaded;
-                    ++this.translationRevision;
-                    this.captureNames(version, started, captured, loaded.translations());
-                });
-            } catch (IllegalPluginAccessException ignored) {
-                // 插件关闭与工作线程完成发生了竞争。
             }
         });
     }
@@ -461,6 +495,8 @@ public final class CraftEngineData implements Listener {
                             // 完整的新快照，不会观察到半构建的索引。
                             snapshot = new Snapshot(captured, search, categorySearch);
                             ready = true;
+                            plugin.diagnostics().record(Diagnostics.Operation.DATA_REBUILD,
+                                    System.nanoTime() - started);
                             plugin.getLogger().info(plugin.lang().text("logs.data-ready", "items", String.valueOf(captured.items().size()),
                                     "categories", String.valueOf(captured.tops().size()), "elapsed",
                                     String.format(java.util.Locale.ROOT, "%.1f", (System.nanoTime() - started) / 1_000_000.0)));
@@ -498,7 +534,13 @@ public final class CraftEngineData implements Listener {
     private void finish(boolean success) {
         Consumer<Boolean> callback = this.completion;
         this.completion = null;
-        if (callback != null) callback.accept(success);
+        if (callback != null) {
+            try {
+                callback.accept(success);
+            } catch (RuntimeException | LinkageError error) {
+                this.plugin.getLogger().log(Level.WARNING, "Cannot complete recipe data rebuild callback", error);
+            }
+        }
     }
 
     private void cancelTasks() {
@@ -585,7 +627,7 @@ public final class CraftEngineData implements Listener {
         }
     }
 
-    /** Returns all installed UI-language names for an item, with English fallback. */
+    /** 返回物品在所有已安装界面语言中的名称，并以英语回退。 */
     public Map<String, String> localizedItemNames(String id) {
         Map<String, String> names = new LinkedHashMap<>();
         String english = this.itemDisplayName("en_US", id);
@@ -599,7 +641,7 @@ public final class CraftEngineData implements Listener {
 
     public long translationRevision() { return this.translationRevision; }
 
-    public boolean isReady() { return this.ready; }
+    public boolean isReady() { return this.ready && !this.plugin.settingsReloading(); }
     public Map<Key, ItemDefinition> items() {
         Snapshot state = this.snapshot;
         return state == null ? Map.of() : state.captured().items();

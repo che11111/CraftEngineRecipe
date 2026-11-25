@@ -1,7 +1,7 @@
 #!/bin/sh
-# Rebuilds the compact nine-language item/block-name snapshots bundled in the core JAR.
-# VANILLA_LANG_DIR must point to the legacy vanilla-lang cache
-# (minecraft-<version>/{en_us,zh_cn,...}.json).
+# 重新生成核心 JAR 随包附带的精简版九语言物品与方块名称快照。
+# VANILLA_LANG_DIR 必须指向旧版 vanilla-lang 缓存，目录结构为
+# 格式：minecraft-<version>/{en_us,zh_cn,...}.json。
 set -eu
 
 project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)

@@ -5,7 +5,7 @@ import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 
 import java.util.List;
 
-/** Template source used by the example private-alchemy extension. */
+/** private-alchemy 示例扩展使用的来源模板。 */
 final class PrivateAlchemyRecipeSource implements RecipeSource {
     @Override
     public String id() {

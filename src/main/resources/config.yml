@@ -3,15 +3,8 @@
 # CER 自定义配方统一从 recipes 文件夹递归加载 .yml/.yaml；示例为 example/recipes/recipes-example.yml。
 # Custom displays load recursively from .yml/.yaml files under recipes; see example/recipes/recipes-example.yml.
 sources:
-  # 从 CraftEngine 配方管理器导出一次固定产物配方；之后只读取 recipes/craftengine/。
-  # Export fixed-result recipes from CraftEngine once, then read only recipes/craftengine/.
-  craftengine: true
-  # 启用由客户端 JAR 提取的“耕地”原版栽培数据。
-  # Enable vanilla cultivation data extracted from client JARs.
-  minecraft-cultivation: true
-  # 启用 CraftEngine 资源包中按命名空间提供的栽培数据。
-  # Enable cultivation data provided by CraftEngine namespaces.
-  craftengine-cultivation: true
+  # 来源启用状态统一保存在 integrations.yml 的 integrations.<来源>.mode。
+  # Source modes live in integrations.yml; legacy sources.* switches migrate there automatically.
   # 控制 CraftEngine 来源在 recipes/craftengine/ 不存在时导出一次。
   # Controls the one-time CraftEngine export when recipes/craftengine/ is absent.
   # 可选适配插件由下方 integrations.<来源>.export-missing 独立控制。
@@ -45,8 +38,8 @@ indexing:
 
 # ---------- 配方文件 / Recipe files ----------
 recipes:
-  # 监听 recipes/ 下 YAML 的修改并自动重载，不再需要手动执行 /cer reload。
-  # Watch YAML changes under recipes/ and reload automatically without /cer reload.
+  # 监听 recipes/ 下 YAML 的修改并自动重载，不再需要手动执行 /cer reload all。
+  # Watch YAML changes under recipes/ and reload automatically without /cer reload all.
   auto-reload: true
   # 异步文件检查间隔（tick，10～200）。连续两次稳定后才异步解析 YAML，并回到全局线程处理 Bukkit 数据与发布索引。
   # Async file check interval (10-200 ticks); YAML is parsed asynchronously after two stable observations, while Bukkit data and index publishing stay on the global thread.
@@ -73,8 +66,8 @@ name-prefixes:
   recipe-title: '<black>'
 
 # CraftEngineRecipe - Recipe browser for CraftEngine
-# 启动或 /cer reload 时自动补齐缺失配置与默认值，保留已有配置值。
-# Startup or /cer reload adds missing settings and defaults while preserving existing values.
+# 启动或 /cer reload all 时自动补齐缺失配置与默认值，保留已有配置值。
+# Startup or /cer reload all adds missing settings and defaults while preserving existing values.
 
 # 支持 en_US、zh_CN、zh_TW、ja_JP、ko_KR、de_DE、fr_FR、es_ES、ru_RU；未知语言回退英文。
 # Players may override their own language from Personalization.
@@ -87,8 +80,8 @@ menu-packs:
   default: cer_menu_cute
   # 同时安装到 CraftEngine 的样式；默认启用可爱版、粗版、原版材质版、地图版和木板版。
   # Menu packs installed into CraftEngine together; cute, rough, vanilla, map and wood are enabled by default.
-  # 可填写一个或多个 cer_menu_*；管理员也可用 /cer menu enable all 启用全部。
-  # List one or more cer_menu_* packs, or use /cer menu enable all as an administrator.
+  # 可填写一个或多个 cer_menu_*；管理员也可用 /cer manage menu-packs enable all 启用全部。
+  # List one or more cer_menu_* packs, or use /cer manage menu-packs enable all as an administrator.
   enabled:
     - cer_menu_cute
     - cer_menu_rough
@@ -136,10 +129,10 @@ recipe-book:
 
 # 标题和文本在 lang/<语言>.yml 中修改；布局、按钮、材质和音效在对应 cer_menu_*/menu.yml 中修改。
 # Edit text under ui in lang/<language>.yml; layouts, buttons, materials and sounds live in each cer_menu_*/menu.yml.
-# 检查更新：仅在插件启动或 /cer reload 时检查一次 GitHub 正式版，发现新版后只在控制台提醒，不通知管理员。
-# Check for updates: check GitHub stable releases once on plugin startup or /cer reload; log new versions to the console only, not to administrators.
-# 仅提醒，不自动下载或替换插件；设为 false 后执行 /cer reload 即可关闭。
-# Only logs notifications, without downloading or replacing the plugin; set false and run /cer reload to disable.
+# 检查更新：仅在插件启动或 /cer reload all 时检查一次 GitHub 正式版，发现新版后只在控制台提醒，不通知管理员。
+# Check for updates: check GitHub stable releases once on plugin startup or /cer reload all; log new versions to the console only, not to administrators.
+# 仅提醒，不自动下载或替换插件；设为 false 后执行 /cer reload all 即可关闭。
+# Only logs notifications, without downloading or replacing the plugin; set false and run /cer reload all to disable.
 check-for-updates: true
 
 # 插件会生成 CraftEngine/resources/CraftEngineRecipe/subpacks/ 统一资源包。
@@ -176,8 +169,8 @@ search:
   max-results: 200
   # 从 CraftEngine 生成的资源包读取物品翻译；靠前的语言优先，后面的语言补齐缺失键。
   # Read item translations from CraftEngine's generated pack; earlier locales win, later ones fill missing keys.
-  # 与顶部 language（插件界面语言）无关；生成资源包后执行 /cer reload 刷新搜索索引。
-  # Independent of the UI language above; run /cer reload after generating the pack to refresh search indexes.
+  # 与顶部 language（插件界面语言）无关；生成资源包后执行 /cer reload all 刷新搜索索引。
+  # Independent of the UI language above; run /cer reload all after generating the pack to refresh search indexes.
   languages:
     - en_us
     - zh_cn

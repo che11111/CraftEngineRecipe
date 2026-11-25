@@ -1,6 +1,7 @@
 package dev.che1s.craftenginerecipe.category;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
+import dev.che1s.craftenginerecipe.config.NavigationPersistence;
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
 import net.momirealms.craftengine.core.util.Key;
 import org.bukkit.Material;
@@ -10,10 +11,7 @@ import org.bukkit.event.inventory.ClickType;
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -23,6 +21,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
@@ -156,6 +155,9 @@ public final class CategoryNamespaces {
 
     private final LanguageManager language;
     private final Logger logger;
+    private final NavigationPersistence persistence;
+    private CompletableFuture<Void> categoriesWrite = CompletableFuture.completedFuture(null);
+    private CompletableFuture<Void> extraWrite = CompletableFuture.completedFuture(null);
     private final File file;
     private final File extraFile;
     private final File targetFile;
@@ -172,12 +174,17 @@ public final class CategoryNamespaces {
     private record CategoryReference(File source, String path, String id) {}
 
     public CategoryNamespaces(CraftEngineRecipePlugin plugin) {
-        this(plugin.getDataFolder(), plugin.lang(), plugin.getLogger());
+        this(plugin.getDataFolder(), plugin.lang(), plugin.getLogger(), plugin.navigationPersistence());
     }
 
     CategoryNamespaces(File dataFolder, LanguageManager language, Logger logger) {
+        this(dataFolder, language, logger, NavigationPersistence.direct(logger));
+    }
+
+    CategoryNamespaces(File dataFolder, LanguageManager language, Logger logger, NavigationPersistence persistence) {
         this.language = language;
         this.logger = logger;
+        this.persistence = persistence;
         this.targetFile = new File(dataFolder, "navigation/categories.yml");
         File legacyFile = new File(dataFolder, "categories.yml");
         this.file = this.targetFile.exists() || !legacyFile.exists() ? this.targetFile : legacyFile;
@@ -202,6 +209,7 @@ public final class CategoryNamespaces {
         if (this.extraFile.exists()) {
             this.loadExtraFile();
         }
+        this.rebuildNamespaceIndex();
         this.rebuildFilters();
         if (!this.extraFile.equals(this.targetExtraFile) && this.extraFile.exists()
                 && !this.targetExtraFile.exists()) {
@@ -401,16 +409,10 @@ public final class CategoryNamespaces {
                     "", List.of(), List.of(), List.of(), false, false, Map.of(), Set.of(), true, false)
                     : entry);
         }
-        this.namespaceIndex.clear();
-        for (Entry entry : this.entries) {
-            if (entry instanceof NamespaceEntry ns) this.namespaceIndex.putIfAbsent(ns.id(), ns);
-        }
-        for (Entry entry : next) {
-            if (entry instanceof NamespaceEntry namespace) this.namespaceIndex.putIfAbsent(namespace.id(), namespace);
-        }
         boolean extraChanged = !next.equals(this.extra);
         this.extra.clear();
         this.extra.addAll(next);
+        this.rebuildNamespaceIndex();
         this.rebuildFilters();
         if (extraChanged) {
             this.saveExtra();
@@ -590,17 +592,27 @@ public final class CategoryNamespaces {
         });
         int entriesRemoved = beforeEntries - this.entries.size();
         int extrasRemoved = beforeExtra - this.extra.size();
+        this.rebuildNamespaceIndex();
+        if (entriesRemoved == 0 && extrasRemoved == 0) return 0;
+        this.rebuildFilters();
+        if (entriesRemoved > 0) this.save();
+        if (extrasRemoved > 0) this.saveExtra();
+        return entriesRemoved + extrasRemoved;
+    }
+
+    /** 已应用条目优先；未应用条目也必须进入索引，供管理页按对象快照安全修改。 */
+    private void rebuildNamespaceIndex() {
         this.namespaceIndex.clear();
         for (Entry entry : this.entries) {
             if (entry instanceof NamespaceEntry namespace) {
                 this.namespaceIndex.putIfAbsent(namespace.id(), namespace);
             }
         }
-        if (entriesRemoved == 0 && extrasRemoved == 0) return 0;
-        this.rebuildFilters();
-        if (entriesRemoved > 0) this.save();
-        if (extrasRemoved > 0) this.saveExtra();
-        return entriesRemoved + extrasRemoved;
+        for (Entry entry : this.extra) {
+            if (entry instanceof NamespaceEntry namespace) {
+                this.namespaceIndex.putIfAbsent(namespace.id(), namespace);
+            }
+        }
     }
 
     /** 将任意未应用条目追加到 categories.yml；索引对应 {@link #unappliedAllEntries()}。 */
@@ -741,6 +753,43 @@ public final class CategoryNamespaces {
         return this.namespaceIndex.get(ns);
     }
 
+    /** 旧菜单回调必须仍指向该位置上的同一个不可变条目。 */
+    public synchronized boolean applyUnappliedEntry(int index, Entry expected) {
+        return matches(this.extra, index, expected) && this.applyUnappliedEntry(index);
+    }
+
+    public synchronized boolean applyUnapplied(String namespace, NamespaceEntry expected) {
+        return expected != null && this.namespaceIndex.get(namespace) == expected && this.applyUnapplied(namespace);
+    }
+
+    public synchronized boolean unapplyEntry(int index, Entry expected) {
+        return matches(this.entries, index, expected) && this.unapplyEntry(index);
+    }
+
+    public synchronized boolean moveEntry(int index, int offset, Entry expected) {
+        return matches(this.entries, index, expected) && this.moveEntry(index, offset);
+    }
+
+    public synchronized boolean updateButton(int index, ButtonEntry updated, ButtonEntry expected) {
+        return matches(this.entries, index, expected) && this.updateButton(index, updated);
+    }
+
+    public synchronized boolean updateUnappliedButton(int index, ButtonEntry updated, ButtonEntry expected) {
+        return matches(this.extra, index, expected) && this.updateUnappliedButton(index, updated);
+    }
+
+    public synchronized boolean updateNamespace(String namespace, NamespaceEntry updated, NamespaceEntry expected) {
+        return this.namespaceIndex.get(namespace) == expected && this.updateNamespace(namespace, updated);
+    }
+
+    private static boolean matches(List<Entry> entries, int index, Entry expected) {
+        return expected != null && index >= 0 && index < entries.size() && entries.get(index) == expected;
+    }
+
+    public synchronized CompletableFuture<Void> pendingWrites() {
+        return CompletableFuture.allOf(this.categoriesWrite, this.extraWrite);
+    }
+
     public boolean canView(Player player, String namespace) {
         NamespaceEntry e = findNamespace(namespace);
         if (e == null) {
@@ -834,9 +883,15 @@ public final class CategoryNamespaces {
     }
 
     private void save() {
+        List<Entry> snapshot = List.copyOf(this.entries);
+        this.categoriesWrite = this.persistence.write(this.targetFile.toPath(), () -> yaml(snapshot, null));
+    }
+
+    private static YamlConfiguration yaml(List<Entry> snapshot, String header) {
         YamlConfiguration yaml = new YamlConfiguration();
+        if (header != null) yaml.options().header(header);
         List<Map<String, Object>> list = new ArrayList<>();
-        for (Entry e : this.entries) {
+        for (Entry e : snapshot) {
             if (e instanceof NamespaceEntry n) {
                 list.add(CategoryNamespaceCodec.namespaceMap(n));
             } else if (e instanceof ButtonEntry b) {
@@ -844,11 +899,7 @@ public final class CategoryNamespaces {
             }
         }
         yaml.set("entries", list);
-        try {
-            writeYaml(yaml, this.targetFile.toPath());
-        } catch (IOException e) {
-            this.logger.severe(this.language.text("logs.category-save-failed", "error", e.getMessage()));
-        }
+        return yaml;
     }
 
     public static Map<String, Object> buttonMap(ButtonEntry button) {
@@ -856,43 +907,9 @@ public final class CategoryNamespaces {
     }
 
     private void saveExtra() {
-        YamlConfiguration yaml = new YamlConfiguration();
-        yaml.options().header(this.language.text("headers.unapplied"));
-        List<Map<String, Object>> list = new ArrayList<>();
-        for (Entry entry : this.extra) {
-            if (entry instanceof NamespaceEntry namespace) {
-                list.add(CategoryNamespaceCodec.namespaceMap(namespace));
-            } else if (entry instanceof ButtonEntry button) {
-                list.add(buttonMap(button));
-            }
-        }
-        yaml.set("entries", list);
-        try {
-            writeYaml(yaml, this.targetExtraFile.toPath());
-        } catch (IOException e) {
-            this.logger.severe(this.language.text("logs.unapplied-save-failed", "error", e.getMessage()));
-        }
+        List<Entry> snapshot = List.copyOf(this.extra);
+        String header = this.language.text("headers.unapplied");
+        this.extraWrite = this.persistence.write(this.targetExtraFile.toPath(), () -> yaml(snapshot, header));
     }
 
-    /** 保留上一次文件为 .bak，并以同目录临时文件原子替换，避免保存中断损坏配置。 */
-    private static void writeYaml(YamlConfiguration yaml, Path target) throws IOException {
-        Path parent = target.toAbsolutePath().getParent();
-        Files.createDirectories(parent);
-        if (Files.isRegularFile(target)) {
-            Path backup = target.resolveSibling(target.getFileName() + ".bak");
-            Files.copy(target, backup, StandardCopyOption.REPLACE_EXISTING);
-        }
-        Path temporary = Files.createTempFile(parent, target.getFileName().toString(), ".tmp");
-        try {
-            yaml.save(temporary.toFile());
-            try {
-                Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING,
-                        StandardCopyOption.ATOMIC_MOVE);
-            } catch (AtomicMoveNotSupportedException ignored) {
-                Files.move(temporary, target, StandardCopyOption.REPLACE_EXISTING);
-            }
-        } finally {
-            Files.deleteIfExists(temporary);
-        }
-    }
 }

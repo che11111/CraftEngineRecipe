@@ -2,16 +2,16 @@ package dev.che1s.craftenginerecipe.dialog;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.category.CategoryNamespaces;
-import io.papermc.paper.dialog.Dialog;
-import io.papermc.paper.dialog.DialogResponseView;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.action.DialogAction;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
-import io.papermc.paper.registry.data.dialog.input.TextDialogInput;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
+import dev.che1s.craftenginerecipe.dialog.form.Dialog;
+import dev.che1s.craftenginerecipe.dialog.form.DialogResponseView;
+import dev.che1s.craftenginerecipe.dialog.form.ActionButton;
+import dev.che1s.craftenginerecipe.dialog.form.DialogBase;
+import dev.che1s.craftenginerecipe.dialog.form.DialogAction;
+import dev.che1s.craftenginerecipe.dialog.form.DialogBody;
+import dev.che1s.craftenginerecipe.dialog.form.DialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.SingleOptionDialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.TextDialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.DialogType;
 import net.kyori.adventure.text.event.ClickCallback;
 import org.bukkit.entity.Player;
 
@@ -45,7 +45,14 @@ public final class ButtonEditorDialogService {
     }
 
     public boolean open(Player player, Source source, int index) {
+        if (!player.hasPermission("craftenginerecipe.admin") || !this.plugin.data().isReady()) return false;
         CategoryNamespaces.ButtonEntry button = this.button(source, index);
+        return this.open(player, source, index, button);
+    }
+
+    public boolean open(Player player, Source source, int index, CategoryNamespaces.ButtonEntry button) {
+        if (!player.hasPermission("craftenginerecipe.admin") || !this.plugin.data().isReady()
+                || this.button(source, index) != button) return false;
         if (button == null) return false;
         var language = this.plugin.lang(player);
         long generation = this.plugin.data().generation();
@@ -90,10 +97,10 @@ public final class ButtonEditorDialogService {
                                         actionLines(button.actions()), 8192)))
                         .build())
                 .type(DialogType.confirmation(
-                        saveButton(player, source, index, generation),
+                        saveButton(player, source, index, generation, button),
                         cancelButton(player, generation))));
         this.plugin.browser(player).leaveForDialog(player);
-        player.showDialog(dialog);
+        dialog.show(this.plugin, player);
         return true;
     }
 
@@ -115,14 +122,15 @@ public final class ButtonEditorDialogService {
                 ? button.button() : null;
     }
 
-    private ActionButton saveButton(Player player, Source source, int index, long generation) {
+    private ActionButton saveButton(Player player, Source source, int index, long generation,
+                                    CategoryNamespaces.ButtonEntry expected) {
         var language = this.plugin.lang(player);
         return ActionButton.create(
                 language.component("ui.button-editor.save"),
                 language.component("ui.button-editor.save-tooltip"),
                 100,
                 DialogAction.customClick((view, audience) ->
-                                this.save(player, source, index, view, generation),
+                                this.save(player, source, index, view, generation, expected),
                         ClickCallback.Options.builder().uses(1)
                                 .lifetime(Duration.ofMinutes(10L)).build()));
     }
@@ -140,7 +148,8 @@ public final class ButtonEditorDialogService {
                                 .lifetime(Duration.ofMinutes(10L)).build()));
     }
 
-    private void save(Player player, Source source, int index, DialogResponseView view, long generation) {
+    private void save(Player player, Source source, int index, DialogResponseView view, long generation,
+                      CategoryNamespaces.ButtonEntry expected) {
         CategoryNamespaces.Visibility visibility = visibility(view.getText(VISIBILITY));
         Boolean hideInaccessible = view.getBoolean(HIDE_INACCESSIBLE);
         if (visibility == null || hideInaccessible == null) return;
@@ -157,15 +166,20 @@ public final class ButtonEditorDialogService {
                 parseActions(view.getText(ACTIONS)), visibility, permission, hideInaccessible);
         this.schedule(player, generation, () -> {
             boolean saved = switch (source) {
-                case CATEGORIES -> this.plugin.data().namespaces().updateButton(index, updated);
+                case CATEGORIES -> this.plugin.data().namespaces().updateButton(index, updated, expected);
                 case CATEGORIES_UNAPPLIED ->
-                        this.plugin.data().namespaces().updateUnappliedButton(index, updated);
-                case WORKSTATIONS -> this.plugin.workstationConfig().updateButton(index, updated);
+                        this.plugin.data().namespaces().updateUnappliedButton(index, updated, expected);
+                case WORKSTATIONS -> this.plugin.workstationConfig().updateButton(index, updated, expected);
             };
-            player.sendMessage(this.plugin.lang(player).message(
-                    saved ? "messages.button-updated" : "messages.button-update-failed",
-                    "file", this.fileName(source)));
-            if (saved) this.plugin.browser(player).reopenManagement(player);
+            var writes = source == Source.WORKSTATIONS ? this.plugin.workstationConfig().pendingWrites()
+                    : this.plugin.data().namespaces().pendingWrites();
+            writes.whenComplete((ignored, error) -> this.schedule(player, generation, () -> {
+                boolean success = saved && error == null;
+                player.sendMessage(this.plugin.lang(player).message(
+                        success ? "messages.button-updated" : "messages.button-update-failed",
+                        "file", this.fileName(source)));
+                this.plugin.browser(player).reopenManagement(player);
+            }));
         });
     }
 
@@ -256,7 +270,7 @@ public final class ButtonEditorDialogService {
 
     private void schedule(Player player, long generation, Runnable action) {
         this.plugin.tasks().player(player, () -> {
-            if (player.isOnline() && this.plugin.data().isReady()
+            if (player.isOnline() && player.hasPermission("craftenginerecipe.admin") && this.plugin.data().isReady()
                     && this.plugin.data().generation() == generation) action.run();
         });
     }

@@ -69,19 +69,28 @@ public final class SearchIndex {
 
     public List<Key> search(String keyword, int maxResults, Predicate<Key> allowed) {
         if (keyword == null || keyword.isBlank() || maxResults <= 0) return List.of();
-        String kw = normalize(keyword.trim());
-        String nsStripped = kw.contains(":") ? kw.substring(kw.indexOf(':') + 1) : kw;
         RankedMatches matches = new RankedMatches(maxResults);
+        this.searchInto(keyword, matches, allowed);
+        return matches.result();
+    }
+
+    /** 先汇总匹配再截断，使多个目录共享统一排序和去重结果。 */
+    public void searchInto(String keyword, RankedMatches matches, Predicate<Key> allowed) {
+        if (keyword == null || keyword.isBlank()) return;
+        String kw = normalize(keyword.trim());
+        boolean qualified = kw.contains(":");
+        String nsStripped = qualified ? kw.substring(kw.indexOf(':') + 1) : kw;
 
         // 分级匹配：等级越小越靠前。同一等级内按插入顺序保持稳定。
         // 0 精确 ID / 1 精确名 / 2 前缀 / 3 拼音首字母 / 4 包含 / 5 翻译键 / 6 ID 子串。
         for (Entry entry : this.entries) {
             if (!allowed.test(entry.id)) continue;
-            if (entry.idFull.equals(kw) || entry.idPath.equals(nsStripped)) {
+            if (entry.idFull.equals(kw) || !qualified && entry.idPath.equals(kw)) {
                 matches.add(0, entry.id);
                 continue;
             }
-            if (!entry.name.isEmpty() && entry.name.equals(nsStripped)) {
+            if (qualified && entry.idPath.equals(nsStripped)
+                    || !entry.name.isEmpty() && entry.name.equals(nsStripped)) {
                 matches.add(1, entry.id);
                 continue;
             }
@@ -106,7 +115,6 @@ public final class SearchIndex {
             matches.add(6, entry.id);
         }
 
-        return matches.result();
     }
 
     public int size() {

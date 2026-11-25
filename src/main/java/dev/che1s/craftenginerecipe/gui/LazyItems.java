@@ -1,6 +1,6 @@
 package dev.che1s.craftenginerecipe.gui;
 
-import xyz.xenondevs.invui.item.Item;
+import dev.che1s.craftenginerecipe.platform.menu.item.Item;
 
 import java.util.AbstractList;
 import java.util.HashMap;
@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.RandomAccess;
 import java.util.function.Function;
 
-/** 窗口本地列表：只为 InvUI 当前页请求的条目创建物品实例。 */
+/** 窗口本地列表：只为菜单当前页请求的条目创建物品实例。 */
 final class LazyItems<T> extends AbstractList<Item> implements RandomAccess {
     private final List<T> entries;
     private final Function<T, Item> factory;

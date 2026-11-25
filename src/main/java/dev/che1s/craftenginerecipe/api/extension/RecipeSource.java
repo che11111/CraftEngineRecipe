@@ -5,18 +5,18 @@ import dev.che1s.craftenginerecipe.api.DisplayRecipe;
 import java.util.List;
 
 /**
- * A complete, read-only recipe snapshot exposed by an optional source extension.
+ * 可选来源扩展提供的完整只读配方快照。
  *
- * <p>Implementations are created by a {@link RecipeSourceProvider}. The capture method is
- * invoked by the core after the source reports that it is ready and on the scheduler required
- * by the source plugin.</p>
+ * <p>实现由 {@link RecipeSourceProvider} 创建；来源报告就绪后，
+ * 核心会在来源插件要求的调度器上调用数据采集方法，
+ * 以遵守来源插件的线程约束。</p>
  */
 public interface RecipeSource {
     String id();
 
     /**
-     * Relative directory under plugins/CraftEngineRecipe/recipes that persists this source.
-     * Providers may use a stable source-specific directory or a versioned directory.
+     * 用于持久化此来源、相对于 plugins/CraftEngineRecipe/recipes 的目录。
+     * 提供器可使用固定的来源专属目录，也可使用带版本的目录。
      */
     default String outputDirectory() {
         return id();

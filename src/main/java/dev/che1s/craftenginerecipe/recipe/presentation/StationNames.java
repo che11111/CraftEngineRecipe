@@ -2,7 +2,7 @@ package dev.che1s.craftenginerecipe.recipe.presentation;
 
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
 
-/** Resolves workstation display names with the selected player's language. */
+/** 按所选玩家的语言解析合成器显示名称。 */
 public final class StationNames {
     private StationNames() {
     }

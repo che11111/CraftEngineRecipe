@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Resolves explicit lang: references and known legacy defaults without rewriting user files. */
+/** 解析显式的 lang: 引用和已知旧版默认值，保留用户文件原样。 */
 final class LocalizedConfigText {
     private static final Map<String, String> LEGACY_DEFAULTS;
 
@@ -47,6 +47,10 @@ final class LocalizedConfigText {
         values.put("&#B8C0CC通过/cer integrations指令也可以进入",
                 "ui.default-categories.integrations-lore-3");
         values.put("通过/cer integrations指令也可以进入",
+                "ui.default-categories.integrations-lore-3");
+        values.put("&#B8C0CC通过/cer manage integrations指令也可以进入",
+                "ui.default-categories.integrations-lore-3");
+        values.put("通过/cer manage integrations指令也可以进入",
                 "ui.default-categories.integrations-lore-3");
         values.put("&#B8C0CC可以试试将这个按钮隐藏/删掉？",
                 "ui.default-categories.integrations-lore-5");

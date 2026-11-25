@@ -11,9 +11,73 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class IntegrationSettingsTest {
     @TempDir Path directory;
+
+    @Test
+    void legacySourceSwitchesMigrateWithoutReplacingAnExplicitIntegrationChoice() {
+        YamlConfiguration main = new YamlConfiguration();
+        main.set("sources.craftengine", false);
+        main.set("sources.minecraft-cultivation", false);
+        YamlConfiguration integrations = new YamlConfiguration();
+        integrations.set("integrations.minecraft_cultivation.mode", "enabled");
+
+        assertTrue(IntegrationSettings.migrateLegacySources(main, integrations));
+        assertEquals(IntegrationSettings.Mode.DISABLED, IntegrationSettings.mode(integrations, "craftengine"));
+        assertEquals(IntegrationSettings.Mode.ENABLED, IntegrationSettings.mode(integrations, "minecraft_cultivation"));
+        assertFalse(integrations.isSet("integrations.craftengine_cultivation.mode"));
+    }
+
+    @Test
+    void absentLegacySourceSwitchesKeepExtensionDefaultsAndNewEditorUsesIntegrationState() {
+        YamlConfiguration main = new YamlConfiguration();
+        YamlConfiguration integrations = new YamlConfiguration();
+        YamlConfiguration inheritedDefaults = new YamlConfiguration();
+        inheritedDefaults.set("sources.craftengine", true);
+        main.setDefaults(inheritedDefaults);
+        assertFalse(IntegrationSettings.migrateLegacySources(main, integrations));
+        assertFalse(integrations.isSet("integrations"));
+
+        PluginConfigEditor.DataSettings settings = new PluginConfigEditor.DataSettings(
+                false, true, false, true, 20, 30, 32, 200);
+        IntegrationSettings.setCoreSourceModes(integrations, settings);
+        assertTrue(PluginConfigEditor.apply(main, settings));
+
+        assertEquals(IntegrationSettings.Mode.DISABLED, IntegrationSettings.mode(integrations, "craftengine"));
+        assertEquals(IntegrationSettings.Mode.ENABLED, IntegrationSettings.mode(integrations, "minecraft_cultivation", IntegrationSettings.Mode.ENABLED));
+        assertEquals(IntegrationSettings.Mode.DISABLED, IntegrationSettings.mode(integrations, "craftengine_cultivation"));
+        assertFalse(main.isSet("sources.craftengine"));
+        assertFalse(main.isSet("sources.minecraft-cultivation"));
+        assertFalse(main.isSet("sources.craftengine-cultivation"));
+    }
+
+    @Test
+    void savingOtherDataOptionsKeepsAnUnchangedAskMode() {
+        YamlConfiguration integrations = new YamlConfiguration();
+        integrations.set("integrations.craftengine.mode", "ask");
+        PluginConfigEditor.DataSettings settings = new PluginConfigEditor.DataSettings(
+                false, true, true, false, 40, 30, 32, 200);
+        assertFalse(IntegrationSettings.setCoreSourceModes(integrations, settings));
+        assertEquals("ask", integrations.getString("integrations.craftengine.mode"));
+    }
+
+    @Test
+    void savingIntegrationChoicesPreservesExternallyEditedConfiguration() throws Exception {
+        Path file = this.directory.resolve("integrations.yml");
+        String original = "# administrator settings\nintegrations: {}\n";
+        Files.writeString(file, original);
+        String saved = IntegrationSettings.writeIfUnchanged(file, original,
+                "integrations: {craftengine: {mode: disabled}}\n");
+        assertEquals(saved, Files.readString(file));
+
+        String external = "# edited while the menu was open\nintegrations: {craftengine: {mode: ask}}\n";
+        Files.writeString(file, external);
+        assertThrows(java.io.IOException.class,
+                () -> IntegrationSettings.writeIfUnchanged(file, saved, "integrations: {}\n"));
+        assertEquals(external, Files.readString(file));
+    }
 
     @Test
     void integrationModesAreExplicitAndInvalidModeFallsBackToAsk() {

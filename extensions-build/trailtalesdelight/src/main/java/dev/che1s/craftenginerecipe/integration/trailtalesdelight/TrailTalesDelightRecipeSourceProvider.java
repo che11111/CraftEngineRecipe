@@ -4,7 +4,7 @@ import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 
-/** Extension entry point for TrailTalesDelight's dedicated pottery cooking pot recipes. */
+/** TrailTalesDelight 专用陶制烹饪锅配方的扩展入口。 */
 public final class TrailTalesDelightRecipeSourceProvider implements RecipeSourceProvider {
     @Override
     public String id() {

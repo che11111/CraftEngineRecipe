@@ -6,11 +6,11 @@
 
 <p align="center">基于 CraftEngine 的物品与配方浏览插件，支持分类浏览、拼音搜索和配方用途查询。CER 不仅是配方书，也可以作为完整的 CE 物品图鉴。</p>
 
-> 目前 1.2.0-alpha4 版本可能不太稳定。请先使用 Release 中发布的版本。
+> 目前 1.2.0-alpha5 版本可能不太稳定。请先使用 Release 中发布的版本。
 
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Minecraft-1.21.7--1.21.11%20%2F%2026.1--26.3-3fb950" alt="Minecraft 1.21.7-1.21.11 / 26.1-26.3">
+  <img src="https://img.shields.io/badge/Minecraft-1.21--1.21.11%20%2F%2026.1.2%20%2F%2026.2%20%2F%2026.3-3fb950" alt="Minecraft 1.21-1.21.11 / 26.1.2 / 26.2 / 26.3">
   <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide-zh/requirements/"><img src="https://img.shields.io/badge/CraftEngine-API_26.8.1%20%2F%20Extensions_26.9.2+-5865F2" alt="CraftEngine 26.8.1 编译 API，内置来源扩展要求 26.9.2+"></a>
   <img src="https://img.shields.io/badge/Java-21%20%2F%2025-orange" alt="Java 21 / 25">
   <img src="https://img.shields.io/badge/Paper-supported-blue" alt="Paper supported">
@@ -111,9 +111,9 @@ CER 内置五种主菜单贴图风格，玩家可在服务端已启用的样式�
 - **开箱即用**：自动安装 CraftEngine 资源与多套菜单界面，支持按物品种类、按合成器两种浏览方式。
 - **双向配方查询**：左键查看物品如何合成，右键查看物品参与哪些配方；支持主手、准星、搜索和背包可制作查询。
 - **快速搜索**：支持物品 ID、名称、翻译键、中文拼音及首字母搜索。
-- **游戏内管理**：通过 `/cer manage` 编辑分类、可见权限、隐藏规则、排序、合成器顺序和自定义按钮，并支持正式配置与未应用配置互相移动。
+- **游戏内管理**：通过 `/cer manage` 编辑分类、可见权限、隐藏规则、排序、合成器顺序、自定义按钮和菜单包启用状态，支持空白样式预览，以及正式配置与未应用配置互相移动。
 - **统一配方索引**：原版、CraftEngine 和各适配插件的配方可导出到 `recipes/` 后统一浏览，文件修改自动重载；其他插件也可通过 CER Recipe API 接入。
-- **可选配方扩展**：农夫乐事、Trail & Tales Delight、森罗物语、CustomCrops 和私有来源适配器以独立 JAR 放在 `plugins/CraftEngineRecipe/extensions/`，无需重新构建主插件；通过 `/cer integrations` 管理启用状态。
+- **可选配方扩展**：农夫乐事、樱途乐事、森罗物语、CustomCrops 和私有来源适配器以独立 JAR 放在 `plugins/CraftEngineRecipe/extensions/`，无需重新构建主插件；通过 `/cer manage integrations` 管理启用状态。
 - **主配置管理**：在 `/cer manage` 中打开 `config.yml`，可直接修改数据来源、搜索上限、快捷键与重载行为。
 - **自动与玩家级语言**：插件提供英语、简体中文、繁体中文、日语、韩语、德语、法语、西班牙语和俄语。服务端语言会自动识别，玩家也可在“个性化”中选择这 9 种语言。
 - **个性化与续接**：玩家可选择菜单风格、默认页面和关闭恢复行为；个性化与浏览会话统一保存在 `player-preferences.db`。
@@ -133,7 +133,7 @@ CER 内置五种主菜单贴图风格，玩家可在服务端已启用的样式�
 
 ## 运行要求
 
-Paper **1.21.7 / 1.21.8 / 1.21.9 / 1.21.10 / 1.21.11** 使用 Java **21**；Paper / Folia **26.1.2 / 26.2 / 26.3** 使用 Java **25**。还需安装兼容服务端版本的 **CraftEngine**。
+Paper **1.21–1.21.11** 使用 Java **21**；Paper / Folia **26.1.2 / 26.2 / 26.3** 使用 Java **25**。还需安装兼容服务端版本的 **CraftEngine**。
 
 核心使用 CraftEngine **26.8.1** 编译 API；随包发布的 `craftengine` 与 `craftengine-cultivation` 来源扩展要求 CraftEngine **26.9.2 或更高版本**。如果只使用核心和手动配置的配方，可以继续使用兼容的 26.8.1 API；需要内置 CE 来源导出时请升级到 26.9.2+。
 
@@ -155,18 +155,30 @@ Paper **1.21.7 / 1.21.8 / 1.21.9 / 1.21.10 / 1.21.11** 使用 Java **21**；Pape
 
 | 命令 | 用途 |
 | --- | --- |
-| `/cer manage` | 打开配置管理中心：在游戏内编辑分类、隐藏规则、显示顺序与合成器配置 |
-| `/cer integrations` | 打开CER管理页中的适配插件列表，并选择是否启用 |
-| `/cer unapplied` | 按 `categories-unapplied.yml` 的分类条目打开配方浏览页面 |
-| `/cer reload` | 手动重载配置、重新扫描扩展 JAR 并重建索引；配方文件修改会自动加载 |
-| `/cer menu` | 查看默认、已启用和全部可用样式 |
-| `/cer menu enable <包名\|all>` | 启用一个样式或全部 `cer_menu_*` |
-| `/cer menu disable <包名>` | 停用非默认样式 |
-| `/cer menu default <包名>` | 设置 `/cer` 与 Shift+F 使用的默认样式 |
+| `/cer manage` | 打开管理首页 |
+| `/cer manage applied` | 管理已应用的分类命名空间 |
+| `/cer manage unapplied` | 检查、编辑并应用 `categories-unapplied.yml` 中的条目 |
+| `/cer manage work-station` | 管理合成器顺序与展示 |
+| `/cer manage integrations` | 启用或禁用适配与分类预设 |
+| `/cer manage menu-packs` | 打开菜单包管理界面，开启、关闭和预览已安装菜单包 |
+| `/cer manage menu-packs enable <包名\|all>` | 启用一个样式或全部 `cer_menu_*` |
+| `/cer manage menu-packs disable <包名>` | 停用非默认样式 |
+| `/cer manage menu-packs default <包名>` | 设置 `/cer` 与 Shift+F 使用的默认样式 |
+| `/cer reload all` | 完整重载 CER，并执行配置允许的来源重新导出 |
+| `/cer reload config` | 重载插件配置、语言、菜单与扩展，不重建配方索引 |
+| `/cer reload recipe` | 重新扫描 `recipes/` 并重建配方文件索引 |
 | `/cer export <source-id\|all>` | 手动重新获取指定扩展来源并替换 `recipes/` 下的数据，例如 `minecraft_cultivation` 或 `all` |
 | `/cer debug recipes` | 将服务器当前注册的全部配方保存为本地 JSON 调试文件 |
+| `/cer debug status` | 查看运行环境、数据版本、内存、扩展和配方来源状态 |
+| `/cer debug sources` | 查看每个扩展来源的版本、模式、JAR/文件及失败状态 |
+| `/cer debug integrity` | 检查重复配方 ID、结果/用途目录引用和来源失败 |
 | `/cer debug performance` | 查看插件操作耗时、菜单会话/点击计数及服务器 TPS/MSPT |
 | `/cer debug performance reset` | 重置插件计时窗口，再复现问题进行观察 |
+| `/cer debug report` | 在插件 `debug/` 文件夹导出综合诊断 JSON 报告 |
+
+游戏内配置编辑器会自动判断修改范围：普通插件设置只重载配置；配方来源或配方书启用状态变化时，才额外且仅重建配方索引。
+
+来源启用状态统一保存在 `integrations.yml` 的 `integrations.<来源 ID>.mode`，管理页显示并修改同一状态。旧 `config.yml` 中的 `sources.craftengine`、`sources.minecraft-cultivation` 和 `sources.craftengine-cultivation` 会在升级时自动迁移；已有的 `integrations.yml` 显式选择优先保留。
 
 调试指令也可在控制台执行，管理权限为 `craftenginerecipe.admin`，OP 默认拥有。
 
@@ -190,19 +202,19 @@ dist/CraftEngineRecipe-<version>-mc<target>.jar
 dist/extensions/cer-ext-*.jar
 ```
 
-单独构建时，Maven profile 可选 `mc-1.21.7-1.21.11`、`mc-26.1`、`mc-26.2` 或 `mc-26.3`。
+单独构建时，Maven profile 可选 `mc-1.21-1.21.11`、`mc-26.1`、`mc-26.2` 或 `mc-26.3`。
 
 ## 扩展安装
 
+扩展采用项目约定的四段版本号 `<CER 基准版本>.<扩展修订号>`：`1.2.0.0` 表示以 CER `1.2.0` 为基准的第一版，`1.2.0.1` 表示该扩展的单独更新。各扩展独立递增第四段，其他扩展可以保持原版本。
+
 - **内嵌来源扩展**：`cer-ext-craftengine_v<版本>.jar`、`cer-ext-craftengine-cultivation_v<版本>.jar` 和 `cer-ext-minecraft-cultivation_v<版本>.jar` 已打包在主插件 JAR 中。仅在第一次创建 `plugins/CraftEngineRecipe/extensions/` 时自动释放。原版耕地数据直接包含在扩展内，不再依赖服务端 `lib/*.jar` 提取；原版配方和九语言名称由 CraftEngine 来源导出。
-- **第三方来源扩展**：`cer-ext-farmersdelight_v<版本>.jar`、`cer-ext-trailtalesdelight_v<版本>.jar`、`cer-ext-kaleidoscope_v<版本>.jar`、`cer-ext-customcrops_v<版本>.jar`。仅在服务器安装对应前置插件时启用。
-- **私有来源模板**：`cer-ext-private-alchemy_v<版本>.jar` 只是扩展开发模板，在替换为真实 API 和采集逻辑前不会产生有效配方。
 
 ## 快速上手
 
 1. 安装兼容版本的 CraftEngine 和 CraftEngineRecipe。核心 JAR 放入 `plugins/`。首次运行时，CER 会创建 `plugins/CraftEngineRecipe/extensions/` 并释放三个带版本号的内嵌扩展；将所需可选扩展放入该目录，然后完整停止并启动服务器。不要使用 `/reload` 或插件管理器的热重载。
 
-2. 管理员执行 `/cer integrations`，开启 CER 对其他插件或资源包的特殊适配（例如农夫乐事、森罗物语等，可见本文适配列表）。
+2. 管理员执行 `/cer manage integrations`，开启 CER 对其他插件或资源包的特殊适配（例如农夫乐事、森罗物语等，可见本文适配列表）。
 
 3. 管理员使用 `/cer manage` 在游戏内调整分类、排序和隐藏规则。（CER采用白名单模式，只有管理员在此页面调整后，对应的配方才可显示）
 
@@ -217,6 +229,7 @@ plugins/CraftEngineRecipe/
 │   ├── cer-ext-craftengine-cultivation_v<版本>.jar
 │   ├── cer-ext-minecraft-cultivation_v<版本>.jar    # 首次运行由主插件释放
 │   ├── cer-ext-farmersdelight_v<版本>.jar
+│   ├── cer-ext-farmersdelightpro_v<版本>.jar
 │   ├── cer-ext-trailtalesdelight_v<版本>.jar
 │   ├── cer-ext-kaleidoscope_v<版本>.jar
 │   ├── cer-ext-customcrops_v<版本>.jar

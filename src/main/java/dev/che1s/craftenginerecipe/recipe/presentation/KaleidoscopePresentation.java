@@ -3,7 +3,7 @@ package dev.che1s.craftenginerecipe.recipe.presentation;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 
-/** Core rendering rules shared by the optional Kaleidoscope source extension. */
+/** 与可选 Kaleidoscope 来源扩展共享的核心渲染规则。 */
 public final class KaleidoscopePresentation {
     public static final String INFORMATION_PROVIDER = "cer";
     public static final String INFORMATION_ITEM_MODEL = "cer_kc_gui:note";

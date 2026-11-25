@@ -4,7 +4,7 @@ import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 
-/** Core-default extension for CraftEngine's registered recipes. */
+/** 核心默认提供的 CraftEngine 已注册配方扩展。 */
 public final class CraftEngineRecipeSourceProvider implements RecipeSourceProvider {
     @Override
     public String id() {
@@ -19,12 +19,6 @@ public final class CraftEngineRecipeSourceProvider implements RecipeSourceProvid
     @Override
     public String requiredPluginName() {
         return "CraftEngine";
-    }
-
-    @Override
-    public String requiredPluginMainClass() {
-        return "net.momirealms.craftengine.bukkit.plugin.PaperCraftEnginePlugin,"
-                + "net.momirealms.craftengine.bukkit.plugin.BukkitCraftEnginePlugin";
     }
 
     @Override

@@ -79,4 +79,48 @@ class PluginConfigEditorTest {
                 new PluginConfigEditor.BookSettings(true, true, "zh_CN", " ", lore)));
         assertFalse(config.getBoolean("recipe-book.enabled", true));
     }
+
+    @Test
+    void reloadScopeOnlyRebuildsRecipesWhenRecipeInputsChange() {
+        YamlConfiguration config = new YamlConfiguration();
+        YamlConfiguration sources = new YamlConfiguration();
+        config.set("browser.default-main-page", "workstations");
+        sources.set("integrations.craftengine.mode", "enabled");
+        config.set("recipe-book.enabled", true);
+        PluginConfigEditor.RuntimeSnapshot initial =
+                PluginConfigEditor.runtimeSnapshot(config, source -> IntegrationSettings.mode(sources, source, IntegrationSettings.Mode.ENABLED) == IntegrationSettings.Mode.ENABLED);
+
+        config.set("search.max-results", 300);
+        config.set("recipe.rotate-interval", 40);
+        assertEquals(PluginConfigEditor.ReloadScope.PLUGIN_CONFIG,
+                PluginConfigEditor.reloadScope(initial,
+                        PluginConfigEditor.runtimeSnapshot(config, source -> IntegrationSettings.mode(sources, source, IntegrationSettings.Mode.ENABLED) == IntegrationSettings.Mode.ENABLED)));
+
+        sources.set("integrations.craftengine.mode", "disabled");
+        assertEquals(PluginConfigEditor.ReloadScope.PLUGIN_CONFIG_AND_RECIPE_INDEX,
+                PluginConfigEditor.reloadScope(initial,
+                        PluginConfigEditor.runtimeSnapshot(config, source -> IntegrationSettings.mode(sources, source, IntegrationSettings.Mode.ENABLED) == IntegrationSettings.Mode.ENABLED)));
+
+        sources.set("integrations.craftengine.mode", "enabled");
+        config.set("recipe-book.crafting-enabled", false);
+        assertEquals(PluginConfigEditor.ReloadScope.PLUGIN_CONFIG_AND_RECIPE_INDEX,
+                PluginConfigEditor.reloadScope(initial,
+                        PluginConfigEditor.runtimeSnapshot(config, source -> IntegrationSettings.mode(sources, source, IntegrationSettings.Mode.ENABLED) == IntegrationSettings.Mode.ENABLED)));
+    }
+
+    @Test
+    void recipeBookDisplayChangesDoNotRequireRecipeReload() {
+        YamlConfiguration config = new YamlConfiguration();
+        config.set("recipe-book.enabled", true);
+        config.set("recipe-book.crafting-enabled", true);
+        PluginConfigEditor.RuntimeSnapshot initial =
+                PluginConfigEditor.runtimeSnapshot(config, ignored -> true);
+
+        config.set("recipe-book.name-overrides.zh_CN", "A new display name");
+        config.set("recipe-book.lore-overrides.zh_CN", List.of("A new lore line"));
+
+        assertEquals(PluginConfigEditor.ReloadScope.PLUGIN_CONFIG,
+                PluginConfigEditor.reloadScope(initial,
+                        PluginConfigEditor.runtimeSnapshot(config, ignored -> true)));
+    }
 }

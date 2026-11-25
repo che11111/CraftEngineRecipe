@@ -27,6 +27,10 @@ class DiagnosticsTest {
         assertEquals(2, timing.maximumMillis());
         assertEquals(4_000, snapshot.counters().get(Diagnostics.Counter.MENU_CLICKS));
         assertEquals(Diagnostics.Counter.values().length, snapshot.counters().size());
+        assertEquals(2, snapshot.recent().size());
+        assertEquals(1, snapshot.recent().getFirst().windowMinutes());
+        assertEquals(4_000, snapshot.recent().getFirst().stats().samples());
+        assertEquals(2, snapshot.recent().getFirst().stats().p95Millis());
         assertThrows(UnsupportedOperationException.class, () -> snapshot.timings().clear());
     }
 
@@ -49,5 +53,18 @@ class DiagnosticsTest {
         diagnostics.record(Diagnostics.Operation.HOTKEY, -1);
         assertEquals(0, diagnostics.snapshot().timings().getFirst().totalNanos());
         assertEquals(0, diagnostics.snapshot().timings().getFirst().maxNanos());
+    }
+
+    @Test void recentPercentilesAreCalculatedFromBoundedSamples() {
+        Diagnostics diagnostics = new Diagnostics();
+        for (int value = 1; value <= 100; value++) {
+            diagnostics.record(Diagnostics.Operation.RECIPE_OPEN, value * 1_000_000L);
+        }
+        var recent = diagnostics.snapshot().recent().getFirst().stats();
+        assertEquals(100, recent.samples());
+        assertEquals(50, recent.p50Millis());
+        assertEquals(95, recent.p95Millis());
+        assertEquals(99, recent.p99Millis());
+        assertEquals(100, recent.maximumMillis());
     }
 }

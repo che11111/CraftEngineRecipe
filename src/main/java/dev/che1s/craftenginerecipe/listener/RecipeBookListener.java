@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Opens CER views when the player swings the recipe book. */
+/** 玩家挥动配方书时打开 CER 视图。 */
 public final class RecipeBookListener implements Listener {
     private static final long DEBOUNCE_MILLIS = 150L;
 

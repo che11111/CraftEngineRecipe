@@ -4,7 +4,7 @@ import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 
-/** Extension entry point for the Farmer's Delight recipe importer. */
+/** Farmer's Delight 配方导入器的扩展入口。 */
 public final class FarmersDelightRecipeSourceProvider implements RecipeSourceProvider {
     @Override
     public String id() {

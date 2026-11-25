@@ -48,8 +48,8 @@ public final class CultivationDataExporter {
     private CultivationDataExporter() {}
 
     /**
-     * Captures every enabled CraftEngine namespace as a normalized cultivation document.
-     * This is used by the independent craftengine-cultivation extension.
+     * 将每个已启用的 CraftEngine 命名空间采集为标准化栽培文档，
+     * 供独立的 craftengine-cultivation 扩展使用。
      */
     public static Map<String, JsonObject> captureCraftEngineNamespaces(SourceContext context) {
         Path root = craftEngineResources(context);
@@ -204,8 +204,8 @@ public final class CultivationDataExporter {
     }
 
     /**
-     * CraftEngine's block-item behavior connects an item to the block it plants.
-     * Use that relation when a crop block does not declare its seed explicitly.
+     * CraftEngine 的 block-item 行为会关联物品与其种植的方块。
+     * 作物方块未显式声明种子时，使用该关联查找种子。
      */
     private static void addItemSeedBindings(Map<String, LinkedHashSet<String>> seedsByBlock,
                                             String id, Map<String, Object> raw,
@@ -273,7 +273,7 @@ public final class CultivationDataExporter {
         target.computeIfAbsent(key, ignored -> new LinkedHashSet<>()).addAll(values);
     }
 
-    /** A mature crop often has no seed field of its own; inherit it from the planting stage. */
+    /** 成熟作物通常没有独立的种子字段，应从种植阶段继承。 */
     private static void propagateBoundSeeds(Map<String, LinkedHashSet<String>> seedsByBlock,
                                             Map<String, LinkedHashSet<String>> transitions) {
         boolean changed;
@@ -587,8 +587,8 @@ public final class CultivationDataExporter {
     }
 
     /**
-     * Older exports could use the crop block ID as its seed. Repair only that exact fallback,
-     * preserving unrelated manual edits in otherwise user-maintained JSON.
+     * 旧版导出可能将作物方块 ID 用作种子，只修复这一明确的回退值，
+     * 保留用户维护的 JSON 中其他无关的手动修改。
      */
     static void repairSeedFallbacks(Path target, List<JsonObject> generated) throws IOException {
         JsonObject root;

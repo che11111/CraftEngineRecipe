@@ -17,8 +17,6 @@ lib/
 *.ipr
 *.iws
 out/
-docs/*
-!docs/extensions.md
 
 # Eclipse / VS Code
 .classpath

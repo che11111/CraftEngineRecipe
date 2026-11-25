@@ -7,7 +7,22 @@
 # Default text uses a soft hex palette; recipe titles use bold charcoal, other titles retain their colors and become bold, and background images stay pure white.
 prefix: '<#79CFC9>[<bold>CER</bold>]</#79CFC9> '
 messages:
-  debug-usage: '<#E4D397>用法：/cer debug recipes | /cer debug performance [reset]</#E4D397>'
+  debug-usage: '<#E4D397>用法：/cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
+  debug-status-environment: '<#B8C0CC>CER {cer} | CraftEngine {craftEngine} | {paper} | Java {java}</#B8C0CC>'
+  debug-status-runtime: '<#B8C0CC>数据就绪={ready}，配方加载中={loading}，来源稳定={settled}，Folia={folia}，内存 {memory}/{maxMemory} MiB</#B8C0CC>'
+  debug-status-index: '<#B8C0CC>版本号：数据={dataGeneration}，文件配方={externalGeneration}，组合索引={indexGeneration}；物品 {items}、分类 {categories}、原生配方 {native}、文件配方 {external}、文件物品 {externalItems}</#B8C0CC>'
+  debug-status-resources: '<#B8C0CC>已加载扩展 {extensions}、不可用 {unavailable}；语言 {language}，默认包 {defaultPack}；启用的菜单包：{menuPacks}；浏览器 {browsers}；来源失败 {failures}</#B8C0CC>'
+  debug-sources-header: '<#79CFC9>配方来源（{count}）</#79CFC9>'
+  debug-source: '<#B8C0CC>{id} v{version}：模式={mode}，已安装={installed}，文件={files}，问题={problem}</#B8C0CC>'
+  debug-source-unavailable: '<#E58B8B>{id} v{version}：不可用：{problem}</#E58B8B>'
+  debug-integrity: '<#B8C0CC>条目 {entries}；重复 ID {duplicates}；无结果 {noResults}；无材料 {noIngredients}；结果键 {resultKeys}；用途键 {usageKeys}；缺失结果目录键 {missingResults}；缺失用途目录键 {missingUsages}；工作站 {workstations}；来源失败 {failures}</#B8C0CC>'
+  debug-report-busy: '<#E4D397>已有诊断报告正在生成，请稍候。</#E4D397>'
+  debug-report-start: '<#E4D397>正在生成诊断报告…</#E4D397>'
+  debug-report-success: '<#98C69A>诊断报告已保存：{path}</#98C69A>'
+  debug-report-failed: '<#E58B8B>诊断报告生成失败：{error}</#E58B8B>'
+  debug-performance-environment: '<#B8C0CC>环境：CER {cer}，CraftEngine {craftEngine}，{paper}，Java {java}</#B8C0CC>'
+  debug-performance-status: '<#B8C0CC>版本号：数据={dataGeneration}，文件配方={externalGeneration}；加载中={loading}，来源稳定={settled}，工作站 {workstations}</#B8C0CC>'
+  debug-performance-recent: '<#B8C0CC>{name} 最近 {window} 分钟（{samples} 个样本）：P50 {p50} ms，P95 {p95} ms，P99 {p99} ms，最高 {max} ms</#B8C0CC>'
   debug-export-start: '<#E4D397>正在分批采集全部配方，完成后会异步保存到插件 debug 文件夹。</#E4D397>'
   debug-export-busy: '<#E4D397>已有配方导出正在进行，请等待完成。</#E4D397>'
   debug-export-cooldown: '<#E4D397>请在 {seconds} 秒后再次导出配方。</#E4D397>'
@@ -45,22 +60,29 @@ messages:
   management-saved: '<#98C69A>管理修改已保存，菜单已立即刷新。</#98C69A>'
   management-save-failed: '<#E58B8B>没有找到目标条目，或配置保存失败。</#E58B8B>'
   config-invalid: '<#E58B8B>配置值无效；数值超出允许范围或选项缺失，config.yml 未修改。</#E58B8B>'
+  config-invalid-number: '<#E58B8B>“{field}”无效，请输入 {min}～{max} 之间的整数。其他修改已保留。</#E58B8B>'
+  config-required-field: '<#E58B8B>请为“{field}”填写或选择有效值。其他修改已保留。</#E58B8B>'
+  config-draft-retained: '<#E4D397>本次修改已保留，请修正提示的字段后再次保存。</#E4D397>'
   config-save-started: '<#E4D397>config.yml 已保存，正在重建索引并应用新配置…</#E4D397>'
   config-saved: '<#98C69A>config.yml 已保存并完成重载。</#98C69A>'
   config-save-failed: '<#E58B8B>config.yml 已保存，但重载失败或请求被新重载替代；请检查控制台。</#E58B8B>'
-  menu-default-usage: '<#E4D397>用法：/cer menu default \<cer_menu_*></#E4D397>'
+  config-plugin-save-started: '<#E4D397>config.yml 已保存，正在仅重载插件配置，不重建配方索引…</#E4D397>'
+  config-plugin-saved: '<#98C69A>插件配置已重载，未重建配方索引。</#98C69A>'
+  config-recipe-save-started: '<#E4D397>config.yml 已保存，正在重载插件配置并仅重建配方索引…</#E4D397>'
+  config-recipe-saved: '<#98C69A>插件配置与配方索引已重载。</#98C69A>'
+  menu-packs-usage: '<#E4D397>用法：/cer manage menu-packs [enable \<cer_menu_*|all>|disable \<cer_menu_*>|default \<cer_menu_*>]</#E4D397>'
+  menu-default-usage: '<#E4D397>用法：/cer manage menu-packs default \<cer_menu_*></#E4D397>'
   menu-default-set: '<#98C69A>默认主菜单样式已设置为 {menu}。</#98C69A>'
   menu-unknown: '<#E58B8B>未知或不完整的菜单样式：{menu}</#E58B8B>'
-  menu-enable-usage: '<#E4D397>用法：/cer menu enable \<cer_menu_*|all></#E4D397>'
+  menu-enable-usage: '<#E4D397>用法：/cer manage menu-packs enable \<cer_menu_*|all></#E4D397>'
   menu-enabled-updated: '<#98C69A>已更新启用的菜单样式。</#98C69A>'
   menu-enable-failed: '<#E58B8B>无法启用该菜单样式。</#E58B8B>'
-  menu-disable-usage: '<#E4D397>用法：/cer menu disable \<cer_menu_*></#E4D397>'
+  menu-disable-usage: '<#E4D397>用法：/cer manage menu-packs disable \<cer_menu_*></#E4D397>'
   menu-disabled: '<#98C69A>已停用菜单样式：{menu}</#98C69A>'
   menu-disable-failed: '<#E58B8B>无法停用该样式；默认样式必须保持启用。</#E58B8B>'
-  menu-status-default: '<#B8C0CC>默认样式：{menu}</#B8C0CC>'
-  menu-status-enabled: '<#B8C0CC>已启用：{menus}</#B8C0CC>'
-  menu-status-available: '<#B8C0CC>全部可用：{menus}</#B8C0CC>'
   menu-unavailable: '<#E58B8B>该菜单样式未启用或不可用：{menu}</#E58B8B>'
+  menu-pack-default-changed: '<#D8B278>原默认菜单包已关闭，默认样式已切换为 {menu}。</#D8B278>'
+  menu-pack-reload-required: '<#E4D397>请使用 /ce reload all 指令，自行重载资源包。</#E4D397>'
   management-applied: '<#98C69A>已将 {namespace} 应用到 categories.yml，可在列表中继续调整顺序。</#98C69A>'
   management-applied-entry: '<#98C69A>已将 {entry} 应用到 categories.yml，可继续调整顺序。</#98C69A>'
   management-unapplied: '<#98C69A>已将 {entry} 移动到 categories-unapplied.yml。</#98C69A>'
@@ -92,11 +114,13 @@ messages:
   recipe-export-started: '<#E4D397>正在读取来源插件并重新生成配方文件，请稍候。</#E4D397>'
   recipe-export-complete: '<#98C69A>配方导出完成：成功 {sources} 个来源，共 {files} 个文件、{recipes} 个配方。失败：{failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>没有成功导出任何配方来源：{failures}</#E58B8B>'
-  reload-start: <#E4D397>正在重载，索引构建完成后会通知你。</#E4D397>
-  reload-success: <#98C69A>配置、语言与数据索引已重载完成。</#98C69A>
+  reload-start: <#E4D397>已开始重载，完成后会通知你。</#E4D397>
+  reload-success: <#98C69A>重载完成。</#98C69A>
   reload-failed: <#E58B8B>构建失败或请求被新的重载替代，请查看控制台。</#E58B8B>
+  reload-usage: '<#E4D397>用法：/cer reload &lt;all|config|recipe></#E4D397>'
+  manage-usage: '<#E4D397>用法：/cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: <#E4D397>数据尚未就绪：{reason}</#E4D397>
-  not-ready-reason: 数据正在初始化、重建或上次构建失败，请稍候；仍未就绪时执行 /cer reload 并检查控制台
+  not-ready-reason: 数据正在初始化、重建或上次构建失败，请稍候；仍未就绪时执行 /cer reload all 并检查控制台
   category-not-found: <#E58B8B>分类不存在：{id}</#E58B8B>
   hand-empty: <#E4D397>请先在主手拿着要查询合成配方的物品。</#E4D397>
   hand-item-unavailable: <#E58B8B>主手物品未在正式菜单中开放，或被权限、隐藏规则限制。</#E58B8B>
@@ -109,6 +133,15 @@ messages:
 command:
   description: 打开 CraftEngineRecipe 物品分类菜单
 ui:
+  legacy-form:
+    edit-hint: '点击编辑；右键反向切换。'
+    enter-text: '在聊天中输入新值；/clear 清空，/cancel 取消。'
+    enter-lines: '逐条发送多行内容；/done 提交，/clear 清空，/cancel 取消。'
+    too-long: '最多允许 {max} 个字符。'
+    line-added: '已收集 {lines} 行；输入 /done 提交。'
+    expired: '表单已过期，请重新打开。'
+    previous-page: '上一页'
+    next-page: '下一页'
   default-categories:
     vanilla-name: '<white>原版物品</white>'
     vanilla-click: '<gray>点击查看所有原版物品</gray>'
@@ -123,7 +156,7 @@ ui:
     integrations-name: '&#D8B278打开「CER的适配插件页面」'
     integrations-lore-1: '&#B8C0CC在页面中会显示当前服务器中有哪些CER特殊适配内容'
     integrations-lore-2: '&#B8C0CC需要管理员手动开启，适配内容方可工作'
-    integrations-lore-3: '&#B8C0CC通过/cer integrations指令也可以进入'
+    integrations-lore-3: '&#B8C0CC通过/cer manage integrations指令也可以进入'
     integrations-lore-4: '&#B8C0CC此按钮仅管理员可见'
     integrations-lore-5: '&#B8C0CC可以试试将这个按钮隐藏/删掉？'
   browser:
@@ -241,8 +274,8 @@ ui:
     get-book-tooltip: <#B8C0CC>将一本 CER 配方书加入背包</#B8C0CC>
     restore-defaults: <#E58B8B>恢复默认偏好</#E58B8B>
     restore-defaults-tooltip: <#B8C0CC>重置菜单、语言、浏览位置和配方书手势偏好</#B8C0CC>
-    on: 开启
-    off: 关闭
+    'on': 开启
+    'off': 关闭
     save: <#98C69A>保存设置</#98C69A>
     save-tooltip: <#B8C0CC>保存本次个性化选择</#B8C0CC>
     cancel: <#E58B8B>取消</#E58B8B>
@@ -255,23 +288,38 @@ ui:
     title: '<bold><#374151>管理</#374151></bold>'
     return-name: <#79CFC9>返回物品分类</#79CFC9>
     return-lore: <#B8C0CC>点击返回物品分类页面</#B8C0CC>
-    categories-name: <#D8B278>categories.yml</#D8B278>
-    categories-lore: <#B8C0CC>管理已应用的命名空间与自定义按钮</#B8C0CC>
+    categories-name: '<#D8B278>分类入口</#D8B278>'
+    categories-lore: '<#B8C0CC>管理玩家菜单中的分类入口与自定义按钮</#B8C0CC>'
+    categories-file: '<#8793A5>配置位置：categories.yml</#8793A5>'
     categories-summary: '<#8793A5>共 {entries} 项：{namespaces} 个命名空间、{buttons} 个按钮</#8793A5>'
-    unapplied-name: <#D8B278>categories-unapplied.yml</#D8B278>
-    unapplied-nav-lore: <#B8C0CC>检查、编辑并应用尚未进入正式菜单的条目</#B8C0CC>
+    unapplied-name: '<#D8B278>待应用分类</#D8B278>'
+    unapplied-nav-lore: '<#B8C0CC>检查、编辑并应用尚未显示在玩家菜单中的分类</#B8C0CC>'
+    unapplied-file: '<#8793A5>配置位置：categories-unapplied.yml</#8793A5>'
     unapplied-summary: '<#8793A5>共 {count} 个待应用条目</#8793A5>'
-    workstations-name: <#D8B278>workstations.yml</#D8B278>
-    workstations-lore: <#B8C0CC>调整合成器与自定义按钮的显示顺序</#B8C0CC>
+    workstations-name: '<#D8B278>合成器管理</#D8B278>'
+    workstations-lore: '<#B8C0CC>调整合成器页面与自定义按钮的显示顺序</#B8C0CC>'
+    workstations-file: '<#8793A5>配置位置：workstations.yml</#8793A5>'
     workstations-summary: '<#8793A5>共 {count} 个合成器页条目</#8793A5>'
-    integrations-name: <#D8B278>integrations.yml</#D8B278>
+    integrations-name: '<#D8B278>配方来源</#D8B278>'
     integrations-unsupported-name: <#D8B278>不支持的扩展</#D8B278>
-    integrations-lore: <#B8C0CC>配置插件与资源包的特别适配</#B8C0CC>
+    integrations-lore: '<#B8C0CC>启用配方来源并应用资源包的分类预设</#B8C0CC>'
+    integrations-file: '<#8793A5>配置位置：integrations.yml</#8793A5>'
     integrations-summary: '<#8793A5>检测到 {plugins} 个适配插件、{presets} 个资源包预设</#8793A5>'
+    menu-packs-name: '<#D8B278>菜单样式</#D8B278>'
+    menu-packs-lore: '<#B8C0CC>开启、关闭并预览玩家菜单样式</#B8C0CC>'
+    menu-packs-file: '<#8793A5>配置位置：config.yml · menu-packs</#8793A5>'
+    menu-packs-summary: '<#8793A5>已启用 {enabled}/{total}</#8793A5>'
+    menu-pack-state: '<#B8C0CC>状态：{state}</#B8C0CC>'
+    menu-pack-preference-hint: <#8793A5>只有开启的菜单包才能出现在玩家偏好页面中</#8793A5>
+    menu-pack-left-click: '<#79CFC9>左键：开启 / 关闭</#79CFC9>'
+    menu-pack-right-click: '<#79CFC9>右键：预览</#79CFC9>'
+    menu-packs-preview-title: '预览：{menu}'
+    menu-packs-preview-back: <#79CFC9>返回 menu-packs</#79CFC9>
     integrations-left-click: '<#79CFC9>左键：查看当前可启用的适配项</#79CFC9>'
     integrations-right-click: '<#E4D397>右键：查看当前服务器不支持的扩展</#E4D397>'
-    config-name: <#D8B278>config.yml</#D8B278>
-    config-lore: <#B8C0CC>配置语言、数据来源、搜索、快捷键与流程行为</#B8C0CC>
+    config-name: '<#D8B278>插件设置</#D8B278>'
+    config-lore: '<#B8C0CC>配置搜索、快捷键、配方书与插件行为</#B8C0CC>'
+    config-file: '<#8793A5>配置位置：config.yml</#8793A5>'
     config-summary: '<#8793A5>语言 {language}  ·  CER {version}</#8793A5>'
     workstations-shortcut: <#79CFC9>点击进入合成器配置</#79CFC9>
     hidden-name: <#D8B278>分类与物品</#D8B278>
@@ -317,16 +365,18 @@ ui:
   config-editor:
     home-title: '<bold><#D8B278>config.yml · 配置首页</#D8B278></bold>'
     home-description: '<#B8C0CC>请选择一个设置分类进入子页面。</#B8C0CC>'
-    general-title: '<bold><#D8B278>config.yml · 通用设置</#D8B278></bold>'
-    data-title: '<bold><#D8B278>config.yml · 数据与性能</#D8B278></bold>'
+    general-title: '<bold><#D8B278>config.yml · 插件配置</#D8B278></bold>'
+    data-title: '<bold><#D8B278>config.yml · 配方相关设置</#D8B278></bold>'
     recipe-book-title: '<bold><#D8B278>config.yml · CER 配方书设置</#D8B278></bold>'
     description: '<#B8C0CC>这里可以修改 config.yml 一些常用的配置项。</#B8C0CC>'
+    description-plugin: '<#B8C0CC>插件配置：保存后仅重载菜单、搜索、快捷键和运行参数，不重建配方索引。</#B8C0CC>'
+    description-recipe: '<#B8C0CC>配方相关：切换配方来源或配方书启用/合成时会仅重建配方索引；名称、Lore 等仅重载插件配置。</#B8C0CC>'
     save: <#98C69A>保存并重载</#98C69A>
-    save-tooltip: <#B8C0CC>写入 config.yml 并重建菜单与数据索引</#B8C0CC>
+    save-tooltip: <#B8C0CC>写入 config.yml，并按本次修改仅重载对应部分</#B8C0CC>
     cancel: <#E58B8B>取消</#E58B8B>
     cancel-tooltip: <#B8C0CC>放弃修改并返回管理页</#B8C0CC>
-    open-data: <#79CFC9>数据与性能</#79CFC9>
-    open-general: <#79CFC9>通用设置</#79CFC9>
+    open-data: <#79CFC9>配方相关设置</#79CFC9>
+    open-general: <#79CFC9>插件配置</#79CFC9>
     open-page-tooltip: <#B8C0CC>切换到另一组配置，不保存当前 Dialog</#B8C0CC>
     open-recipe-book: <#79CFC9>配方书设置</#79CFC9>
     back-home: <#79CFC9>返回配置首页</#79CFC9>
@@ -410,6 +460,7 @@ ui:
     unsupported-version: '<#8793A5>扩展版本：{version}</#8793A5>'
     unsupported-readonly: '<#B8C0CC>此条目仅用于诊断，当前服务器无法启用它</#B8C0CC>'
     source-label: '<#79CFC9>{plugin}</#79CFC9>'
+    source-file: '<#8793A5>来源：{file}</#8793A5>'
     preset-label: '<#79CFC9>{namespace}</#79CFC9>'
     plugin-heading: '<#98C69A>检测到CER特殊支持的插件，点击按钮以启用：</#98C69A>'
     resource-heading: '<#98C69A>检测到CER特别适配的资源包，点击按钮以启用：</#98C69A>'
@@ -460,7 +511,8 @@ ui:
     dialog-title: <bold><#D8B278>搜索物品</#D8B278></bold>
     dialog-label: 请输入关键字
     dialog-hint: 支持物品 ID、显示名与拼音（如 茄子 / qie / zi / qiez / qz）
-    result-title: '<bold><#374151>搜索结果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>'
+    scope-global: '<#8793A5>搜索范围：全部可见物品</#8793A5>'
+    result-title: '<bold><#374151>全局搜索结果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>'
     confirm: <#98C69A>搜索</#98C69A>
     confirm-tooltip: <#B8C0CC>按关键字查找物品</#B8C0CC>
     cancel: <#E58B8B>取消</#E58B8B>
@@ -470,13 +522,14 @@ ui:
     unknown: 未填写
     first-page: <#8793A5>已是第一页</#8793A5>
     last-page: <#8793A5>已是最后一页</#8793A5>
-    no-recipe: <#B8C0CC>该物品暂无配方</#B8C0CC>
-    no-usage: <#B8C0CC>该物品暂无用途</#B8C0CC>
+    no-recipe: '<#B8C0CC>暂无制作配方</#B8C0CC>'
+    no-usage: '<#B8C0CC>暂无用途</#B8C0CC>'
     dynamic-result: <#B8C0CC>结果取决于实际投入物品</#B8C0CC>
   vanilla-items:
     name: 原版物品
 logs:
   debug-export-failed: 配方调试文件导出失败
+  debug-report-failed: CER 诊断报告写入失败
   recipe-source-ready: '配方来源 {source} 已更新：{count} 个展示配方；文件：{files}'
   recipe-source-exported: '{source} 配方已导出为 {files} 个合成器文件，共 {count} 个配方；以后只读取 recipes/。'
   recipe-files-reloaded: '检测到 recipes/ 变更文件：{files}；已自动重载 {count} 个展示配方。'
@@ -494,7 +547,7 @@ logs:
   config-missing-category: '配置引用的 CraftEngine 分类不存在：{path} = {value}；保留配置，请检查拼写或资源包是否已加载。'
   config-update-failed: '补齐 config.yml 缺失配置失败，保留原文件：{error}'
   search-pack-ready: '已读取资源包翻译：{count} 个键，{files} 个语言文件，路径 {path}'
-  search-pack-failed: '读取资源包翻译失败：{path}（{error}）；继续使用原有名称与 ID 搜索。生成资源包后可执行 /cer reload。'
+  search-pack-failed: '读取资源包翻译失败：{path}（{error}）；继续使用原有名称与 ID 搜索。生成资源包后可执行 /cer reload all。'
   search-pack-skipped: '已跳过资源包中的异常语言文件：{error}'
   hand-resolve-failed: '识别主手物品失败：{error}'
   target-block-resolve-failed: '识别目标方块失败：{error}'
@@ -530,9 +583,9 @@ headers:
 
     Lists namespaces and custom buttons not present in categories.yml
 
-    将需要的条目复制到 navigation/categories.yml 的 entries 中，调整可见性后 /cer reload
+    将需要的条目复制到 navigation/categories.yml 的 entries 中，调整可见性后 /cer reload all
 
-    Copy desired entries into categories.yml, adjust visibility, then run /cer reload
+    Copy desired entries into categories.yml, adjust visibility, then run /cer reload all
 
     已应用的条目在重载后移除，其他条目保留原有属性
 

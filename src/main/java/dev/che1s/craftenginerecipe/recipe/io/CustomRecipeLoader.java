@@ -24,6 +24,8 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -34,7 +36,8 @@ import java.util.function.Predicate;
 /** 读取仅用于展示的配方。加载失败时不会返回部分有效的替代数据。 */
 public final class CustomRecipeLoader {
     private static final Set<String> OPTIONAL_SOURCE_DIRECTORIES =
-            Set.of("farmersdelight", "trailandtalesdelight", "kaleidoscope", "customcrops");
+            Set.of("farmersdelight", "farmersdelightpro", "trailandtalesdelight",
+                    "kaleidoscope", "customcrops");
     private final Path directory;
     private final BooleanSupplier craftEngineEnabled;
     private final Predicate<String> integrationEnabled;
@@ -48,7 +51,7 @@ public final class CustomRecipeLoader {
                 OPTIONAL_SOURCE_DIRECTORIES);
     }
 
-    /** Creates a loader for an extension-owned data snapshot. */
+    /** 为扩展拥有的数据快照创建加载器。 */
     public static CustomRecipeLoader allSources(Path dataFolder) {
         return new CustomRecipeLoader(dataFolder, () -> true, ignored -> true, OPTIONAL_SOURCE_DIRECTORIES);
     }
@@ -126,43 +129,117 @@ public final class CustomRecipeLoader {
      * 因此服务器中必须留在 global region 线程执行。
      */
     public List<DisplayRecipe> build(PreparedDocuments prepared) throws IOException {
-        List<DisplayRecipe> recipes = new ArrayList<>();
-        Map<String, String> ids = new HashMap<>();
-        for (ReadDocument document : prepared.documents()) {
-            Path file = document.file();
-            Map<String, Object> root = document.root();
-            RecipeDocumentParser source = new RecipeDocumentParser(file);
-            if (source.isMenuDocument(root)) {
-                for (DisplayRecipe recipe : source.menuRecipes(root)) {
-                    String previous = ids.putIfAbsent(recipe.id(), file.toString());
-                    if (previous != null) throw source.error("recipes." + recipe.id(),
-                            "duplicate recipe id; also declared in " + previous);
-                    recipes.add(recipe);
-                }
-                continue;
-            }
-            source.keys(root, "", Set.of("enabled", "recipes", "layouts"));
-            if (!source.bool(root, "enabled", true, "enabled")) continue;
-            Map<String, Object> templates = source.map(root.getOrDefault("layouts", Map.of()), "layouts");
-            for (var entry : templates.entrySet()) {
-                Map<String, Object> template = source.map(entry.getValue(), "layouts." + entry.getKey());
-                source.keys(template, "layouts." + entry.getKey(), RecipeDocumentSchema.LAYOUT_KEYS);
-                // 模板只对当前文件有效，且模板之间不能相互继承。
-                if (template.containsKey("template")) throw source.error("layouts." + entry.getKey() + ".template", "templates cannot inherit templates");
-                source.layout(template, null, "layouts." + entry.getKey());
-            }
-            Map<String, Object> entries = source.map(root.getOrDefault("recipes", Map.of()), "recipes");
-            for (var entry : entries.entrySet()) {
-                String path = "recipes." + entry.getKey();
-                Map<String, Object> definition = source.map(entry.getValue(), path);
-                if (!source.bool(definition, "enabled", true, path + ".enabled")) continue;
-                DisplayRecipe recipe = source.recipe(entry.getKey(), definition, templates, path);
-                String previous = ids.putIfAbsent(recipe.id(), file.toString());
-                if (previous != null) throw source.error(path, "duplicate recipe id; also declared in " + previous);
-                recipes.add(recipe);
-            }
+        BuildCursor cursor = this.beginBuild(prepared);
+        while (!cursor.complete()) cursor.advance(Integer.MAX_VALUE, Long.MAX_VALUE);
+        return cursor.recipes();
+    }
+
+    /** 使用游标将 Bukkit 转换限制为全局调度器上的短批次任务。 */
+    public BuildCursor beginBuild(PreparedDocuments prepared) {
+        return new BuildCursor(prepared);
+    }
+
+    public static final class BuildCursor {
+        private final Iterator<ReadDocument> documents;
+        private final List<DisplayRecipe> recipes = new ArrayList<>();
+        private final Map<String, String> ids = new HashMap<>();
+        private RecipeDocumentParser source;
+        private ReadDocument document;
+        private Map<String, Object> templates;
+        private Iterator<Map.Entry<String, Object>> entries = Map.<String, Object>of().entrySet().iterator();
+        private String menuKey;
+        private boolean complete;
+
+        private BuildCursor(PreparedDocuments prepared) {
+            this.documents = prepared.documents().iterator();
         }
-        return List.copyOf(recipes);
+
+        /** 仅返回本批新增配方；发生错误时保留已发布的快照。 */
+        public List<DisplayRecipe> advance(int maxEntries, long budgetNanos) throws IOException {
+            List<DisplayRecipe> batch = new ArrayList<>();
+            long started = System.nanoTime();
+            int remaining = Math.max(1, maxEntries);
+            while (!this.complete && remaining-- > 0) {
+                if (!this.entries.hasNext()) {
+                    if (!this.documents.hasNext()) {
+                        this.complete = true;
+                        break;
+                    }
+                    this.open(this.documents.next());
+                } else {
+                    var entry = this.entries.next();
+                    DisplayRecipe recipe;
+                    if (this.menuKey != null) {
+                        Map<String, Object> single = new LinkedHashMap<>(this.document.root());
+                        Map<String, Object> definition = new LinkedHashMap<>();
+                        definition.put(entry.getKey(), entry.getValue());
+                        single.put(this.menuKey, definition);
+                        List<DisplayRecipe> parsed = this.source.menuRecipes(single);
+                        recipe = parsed.isEmpty() ? null : parsed.getFirst();
+                    } else {
+                        String path = "recipes." + entry.getKey();
+                        Map<String, Object> definition = this.source.map(entry.getValue(), path);
+                        recipe = this.source.bool(definition, "enabled", true, path + ".enabled")
+                                ? this.source.recipe(entry.getKey(), definition, this.templates, path) : null;
+                    }
+                    if (recipe != null) {
+                        String previous = this.ids.putIfAbsent(recipe.id(), this.document.file().toString());
+                        if (previous != null) throw this.source.error("recipes." + recipe.id(),
+                                "duplicate recipe id; also declared in " + previous);
+                        this.recipes.add(recipe);
+                        batch.add(recipe);
+                    }
+                }
+                if (System.nanoTime() - started >= budgetNanos) break;
+            }
+            return List.copyOf(batch);
+        }
+
+        private void open(ReadDocument document) throws IOException {
+            this.document = document;
+            this.source = new RecipeDocumentParser(document.file());
+            Map<String, Object> root = document.root();
+            this.menuKey = null;
+            if (this.source.isMenuDocument(root)) {
+                this.menuKey = root.keySet().stream().filter(key -> key.equalsIgnoreCase("recipes"))
+                        .findFirst().orElse("Recipes");
+                Object configured = root.get(this.menuKey);
+                if (!(configured instanceof Map<?, ?> menus) || menus.isEmpty()) {
+                    // 保留所有校验错误，包括已启用但不含配方的菜单文档。
+                    this.source.menuRecipes(root);
+                    this.entries = Map.<String, Object>of().entrySet().iterator();
+                    return;
+                }
+                Map<String, Object> ordered = new LinkedHashMap<>();
+                for (var entry : menus.entrySet()) {
+                    if (!(entry.getKey() instanceof String key)) throw this.source.error("recipes", "expected a string key");
+                    ordered.put(key, entry.getValue());
+                }
+                this.entries = ordered.entrySet().iterator();
+                return;
+            }
+            this.source.keys(root, "", Set.of("enabled", "recipes", "layouts"));
+            if (!this.source.bool(root, "enabled", true, "enabled")) {
+                this.entries = Map.<String, Object>of().entrySet().iterator();
+                return;
+            }
+            this.templates = this.source.map(root.getOrDefault("layouts", Map.of()), "layouts");
+            for (var entry : this.templates.entrySet()) {
+                Map<String, Object> template = this.source.map(entry.getValue(), "layouts." + entry.getKey());
+                this.source.keys(template, "layouts." + entry.getKey(), RecipeDocumentSchema.LAYOUT_KEYS);
+                if (template.containsKey("template")) throw this.source.error("layouts." + entry.getKey()
+                        + ".template", "templates cannot inherit templates");
+                this.source.layout(template, null, "layouts." + entry.getKey());
+            }
+            this.entries = this.source.map(root.getOrDefault("recipes", Map.of()), "recipes").entrySet().iterator();
+        }
+
+        public boolean complete() { return this.complete; }
+
+        public List<DisplayRecipe> recipes() {
+            if (!this.complete) throw new IllegalStateException("recipe build is still in progress");
+            return List.copyOf(this.recipes);
+        }
     }
 
     private List<Path> recipeFiles() throws IOException {
@@ -189,12 +266,7 @@ public final class CustomRecipeLoader {
             if (this.managedSourceDirectories.contains(source)
                     && !this.integrationEnabled.test(source)) return false;
         }
-        for (Path part : relative) {
-            String segment = part.toString().toLowerCase(Locale.ROOT);
-            if (segment.equals("example") || segment.equals("examples") || segment.startsWith("example.")
-                    || segment.startsWith("example-") || segment.endsWith("-example.yml") || segment.endsWith("-example.yaml")) return false;
-        }
-        return true;
+        return RecipeFiles.isRecipe(relative);
     }
 
     public record ReadDocument(Path file, Map<String, Object> root) {

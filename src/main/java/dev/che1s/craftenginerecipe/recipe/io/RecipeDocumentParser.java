@@ -1,11 +1,14 @@
 package dev.che1s.craftenginerecipe.recipe.io;
 
+import dev.che1s.craftenginerecipe.platform.Platform;
+
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
 import dev.che1s.craftenginerecipe.api.RecipeResult;
 import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
+import dev.che1s.craftenginerecipe.api.LocalizedText;
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
@@ -40,7 +43,7 @@ final class RecipeDocumentParser {
     Map<String, Object> read() throws IOException {
         LoaderOptions options = new LoaderOptions();
         options.setAllowDuplicateKeys(false);
-        // Generated vanilla crafting files can legitimately exceed SnakeYAML's 3 MiB default.
+        // 自动生成的原版合成文件可能正常超过 SnakeYAML 默认的 3 MiB 限制。
         options.setCodePointLimit(64 * 1024 * 1024);
         try (Reader reader = Files.newBufferedReader(this.file, StandardCharsets.UTF_8)) {
             Object root = new Yaml(new SafeConstructor(options)).load(reader);
@@ -129,7 +132,7 @@ final class RecipeDocumentParser {
                 path + ".workstation");
         if ("farmersdelight:special".equals(workstation.id())) {
             workstation = new RecipeWorkstation(workstation.id(),
-                    RecipeItem.of("farmersdelight:rich_soil"), workstation.name());
+                    RecipeItem.of("farmersdelight:rich_soil"), workstation.name(), workstation.localizedText());
         }
         List<RecipeIngredient> ingredients = new ArrayList<>();
         List<RecipeResult> results = new ArrayList<>();
@@ -193,9 +196,11 @@ final class RecipeDocumentParser {
         }
         if (results.isEmpty()) throw this.error(path + ".icons", "at least one icon must contain result");
 
-        boolean displayOnlySpecial = id.startsWith("farmersdelight:special/")
+        boolean specialRecipe = id.startsWith("farmersdelight:special/")
+                || id.startsWith("farmersdelightpro:special/");
+        boolean displayOnlySpecial = specialRecipe
                 && descriptions.stream().anyMatch(line -> line.contains("说明条目"));
-        if (id.startsWith("farmersdelight:special/")) {
+        if (specialRecipe) {
             if (displayOnlySpecial && ingredients.stream().noneMatch(ingredient -> ingredient.slot() == 4)) {
                 for (int index = 0; index < ingredients.size(); index++) {
                     RecipeIngredient ingredient = ingredients.get(index);
@@ -233,9 +238,6 @@ final class RecipeDocumentParser {
                         .anyMatch(ingredient -> ingredient.role() == RecipeIngredient.Role.CONTAINER);
                 descriptions.add(hasCarrier ? "手持盛装容器右键锅盛出。" : "空手盛出，无需容器。");
             }
-        }
-        if ("farmersdelight:skillet".equals(workstation.id())) {
-            ingredients = this.normalizeSkilletInformation(ingredients, descriptions);
         }
         if (workstation.id().startsWith("farmersdelight:addon/brewinandchewin")) {
             ingredients = new ArrayList<>(ingredients.stream()
@@ -283,36 +285,6 @@ final class RecipeDocumentParser {
             placed.add(new RecipeIngredient(ingredient.choices(), ingredient.amount(), slot, ingredient.role()));
         }
         return placed;
-    }
-
-    private List<RecipeIngredient> normalizeSkilletInformation(List<RecipeIngredient> ingredients,
-                                                               Set<String> descriptions) {
-        int time = 600;
-        String experience = "0";
-        for (String line : descriptions) {
-            java.util.regex.Matcher timeMatcher = java.util.regex.Pattern
-                    .compile("烹饪时间：(\\d+) tick").matcher(line);
-            if (timeMatcher.find()) time = Integer.parseInt(timeMatcher.group(1));
-            java.util.regex.Matcher experienceMatcher = java.util.regex.Pattern
-                    .compile("经验：([0-9]+(?:\\.[0-9]+)?)").matcher(line);
-            if (experienceMatcher.find()) experience = experienceMatcher.group(1);
-        }
-        List<String> lore = List.of("<gray>时间：" + time + " 刻",
-                "<gray>经验：" + new java.math.BigDecimal(experience)
-                        .stripTrailingZeros().toPlainString());
-        List<RecipeIngredient> normalized = new ArrayList<>(ingredients.size());
-        for (RecipeIngredient ingredient : ingredients) {
-            boolean skilletInfo = ingredient.role() == RecipeIngredient.Role.INFO
-                    && ingredient.choices().stream().anyMatch(item -> item.id().equals("internal:cooking_info"));
-            if (!skilletInfo) {
-                normalized.add(ingredient);
-                continue;
-            }
-            List<RecipeItem> choices = ingredient.choices().stream().map(item ->
-                    new RecipeItem(item.provider(), item.id(), item.icon(), "<gold>配方信息", lore)).toList();
-            normalized.add(new RecipeIngredient(choices, ingredient.amount(), ingredient.slot(), ingredient.role()));
-        }
-        return List.copyOf(normalized);
     }
 
     private boolean unsupportedFillDecoration(RecipeIngredient ingredient) {
@@ -588,7 +560,8 @@ final class RecipeDocumentParser {
         if (stationIcon == null) stationIcon = "minecraft:crafting_table";
         String id = this.string(station.get("id"), path + ".id", true);
         RecipeItem icon = this.parseItem(stationIcon, path + ".icon");
-        return new RecipeWorkstation(id, icon, this.string(station.get("name"), path + ".name", false));
+        return new RecipeWorkstation(id, icon, this.string(station.get("name"), path + ".name", false),
+                this.localizedText(station.get("name-translations"), path + ".name-translations"));
     }
 
     private RecipeIngredient menuIngredient(Map<String, Object> icon, int slot, String path) throws IOException {
@@ -653,7 +626,7 @@ final class RecipeDocumentParser {
         }
         Map<String, Object> item = this.lowerKeys(this.map(configured, path));
         this.keys(item, path, Set.of("material", "id", "provider", "name", "lore", "amount", "data",
-                "item-model", "hide-tooltip"));
+                "item-model", "hide-tooltip", "lore-translations"));
         String raw = this.string(item.getOrDefault("id", item.get("material")), path + ".material", true);
         String id = this.materialId(raw, path);
         String provider = item.containsKey("provider")
@@ -680,27 +653,31 @@ final class RecipeDocumentParser {
         boolean airModel = configuredModel instanceof String model && model.equalsIgnoreCase("minecraft:air");
         if (airItem || airModel) {
             ItemStack carrier = icon == null ? new ItemStack(Material.PAPER) : icon;
+            NamespacedKey model = airItem && customModel
+                    ? NamespacedKey.fromString((String) configuredModel)
+                    : NamespacedKey.minecraft("air");
+            if (model == null) throw this.error(path + ".item-model", "invalid item model key");
+            carrier = Platform.current().items().apply(carrier, model.toString());
             ItemMeta meta = carrier.getItemMeta();
-            if (meta != null) {
-                NamespacedKey model = airItem && customModel
-                        ? NamespacedKey.fromString((String) configuredModel)
-                        : NamespacedKey.minecraft("air");
-                if (model == null) {
-                    throw this.error(path + ".item-model", "invalid item model key");
-                }
-                meta.setItemModel(model);
-                if (Boolean.TRUE.equals(item.get("hide-tooltip"))) {
-                    meta.setHideTooltip(true);
-                }
+            if (meta != null && Boolean.TRUE.equals(item.get("hide-tooltip"))) {
+                meta.setHideTooltip(true);
                 carrier.setItemMeta(meta);
-                icon = carrier;
             }
+            icon = carrier;
         }
         LocalizedName name = this.localizedName(item.get("name"), path + ".name");
         List<String> lore = !item.containsKey("lore") || item.get("lore") == null
                 ? null : this.strings(item.get("lore"), path + ".lore");
+        List<LocalizedText> localizedLore = new ArrayList<>();
+        List<?> translations = this.list(item.get("lore-translations"), path + ".lore-translations");
+        for (int index = 0; index < translations.size(); index++) {
+            LocalizedText line = this.localizedText(translations.get(index),
+                    path + ".lore-translations[" + index + "]");
+            if (line == null) throw this.error(path + ".lore-translations[" + index + "]", "expected a translation map");
+            localizedLore.add(line);
+        }
         try {
-            return new RecipeItem(provider, id, icon, name.value(), lore, name.localized());
+            return new RecipeItem(provider, id, icon, name.value(), lore, name.localized(), localizedLore);
         } catch (IllegalArgumentException error) {
             throw this.error(path, error.getMessage(), error);
         }
@@ -724,17 +701,13 @@ final class RecipeDocumentParser {
         try {
             ItemStack carrier = item.icon();
             if (carrier == null || carrier.getType().isAir()) carrier = new ItemStack(Material.PAPER);
-            ItemMeta meta = carrier.getItemMeta();
-            if (meta != null) {
-                meta.setItemModel(NamespacedKey.minecraft("air"));
-                carrier.setItemMeta(meta);
-            }
+            carrier = Platform.current().items().apply(carrier, "minecraft:air");
             return new RecipeItem("minecraft", "minecraft:air", carrier, item.name(), item.lore(),
-                    item.localizedNames());
+                    item.localizedNames(), item.localizedLore());
         } catch (RuntimeException | LinkageError unavailableRegistry) {
             // 单元测试中的 Bukkit 桩没有注册表；实际服务器路径会提供空气模型。
             return new RecipeItem("minecraft", "minecraft:air", item.icon(), item.name(), item.lore(),
-                    item.localizedNames());
+                    item.localizedNames(), item.localizedLore());
         }
     }
 
@@ -925,7 +898,8 @@ final class RecipeDocumentParser {
                 ? this.localizedName(entry.get("name"), path + ".name")
                 : new LocalizedName(item.name(), item.localizedNames());
         List<String> lore = entry.containsKey("lore") ? this.optionalLore(entry, path) : item.lore();
-        return new RecipeItem(item.provider(), item.id(), item.icon(), name.value(), lore, name.localized());
+        return new RecipeItem(item.provider(), item.id(), item.icon(), name.value(), lore, name.localized(),
+                entry.containsKey("lore") ? List.of() : item.localizedLore());
     }
 
     private List<String> optionalLore(Map<String, Object> item, String path) throws IOException {
@@ -940,7 +914,8 @@ final class RecipeDocumentParser {
         for (var entry : values.entrySet()) {
             String locale = LanguageManager.normalizeSupportedLocale(entry.getKey());
             if (locale == null) {
-                throw this.error(path + "." + entry.getKey(), "unsupported locale");
+                locale = entry.getKey().trim().replace('-', '_');
+                if (locale.isBlank()) throw this.error(path, "translation locale must not be blank");
             }
             localized.put(locale, this.string(entry.getValue(), path + "." + entry.getKey(), false));
         }
@@ -948,6 +923,17 @@ final class RecipeDocumentParser {
         String fallback = localized.get("en_US");
         if (fallback == null || fallback.isBlank()) fallback = localized.values().iterator().next();
         return new LocalizedName(fallback, localized);
+    }
+
+    private LocalizedText localizedText(Object configured, String path) throws IOException {
+        if (configured == null) return null;
+        Map<String, Object> values = this.map(configured, path);
+        Map<String, String> translations = new LinkedHashMap<>();
+        for (var entry : values.entrySet()) {
+            if (entry.getKey().isBlank()) throw this.error(path, "translation locale must not be blank");
+            translations.put(entry.getKey(), this.string(entry.getValue(), path + "." + entry.getKey(), false));
+        }
+        return LocalizedText.of(translations);
     }
 
     private record LocalizedName(String value, Map<String, String> localized) {

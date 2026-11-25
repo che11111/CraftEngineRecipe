@@ -1,6 +1,10 @@
 package dev.che1s.craftenginerecipe.recipe;
 
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.ApiItem;
+import dev.che1s.craftenginerecipe.api.ApiRecipe;
+import dev.che1s.craftenginerecipe.api.LocalizedText;
+import dev.che1s.craftenginerecipe.api.internal.ApiRecipeCompiler;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
@@ -8,10 +12,12 @@ import dev.che1s.craftenginerecipe.api.RecipeResult;
 import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
 import net.momirealms.craftengine.core.util.Key;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.Material;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -153,6 +159,39 @@ class ExternalRecipeSnapshotTest {
         assertEquals("CE recipe name", throughCe.name());
     }
 
+    @Test
+    void searchesEveryApiNameLanguageAndChinesePinyinFromTheSameCompiledSnapshot() {
+        ApiRecipe source = new ApiRecipe("board", new ApiItem("minecraft:crafting_table"), List.of(),
+                List.of(new ApiItem("garden:board", LocalizedText.of(Map.of(
+                        "zh_CN", "<green>杉木板</green>", "en_US", "Cedar Board", "ja_JP", "杉の板")))));
+        DisplayRecipe display = ApiRecipeCompiler.compile("audit", source, "zh_CN").display();
+        ExternalRecipeSnapshot snapshot = ExternalRecipeSnapshot.compile(List.of(
+                new RecipeEntry("api:audit", null, display, () -> true)));
+        Key board = Key.of("garden:board");
+        for (String query : List.of("杉木板", "Cedar Board", "杉の板", "shanmuban", "smb", "shan mu ban")) {
+            assertEquals(List.of(board), snapshot.search().search(query, 10), query);
+        }
+        assertEquals("cedar board", snapshot.search().namesById().get(board));
+        assertEquals(List.of(board), snapshot.search().search("garden:board", 1));
+    }
+
+    @Test
+    void accumulatesLanguageAliasesAcrossRecipesWithoutChangingPrimaryNamePriority() {
+        RecipeItem board = new RecipeItem("craftengine", "garden:board", null, "Cedar Board", null,
+                Map.of("en_US", "Cedar Board", "zh_CN", "杉木板"));
+        RecipeItem sameBoard = new RecipeItem("craftengine", "garden:board", null, "Recipe-specific Board", null,
+                Map.of("ja_JP", "杉の板"));
+        RecipeItem fuzzy = new RecipeItem("craftengine", "garden:chunks", null, "Cedar Board Chunks", null);
+        ExternalRecipeSnapshot snapshot = ExternalRecipeSnapshot.compile(List.of(
+                entry("custom", "garden:fuzzy", List.of(), List.of(result(fuzzy))),
+                entry("api:first", "garden:first", List.of(), List.of(result(board))),
+                entry("api:second", "garden:second", List.of(), List.of(result(sameBoard)))));
+        assertEquals(List.of(Key.of("garden:board")), snapshot.search().search("Cedar Board", 1));
+        assertEquals(List.of(Key.of("garden:board")), snapshot.search().search("杉木板", 1));
+        assertEquals(List.of(Key.of("garden:board")), snapshot.search().search("杉の板", 1));
+        assertEquals(List.of(Key.of("garden:board")), snapshot.search().search("Recipe-specific Board", 1));
+    }
+
     private static RecipeIngredient ingredient(RecipeIngredient.Role role, RecipeItem... items) {
         return new RecipeIngredient(List.of(items), 1, -1, role);
     }
@@ -169,6 +208,7 @@ class ExternalRecipeSnapshotTest {
     private static final class TestStack extends ItemStack {
         private int amount;
         private TestStack(int amount) { this.amount = amount; }
+        @Override public Material getType() { return Material.PAPER; }
         @Override public int getAmount() { return this.amount; }
         @Override public void setAmount(int amount) { this.amount = amount; }
         @Override public TestStack clone() { return new TestStack(this.amount); }

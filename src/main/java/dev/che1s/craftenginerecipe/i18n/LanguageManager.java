@@ -36,6 +36,161 @@ public final class LanguageManager {
             "en_US", "zh_CN", "zh_TW", "ja_JP", "ko_KR",
             "de_DE", "fr_FR", "es_ES", "ru_RU");
     private static final Pattern ARGUMENT = Pattern.compile("\\{([a-zA-Z0-9_-]+)}");
+    /** 已发布的旧默认值按语言记录；相同文本才允许迁移，不能按文件名或颜色猜测。 */
+    private static final Map<String, Map<String, String>> LEGACY_INTERFACE_DEFAULTS = Map.ofEntries(
+            Map.entry("en_US", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>Manage applied namespaces and custom buttons</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>categories-unapplied.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>Review, edit and apply entries not yet present in the active menu</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>Adjust workstation and custom button display order</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>Configure special support for plugins and resource packs</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>Supported menu packs and their current availability</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>Configure language, data sources, search, hotkeys and workflow behavior</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>This item has no recipes</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>This item has no uses</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>Search Results</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )),
+            Map.entry("zh_CN", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>管理已应用的命名空间与自定义按钮</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>categories-unapplied.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>检查、编辑并应用尚未进入正式菜单的条目</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>调整合成器与自定义按钮的显示顺序</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>配置插件与资源包的特别适配</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>当前支持的菜单包及其启用状态</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>配置语言、数据来源、搜索、快捷键与流程行为</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>该物品暂无配方</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>该物品暂无用途</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>搜索结果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )),
+            Map.entry("zh_TW", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>管理已應用的名稱空間與自定義按鈕</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>categories-unapplied.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>檢查、編輯並應用尚未進入正式選單的條目</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>調整合成器與自定義按鈕的顯示順序</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>配置外掛與資源包的特別適配</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>目前支援的選單包及其啟用狀態</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>配置語言、資料來源、搜尋、快捷鍵與流程行為</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>該物品暫無配方</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>該物品暫無用途</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>搜尋結果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )),
+            Map.entry("ja_JP", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>適用された名前空間とカスタム ボタンを管理する</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>カテゴリ-未適用.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>アクティブなメニューにまだ存在しないエントリを確認、編集、適用する</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>ワークステーションとカスタム ボタンの表示順序を調整</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>プラグインとリソース パックの特別サポートを構成する</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>利用可能なメニューパックと有効状態</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>言語、データ ソース、検索、ホットキー、ワークフロー動作を構成する</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>このアイテムにはレシピがありません</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>このアイテムには用途がありません</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>検索結果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )),
+            Map.entry("ko_KR", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>적용된 네임스페이스 및 사용자 정의 버튼 관리</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>카테고리-미적용.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>활성 메뉴에 아직 없는 항목을 검토, 편집 및 적용합니다.</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>워크스테이션 및 사용자 정의 버튼 표시 순서 조정</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>플러그인 및 리소스 팩에 대한 특별 지원 구성</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>지원되는 메뉴 팩과 현재 활성화 상태</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>언어, 데이터 소스, 검색, 단축키 및 워크플로 동작 구성</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>이 항목에는 레시피가 없습니다.</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>이 항목은 용도가 없습니다.</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>검색 결과</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )),
+            Map.entry("de_DE", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>Angewandte Namespaces und benutzerdefinierte Schaltflächen verwalten</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>categories-unapplied.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>Überprüfen, bearbeiten und übernehmen Sie Einträge, die noch nicht im aktiven Menü vorhanden sind</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>Anpassen der Reihenfolge der Workstation- und benutzerdefinierten Tastenanzeige</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>Konfigurieren Sie spezielle Unterstützung für Plugins und Ressourcenpakete</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>Unterstützte Menüpakete und ihre aktuelle Verfügbarkeit</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>Konfigurieren Sie Sprache, Datenquellen, Suche, Hotkeys und Workflow-Verhalten</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>Dieser Artikel hat keine Rezepte</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>Dieser Artikel hat keine Verwendung</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>Suchergebnisse</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )),
+            Map.entry("fr_FR", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>Gérer les espaces de noms appliqués et les boutons personnalisés</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>categories-unapplied.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>Rexaminer, modifier et appliquer les entrées qui ne sont pas encore présentes dans le menu actif</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>postes de travail.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>Ajuster le poste de travail et l'ordre d'affichage des boutons personnalisés</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>Configurer la prise en charge spéciale des plugins et des packs de ressources</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>Packs de menus pris en charge et leur disponibilité actuelle</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>Configurer la langue, les sources de données, la recherche, les raccourcis clavier et le comportement du flux de travail</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>Cet article ne contient aucune recette</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>Cet article n'a aucune utilité</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>Résultats de recherche</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )),
+            Map.entry("es_ES", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categorías.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>Administrar espacios de nombres aplicados y botones personalizados</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>categorías-no aplicadas.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>Revisar, editar y aplicar entradas que aún no están presentes en el menú activo</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>estaciones de trabajo.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>Ajustar el orden de visualización de la estación de trabajo y los botones personalizados</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integraciones.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>Configurar soporte especial para complementos y paquetes de recursos</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>Paquetes de menús compatibles y su disponibilidad actual</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>Configurar idioma, fuentes de datos, búsqueda, teclas de acceso rápido y comportamiento del flujo de trabajo</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>Este artículo no tiene recetas</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>Este artículo no tiene usos</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>Resultados de la búsqueda</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )),
+            Map.entry("ru_RU", Map.ofEntries(
+                    Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                    Map.entry("ui.management.categories-lore", "<#B8C0CC>Управление прикладными пространствами имен и пользовательскими кнопками</#B8C0CC>"),
+                    Map.entry("ui.management.unapplied-name", "<#D8B278>categories-unapplied.yml</#D8B278>"),
+                    Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>Просмотр, редактирование и применение записей, которых еще нет в активном меню</#B8C0CC>"),
+                    Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                    Map.entry("ui.management.workstations-lore", "<#B8C0CC>Настройка рабочей станции и порядка отображения пользовательских кнопок</#B8C0CC>"),
+                    Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                    Map.entry("ui.management.integrations-lore", "<#B8C0CC>Настроить специальную поддержку плагинов и пакетов ресурсов</#B8C0CC>"),
+                    Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                    Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>Поддерживаемые пакеты меню и их текущая доступность</#B8C0CC>"),
+                    Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                    Map.entry("ui.management.config-lore", "<#B8C0CC>Настройка языка, источников данных, поиска, горячих клавиш и поведения рабочего процесса</#B8C0CC>"),
+                    Map.entry("ui.common.no-recipe", "<#B8C0CC>У этого предмета нет рецептов</#B8C0CC>"),
+                    Map.entry("ui.common.no-usage", "<#B8C0CC>Этот предмет не используется</#B8C0CC>"),
+                    Map.entry("ui.search.result-title", "<bold><#374151>Результаты поиска</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+            )));
     private static final MiniMessage MINI = MiniMessage.miniMessage();
     private final Path directory;
     private final Function<String, InputStream> resources;
@@ -99,7 +254,7 @@ public final class LanguageManager {
             Path file = this.directory.resolve(candidate + ".yml");
             if (Files.isRegularFile(file)) {
                 try (var reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-                    values.putAll(read(reader));
+                    values.putAll(this.migrateInterfaceDefaults(candidate, read(reader)));
                 } catch (IOException | InvalidConfigurationException | RuntimeException e) {
                     this.logger.warning(this.text("logs.language-read-failed",
                             "file", file.toString(), "error", error(e)));
@@ -122,13 +277,36 @@ public final class LanguageManager {
         Map<String, Object> values = new LinkedHashMap<>();
         for (var entry : yaml.getValues(true).entrySet()) {
             if (entry.getValue() instanceof String value) {
-                values.put(entry.getKey(), value);
+                values.put(entry.getKey(), normalizeCommandUsage(entry.getKey(), value));
             } else if (entry.getValue() instanceof List<?> list
                     && list.stream().allMatch(String.class::isInstance)) {
                 values.put(entry.getKey(), List.copyOf(list));
             }
         }
         return Map.copyOf(values);
+    }
+
+    /** 仅迁移与对应语言旧内置值完全相同的界面文案，保留自定义文本和空值。 */
+    private Map<String, Object> migrateInterfaceDefaults(String locale, Map<String, Object> values) {
+        Map<String, Object> migrated = new LinkedHashMap<>(values);
+        Map<String, Object> defaults = this.bundled.getOrDefault(locale, Map.of());
+        LEGACY_INTERFACE_DEFAULTS.getOrDefault(locale, Map.of()).forEach((key, oldDefault) -> {
+            if (Objects.equals(values.get(key), oldDefault) && defaults.containsKey(key)) {
+                migrated.put(key, defaults.get(key));
+            }
+        });
+        return Map.copyOf(migrated);
+    }
+
+    /** 旧磁盘帮助仅在内存中更新命令路径，保留服主的文案、颜色及原文件。 */
+    private static String normalizeCommandUsage(String key, String value) {
+        return switch (key) {
+            case "messages.manage-usage" -> value.replace("/cer manage menu ", "/cer manage menu-packs ")
+                    .replace("|menu]", "]");
+            case "messages.menu-default-usage", "messages.menu-enable-usage", "messages.menu-disable-usage" ->
+                    value.replace("/cer manage menu ", "/cer manage menu-packs ");
+            default -> value;
+        };
     }
 
     static String normalizeLocale(String requested) {
@@ -164,7 +342,7 @@ public final class LanguageManager {
         return selected == null ? DEFAULT_LOCALE : selected;
     }
 
-    /** Returns a supported canonical locale, or null when no installed language matches it. */
+    /** 返回受支持的规范语言代码；没有匹配的已安装语言时返回 null。 */
     public static String normalizeSupportedLocale(String requested) {
         if (requested == null || requested.isBlank()) return null;
         String normalized = normalizeLocale(requested);

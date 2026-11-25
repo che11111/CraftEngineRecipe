@@ -51,7 +51,7 @@ public final class CraftEngineRecipeSource implements RecipeSource {
             if (page == null) continue;
             for (Recipe recipe : CraftEngine.instance().recipeManager().recipesByType(type)) {
                 try {
-                    // Recipe discovery and CER display capability are separate concerns.
+                    // 配方发现与 CER 是否支持展示应分别判断。
                     if (!(recipe instanceof FixedResultRecipe fixed)) continue;
                     CustomRecipeResult result = fixed.result();
                     if (result == null || result.item() == null || result.item().id() == null) continue;

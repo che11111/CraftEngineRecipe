@@ -11,14 +11,37 @@ import java.util.List;
 import java.util.Map;
 import java.util.jar.JarEntry;
 import java.util.jar.JarOutputStream;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.xpath.XPathFactory;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ExtensionManagerTest {
     @TempDir Path temporary;
+
+    @Test
+    void normalizesBukkitSnapshotSuffixesBeforeExtensionChecks() {
+        assertEquals("1.21.1", ExtensionManager.normalizeMinecraftVersion("1.21.1-R0.1-SNAPSHOT"));
+        assertEquals("1.21.11", ExtensionManager.normalizeMinecraftVersion(" 1.21.11 "));
+        assertEquals("26.1.2", ExtensionManager.normalizeMinecraftVersion("26.1.2+build.74"));
+        assertNull(ExtensionManager.normalizeMinecraftVersion("unknown"));
+    }
+
+    @Test
+    void invalidPresentMetadataRejectsTheDefinitionInsteadOfLoadingAnEmptyFallback() throws Exception {
+        Path jar = this.extensionJar("invalid.jar", "declared-id", "1.2.0");
+        try (var loader = new java.net.URLClassLoader(new java.net.URL[]{jar.toUri().toURL()}, null)) {
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () ->
+                    ExtensionManager.loadDefinition(loader, jar, "actual-provider-id",
+                            java.util.logging.Logger.getAnonymousLogger()));
+            assertTrue(error.getMessage().contains("does not match provider id"));
+        }
+    }
 
     @Test
     void dependencyVersionConstraintsSupportRangesAndSnapshots() {
@@ -26,15 +49,25 @@ class ExtensionManagerTest {
         assertTrue(ExtensionManager.versionMatches("26.9.2", ">=26.9.2 <27.0.0"));
         assertFalse(ExtensionManager.versionMatches("1.0.2", ">=1.0.3"));
         assertTrue(ExtensionManager.versionMatches("3.6.58", "=3.6.58"));
-        assertTrue(ExtensionManager.versionMatches("1.2.0-alpha4", ">=1.2.0-alpha4"));
-        assertTrue(ExtensionManager.versionMatches("1.2.0", ">=1.2.0-alpha4"));
-        assertFalse(ExtensionManager.versionMatches("1.2.0-alpha.2", ">=1.2.0-alpha4"));
+        assertTrue(ExtensionManager.versionMatches("1.2.0-alpha5", ">=1.2.0-alpha5"));
+        assertTrue(ExtensionManager.versionMatches("1.2.0", ">=1.2.0-alpha5"));
+        assertFalse(ExtensionManager.versionMatches("1.2.0-alpha4", ">=1.2.0-alpha5"));
+        assertFalse(ExtensionManager.versionMatches("1.2.0-alpha.2", ">=1.2.0-alpha5"));
+        assertTrue(ExtensionManager.versionMatches("1.2.0-alpha10", ">=1.2.0-alpha5"));
+        assertTrue(ExtensionManager.versionMatches("1.2.0-alpha.10", "=1.2.0-alpha10"));
+        assertFalse(ExtensionManager.versionMatches("1.2.0-alpha5", ">=1.2.0-alpha10"));
+        assertTrue(ExtensionManager.versionMatches("1.2.0+build.4", "=1.2.0"));
+        assertEquals(0, ExtensionManager.compareVersions("1.2.0.0", "1.2.0"));
+        assertTrue(ExtensionManager.versionMatches("1.2.0.10", ">=1.2.0.2 <1.2.1.0"));
+        assertFalse(ExtensionManager.versionMatches("1.2.0.0", ">=1.2.0.1"));
     }
 
     @Test
     void managedOwnershipMarkersUseStableUnversionedJarNames() {
         assertEquals("cer-ext-craftengine.jar",
                 ExtensionManager.canonicalJarName("cer-ext-craftengine_v1.2.0.jar"));
+        assertEquals("cer-ext-craftengine.jar",
+                ExtensionManager.canonicalJarName("cer-ext-craftengine_v1.2.0.0.jar"));
         assertEquals("cer-ext-farmersdelight.jar",
                 ExtensionManager.canonicalJarName("cer-ext-farmersdelight.jar"));
         assertEquals("cer-ext-private-alchemy.jar",
@@ -64,16 +97,33 @@ class ExtensionManagerTest {
     }
 
     @Test
-    void bundledExtensionsShipUniformDeclarations() {
+    void selectsIndependentExtensionRevisionsNumerically() throws Exception {
+        Path initial = extensionJar("cer-ext-same_v1.2.0.0.jar", "same", "1.2.0.0");
+        Path firstRevision = extensionJar("cer-ext-same_v1.2.0.1.jar", "same", "1.2.0.1");
+        Path secondRevision = extensionJar("cer-ext-same_v1.2.0.2.jar", "same", "1.2.0.2");
+        Path tenthRevision = extensionJar("cer-ext-same_v1.2.0.10.jar", "same", "1.2.0.10");
+        Path otherExtension = extensionJar("cer-ext-other_v1.2.0.0.jar", "other", "1.2.0.0");
+
+        assertEquals(List.of(firstRevision), ExtensionManager.selectLatestByCanonicalName(
+                List.of(firstRevision, initial)));
+        assertEquals(List.of(tenthRevision, otherExtension), ExtensionManager.selectLatestByCanonicalName(
+                List.of(secondRevision, otherExtension, initial, tenthRevision, firstRevision)));
+    }
+
+    @Test
+    void bundledExtensionsShipUniformDeclarations() throws Exception {
         Map<String, String> modules = Map.of(
                 "craftengine", "craftengine",
                 "craftengine_cultivation", "craftengine-cultivation",
                 "minecraft_cultivation", "minecraft-cultivation",
                 "farmersdelight", "farmersdelight",
+                "farmersdelightpro", "farmersdelightpro",
                 "trailandtalesdelight", "trailtalesdelight",
                 "kaleidoscope", "kaleidoscope",
                 "customcrops", "customcrops",
                 "private_alchemy", "private-alchemy");
+        DocumentBuilderFactory pomFactory = DocumentBuilderFactory.newInstance();
+        pomFactory.setNamespaceAware(true);
 
         for (var entry : modules.entrySet()) {
             Path file = Path.of("extensions-build", entry.getValue(),
@@ -81,8 +131,13 @@ class ExtensionManagerTest {
             YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file.toFile());
             assertEquals(1, yaml.getInt("schema"), entry.getKey());
             assertEquals(entry.getKey(), yaml.getString("id"), entry.getKey());
-            assertEquals("1.2.0", yaml.getString("version"), entry.getKey());
-            assertEquals(">=1.2.0-alpha4", yaml.getString("requires-cer"), entry.getKey());
+            var pom = pomFactory.newDocumentBuilder().parse(
+                    Path.of("extensions-build", entry.getValue(), "pom.xml").toFile());
+            String moduleVersion = XPathFactory.newInstance().newXPath().evaluate(
+                    "/*[local-name()='project']/*[local-name()='version']", pom).trim();
+            assertFalse(moduleVersion.isBlank(), entry.getKey() + " must declare its own version");
+            assertEquals(moduleVersion, yaml.getString("version"), entry.getKey());
+            assertEquals(">=1.2.0-alpha5", yaml.getString("requires-cer"), entry.getKey());
             for (String locale : dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales()) {
                 assertFalse(yaml.getString("names." + locale, "").isBlank(),
                         entry.getKey() + " names." + locale);
@@ -102,6 +157,17 @@ class ExtensionManagerTest {
             assertTrue(yaml.isBoolean("integration-defaults.reexport-on-reload"), entry.getKey());
             assertTrue(yaml.isBoolean(
                     "integration-defaults.reexport-craftengine-on-ce-reload"), entry.getKey());
+            if (entry.getKey().equals("farmersdelight")) {
+                var dependency = yaml.getMapList("dependencies.plugins").getFirst();
+                assertEquals(List.of("FarmersDelight"),
+                        dependency.get("actual-names"), entry.getKey());
+            }
+            if (entry.getKey().equals("farmersdelightpro")) {
+                var dependency = yaml.getMapList("dependencies.plugins").getFirst();
+                assertEquals("Farmersdelight-Plugin-Pro", dependency.get("name"), entry.getKey());
+                assertEquals(List.of("Farmersdelight-Plugin-Pro"),
+                        dependency.get("actual-names"), entry.getKey());
+            }
 
             YamlConfiguration workstation = YamlConfiguration.loadConfiguration(
                     Path.of("extensions-build", entry.getValue(),
@@ -147,7 +213,7 @@ class ExtensionManagerTest {
         try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(jar))) {
             output.putNextEntry(new JarEntry("extension.yml"));
             output.write(("schema: 1\nid: " + id + "\nversion: \"" + version
-                    + "\"\nrequires-cer: \">=1.2.0-alpha4\"\n")
+                    + "\"\nrequires-cer: \">=1.2.0-alpha5\"\n")
                     .getBytes(StandardCharsets.UTF_8));
             output.closeEntry();
         }

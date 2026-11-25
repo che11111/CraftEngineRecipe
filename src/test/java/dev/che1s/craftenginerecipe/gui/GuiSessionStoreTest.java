@@ -1,15 +1,37 @@
 package dev.che1s.craftenginerecipe.gui;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import dev.che1s.craftenginerecipe.preferences.PlayerPreferences;
 
+import java.nio.file.Path;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GuiSessionStoreTest {
+    @TempDir Path directory;
+
+    @Test
+    void quittingWithoutOpeningTheBrowserPreservesThePreviouslyStoredPosition() {
+        UUID player = UUID.randomUUID();
+        GuiSession.Snapshot saved = new GuiSession.Snapshot("test:category", 2, null, false,
+                null, 0, null, null, 0, false, false, List.of(), 3, null);
+        try (PlayerPreferences database = new PlayerPreferences(this.directory, Logger.getAnonymousLogger())) {
+            GuiSessionStore store = new GuiSessionStore(database);
+            store.remember(player, saved);
+            store.rememberExisting(player);
+            assertEquals(saved, store.get(player, 0));
+        }
+        try (PlayerPreferences database = new PlayerPreferences(this.directory, Logger.getAnonymousLogger())) {
+            assertEquals(saved, new GuiSessionStore(database).get(player, 0));
+        }
+    }
     @Test
     void threeMinuteRememberLifetimeExpiresStrictlyAfterTheConfiguredWindow() {
         long lifetime = TimeUnit.MINUTES.toMillis(3);

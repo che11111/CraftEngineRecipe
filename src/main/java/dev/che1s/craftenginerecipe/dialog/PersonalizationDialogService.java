@@ -5,15 +5,15 @@ import dev.che1s.craftenginerecipe.gui.BrowserService;
 import dev.che1s.craftenginerecipe.gui.GuiSession;
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
 import dev.che1s.craftenginerecipe.preferences.PlayerPreferences;
-import io.papermc.paper.dialog.Dialog;
-import io.papermc.paper.dialog.DialogResponseView;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.action.DialogAction;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
+import dev.che1s.craftenginerecipe.dialog.form.Dialog;
+import dev.che1s.craftenginerecipe.dialog.form.DialogResponseView;
+import dev.che1s.craftenginerecipe.dialog.form.ActionButton;
+import dev.che1s.craftenginerecipe.dialog.form.DialogBase;
+import dev.che1s.craftenginerecipe.dialog.form.DialogAction;
+import dev.che1s.craftenginerecipe.dialog.form.DialogBody;
+import dev.che1s.craftenginerecipe.dialog.form.DialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.SingleOptionDialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.DialogType;
 import net.kyori.adventure.text.event.ClickCallback;
 import org.bukkit.entity.Player;
 
@@ -178,7 +178,7 @@ public final class PersonalizationDialogService {
                         .build())
                 .type(dialogType));
         this.plugin.browser(player).leaveForDialog(player);
-        player.showDialog(dialog);
+        dialog.show(this.plugin, player);
         return true;
     }
 

@@ -5,7 +5,7 @@ import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 import org.bukkit.plugin.Plugin;
 
-/** Extension entry point for the Kaleidoscope Cookery recipe importer. */
+/** Kaleidoscope Cookery 配方导入器的扩展入口。 */
 public final class KaleidoscopeRecipeSourceProvider implements RecipeSourceProvider {
     @Override
     public String id() {

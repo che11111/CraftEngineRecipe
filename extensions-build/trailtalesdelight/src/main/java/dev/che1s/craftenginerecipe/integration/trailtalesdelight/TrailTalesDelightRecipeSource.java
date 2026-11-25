@@ -25,11 +25,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Bridges the public FarmersDelight recipe API registered by TrailTalesDelight.
+ * 桥接 TrailTalesDelight 注册的 FarmersDelight 公共配方 API。
  *
- * <p>The extension intentionally loads all source classes reflectively so CER does not compile
- * against either downstream plugin. TrailTalesDelight recipes can then use their own source
- * directory and workstation identity instead of the generic Farmer's Delight addon namespace.</p>
+ * <p>扩展通过反射加载所有来源类，使 CER 无需在编译时依赖这两个下游插件。
+ * TrailTalesDelight 配方因此可以使用独立的来源目录与合成器身份，
+ * 无需共用 Farmer's Delight 附属插件的通用命名空间。</p>
  */
 public final class TrailTalesDelightRecipeSource implements RecipeSource {
     public static final String PLUGIN_NAME = "TrailTalesDelight";
@@ -46,7 +46,7 @@ public final class TrailTalesDelightRecipeSource implements RecipeSource {
     private static final int TOOL_SLOT = 38;
     private static final int CONTAINER_SLOT = 41;
     private static final int RESULT_SLOT = 43;
-    // Trail & Tales Delight's own detail layout from gui.yml.
+    // 从 gui.yml 读取 Trail & Tales Delight 自身的详情页布局。
     private static final List<String> PATTERN = List.of(
             "XXXXXXXXX",
             "XXXXXXXXX",
@@ -132,8 +132,8 @@ public final class TrailTalesDelightRecipeSource implements RecipeSource {
         addFirst(ingredients, display.get("tool"), TOOL_SLOT, RecipeIngredient.Role.TOOL);
         addFirst(ingredients, display.get("return"), CONTAINER_SLOT, RecipeIngredient.Role.CONTAINER);
         addFirst(ingredients, display.get("container"), CONTAINER_SLOT, RecipeIngredient.Role.CONTAINER);
-        // Match Farmer's Delight native detail pages: the source GUI keeps its own background and
-        // navigation, while a transparent carrier covers the leftover return-button slot.
+        // 与 Farmer's Delight 原生详情页保持一致：保留来源界面的背景和导航，
+        // 使用透明载体遮住残留的返回按钮槽位。
         ingredients.removeIf(ingredient -> ingredient.slot() == 0);
         ingredients.add(new RecipeIngredient(List.of(fakeButton()), 1, 0, RecipeIngredient.Role.INFO));
 
@@ -181,8 +181,8 @@ public final class TrailTalesDelightRecipeSource implements RecipeSource {
     }
 
     /**
-     * FarmersDelight exposes these lines per viewer, so keep the callback lazy instead of invoking
-     * the player-required API while the source snapshot is being captured.
+     * FarmersDelight 按查看者提供这些文本，因此保留延迟执行的回调，
+     * 避免在采集来源快照时调用需要玩家参数的 API。
      */
     static List<Component> detailInfoLines(Object view, Player player) {
         Object raw = call(view, "detailInfoLines", player);
@@ -231,13 +231,13 @@ public final class TrailTalesDelightRecipeSource implements RecipeSource {
             String id = string(invokeStatic(ITEMS_CLASS, "idOf", stack));
             if (!id.isBlank()) return id;
         } catch (RuntimeException | LinkageError ignored) {
-            // Paper's material identity remains a safe fallback.
+            // 仍可安全地回退到 Paper 的材质身份。
         }
         try {
             var custom = CraftEngineItems.getCustomItemId(stack);
             if (custom != null) return custom.toString();
         } catch (RuntimeException | LinkageError ignored) {
-            // CraftEngine may not be ready while an extension is probed.
+            // 探测扩展时，CraftEngine 可能尚未就绪。
         }
         return stack.getType().getKey().toString();
     }
@@ -289,8 +289,8 @@ public final class TrailTalesDelightRecipeSource implements RecipeSource {
         try {
             Method selected = compatibleMethod(target.getClass().getMethods(), method, arguments);
             if (selected == null) throw new IllegalStateException("Missing method " + method);
-            // ViewableRecipe implementations are commonly private nested records.
-            // Their public interface methods are still inaccessible without opening the method.
+            // ViewableRecipe 通常由私有嵌套记录实现，
+            // 即使接口方法是公开的，也需要先开放反射访问权限。
             if (!selected.canAccess(target)) selected.trySetAccessible();
             return selected.invoke(target, arguments);
         } catch (InvocationTargetException error) {

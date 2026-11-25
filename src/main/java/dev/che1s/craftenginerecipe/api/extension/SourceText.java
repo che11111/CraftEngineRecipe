@@ -6,25 +6,25 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Localized text supplied by the core to a source extension.
+ * 核心向来源扩展提供的本地化文本。
  *
- * <p>Arguments are passed as alternating key/value pairs. This keeps the extension independent
- * from the core language implementation and lets the core own editable language files.</p>
+ * <p>参数以键和值交替的形式传入，使扩展无需依赖核心的语言实现，
+ * 并由核心统一维护可编辑的语言文件。</p>
  */
 public interface SourceText {
     String text(String key, String fallback, Object... arguments);
 
-    /** Whether the active integration language contains this key. */
+    /** 当前适配语言是否包含此键。 */
     default boolean has(String key) {
         return false;
     }
 
-    /** Defers localization until a player opens the generated recipe content. */
+    /** 将本地化延迟到玩家打开生成的配方内容时执行。 */
     default String deferred(String key, String fallback, Object... arguments) {
         return text(key, fallback, arguments);
     }
 
-    /** Formats fallback text without requiring a core language file. */
+    /** 格式化回退文本，无需依赖核心语言文件。 */
     static SourceText fallbacks() {
         return new FallbackText();
     }

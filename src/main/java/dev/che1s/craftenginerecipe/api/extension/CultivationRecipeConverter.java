@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Converts normalized cultivation documents into the shared display-recipe model. */
+/** 将标准化栽培文档转换为共享的配方展示模型。 */
 public final class CultivationRecipeConverter {
     public static final String STATION_ID = "minecraft:cultivation";
 

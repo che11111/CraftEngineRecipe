@@ -86,6 +86,18 @@ class RecipeDumpTest {
         assertTrue(result.getAsJsonArray("functionClasses").isEmpty());
     }
 
+    @Test void legacyTrimRecipesWithoutAnExplicitPatternRetainTheirOtherFields() {
+        var ingredient = Ingredient.of(List.of(IngredientElement.item(Key.of("test:input"))),
+                Set.of(), Set.of(), true, 1, null);
+        JsonObject result = new JsonObject();
+        RecipeDump.smithingTrimFields(result, ingredient, ingredient, ingredient, null);
+
+        assertTrue(result.get("pattern").isJsonNull());
+        assertEquals(ingredient.count(), result.getAsJsonObject("template").get("amount").getAsInt());
+        assertEquals(ingredient.count(), result.getAsJsonObject("base").get("amount").getAsInt());
+        assertEquals(ingredient.count(), result.getAsJsonObject("addition").get("amount").getAsInt());
+    }
+
     private record NativeRecipe(Ingredient ingredient, PostProcessor[] postProcessors) implements FixedResultRecipe, FunctionalRecipe {
         NativeRecipe(Ingredient ingredient) { this(ingredient, new PostProcessor[0]); }
         @Override public RecipeType type() { return RecipeType.CRAFTING; }

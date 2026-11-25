@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the bundled CER locale files while preserving MiniMessage tokens."""
+"""生成 CER 随包附带的语言文件，并保留 MiniMessage 标记。"""
 
 from __future__ import annotations
 
@@ -96,7 +96,7 @@ class Translator:
                     translated = "".join(part[0] for part in data[0] if part and part[0])
                 self.cache[key] = translated
                 return translated
-            except Exception as caught:  # noqa: BLE001 - retry network failures.
+            except Exception as caught:  # noqa: BLE001 - 网络请求失败时重试。
                 error = caught
                 time.sleep(2 ** attempt)
         raise RuntimeError(f"translation request failed: {error}")

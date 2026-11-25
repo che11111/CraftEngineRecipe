@@ -6,6 +6,7 @@ import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
 import dev.che1s.craftenginerecipe.api.RecipeResult;
 import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
+import dev.che1s.craftenginerecipe.api.LocalizedText;
 import dev.che1s.craftenginerecipe.recipe.presentation.KaleidoscopePresentation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -15,11 +16,36 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class CustomRecipeLoaderTest {
     @TempDir Path dataFolder;
+
+    @Test
+    void exportedItemLoreAndWorkstationNamesRetainAllLanguagesAfterReload() throws Exception {
+        RecipeItem input = new RecipeItem("minecraft", "minecraft:beef", null, "Default", List.of("Default lore"),
+                Map.of("en", "Beef", "zh_CN", "牛肉", "*", "Fallback"),
+                List.of(LocalizedText.of(Map.of("en", "Cook this", "zh_CN", "用于烹饪", "*", "Fallback lore"))));
+        RecipeWorkstation station = new RecipeWorkstation("custom:station", RecipeItem.of("minecraft:crafting_table"),
+                "Default station", LocalizedText.of(Map.of("en", "Kitchen", "zh_CN", "厨房")));
+        DisplayRecipe source = new DisplayRecipe("custom:localized", station,
+                new RecipeLayout(3, "Recipe", -1, -1, -1, -1, -1),
+                List.of(new RecipeIngredient(List.of(input), 1, 10, RecipeIngredient.Role.INGREDIENT)),
+                List.of(new RecipeResult(RecipeItem.of("minecraft:cooked_beef"), 1, 16, null)),
+                List.of(), null, null);
+        RecipeFileExporter.export(this.dataFolder.resolve("recipes"), "custom", List.of(source));
+
+        DisplayRecipe loaded = this.loader().load().getFirst();
+        RecipeItem loadedInput = loaded.ingredients().getFirst().choices().getFirst();
+        assertEquals("牛肉", loadedInput.localizedName("zh_CN"));
+        assertEquals("Beef", loadedInput.localizedName("en_US"));
+        assertEquals(List.of("用于烹饪"), loadedInput.localizedLore("zh_CN"));
+        assertEquals(List.of("Cook this"), loadedInput.localizedLore("en_US"));
+        assertEquals("厨房", loaded.workstation().localizedName("zh_CN"));
+        assertEquals("Kitchen", loaded.workstation().localizedName("en_US"));
+    }
 
     @Test
     void absentDirectoryHasNoPhantomRecipes() throws Exception {
@@ -487,7 +513,7 @@ class CustomRecipeLoaderTest {
     }
 
     @Test
-    void skilletFlameLoreUsesConcreteCookingArguments() throws Exception {
+    void skilletFlamePreservesDeferredCookingArgumentsAndLocalizedText() throws Exception {
         this.write("farmersdelight/skillet_lore.yml", """
                 Title: 'Skillet'
                 Layout:
@@ -498,7 +524,7 @@ class CustomRecipeLoaderTest {
                 Recipes:
                   farmersdelight:skillet/example:
                     Description:
-                      - '营火可烹饪：是；烹饪时间：432 tick；经验：0.35'
+                      - '<cer-lang:farmersdelight:skillet.note:eyJ0aWNrcyI6IjQzMiIsImV4cGVyaWVuY2UiOiIwLjM1In0>'
                     Icons:
                       A:
                         Usage: ingredient
@@ -508,6 +534,10 @@ class CustomRecipeLoaderTest {
                         Usage: decoration
                         Display:
                           Material: internal:cooking_info
+                          Name: '<cer-lang:farmersdelight:flame.name>'
+                          Lore:
+                            - '<cer-lang:farmersdelight:flame.time:eyJ0aWNrcyI6IjQzMiJ9>'
+                            - '<cer-lang:farmersdelight:flame.experience:eyJleHBlcmllbmNlIjoiMC4zNSJ9>'
                       C:
                         Usage: result
                         Display:
@@ -520,8 +550,10 @@ class CustomRecipeLoaderTest {
                         .anyMatch(item -> item.id().equals("internal:cooking_info")))
                 .findFirst().orElseThrow().choices().getFirst();
 
-        assertEquals("<gold>配方信息", flame.name());
-        assertEquals(List.of("<gray>时间：432 刻", "<gray>经验：0.35"), flame.lore());
+        assertEquals("<cer-lang:farmersdelight:flame.name>", flame.name());
+        assertEquals(List.of(
+                "<cer-lang:farmersdelight:flame.time:eyJ0aWNrcyI6IjQzMiJ9>",
+                "<cer-lang:farmersdelight:flame.experience:eyJleHBlcmllbmNlIjoiMC4zNSJ9>"), flame.lore());
     }
 
     @Test

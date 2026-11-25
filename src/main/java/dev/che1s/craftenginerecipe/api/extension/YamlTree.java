@@ -15,7 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Read-only helpers for plugin YAML trees loaded without Bukkit objects. */
+/** 为不含 Bukkit 对象的插件 YAML 树提供只读辅助方法。 */
 public final class YamlTree {
     private YamlTree() {
     }

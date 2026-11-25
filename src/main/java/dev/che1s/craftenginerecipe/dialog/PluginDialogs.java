@@ -1,6 +1,6 @@
 package dev.che1s.craftenginerecipe.dialog;
 
-/** Immutable collection of plugin-managed administrative entry points. */
+/** 插件管理入口的不可变集合。 */
 public record PluginDialogs(
         SearchDialogService search,
         PersonalizationDialogService personalization,

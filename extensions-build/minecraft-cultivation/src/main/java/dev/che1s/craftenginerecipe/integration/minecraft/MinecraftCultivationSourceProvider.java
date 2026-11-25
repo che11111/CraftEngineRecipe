@@ -4,7 +4,7 @@ import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 
-/** Core-default extension for vanilla cultivation data. */
+/** 核心默认提供的原版栽培数据扩展。 */
 public final class MinecraftCultivationSourceProvider implements RecipeSourceProvider {
     @Override
     public String id() {

@@ -11,6 +11,8 @@ import dev.che1s.craftenginerecipe.listener.RecipeBookListener;
 import dev.che1s.craftenginerecipe.config.CerConfig;
 import dev.che1s.craftenginerecipe.config.IntegrationSettings;
 import dev.che1s.craftenginerecipe.config.MenuView;
+import dev.che1s.craftenginerecipe.config.MenuConfigLoader;
+import dev.che1s.craftenginerecipe.config.NavigationPersistence;
 import dev.che1s.craftenginerecipe.config.WorkstationConfig;
 import dev.che1s.craftenginerecipe.category.CategoryApplyPromptService;
 import dev.che1s.craftenginerecipe.data.CraftEngineData;
@@ -31,6 +33,7 @@ import dev.che1s.craftenginerecipe.listener.HotkeyListener;
 import dev.che1s.craftenginerecipe.gui.GuiSession;
 import dev.che1s.craftenginerecipe.metrics.MetricsService;
 import dev.che1s.craftenginerecipe.preferences.PlayerPreferences;
+import dev.che1s.craftenginerecipe.platform.Platform;
 import dev.che1s.craftenginerecipe.scheduler.TaskDispatcher;
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
 import dev.che1s.craftenginerecipe.resource.ResourcePackInstaller;
@@ -50,6 +53,7 @@ import org.bukkit.plugin.ServicePriority;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -65,7 +69,12 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
     private final Diagnostics diagnostics = new Diagnostics();
     private DebugService debug;
     private TaskDispatcher tasks;
-    private CerConfig config;
+    private volatile CerConfig config;
+    private volatile boolean settingsReloading;
+    private volatile boolean stopping;
+    private volatile Consumer<Boolean> activeSettingsReload;
+    private CompletableFuture<Boolean> settingsReloadCompletion = CompletableFuture.completedFuture(true);
+    private NavigationPersistence navigationPersistence;
     private LanguageManager language;
     private CraftEngineData data;
     private RecipeIndex recipeIndex;
@@ -78,13 +87,13 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
     private CerRecipeApiService recipeApi;
     private MenuPackManager menuPacks;
     private BundledResourceService bundledResources;
-    private BrowserService browserService;
+    private volatile BrowserService browserService;
     private GuiSessionStore sessions;
     private PlayerPreferences playerPreferences;
     private PluginDialogs dialogs;
-    private final Map<String, CerConfig> menuConfigs = new LinkedHashMap<>();
-    private final Map<String, Map<MenuView, CerConfig>> menuViewConfigs = new LinkedHashMap<>();
-    private final Map<String, BrowserService> menuBrowsers = new LinkedHashMap<>();
+    private volatile Map<String, CerConfig> menuConfigs = Map.of();
+    private volatile Map<String, Map<MenuView, CerConfig>> menuViewConfigs = Map.of();
+    private volatile Map<String, BrowserService> menuBrowsers = Map.of();
     private MetricsService metrics;
     private RecipeBookService recipeBook;
     private UpdateChecker updates;
@@ -119,12 +128,14 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
         instance = this;
         this.tasks = new TaskDispatcher(this, error -> this.getLogger().log(java.util.logging.Level.SEVERE,
                 this.language.text("logs.player-task-failed"), error));
+        Platform.current().initialize(this);
+        this.navigationPersistence = new NavigationPersistence(this.getLogger());
         this.loadMenuConfigs();
         this.playerPreferences = new PlayerPreferences(this.getDataFolder().toPath(), this.getLogger());
         this.reloadPlayerPreferences();
         this.sessions = new GuiSessionStore(this);
         this.saveExampleFiles();
-        this.workstationConfig = new WorkstationConfig(this.getDataFolder().toPath(), this.getLogger());
+        this.workstationConfig = new WorkstationConfig(this.getDataFolder().toPath(), this.getLogger(), this.navigationPersistence);
         this.workstationConfig.load();
         this.integrationSettings = new IntegrationSettings(this);
         this.data = new CraftEngineData(this);
@@ -189,12 +200,10 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
         if (!categories.exists() && !legacyCategories.exists()) {
             this.saveResource("navigation/categories.yml", false);
         }
-        if (Files.notExists(examples.resolve("navigation/categories-example.yml"))) {
-            this.saveResource("example/navigation/categories-example.yml", false);
-        }
-        if (Files.notExists(examples.resolve("recipes/recipes-example.yml"))) {
-            this.saveResource("example/recipes/recipes-example.yml", false);
-        }
+        this.saveExampleIfMissing("example/navigation/categories-example.yml",
+                examples.resolve("navigation/categories-example.yml"));
+        this.saveExampleIfMissing("example/recipes/recipes-example.yml",
+                examples.resolve("recipes/recipes-example.yml"));
         File workstations = navigation.resolve("workstations.yml").toFile();
         File legacyWorkstations = new File(this.getDataFolder(), "workstations.yml");
         if (!workstations.exists() && !legacyWorkstations.exists()) {
@@ -202,14 +211,48 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
         }
     }
 
+    /** 示例文件已存在时静默跳过，避免每次启动把正常状态记录成警告。 */
+    private void saveExampleIfMissing(String resource, Path target) {
+        if (Files.exists(target)) return;
+        try (var input = this.getResource(resource)) {
+            if (input == null) {
+                this.getLogger().warning("Missing bundled example resource: " + resource);
+                return;
+            }
+            try {
+                Files.copy(input, target);
+            } catch (FileAlreadyExistsException ignored) {
+                // 并发初始化已经创建了文件；保持现有文件，不再重复提示。
+            }
+        } catch (IOException error) {
+            this.getLogger().warning("Cannot save bundled example " + target + ": "
+                    + error.getMessage());
+        }
+    }
+
     @Override
     public void onDisable() {
+        this.stopping = true;
+        Consumer<Boolean> pendingReload = this.activeSettingsReload;
+        if (pendingReload != null) {
+            try {
+                pendingReload.accept(false);
+            } catch (RuntimeException | LinkageError error) {
+                this.getLogger().log(java.util.logging.Level.WARNING, "Cannot complete pending configuration reload", error);
+            }
+        }
         if (this.debug != null) this.debug.shutdown();
         if (this.recipeApi != null) Bukkit.getServicesManager().unregister(CerRecipeApi.class, this.recipeApi);
         if (this.recipeApi != null) this.recipeApi.shutdown();
         if (this.externalRecipes != null) this.externalRecipes.shutdown();
+        if (this.menuPacks != null) this.menuPacks.shutdown();
         if (this.extensions != null) this.extensions.close();
         if (this.updates != null) this.updates.shutdown();
+        try {
+            Platform.current().shutdown();
+        } catch (RuntimeException | LinkageError error) {
+            this.getLogger().log(java.util.logging.Level.WARNING, "Cannot shut down platform backends", error);
+        }
         // 先停止回调再清理回调可访问的状态。即使插件已禁用、无法再调度实体任务，
         // 尚未完成的清理屏障仍必须结束。
         if (this.tasks != null) this.tasks.shutdown();
@@ -217,6 +260,7 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
             this.data.detachListener();
         }
         this.shutdownBrowsers();
+        if (this.navigationPersistence != null) this.navigationPersistence.close();
         if (this.playerPreferences != null) this.playerPreferences.close();
         if (this.metrics != null) this.metrics.shutdown();
         GuiSession.clearAll();
@@ -226,9 +270,50 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
     }
 
     public void reloadSelf(Consumer<Boolean> completion) {
+        this.reloadSelf(true, completion);
+    }
+
+    public void reloadConfig(Consumer<Boolean> completion) {
+        this.reloadConfigChanges(false, completion);
+    }
+
+    /**
+     * 仅重载由配置驱动的运行状态；只有明确请求时才重建配方索引，
+     * 普通菜单、搜索、快捷键和显示设置的变更不会触发完整索引重建。
+     */
+    public void reloadConfigChanges(boolean reloadRecipeIndex, Consumer<Boolean> completion) {
+        try {
+            this.tasks.global(() -> this.reloadSettings(false, ok -> {
+                if (!ok) {
+                    completion.accept(false);
+                    return;
+                }
+                this.reloadCraftEngineForRecipeBookResourceChange();
+                if (reloadRecipeIndex) this.externalRecipes.reload(completion);
+                else {
+                    this.integrationPrompts.openPrompt();
+                    completion.accept(true);
+                }
+            }));
+        } catch (RuntimeException | LinkageError error) {
+            this.getLogger().log(java.util.logging.Level.SEVERE,
+                    "Cannot start CraftEngineRecipe configuration reload", error);
+            completion.accept(false);
+        }
+    }
+
+    public void reloadRecipes(Consumer<Boolean> completion) {
+        if (this.externalRecipes == null) {
+            completion.accept(false);
+            return;
+        }
+        this.externalRecipes.reload(completion);
+    }
+
+    private void reloadSelf(boolean reexportSources, Consumer<Boolean> completion) {
         this.tasks.global(() -> this.data.rebuild(true, ok -> {
             if (ok) this.reloadCraftEngineForRecipeBookResourceChange();
-            if (ok && this.externalRecipes.reexportOnReload()) {
+            if (ok && reexportSources && this.externalRecipes.reexportOnReload()) {
                 this.externalRecipes.reexportConfigured(report -> {
                     this.integrationPrompts.openPrompt();
                     completion.accept(true);
@@ -242,42 +327,164 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
+        BrowserService active = this.browser(event.getPlayer());
+        if (active != null) active.rememberPlayer(event.getPlayer());
         for (BrowserService browser : this.menuBrowsers.values()) {
-            browser.rememberPlayer(event.getPlayer());
             browser.forgetPlayer(event.getPlayer());
             browser.recipes().cancelRotation(event.getPlayer());
         }
         GuiSession.clear(event.getPlayer());
     }
 
-    /** 仅在所有查看者都关闭旧菜单后，于全局调度器调用。 */
-    public void reloadSettings() {
-        this.shutdownBrowsers();
+    /** 菜单清理完成后执行；资源和导航配置写入不会阻塞 tick 线程。 */
+    public void reloadSettings(Consumer<Boolean> completion) {
+        this.reloadSettings(true, completion);
+    }
+
+    private void reloadSettings(boolean reloadRecipeFiles, Consumer<Boolean> completion) {
+        if (this.stopping) {
+            completion.accept(false);
+            return;
+        }
+        if (this.settingsReloading) {
+            this.settingsReloadCompletion.whenComplete((ignored, error) ->
+                    this.scheduleReloadStep(completion, () -> this.reloadSettings(reloadRecipeFiles, completion)));
+            return;
+        }
+        this.settingsReloading = true;
+        CompletableFuture<Boolean> running = new CompletableFuture<>();
+        this.settingsReloadCompletion = running;
+        java.util.concurrent.atomic.AtomicBoolean completed = new java.util.concurrent.atomic.AtomicBoolean();
+        Consumer<Boolean> finish = success -> {
+            if (!completed.compareAndSet(false, true)) return;
+            this.settingsReloading = false;
+            this.activeSettingsReload = null;
+            running.complete(success);
+            completion.accept(success);
+        };
+        this.activeSettingsReload = finish;
+        try {
+            this.performSettingsReload(reloadRecipeFiles, finish);
+        } catch (RuntimeException | LinkageError error) {
+            this.reportReloadFailure(error, finish);
+        }
+    }
+
+    private void performSettingsReload(boolean reloadRecipeFiles, Consumer<Boolean> completion) {
+        long started = System.nanoTime();
+        this.closeAllBrowsers().thenCompose(ignored -> this.navigationPersistence.flushAsync())
+                .whenComplete((ignored, error) -> this.scheduleReloadStep(completion, () -> {
+                    if (error != null) throw new IllegalStateException("Cannot close menus before reload", error);
+                    this.prepareSettingsResources(reloadRecipeFiles, completion, started);
+                }));
+    }
+
+    private void prepareSettingsResources(boolean reloadRecipeFiles, Consumer<Boolean> completion, long started) {
+        CerConfig.reloadSharedSettings(this);
         boolean extensionsChanged = this.extensions != null && this.extensions.refreshIfChanged();
         if (extensionsChanged) {
             this.language.setExtensionLanguageResources(this.extensions::languageResource);
             this.language.setIntegrationSources(this.extensions.languageSources());
-            this.bundledResources.installExtensionPacks(this.extensions);
         }
         this.language.loadAuto();
+        var resources = this.bundledResources.prepareReload(this.extensions);
+        this.tasks.async(() -> {
+            try {
+                if (!this.bundledResources.install(resources)) {
+                    this.scheduleReloadStep(completion, () -> this.finishSettingsReload(false, completion));
+                    return;
+                }
+                this.scheduleReloadStep(completion, () -> this.prepareMenuDocuments(
+                        this.menuPacks.enabled(), reloadRecipeFiles, completion, started));
+            } catch (IOException | RuntimeException | LinkageError error) {
+                this.scheduleReloadFailure(error, completion);
+            }
+        });
+    }
+
+    private void prepareMenuDocuments(List<String> packs, boolean reloadRecipeFiles,
+                                      Consumer<Boolean> completion, long started) {
+        this.tasks.async(() -> {
+            try {
+                MenuConfigLoader documents = new MenuConfigLoader(this);
+                documents.prepare(packs, LanguageManager.supportedLocales());
+                this.scheduleReloadStep(completion, () -> {
+                    this.applyReloadedSettings(documents, reloadRecipeFiles);
+                    this.diagnostics.record(Diagnostics.Operation.CONFIG_RELOAD, System.nanoTime() - started);
+                    this.finishSettingsReload(true, completion);
+                });
+            } catch (RuntimeException | LinkageError error) {
+                this.scheduleReloadFailure(error, completion);
+            }
+        });
+    }
+
+    private void scheduleReloadStep(Consumer<Boolean> completion, Runnable action) {
+        if (this.stopping) {
+            completion.accept(false);
+            return;
+        }
+        try {
+            this.tasks.global(() -> {
+                if (this.stopping) {
+                    completion.accept(false);
+                    return;
+                }
+                try {
+                    action.run();
+                } catch (RuntimeException | LinkageError error) {
+                    this.reportReloadFailure(error, completion);
+                }
+            });
+        } catch (RuntimeException | LinkageError error) {
+            this.reportReloadFailure(error, completion);
+        }
+    }
+
+    private void scheduleReloadFailure(Throwable error, Consumer<Boolean> completion) {
+        this.scheduleReloadStep(completion, () -> this.reportReloadFailure(error, completion));
+    }
+
+    private void reportReloadFailure(Throwable error, Consumer<Boolean> completion) {
+        this.getLogger().log(java.util.logging.Level.SEVERE,
+                "Cannot reload CraftEngineRecipe configuration", error);
+        this.finishSettingsReload(false, completion);
+    }
+
+    private void finishSettingsReload(boolean success, Consumer<Boolean> completion) {
+        completion.accept(success);
+    }
+
+    private void applyReloadedSettings(MenuConfigLoader documents, boolean reloadRecipeFiles) {
+        Map<String, CerConfig> oldConfigs = this.menuConfigs;
+        Map<String, Map<MenuView, CerConfig>> oldViews = this.menuViewConfigs;
+        CerConfig oldConfig = this.config;
+        try {
+            this.loadMenuConfigs(documents, false);
+            this.createBrowsers();
+        } catch (RuntimeException | LinkageError error) {
+            this.menuConfigs = oldConfigs;
+            this.menuViewConfigs = oldViews;
+            this.config = oldConfig;
+            throw error;
+        }
         if (this.workstationConfig != null) this.workstationConfig.load();
         if (this.integrationSettings != null) this.integrationSettings.reload();
         if (this.categoryPrompts != null) this.categoryPrompts.reloadPresets();
-        this.loadMenuConfigs();
         this.reloadPlayerPreferences();
-        this.createBrowsers();
         if (this.recipeBook != null) this.recipeBook.syncQueryRecipe();
-        if (this.externalRecipes != null) this.externalRecipes.reload();
-        this.bundledResources.replenish();
-        try {
-            this.menuPacks.installEnabled();
-        } catch (IOException error) {
-            this.getLogger().severe(this.language.text("logs.pack-install-failed", "error", error.getMessage()));
+        if (this.externalRecipes != null) {
+            this.externalRecipes.reloadPolling();
+            if (reloadRecipeFiles) this.externalRecipes.reload();
         }
         this.metrics.reload();
         this.updates.reload();
         new CerCommand(this).register();
     }
+
+    public NavigationPersistence navigationPersistence() { return this.navigationPersistence; }
+
+    public boolean settingsReloading() { return this.settingsReloading; }
 
     private void reloadCraftEngineForRecipeBookResourceChange() {
         if (!this.bundledResources.consumeRecipeBookCraftingChanged()) return;
@@ -406,9 +613,13 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
     }
 
     private void loadMenuConfigs() {
+        this.loadMenuConfigs(new MenuConfigLoader(this), true);
+    }
+
+    private void loadMenuConfigs(MenuConfigLoader documents, boolean reloadSharedSettings) {
         Map<String, CerConfig> defaults = new LinkedHashMap<>();
         Map<String, Map<MenuView, CerConfig>> viewConfigs = new LinkedHashMap<>();
-        boolean sharedSettingsLoaded = false;
+        boolean sharedSettingsLoaded = !reloadSharedSettings;
         for (String locale : LanguageManager.supportedLocales()) {
             LanguageManager.Localized language = this.language.view(locale);
             for (String pack : this.menuPacks.enabled()) {
@@ -416,7 +627,7 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
                 try {
                     Map<MenuView, CerConfig> views = new java.util.EnumMap<>(MenuView.class);
                     for (MenuView view : MenuView.values()) {
-                        CerConfig menuConfig = new CerConfig(this, pack, view, language);
+                        CerConfig menuConfig = new CerConfig(this, pack, view, language, documents);
                         menuConfig.load(!sharedSettingsLoaded);
                         sharedSettingsLoaded = true;
                         views.put(view, menuConfig);
@@ -434,7 +645,7 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
                 LanguageManager.Localized language = this.language.view(locale);
                 for (MenuView view : MenuView.values()) {
                     CerConfig fallback = new CerConfig(this,
-                            ResourcePackInstaller.MENU_CUTE_DIRECTORY, view, language);
+                            ResourcePackInstaller.MENU_CUTE_DIRECTORY, view, language, documents);
                     fallback.load(!sharedSettingsLoaded);
                     sharedSettingsLoaded = true;
                     views.put(view, fallback);
@@ -445,10 +656,8 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
                         Map.copyOf(views));
             }
         }
-        this.menuConfigs.clear();
-        this.menuConfigs.putAll(defaults);
-        this.menuViewConfigs.clear();
-        this.menuViewConfigs.putAll(viewConfigs);
+        this.menuConfigs = java.util.Collections.unmodifiableMap(defaults);
+        this.menuViewConfigs = java.util.Collections.unmodifiableMap(viewConfigs);
         String defaultPack = this.menuPacks.defaultPack();
         String defaultKey = browserKey(defaultPack, this.language.locale());
         if (!defaults.containsKey(defaultKey)) defaultKey = defaults.keySet().iterator().next();
@@ -479,17 +688,18 @@ public final class CraftEngineRecipePlugin extends JavaPlugin implements Listene
         String defaultPack = this.menuPacks.defaultPack();
         String defaultKey = browserKey(defaultPack, this.language.locale());
         if (!browsers.containsKey(defaultKey)) defaultKey = browsers.keySet().iterator().next();
-        this.menuBrowsers.clear();
-        this.menuBrowsers.putAll(browsers);
+        Map<String, BrowserService> previous = this.menuBrowsers;
+        this.menuBrowsers = java.util.Collections.unmodifiableMap(browsers);
         this.config = this.menuConfigs.get(defaultKey);
         this.browserService = browsers.get(defaultKey);
+        for (BrowserService browser : previous.values()) browser.shutdown();
     }
 
     private void shutdownBrowsers() {
         for (BrowserService browser : this.menuBrowsers.values()) browser.shutdown();
-        this.menuBrowsers.clear();
-        this.menuConfigs.clear();
-        this.menuViewConfigs.clear();
+        this.menuBrowsers = Map.of();
+        this.menuConfigs = Map.of();
+        this.menuViewConfigs = Map.of();
         this.browserService = null;
         this.config = null;
     }

@@ -37,7 +37,8 @@ class LanguageBundleCoverageTest {
                     .forEach(directories::add);
         }
         for (String module : List.of("craftengine", "craftengine-cultivation",
-                "minecraft-cultivation", "farmersdelight", "trailtalesdelight", "kaleidoscope", "customcrops",
+                "minecraft-cultivation", "farmersdelight", "farmersdelightpro",
+                "trailtalesdelight", "kaleidoscope", "customcrops",
                 "private-alchemy")) {
             directories.add(Path.of("extensions-build", module, "src/main/resources/lang"));
         }
@@ -60,7 +61,8 @@ class LanguageBundleCoverageTest {
     @Test
     void workstationTitlesDoNotUseSpacesAroundMiddleDots() throws Exception {
         List<String> modules = List.of("craftengine", "craftengine-cultivation",
-                "minecraft-cultivation", "farmersdelight", "trailtalesdelight", "kaleidoscope", "customcrops",
+                "minecraft-cultivation", "farmersdelight", "farmersdelightpro",
+                "trailtalesdelight", "kaleidoscope", "customcrops",
                 "private-alchemy");
         for (String module : modules) {
             Path directory = Path.of("extensions-build", module, "src/main/resources/lang");
@@ -98,7 +100,8 @@ class LanguageBundleCoverageTest {
     @Test
     void everyExtensionDeclaresAndShipsAllNineLanguages() throws Exception {
         for (String module : List.of("craftengine", "craftengine-cultivation",
-                "minecraft-cultivation", "farmersdelight", "trailtalesdelight", "kaleidoscope", "customcrops",
+                "minecraft-cultivation", "farmersdelight", "farmersdelightpro",
+                "trailtalesdelight", "kaleidoscope", "customcrops",
                 "private-alchemy")) {
             Path manifest = Path.of("extensions-build", module, "src/main/resources/extension.yml");
             YamlConfiguration yaml = YamlConfiguration.loadConfiguration(manifest.toFile());
@@ -155,6 +158,69 @@ class LanguageBundleCoverageTest {
             for (int line = 0; line < 5; line++) {
                 assertNotNull(values.get("ui.recipe-book.lore." + line),
                         locale + " lore " + line);
+            }
+        }
+    }
+
+    @Test
+    void commandUsageKeepsExecutableTokensInEveryLanguage() throws Exception {
+        Path directory = Path.of("src/main/resources/lang");
+        for (String locale : LanguageManager.supportedLocales()) {
+            Map<String, String> values = read(directory.resolve(locale + ".yml"));
+            assertTrue(values.get("messages.reload-usage").contains("/cer reload"),
+                    locale + " reload usage");
+            assertTrue(values.get("messages.manage-usage").contains("/cer manage"),
+                    locale + " manage usage");
+            assertFalse(values.get("messages.manage-usage").contains("|menu]"),
+                    locale + " removed menu entry");
+            assertTrue(values.get("messages.menu-packs-usage").replace("\\<", "<")
+                            .contains("/cer manage menu-packs [enable <cer_menu_*|all>"
+                                    + "|disable <cer_menu_*>|default <cer_menu_*>]"),
+                    locale + " menu-packs usage");
+            assertTrue(values.get("messages.menu-default-usage")
+                            .contains("/cer manage menu-packs default"),
+                    locale + " menu default usage");
+            assertTrue(values.get("messages.menu-enable-usage")
+                            .contains("/cer manage menu-packs enable"),
+                    locale + " menu enable usage");
+            assertTrue(values.get("messages.menu-disable-usage")
+                            .contains("/cer manage menu-packs disable"),
+                    locale + " menu disable usage");
+            for (String key : List.of("menu-packs-usage", "menu-default-usage", "menu-enable-usage",
+                    "menu-disable-usage")) {
+                assertFalse(values.get("messages." + key).contains("/cer manage menu "),
+                        locale + " old menu command in " + key);
+            }
+            for (String key : List.of("menu-status-default", "menu-status-enabled", "menu-status-available")) {
+                assertFalse(values.containsKey("messages." + key), locale + " unused " + key);
+            }
+        }
+    }
+
+    @Test
+    void friendlyManagementEntriesKeepRealFilesAndUsabilityMessagesInEveryLanguage() throws Exception {
+        Map<String, String> entries = Map.of(
+                "categories", "categories.yml",
+                "unapplied", "categories-unapplied.yml",
+                "workstations", "workstations.yml",
+                "integrations", "integrations.yml",
+                "config", "config.yml",
+                "menu-packs", "config.yml");
+        for (String locale : LanguageManager.supportedLocales()) {
+            Map<String, String> values = read(Path.of("src/main/resources/lang", locale + ".yml"));
+            for (var entry : entries.entrySet()) {
+                String name = values.get("ui.management." + entry.getKey() + "-name");
+                String file = values.get("ui.management." + entry.getKey() + "-file");
+                assertNotNull(name, locale + " name " + entry.getKey());
+                assertFalse(name.contains(".yml"), locale + " business name " + entry.getKey());
+                assertNotNull(file, locale + " file " + entry.getKey());
+                assertTrue(file.contains(entry.getValue()), locale + " real file " + entry.getKey());
+            }
+            assertTrue(values.get("ui.management.menu-packs-file").contains("menu-packs"), locale);
+            for (String key : List.of("ui.search.scope-global", "messages.config-invalid-number",
+                    "messages.config-required-field", "messages.config-draft-retained")) {
+                assertNotNull(values.get(key), locale + " " + key);
+                assertFalse(values.get(key).isBlank(), locale + " " + key);
             }
         }
     }

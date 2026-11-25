@@ -58,9 +58,9 @@ public final class DisplayNames {
     }
 
     /**
-     * Resolves only translations supplied by the selected language map. Missing keys return null
-     * so callers can preserve the original client-side translatable component instead of forcing
-     * the server's English fallback.
+     * 仅解析所选语言映射提供的翻译；缺失键时返回 null，
+     * 让调用方可以保留原始的客户端可翻译组件，
+     * 避免强制使用服务端的英语回退文本。
      */
     public static String localizedOf(ItemDefinition definition, Map<String, String> translations) {
         if (definition == null) return null;

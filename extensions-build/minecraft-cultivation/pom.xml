@@ -10,6 +10,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>minecraft-cultivation-extension</artifactId>
+    <version>1.2.0.0</version>
     <packaging>jar</packaging>
     <build>
         <finalName>cer-ext-minecraft-cultivation_v${project.version}</finalName>
@@ -22,7 +23,7 @@
                             <Implementation-Version>${project.version}</Implementation-Version>
                             <CraftEngineRecipe-Provider-Class>dev.che1s.craftenginerecipe.integration.minecraft.MinecraftCultivationSourceProvider</CraftEngineRecipe-Provider-Class>
                             <CraftEngineRecipe-Api-Version>1</CraftEngineRecipe-Api-Version>
-                            <CraftEngineRecipe-Minecraft>1.21.7,1.21.8,1.21.9,1.21.10,1.21.11,26.1,26.2,26.3</CraftEngineRecipe-Minecraft>
+                            <CraftEngineRecipe-Minecraft>1.21,1.21.1,1.21.2,1.21.3,1.21.4,1.21.5,1.21.6,1.21.7,1.21.8,1.21.9,1.21.10,1.21.11,26.1,26.1.2,26.2,26.3</CraftEngineRecipe-Minecraft>
                         </manifestEntries>
                     </archive>
                 </configuration>

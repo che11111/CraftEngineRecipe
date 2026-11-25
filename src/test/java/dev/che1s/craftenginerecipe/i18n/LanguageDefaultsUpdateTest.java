@@ -108,6 +108,56 @@ class LanguageDefaultsUpdateTest {
     }
 
     @Test
+    void legacyMenuHelpUsesTheNewCommandWithoutReplacingOwnerTranslationsOnDisk() throws Exception {
+        Map<String, Map<String, String>> original = new LinkedHashMap<>();
+        Map<String, Map<String, String>> expected = new LinkedHashMap<>();
+        for (String locale : LOCALES) {
+            Map<String, String> oldHelp = Map.of(
+                    "messages.menu-default-usage", "<aqua>Owner " + locale
+                            + ": /cer manage menu default \\<my_menu></aqua>",
+                    "messages.menu-enable-usage", "<green>Owner " + locale
+                            + ": /cer manage menu enable \\<my_menu|all></green>",
+                    "messages.menu-disable-usage", "<red>Owner " + locale
+                            + ": /cer manage menu disable \\<my_menu></red>",
+                    "messages.manage-usage", "<yellow>Owner " + locale
+                            + ": /cer manage [applied|unapplied|work-station|integrations|menu-packs|menu] custom suffix</yellow>",
+                    "messages.custom-help", "<gray>Keep /cer manage menu default and [menu-packs|menu] here</gray>");
+            original.put(locale, oldHelp);
+            expected.put(locale, Map.of(
+                    "messages.menu-default-usage", "<aqua>Owner " + locale
+                            + ": /cer manage menu-packs default \\<my_menu></aqua>",
+                    "messages.menu-enable-usage", "<green>Owner " + locale
+                            + ": /cer manage menu-packs enable \\<my_menu|all></green>",
+                    "messages.menu-disable-usage", "<red>Owner " + locale
+                            + ": /cer manage menu-packs disable \\<my_menu></red>",
+                    "messages.manage-usage", "<yellow>Owner " + locale
+                            + ": /cer manage [applied|unapplied|work-station|integrations|menu-packs] custom suffix</yellow>",
+                    "messages.custom-help", oldHelp.get("messages.custom-help")));
+            YamlConfiguration oldFile = bundled(locale);
+            oldHelp.forEach(oldFile::set);
+            oldFile.set("messages.menu-packs-usage", null);
+            oldFile.save(this.file(locale).toFile());
+        }
+
+        LanguageManager language = this.manager();
+        language.load("zh_CN");
+        language.load("en_US");
+
+        for (String locale : LOCALES) {
+            YamlConfiguration saved = this.readFile(locale);
+            for (var entry : original.get(locale).entrySet()) {
+                assertEquals(entry.getValue(), saved.getString(entry.getKey()), locale + " disk " + entry.getKey());
+            }
+            for (var entry : expected.get(locale).entrySet()) {
+                assertEquals(entry.getValue(), language.view(locale).text(entry.getKey()),
+                        locale + " runtime " + entry.getKey());
+            }
+            assertEquals(bundled(locale).getString("messages.menu-packs-usage"),
+                    language.view(locale).text("messages.menu-packs-usage"), locale + " new help");
+        }
+    }
+
+    @Test
     void loadingAgainDoesNotRewriteCompleteLanguageFiles() throws Exception {
         LanguageManager language = this.manager();
         language.load("zh_CN");
@@ -126,6 +176,59 @@ class LanguageDefaultsUpdateTest {
             assertArrayEquals(before.get(locale), Files.readAllBytes(this.file(locale)), locale);
             assertEquals(timestamps.get(locale), Files.getLastModifiedTime(this.file(locale)), locale);
         }
+    }
+
+    @Test
+    void oldBundledInterfaceDefaultsUseFriendlyNamesAndFeedbackAfterAnUpgrade() throws Exception {
+        for (String locale : LOCALES) {
+            YamlConfiguration oldFile = bundled(locale);
+            legacyInterfaceDefaults(locale).forEach(oldFile::set);
+            oldFile.set("ui.management.categories-file", null);
+            oldFile.set("ui.search.scope-global", null);
+            oldFile.set("messages.config-invalid-number", null);
+            oldFile.save(this.file(locale).toFile());
+        }
+        LanguageManager language = this.manager();
+        language.load("zh_CN");
+        language.load("en_US");
+
+        for (String locale : LOCALES) {
+            YamlConfiguration current = bundled(locale);
+            YamlConfiguration saved = this.readFile(locale);
+            for (var entry : legacyInterfaceDefaults(locale).entrySet()) {
+                assertEquals(entry.getValue(), saved.getString(entry.getKey()), locale + " unchanged file");
+                assertEquals(current.getString(entry.getKey()), language.view(locale).text(entry.getKey()),
+                        locale + " migrated interface " + entry.getKey());
+            }
+            for (String key : List.of("ui.management.categories-file", "ui.search.scope-global",
+                    "messages.config-invalid-number")) {
+                assertEquals(current.getString(key), saved.getString(key), locale + " added " + key);
+            }
+        }
+    }
+
+    @Test
+    void friendlyInterfaceMigrationPreservesCustomAndDeliberatelyEmptyValues() throws Exception {
+        YamlConfiguration custom = bundled("zh_CN");
+        Map<String, String> customized = Map.of(
+                "ui.management.categories-name", "<gold>我的分类</gold>",
+                "ui.management.categories-lore", "<#B8C0CC>Manage applied namespaces and custom buttons</#B8C0CC>",
+                "ui.management.config-name", "",
+                "ui.search.result-title", "<white>查询 <keyword></white>",
+                "ui.common.no-recipe", "<red>自定义的无配方说明</red>");
+        customized.forEach(custom::set);
+        custom.set("ui.management.config-lore", List.of());
+        custom.save(this.file("zh_CN").toFile());
+        LanguageManager language = this.manager();
+        language.load("zh_CN");
+        language.load("en_US");
+
+        for (var entry : customized.entrySet()) {
+            assertEquals(entry.getValue(), language.view("zh_CN").text(entry.getKey()), entry.getKey());
+            assertEquals(entry.getValue(), this.readFile("zh_CN").getString(entry.getKey()), entry.getKey());
+        }
+        assertEquals(List.of(), language.view("zh_CN").list("ui.management.config-lore"));
+        assertEquals(List.of(), this.readFile("zh_CN").getStringList("ui.management.config-lore"));
     }
 
     @Test
@@ -191,6 +294,44 @@ class LanguageDefaultsUpdateTest {
                 assertArrayEquals(malformed, Files.readAllBytes(this.file(saved)), saved);
             }
         }
+    }
+
+    /** 模拟升级前的已发布文件，独立于迁移表保留历史格式。 */
+    private static Map<String, String> legacyInterfaceDefaults(String locale) {
+        if ("zh_CN".equals(locale)) return Map.ofEntries(
+                Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                Map.entry("ui.management.categories-lore", "<#B8C0CC>管理已应用的命名空间与自定义按钮</#B8C0CC>"),
+                Map.entry("ui.management.unapplied-name", "<#D8B278>categories-unapplied.yml</#D8B278>"),
+                Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>检查、编辑并应用尚未进入正式菜单的条目</#B8C0CC>"),
+                Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                Map.entry("ui.management.workstations-lore", "<#B8C0CC>调整合成器与自定义按钮的显示顺序</#B8C0CC>"),
+                Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                Map.entry("ui.management.integrations-lore", "<#B8C0CC>配置插件与资源包的特别适配</#B8C0CC>"),
+                Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>当前支持的菜单包及其启用状态</#B8C0CC>"),
+                Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                Map.entry("ui.management.config-lore", "<#B8C0CC>配置语言、数据来源、搜索、快捷键与流程行为</#B8C0CC>"),
+                Map.entry("ui.common.no-recipe", "<#B8C0CC>该物品暂无配方</#B8C0CC>"),
+                Map.entry("ui.common.no-usage", "<#B8C0CC>该物品暂无用途</#B8C0CC>"),
+                Map.entry("ui.search.result-title", "<bold><#374151>搜索结果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+        );
+        return Map.ofEntries(
+                Map.entry("ui.management.categories-name", "<#D8B278>categories.yml</#D8B278>"),
+                Map.entry("ui.management.categories-lore", "<#B8C0CC>Manage applied namespaces and custom buttons</#B8C0CC>"),
+                Map.entry("ui.management.unapplied-name", "<#D8B278>categories-unapplied.yml</#D8B278>"),
+                Map.entry("ui.management.unapplied-nav-lore", "<#B8C0CC>Review, edit and apply entries not yet present in the active menu</#B8C0CC>"),
+                Map.entry("ui.management.workstations-name", "<#D8B278>workstations.yml</#D8B278>"),
+                Map.entry("ui.management.workstations-lore", "<#B8C0CC>Adjust workstation and custom button display order</#B8C0CC>"),
+                Map.entry("ui.management.integrations-name", "<#D8B278>integrations.yml</#D8B278>"),
+                Map.entry("ui.management.integrations-lore", "<#B8C0CC>Configure special support for plugins and resource packs</#B8C0CC>"),
+                Map.entry("ui.management.menu-packs-name", "<#D8B278>menu-packs</#D8B278>"),
+                Map.entry("ui.management.menu-packs-lore", "<#B8C0CC>Supported menu packs and their current availability</#B8C0CC>"),
+                Map.entry("ui.management.config-name", "<#D8B278>config.yml</#D8B278>"),
+                Map.entry("ui.management.config-lore", "<#B8C0CC>Configure language, data sources, search, hotkeys and workflow behavior</#B8C0CC>"),
+                Map.entry("ui.common.no-recipe", "<#B8C0CC>This item has no recipes</#B8C0CC>"),
+                Map.entry("ui.common.no-usage", "<#B8C0CC>This item has no uses</#B8C0CC>"),
+                Map.entry("ui.search.result-title", "<bold><#374151>Search Results</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>")
+        );
     }
 
     private LanguageManager manager() {

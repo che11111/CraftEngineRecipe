@@ -1,7 +1,22 @@
 # Generated ja_JP translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
-  debug-usage: '<#E4D397>Usage: /cer デバッグ レシピ | /cer デバッグ パフォーマンス [リセット]</#E4D397>'
+  debug-usage: '<#E4D397>使用法: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
+  debug-status-environment: '<#B8C0CC>CER {cer} | CraftEngine {craftEngine} | {paper} | Java {java}</#B8C0CC>'
+  debug-status-runtime: '<#B8C0CC>データ準備={ready}、レシピ読込中={loading}、ソース安定={settled}、Folia={folia}、メモリ {memory}/{maxMemory} MiB</#B8C0CC>'
+  debug-status-index: '<#B8C0CC>世代: データ={dataGeneration}、ファイルレシピ={externalGeneration}、統合索引={indexGeneration}; アイテム {items}、カテゴリ {categories}、ネイティブレシピ {native}、ファイルレシピ {external}、ファイルアイテム {externalItems}</#B8C0CC>'
+  debug-status-resources: '<#B8C0CC>読込済み拡張 {extensions}、利用不可 {unavailable}; 言語 {language}、既定パック {defaultPack}; 有効メニューパック: {menuPacks}; ブラウザ {browsers}; ソース障害 {failures}</#B8C0CC>'
+  debug-sources-header: '<#79CFC9>レシピソース（{count}）</#79CFC9>'
+  debug-source: '<#B8C0CC>{id} v{version}: モード={mode}、インストール={installed}、ファイル={files}、問題={problem}</#B8C0CC>'
+  debug-source-unavailable: '<#E58B8B>{id} v{version}: 利用不可: {problem}</#E58B8B>'
+  debug-integrity: '<#B8C0CC>エントリ {entries}; 重複 ID {duplicates}; 結果なし {noResults}; 材料なし {noIngredients}; 結果キー {resultKeys}; 用途キー {usageKeys}; 結果カタログ欠落 {missingResults}; 用途カタログ欠落 {missingUsages}; ワークステーション {workstations}; ソース障害 {failures}</#B8C0CC>'
+  debug-report-busy: '<#E4D397>診断レポートを生成中です。お待ちください。</#E4D397>'
+  debug-report-start: '<#E4D397>診断レポートを生成しています...</#E4D397>'
+  debug-report-success: '<#98C69A>診断レポートを保存しました: {path}</#98C69A>'
+  debug-report-failed: '<#E58B8B>診断レポートの生成に失敗しました: {error}</#E58B8B>'
+  debug-performance-environment: '<#B8C0CC>環境: CER {cer}、CraftEngine {craftEngine}、{paper}、Java {java}</#B8C0CC>'
+  debug-performance-status: '<#B8C0CC>世代: データ={dataGeneration}、ファイルレシピ={externalGeneration}; 読込中={loading}、ソース安定={settled}、ワークステーション {workstations}</#B8C0CC>'
+  debug-performance-recent: '<#B8C0CC>{name} 最近 {window} 分（{samples} サンプル）: P50 {p50} ms、P95 {p95} ms、P99 {p99} ms、最大 {max} ms</#B8C0CC>'
   debug-export-start: <#E4D397>すべてのレシピを小さなバッチでキャプチャします。スナップショットはプラグイン デバッグ フォルダーに非同期的に保存されます。</#E4D397>
   debug-export-busy: <#E4D397>A レシピのエクスポートはすでに実行中です。お待ちください。</#E4D397>
   debug-export-cooldown: <#E4D397>再度エクスポートする前に、{seconds} 秒待ってください。</#E4D397>
@@ -39,22 +54,29 @@ messages:
   management-saved: <#98C69A>管理の変更が保存され、メニューが更新されました。</#98C69A>
   management-save-failed: <#E58B8B>ターゲット エントリが見つからないか、構成を保存できませんでした。</#E58B8B>
   config-invalid: <#E58B8B>無効な構成値です。数値が範囲外であるか、オプションがありません。 config.yml は変更されませんでした。</#E58B8B>
+  config-invalid-number: '<#E58B8B>{field} が無効です。{min}～{max} の整数を入力してください。他の変更は保持されています。</#E58B8B>'
+  config-required-field: '<#E58B8B>{field} に有効な値を入力または選択してください。他の変更は保持されています。</#E58B8B>'
+  config-draft-retained: '<#E4D397>変更内容は保持されています。該当する項目を修正して再度保存してください。</#E4D397>'
   config-save-started: <#E4D397>config.yml が保存されました。インデックスを再構築し、新しい設定を適用しています...</#E4D397>
   config-saved: <#98C69A>config.yml が正常に保存され、再ロードされました。</#98C69A>
   config-save-failed: <#E58B8B>config.yml は保存されましたが、リロードが失敗したか、新しいリクエストに置き換えられました。コンソールを確認してください。</#E58B8B>
-  menu-default-usage: '<#E4D397>Usage: /cer メニューのデフォルト \<cer_menu_*></#E4D397>'
+  config-plugin-save-started: <#E4D397>config.yml を保存しました。レシピインデックスを再構築せず、プラグイン設定のみを再読み込みしています...</#E4D397>
+  config-plugin-saved: <#98C69A>プラグイン設定を再読み込みしました。レシピインデックスは再構築されていません。</#98C69A>
+  config-recipe-save-started: <#E4D397>config.yml を保存しました。プラグイン設定を再読み込みし、レシピインデックスのみを再構築しています...</#E4D397>
+  config-recipe-saved: <#98C69A>プラグイン設定とレシピインデックスを再読み込みしました。</#98C69A>
+  menu-packs-usage: '<#E4D397>使用法: /cer manage menu-packs [enable \<cer_menu_*|all>|disable \<cer_menu_*>|default \<cer_menu_*>]</#E4D397>'
+  menu-default-usage: '<#E4D397>使用法: /cer manage menu-packs default \<cer_menu_*></#E4D397>'
   menu-default-set: <#98C69A>デフォルトのメイン メニュー スタイルは {menu}.</#98C69A> に設定されています
   menu-unknown: '<#E58B8B>不明または不完全なメニュー スタイル: {menu}</#E58B8B>'
-  menu-enable-usage: '<#E4D397>Usage: /cer メニューを有効にする \<cer_menu_*|all></#E4D397>'
+  menu-enable-usage: '<#E4D397>使用法: /cer manage menu-packs enable \<cer_menu_*|all></#E4D397>'
   menu-enabled-updated: <#98C69A>有効なメニュー スタイルが更新されました。</#98C69A>
   menu-enable-failed: <#E58B8B>そのメニュー スタイルを有効にできませんでした。</#E58B8B>
-  menu-disable-usage: '<#E4D397>Usage: /cer メニューを無効にする \<cer_menu_*></#E4D397>'
+  menu-disable-usage: '<#E4D397>使用法: /cer manage menu-packs disable \<cer_menu_*></#E4D397>'
   menu-disabled: '<#98C69A>無効なメニュー スタイル: {menu}</#98C69A>'
   menu-disable-failed: <#E58B8B>そのスタイルを無効にできませんでした。デフォルトのスタイルは有効のままにする必要があります。</#E58B8B>
-  menu-status-default: '<#B8C0CC>デフォルトのスタイル: {menu}</#B8C0CC>'
-  menu-status-enabled: '<#B8C0CC>有効: {menus}</#B8C0CC>'
-  menu-status-available: '<#B8C0CC>利用可能: {menus}</#B8C0CC>'
   menu-unavailable: '<#E58B8B>そのメニュー スタイルは有効ではないか、使用できません: {menu}</#E58B8B>'
+  menu-pack-default-changed: '<#D8B278>以前の既定メニューパックが無効になったため、既定を {menu} に変更しました。</#D8B278>'
+  menu-pack-reload-required: '<#E4D397>リソースパックを再読み込みするには /ce reload all を手動で実行してください。</#E4D397>'
   management-applied: <#98C69A>{namespace} が category.yml に適用されました。リスト内での順序の調整を続けることができます。</#98C69A>
   management-applied-entry: <#98C69A>{entry} が category.yml に適用されました。順序の調整を続けることができます。</#98C69A>
   management-unapplied: <#98C69A>{entry} は、categories-unapplied.yml.</#98C69A> に移動されました
@@ -86,11 +108,13 @@ messages:
   recipe-export-started: <#E4D397>ソース プラグインを読み取り、レシピ ファイルを再生成しています。お待ちください。</#E4D397>
   recipe-export-complete: '<#98C69A>レシピのエクスポートが完了しました: {sources} ソース、{files} ファイル、および {recipes} レシピ。失敗: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>レシピ ソースは正常にエクスポートされませんでした: {failures}</#E58B8B>'
-  reload-start: <#E4D397>リロード中。インデックスの準備ができたら通知されます。</#E4D397>
-  reload-success: <#98C69A>構成、言語、データのインデックスが再ロードされました。</#98C69A>
+  reload-start: <#E4D397>再読み込みを開始しました。完了時に通知されます。</#E4D397>
+  reload-success: <#98C69A>再読み込みが完了しました。</#98C69A>
   reload-failed: <#E58B8B>Rebuild が失敗したか、このリクエストは新しいリロードに置き換えられました。コンソールを確認してください。</#E58B8B>
+  reload-usage: '<#E4D397>使用法: /cer reload &lt;all|config|recipe></#E4D397>'
+  manage-usage: '<#E4D397>使用法: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>データの準備ができていません: {reason}</#E4D397>'
-  not-ready-reason: データが初期化中、再構築中、または最後の再構築が失敗しました。お待ちください;必要に応じて、/cer reload を実行し、コンソールを確認します。
+  not-ready-reason: データが初期化中、再構築中、または最後の再構築が失敗しました。お待ちください;必要に応じて、/cer reload all を実行し、コンソールを確認します。
   category-not-found: '<#E58B8B>カテゴリが見つかりません: {id}</#E58B8B>'
   hand-empty: <#E4D397>アイテムをメイン手に持って、作り方を調べてください。</#E4D397>
   hand-item-unavailable: <#E58B8B>メインハンドアイテムは適用されたメニューでは使用できないか、権限または非表示ルールによって制限されています。</#E58B8B>
@@ -103,6 +127,15 @@ messages:
 command:
   description: CraftEngineRecipe アイテム カテゴリ メニューを開く
 ui:
+  legacy-form:
+    edit-hint: 'クリックで編集、右クリックで逆順に切り替えます。'
+    enter-text: 'チャットに新しい値を入力してください。/clear で消去、/cancel で取消。'
+    enter-lines: '1行ずつ送信してください。/done で確定、/clear で消去、/cancel で取消。'
+    too-long: '{max} 文字以内で入力してください。'
+    line-added: '{lines} 行を入力済みです。/done で確定。'
+    expired: 'このフォームは期限切れです。開き直してください。'
+    previous-page: '前のページ'
+    next-page: '次のページ'
   default-categories:
     vanilla-name: <white>バニラアイテム</white>
     vanilla-click: <gray>クリックしてすべてのバニラ アイテムを表示</gray>
@@ -232,8 +265,8 @@ ui:
     get-book-tooltip: <#B8C0CC>CER レシピブックをインベントリに追加します</#B8C0CC>
     restore-defaults: <#E58B8B>既定の個人設定に戻す</#E58B8B>
     restore-defaults-tooltip: <#B8C0CC>メニュー、言語、閲覧位置、レシピブック設定をリセットします</#B8C0CC>
-    true: 有効
-    false: 障害者
+    'on': 有効
+    'off': 無効
     save: <#98C69A>設定を保存</#98C69A>
     save-tooltip: <#B8C0CC>これらの個人設定を保存します</#B8C0CC>
     cancel: <#E58B8B>キャンセル</#E58B8B>
@@ -246,23 +279,38 @@ ui:
     title: <bold><#374151>管理</#374151></bold>
     return-name: <#79CFC9>アイテムカテゴリに戻る</#79CFC9>
     return-lore: <#B8C0CC>クリックするとアイテムカテゴリーページに戻ります</#B8C0CC>
-    categories-name: <#D8B278>categories.yml</#D8B278>
-    categories-lore: <#B8C0CC>適用された名前空間とカスタム ボタンを管理する</#B8C0CC>
+    categories-name: '<#D8B278>カテゴリ入口</#D8B278>'
+    categories-lore: '<#B8C0CC>プレイヤーメニューのカテゴリとカスタムボタンを管理</#B8C0CC>'
+    categories-file: '<#8793A5>設定先: categories.yml</#8793A5>'
     categories-summary: '<#8793A5>{entries} エントリ: {namespaces} ネームスペースおよび {buttons} ボタン</#8793A5>'
-    unapplied-name: <#D8B278>カテゴリ-未適用.yml</#D8B278>
-    unapplied-nav-lore: <#B8C0CC>アクティブなメニューにまだ存在しないエントリを確認、編集、適用する</#B8C0CC>
+    unapplied-name: '<#D8B278>未適用のカテゴリ</#D8B278>'
+    unapplied-nav-lore: '<#B8C0CC>未表示のカテゴリを確認、編集して適用</#B8C0CC>'
+    unapplied-file: '<#8793A5>設定先: categories-unapplied.yml</#8793A5>'
     unapplied-summary: <#8793A5>{count} エントリがレビュー待ちです</#8793A5>
-    workstations-name: <#D8B278>workstations.yml</#D8B278>
-    workstations-lore: <#B8C0CC>ワークステーションとカスタム ボタンの表示順序を調整</#B8C0CC>
+    workstations-name: '<#D8B278>作業台の管理</#D8B278>'
+    workstations-lore: '<#B8C0CC>作業台ページとカスタムボタンの表示順を変更</#B8C0CC>'
+    workstations-file: '<#8793A5>設定先: workstations.yml</#8793A5>'
     workstations-summary: <#8793A5>{count} ワークステーション ページ エントリ</#8793A5>
-    integrations-name: <#D8B278>integrations.yml</#D8B278>
+    integrations-name: '<#D8B278>レシピの提供元</#D8B278>'
     integrations-unsupported-name: <#D8B278>サポートされていない拡張機能</#D8B278>
-    integrations-lore: <#B8C0CC>プラグインとリソース パックの特別サポートを構成する</#B8C0CC>
+    integrations-lore: '<#B8C0CC>レシピ提供元とリソースパックのカテゴリ設定を有効化</#B8C0CC>'
+    integrations-file: '<#8793A5>設定先: integrations.yml</#8793A5>'
     integrations-summary: <#8793A5>{plugins} サポートされているプラグインと {presets} リソース パック プリセットが検出されました</#8793A5>
+    menu-packs-name: '<#D8B278>メニューのスタイル</#D8B278>'
+    menu-packs-lore: '<#B8C0CC>プレイヤーメニューのスタイルを切り替えてプレビュー</#B8C0CC>'
+    menu-packs-file: '<#8793A5>設定先: config.yml · menu-packs</#8793A5>'
+    menu-packs-summary: '<#8793A5>{total} 個中 {enabled} 個が有効</#8793A5>'
+    menu-pack-state: '<#B8C0CC>状態: {state}</#B8C0CC>'
+    menu-pack-preference-hint: <#8793A5>プレイヤー設定で選択できるのは有効なメニューパックのみです</#8793A5>
+    menu-pack-left-click: '<#79CFC9>左クリック: 有効化 / 無効化</#79CFC9>'
+    menu-pack-right-click: '<#79CFC9>右クリック: プレビュー</#79CFC9>'
+    menu-packs-preview-title: 'プレビュー: {menu}'
+    menu-packs-preview-back: <#79CFC9>menu-packs に戻る</#79CFC9>
     integrations-left-click: '<#79CFC9>左クリック: 利用可能な統合設定</#79CFC9>'
     integrations-right-click: '<#E4D397>右クリック: このサーバーではサポートされていない拡張機能</#E4D397>'
-    config-name: <#D8B278>config.yml</#D8B278>
-    config-lore: <#B8C0CC>言語、データ ソース、検索、ホットキー、ワークフロー動作を構成する</#B8C0CC>
+    config-name: '<#D8B278>プラグイン設定</#D8B278>'
+    config-lore: '<#B8C0CC>検索、ショートカット、レシピ本などを設定</#B8C0CC>'
+    config-file: '<#8793A5>設定先: config.yml</#8793A5>'
     config-summary: <#8793A5>言語 {language} · CER {version}</#8793A5>
     workstations-shortcut: <#79CFC9>クリックしてワークステーションを管理</#79CFC9>
     hidden-name: <#D8B278>カテゴリとアイテム</#D8B278>
@@ -308,16 +356,18 @@ ui:
   config-editor:
     home-title: <bold><#D8B278>config.yml · 設定ホーム</#D8B278></bold>
     home-description: <#B8C0CC>設定カテゴリを選択してください。</#B8C0CC>
-    general-title: <bold><#D8B278>config.yml · 全般</#D8B278></bold>
-    data-title: <bold><#D8B278>config.yml · データとパフォーマンス</#D8B278></bold>
+    general-title: <bold><#D8B278>config.yml · プラグイン設定</#D8B278></bold>
+    data-title: <bold><#D8B278>config.yml · レシピ関連設定</#D8B278></bold>
     recipe-book-title: <bold><#D8B278>CER レシピブック設定</#D8B278></bold>
     description: <#B8C0CC>ここでは config.yml のよく使う設定項目を変更できます。</#B8C0CC>
+    description-plugin: '<#B8C0CC>プラグイン設定：保存時はメニュー、検索、ホットキー、実行設定のみを再読み込みし、レシピインデックスは再構築しません。</#B8C0CC>'
+    description-recipe: '<#B8C0CC>レシピ関連：レシピソースまたはレシピブックの有効化・クラフト設定を変更した場合のみ、レシピインデックスを再構築します。名前や Lore の変更はプラグイン設定のみ再読み込みします。</#B8C0CC>'
     save: <#98C69A>保存して再ロード</#98C69A>
-    save-tooltip: <#B8C0CC>config.yml を書き込み、メニューとデータ インデックスを再構築する</#B8C0CC>
+    save-tooltip: <#B8C0CC>config.yml を書き込み、今回の変更で影響する部分のみ再読み込みする</#B8C0CC>
     cancel: <#E58B8B>キャンセル</#E58B8B>
     cancel-tooltip: <#B8C0CC>これらの変更を破棄して管理に戻ります</#B8C0CC>
-    open-data: <#79CFC9>データとパフォーマンス</#79CFC9>
-    open-general: <#79CFC9>一般設定</#79CFC9>
+    open-data: <#79CFC9>レシピ関連設定</#79CFC9>
+    open-general: <#79CFC9>プラグイン設定</#79CFC9>
     open-page-tooltip: <#B8C0CC>このダイアログを保存せずに他の設定ページに切り替えます</#B8C0CC>
     open-recipe-book: <#79CFC9>レシピブック設定</#79CFC9>
     back-home: <#79CFC9>設定ホームに戻る</#79CFC9>
@@ -401,6 +451,7 @@ ui:
     unsupported-version: '<#8793A5>拡張バージョン: {version}</#8793A5>'
     unsupported-readonly: <#B8C0CC>この診断エントリは現在のサーバーでは有効にできません</#B8C0CC>
     source-label: <#79CFC9>{plugin}</#79CFC9>
+    source-file: '<#8793A5>ソース: {file}</#8793A5>'
     preset-label: <#79CFC9>{namespace}</#79CFC9>
     plugin-heading: <#98C69A>CER は、これらの特別にサポートされているプラグインを検出しました。ボタンをクリックして有効にします:</#98C69A>
     resource-heading: <#98C69A>CER は、これらの特別に適応されたリソース パックを検出しました。ボタンをクリックして有効にします:</#98C69A>
@@ -450,7 +501,8 @@ ui:
     dialog-title: <bold><#D8B278>アイテムを検索</#D8B278></bold>
     dialog-label: キーワードを入力してください
     dialog-hint: アイテムID、表示名で検索
-    result-title: <bold><#374151>検索結果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>
+    scope-global: '<#8793A5>検索範囲: 閲覧可能なすべてのアイテム</#8793A5>'
+    result-title: '<bold><#374151>全体の検索結果</#374151> <#465D70>»</#465D70> <#293341><keyword></#293341></bold>'
     confirm: <#98C69A>検索</#98C69A>
     confirm-tooltip: <#B8C0CC>キーワードでアイテムを探す</#B8C0CC>
     cancel: <#E58B8B>キャンセル</#E58B8B>
@@ -460,13 +512,14 @@ ui:
     unknown: 指定なし
     first-page: <#8793A5>すでに最初のページにあります</#8793A5>
     last-page: <#8793A5>すでに最後のページです</#8793A5>
-    no-recipe: <#B8C0CC>このアイテムにはレシピがありません</#B8C0CC>
-    no-usage: <#B8C0CC>このアイテムには用途がありません</#B8C0CC>
+    no-recipe: '<#B8C0CC>作成レシピがありません</#B8C0CC>'
+    no-usage: '<#B8C0CC>用途がありません</#B8C0CC>'
     dynamic-result: <#B8C0CC>結果は実際の入力項目によって異なります</#B8C0CC>
   vanilla-items:
     name: バニラアイテム
 logs:
   debug-export-failed: レシピ診断ファイルのエクスポートに失敗しました
+  debug-report-failed: CER 診断レポートの書き込みに失敗しました
   recipe-source-ready: 'レシピソース {source} 更新: {count} レシピを表示します。ファイル: {files}'
   recipe-source-exported: '{count} {source} レシピを {files} ワークステーション ファイルにエクスポートしました。 Recipes/ が唯一のランタイム ソースになりました。'
   recipe-files-reloaded: '変更されたレシピ ファイル: {files};自動的にリロードされた {count} 表示レシピ。'
@@ -486,7 +539,7 @@ logs:
   config-missing-category: '構成された CraftEngine カテゴリが存在しません: {path} = {value};構成を維持します。スペルを確認し、そのパックがロードされているかどうかを確認してください。'
   config-update-failed: '欠落している config.yml デフォルトを追加できませんでした。元のファイルを保持します: {error}'
   search-pack-ready: 'ロードされたリソース パック翻訳: {count} キー、{files} 言語ファイル、パス {path}'
-  search-pack-failed: 'リソース パック翻訳の読み取りに失敗しました: {path} ({error});既存の名前と ID 検索を使用します。パックを生成した後、/cer reload を実行します。'
+  search-pack-failed: 'リソース パック翻訳の読み取りに失敗しました: {path} ({error});既存の名前と ID 検索を使用します。パックを生成した後、/cer reload all を実行します。'
   search-pack-skipped: '無効なリソース パック言語ファイルをスキップしました: {error}'
   hand-resolve-failed: 'メインハンドアイテムの識別に失敗しました: {error}'
   target-block-resolve-failed: 'ターゲット ブロックの識別に失敗しました: {error}'
@@ -520,9 +573,9 @@ headers:
 
     category.yml に存在しない名前空間とカスタム ボタンをリストします。
 
-    必要な項目を category.yml のエントリにまとめ、可用性を調整した後 /cer reload
+    必要な項目を category.yml のエントリにまとめ、可用性を調整した後 /cer reload all
 
-    必要なエントリをnavigation/categories.ymlにコピーし、可視性を調整してから、/cer reloadを実行します。
+    必要なエントリをnavigation/categories.ymlにコピーし、可視性を調整してから、/cer reload allを実行します。
 
     使用済みの条項は再ダウンロード後に削除され、他の条項は原属性を保持します
 

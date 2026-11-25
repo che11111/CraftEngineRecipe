@@ -5,9 +5,33 @@ import org.bukkit.configuration.file.FileConfiguration;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.function.Predicate;
 
-/** Applies validated management-page edits to the externally editable config.yml. */
+/** 将管理页面中已校验的修改应用到可由外部编辑的 config.yml。 */
 public final class PluginConfigEditor {
+    public enum ReloadScope {
+        PLUGIN_CONFIG(false),
+        PLUGIN_CONFIG_AND_RECIPE_INDEX(true);
+
+        private final boolean reloadRecipeIndex;
+
+        ReloadScope(boolean reloadRecipeIndex) {
+            this.reloadRecipeIndex = reloadRecipeIndex;
+        }
+
+        public boolean reloadsRecipeIndex() {
+            return this.reloadRecipeIndex;
+        }
+    }
+
+    public record RuntimeSnapshot(
+            boolean craftEngineSource,
+            boolean minecraftCultivationSource,
+            boolean craftEngineCultivationSource,
+            boolean recipeBookEnabled,
+            boolean recipeBookCraftingEnabled) {
+    }
+
     public record GeneralSettings(
             String landingPage,
             boolean personalization,
@@ -47,21 +71,23 @@ public final class PluginConfigEditor {
     }
 
     public static boolean apply(FileConfiguration config, DataSettings settings) {
-        if (config == null || settings == null) return false;
+        if (config == null || !valid(settings)) return false;
+        set(config, "recipes.auto-reload", settings.autoReload());
+        set(config, "recipes.poll-interval", settings.pollInterval());
+        set(config, "recipe.rotate-interval", settings.rotateInterval());
+        set(config, "search.max-length", settings.searchMaxLength());
+        set(config, "search.max-results", settings.searchMaxResults());
+        return true;
+    }
+
+    public static boolean valid(DataSettings settings) {
+        if (settings == null) return false;
         if (outOfRange(settings.pollInterval(), 10, 200)
                 || outOfRange(settings.rotateInterval(), 5, 200)
                 || outOfRange(settings.searchMaxLength(), 1, 64)
                 || outOfRange(settings.searchMaxResults(), 1, 1000)) {
             return false;
         }
-        set(config, "sources.craftengine", settings.craftEngine());
-        set(config, "sources.minecraft-cultivation", settings.minecraftCultivation());
-        set(config, "sources.craftengine-cultivation", settings.craftEngineCultivation());
-        set(config, "recipes.auto-reload", settings.autoReload());
-        set(config, "recipes.poll-interval", settings.pollInterval());
-        set(config, "recipe.rotate-interval", settings.rotateInterval());
-        set(config, "search.max-length", settings.searchMaxLength());
-        set(config, "search.max-results", settings.searchMaxResults());
         return true;
     }
 
@@ -77,6 +103,32 @@ public final class PluginConfigEditor {
         set(config, "recipe-book.name-overrides." + settings.locale(), settings.name().trim());
         set(config, "recipe-book.lore-overrides." + settings.locale(), List.copyOf(settings.lore()));
         return true;
+    }
+
+    public static RuntimeSnapshot runtimeSnapshot(FileConfiguration config, Predicate<String> sourceEnabled) {
+        if (config == null) return null;
+        return new RuntimeSnapshot(
+                sourceEnabled.test("craftengine"),
+                sourceEnabled.test("minecraft_cultivation"),
+                sourceEnabled.test("craftengine_cultivation"),
+                config.getBoolean("recipe-book.enabled", true),
+                config.getBoolean("recipe-book.crafting-enabled", true));
+    }
+
+    /**
+     * 按运行时影响判断 config.yml 修改的重载范围；菜单、搜索、
+     * 快捷键、轮询与纯显示设置的变更无需重建配方索引。
+     */
+    public static ReloadScope reloadScope(RuntimeSnapshot before, RuntimeSnapshot after) {
+        if (before == null || after == null) return ReloadScope.PLUGIN_CONFIG_AND_RECIPE_INDEX;
+        boolean recipesChanged = before.craftEngineSource() != after.craftEngineSource()
+                || before.minecraftCultivationSource() != after.minecraftCultivationSource()
+                || before.craftEngineCultivationSource() != after.craftEngineCultivationSource()
+                || before.recipeBookEnabled() != after.recipeBookEnabled()
+                || before.recipeBookCraftingEnabled() != after.recipeBookCraftingEnabled();
+        return recipesChanged
+                ? ReloadScope.PLUGIN_CONFIG_AND_RECIPE_INDEX
+                : ReloadScope.PLUGIN_CONFIG;
     }
 
     public static Integer parseWithinRange(String value, int min, int max) {

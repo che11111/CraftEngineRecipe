@@ -10,6 +10,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>trailtalesdelight-extension</artifactId>
+    <version>1.2.0.0</version>
     <packaging>jar</packaging>
     <build>
         <finalName>cer-ext-trailtalesdelight_v${project.version}</finalName>

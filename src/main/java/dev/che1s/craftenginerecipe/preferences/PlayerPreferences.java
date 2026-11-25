@@ -223,7 +223,7 @@ public final class PlayerPreferences implements AutoCloseable {
                 ? stored.rememberLastPage() : this.settings.defaultRememberLastPage();
     }
 
-    /** Player language override; falls back to the locale detected from the server environment. */
+    /** 玩家语言覆盖设置；未设置时使用服务端环境检测到的语言。 */
     public String language(UUID player, String fallbackLocale) {
         Stored stored = this.preferences.get(player);
         String selected = stored == null ? null : normalizeLanguage(stored.language());
@@ -290,7 +290,7 @@ public final class PlayerPreferences implements AutoCloseable {
         this.update(player, null, null, null, null, null, enabled);
     }
 
-    /** Removes all player-specific overrides so server defaults apply again. */
+    /** 移除玩家的全部覆盖设置，重新使用服务端默认值。 */
     public void reset(UUID player) {
         if (player == null) return;
         this.preferences.remove(player);

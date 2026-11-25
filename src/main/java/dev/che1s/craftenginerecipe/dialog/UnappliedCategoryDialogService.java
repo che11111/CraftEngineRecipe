@@ -2,15 +2,15 @@ package dev.che1s.craftenginerecipe.dialog;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.category.CategoryNamespaces;
-import io.papermc.paper.dialog.Dialog;
-import io.papermc.paper.dialog.DialogResponseView;
-import io.papermc.paper.registry.data.dialog.ActionButton;
-import io.papermc.paper.registry.data.dialog.DialogBase;
-import io.papermc.paper.registry.data.dialog.action.DialogAction;
-import io.papermc.paper.registry.data.dialog.body.DialogBody;
-import io.papermc.paper.registry.data.dialog.input.DialogInput;
-import io.papermc.paper.registry.data.dialog.input.SingleOptionDialogInput;
-import io.papermc.paper.registry.data.dialog.type.DialogType;
+import dev.che1s.craftenginerecipe.dialog.form.Dialog;
+import dev.che1s.craftenginerecipe.dialog.form.DialogResponseView;
+import dev.che1s.craftenginerecipe.dialog.form.ActionButton;
+import dev.che1s.craftenginerecipe.dialog.form.DialogBase;
+import dev.che1s.craftenginerecipe.dialog.form.DialogAction;
+import dev.che1s.craftenginerecipe.dialog.form.DialogBody;
+import dev.che1s.craftenginerecipe.dialog.form.DialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.SingleOptionDialogInput;
+import dev.che1s.craftenginerecipe.dialog.form.DialogType;
 import net.kyori.adventure.text.event.ClickCallback;
 import org.bukkit.entity.Player;
 
@@ -40,6 +40,7 @@ public final class UnappliedCategoryDialogService {
     }
 
     public boolean open(Player player, String namespace) {
+        if (!player.hasPermission("craftenginerecipe.admin") || !this.plugin.data().isReady()) return false;
         CategoryNamespaces.NamespaceEntry entry = this.plugin.data().namespaces().findNamespace(namespace);
         if (entry == null) return false;
         boolean applied = this.plugin.data().namespaces().isApplied(namespace);
@@ -86,19 +87,20 @@ public final class UnappliedCategoryDialogService {
                                         entry.hiddenRulesAffectWorkstations()),
                                 bool(player, HIDE_INACCESSIBLE, "hide-inaccessible", entry.hideInaccessible())))
                         .build())
-                .type(DialogType.confirmation(saveButton(player, namespace, applied, generation),
+                .type(DialogType.confirmation(saveButton(player, namespace, applied, generation, entry),
                         cancelButton(player, generation))));
         this.plugin.browser(player).leaveForDialog(player);
-        player.showDialog(dialog);
+        dialog.show(this.plugin, player);
         return true;
     }
 
-    private ActionButton saveButton(Player player, String namespace, boolean applied, long generation) {
+    private ActionButton saveButton(Player player, String namespace, boolean applied, long generation,
+                                    CategoryNamespaces.NamespaceEntry expected) {
         return ActionButton.create(
                 this.plugin.lang(player).component("ui.unapplied-editor.save"),
                 this.plugin.lang(player).component("ui.unapplied-editor.save-tooltip"),
                 100,
-                DialogAction.customClick((view, audience) -> this.save(player, namespace, applied, view, generation),
+                DialogAction.customClick((view, audience) -> this.save(player, namespace, applied, view, generation, expected),
                         ClickCallback.Options.builder().uses(1)
                                 .lifetime(Duration.ofMinutes(10L)).build()));
     }
@@ -114,7 +116,8 @@ public final class UnappliedCategoryDialogService {
                                 .lifetime(Duration.ofMinutes(10L)).build()));
     }
 
-    private void save(Player player, String namespace, boolean applied, DialogResponseView view, long generation) {
+    private void save(Player player, String namespace, boolean applied, DialogResponseView view, long generation,
+                      CategoryNamespaces.NamespaceEntry expected) {
         CategoryNamespaces.Visibility visibility = visibility(view.getText(VISIBILITY));
         String permission = safe(view.getText(PERMISSION)).trim();
         String iconName = safe(view.getText(ICON_NAME)).trim();
@@ -139,12 +142,15 @@ public final class UnappliedCategoryDialogService {
             CategoryNamespaces.NamespaceEntry updatedEntry = new CategoryNamespaces.NamespaceEntry(
                     namespace, visibility, permission, categoryEntry, iconName, itemLore, iconLore,
                     subIconLore, sort, hideWithoutRecipes, current.hiddenItems(), current.hiddenCategories(),
-                    workstationHidden, hideInaccessible);
-            boolean updated = this.plugin.data().namespaces().updateNamespace(namespace, updatedEntry);
-            player.sendMessage(this.plugin.lang(player).message(
-                    updated ? "messages.unapplied-updated" : "messages.unapplied-update-failed",
-                    "namespace", namespace, "file", applied ? "categories.yml" : "categories-unapplied.yml"));
-            if (updated) this.plugin.browser(player).reopenManagement(player);
+                    workstationHidden, hideInaccessible).withManagedBy(current.managedBy());
+            boolean updated = this.plugin.data().namespaces().updateNamespace(namespace, updatedEntry, expected);
+            this.plugin.data().namespaces().pendingWrites().whenComplete((ignored, error) ->
+                    this.schedule(player, generation, () -> {
+                        player.sendMessage(this.plugin.lang(player).message(
+                                updated && error == null ? "messages.unapplied-updated" : "messages.unapplied-update-failed",
+                                "namespace", namespace, "file", applied ? "categories.yml" : "categories-unapplied.yml"));
+                        this.plugin.browser(player).reopenManagement(player);
+                    }));
         });
     }
 
@@ -162,7 +168,7 @@ public final class UnappliedCategoryDialogService {
                 .labelVisible(true)
                 .initial(String.join("\n", initial))
                 .maxLength(4096)
-                .multiline(io.papermc.paper.registry.data.dialog.input.TextDialogInput
+                .multiline(dev.che1s.craftenginerecipe.dialog.form.TextDialogInput
                         .MultilineOptions.create(8, 120))
                 .build();
     }
@@ -207,7 +213,7 @@ public final class UnappliedCategoryDialogService {
 
     private void schedule(Player player, long generation, Runnable action) {
         this.plugin.tasks().player(player, () -> {
-            if (player.isOnline() && this.plugin.data().isReady()
+            if (player.isOnline() && player.hasPermission("craftenginerecipe.admin") && this.plugin.data().isReady()
                     && this.plugin.data().generation() == generation) action.run();
         });
     }

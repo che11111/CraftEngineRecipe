@@ -1,9 +1,9 @@
 package dev.che1s.craftenginerecipe.integration.common;
 
 /**
- * Compatibility alias for pre-extension source implementations.
+ * 为引入扩展机制之前的来源实现保留的兼容别名。
  *
- * @deprecated implement {@link dev.che1s.craftenginerecipe.api.extension.RecipeSource}.
+ * @deprecated 请实现 {@link dev.che1s.craftenginerecipe.api.extension.RecipeSource}。
  */
 @Deprecated(forRemoval = false)
 public interface RecipeSource extends dev.che1s.craftenginerecipe.api.extension.RecipeSource {

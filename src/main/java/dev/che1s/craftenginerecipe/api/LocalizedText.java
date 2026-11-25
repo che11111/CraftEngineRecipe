@@ -45,16 +45,20 @@ public record LocalizedText(Map<String, String> translations) {
 
     /** 使用 CER 当前界面语言解析；文本允许 MiniMessage。 */
     public String resolve(String locale) {
-        if (this.translations.isEmpty()) return null;
+        return resolveTranslations(this.translations, locale);
+    }
+
+    static String resolveTranslations(Map<String, String> translations, String locale) {
+        if (translations.isEmpty()) return null;
         String requested = normalizeKey(locale);
         // 先要求精确地区匹配，例如 zh_CN 不应被另一个中文地区抢先覆盖。
-        String exact = find(requested);
+        String exact = find(translations, requested);
         if (exact != null) return exact;
 
         // 再接受同语言族文本，使 zh_CN 可以回退到 zh 或 zh_TW。
         int separator = requested.indexOf('_');
         String language = separator < 0 ? requested : requested.substring(0, separator);
-        String sameLanguage = this.translations.entrySet().stream()
+        String sameLanguage = translations.entrySet().stream()
                 .filter(entry -> entry.getKey().equals(language)
                         || entry.getKey().startsWith(language + "_"))
                 .map(Map.Entry::getValue)
@@ -65,17 +69,17 @@ public record LocalizedText(Map<String, String> translations) {
 
         // 最后依次使用英文和通配文本；仍无匹配时由首个非空提交项兜底。
         for (String fallback : new String[]{"en_US", "en", "*"}) {
-            String value = find(fallback);
+            String value = find(translations, fallback);
             if (value != null) return value;
         }
-        return this.translations.values().stream()
+        return translations.values().stream()
                 .filter(text -> !text.isBlank())
                 .findFirst()
                 .orElse(null);
     }
 
-    private String find(String normalizedLocale) {
-        for (Map.Entry<String, String> entry : this.translations.entrySet()) {
+    private static String find(Map<String, String> translations, String normalizedLocale) {
+        for (Map.Entry<String, String> entry : translations.entrySet()) {
             if (entry.getKey().equalsIgnoreCase(normalizedLocale) && !entry.getValue().isBlank()) {
                 return entry.getValue();
             }

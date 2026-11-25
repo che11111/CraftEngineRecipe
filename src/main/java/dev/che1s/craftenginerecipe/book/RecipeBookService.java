@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/** Creates the CER recipe book and dispatches its player-configured gestures. */
+/** 创建 CER 配方书，并分发玩家配置的操作手势。 */
 public final class RecipeBookService {
     public static final Key ITEM_ID = Key.of("cer_recipe_book:recipe_book");
     public static final String QUERY_RECIPE_ID = "cer_recipe_book:crafting/recipe_book";
@@ -192,6 +192,10 @@ public final class RecipeBookService {
                 Files.deleteIfExists(target);
                 return;
             }
+            if (Files.isRegularFile(target)
+                    && Files.readString(target, StandardCharsets.UTF_8).equals(QUERY_RECIPE)) {
+                return;
+            }
             Files.createDirectories(target.getParent());
             Path temporary = Files.createTempFile(target.getParent(), ".recipe-book-", ".tmp");
             try {
@@ -235,6 +239,8 @@ public final class RecipeBookService {
     public void perform(Player player, PlayerPreferences.BookSlot slot) {
         if (!this.enabled()) return;
         if (!this.plugin.data().isReady()) {
+            this.plugin.diagnostics().increment(
+                    dev.che1s.craftenginerecipe.debug.Diagnostics.Counter.DATA_NOT_READY);
             player.sendMessage(this.plugin.lang(player).message("messages.data-not-ready",
                     "reason", this.plugin.lang(player).text("messages.not-ready-reason")));
             return;

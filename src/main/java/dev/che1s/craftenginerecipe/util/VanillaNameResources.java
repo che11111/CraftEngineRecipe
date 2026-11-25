@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Loads the compact packaged vanilla item-name translations for one Minecraft version. */
+/** 加载指定 Minecraft 版本内置的精简原版物品名称翻译。 */
 public final class VanillaNameResources {
     private VanillaNameResources() {
     }
@@ -19,10 +19,17 @@ public final class VanillaNameResources {
     public static Map<String, Map<String, String>> read(ClassLoader loader, String minecraftVersion)
             throws IOException {
         if (loader == null || minecraftVersion == null || minecraftVersion.isBlank()) return Map.of();
-        String resource = "vanilla-name-lang/minecraft-" + minecraftVersion.trim() + ".json";
-        try (InputStream stream = loader.getResourceAsStream(resource)) {
-            if (stream == null) return Map.of();
-            try (var reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+        String version = minecraftVersion.trim().replaceFirst("[-+].*$", "");
+        String resource = "vanilla-name-lang/minecraft-" + version + ".json";
+        InputStream stream = loader.getResourceAsStream(resource);
+        // 26.x 的补丁服沿用该发布系列的名称文件，例如 26.1.2 使用 26.1。
+        if (stream == null && version.matches("(?:2[6-9]|[3-9][0-9])\\.\\d+\\.\\d+")) {
+            String family = version.substring(0, version.lastIndexOf('.'));
+            stream = loader.getResourceAsStream("vanilla-name-lang/minecraft-" + family + ".json");
+        }
+        if (stream == null) return Map.of();
+        try (InputStream input = stream) {
+            try (var reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
                 JsonElement parsed = JsonParser.parseReader(reader);
                 if (!parsed.isJsonObject()) throw new IOException(resource + ": expected an object");
                 Map<String, Map<String, String>> result = new LinkedHashMap<>();

@@ -3,6 +3,7 @@ package dev.che1s.craftenginerecipe.resource;
 
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
+import dev.che1s.craftenginerecipe.platform.Platform;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -24,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
@@ -42,19 +44,17 @@ public final class ResourcePackInstaller {
     public static final String MANAGEMENT_PACK_DIRECTORY = "cer_manage_gui";
     public static final String RECIPE_BOOK_PACK_DIRECTORY = "cer_recipe_book";
     /**
-     * Packs whose lifetime is owned by the core. Source-specific packs
-     * ({@code cer_kc_gui}, {@code cer_fd_gui}, {@code cer_ccrops_gui}) are installed from their
-     * extension JARs and must not be replenished from the core as empty fallbacks.
+     * 由核心管理生命周期的资源包。来源专属资源包
+     * （{@code cer_kc_gui}、{@code cer_fd_gui}、{@code cer_ccrops_gui}）从各自
+     * 扩展 JAR 安装，不能由核心补齐为空的回退资源包。
      */
     public static final List<String> REQUIRED_GUI_PACKS = List.of(
             CULTIVATION_PACK_DIRECTORY,
             API_PACK_DIRECTORY,
             MANAGEMENT_PACK_DIRECTORY);
-    public static final List<String> REQUIRED_CORE_PACKS = List.of(
-            CULTIVATION_PACK_DIRECTORY,
-            API_PACK_DIRECTORY,
-            MANAGEMENT_PACK_DIRECTORY,
-            RECIPE_BOOK_PACK_DIRECTORY);
+    public static final List<String> REQUIRED_CORE_PACKS = Platform.current().items().resources().requiredCorePacks(
+            List.of(CULTIVATION_PACK_DIRECTORY, API_PACK_DIRECTORY,
+                    MANAGEMENT_PACK_DIRECTORY, RECIPE_BOOK_PACK_DIRECTORY));
 
     private ResourcePackInstaller() {}
 
@@ -156,9 +156,19 @@ public final class ResourcePackInstaller {
         installBundle(localRoot, targetResources, subpacks, "1");
     }
 
-    /** Builds the managed bundle in a staging directory, then swaps it into place. */
+    /** 在暂存目录中构建受管资源集合，再替换正式目录。 */
     public static void installBundle(Path localRoot, Path targetResources, Collection<String> subpacks,
                                      String version) throws IOException {
+        installBundle(localRoot, targetResources, subpacks, version, () -> true);
+    }
+
+    static void installBundle(Path localRoot, Path targetResources, Collection<String> subpacks,
+                              String version, BooleanSupplier current) throws IOException {
+        installBundle(localRoot, targetResources, subpacks, version, current, staging -> {});
+    }
+
+    static void installBundle(Path localRoot, Path targetResources, Collection<String> subpacks,
+                              String version, BooleanSupplier current, StageEditor editor) throws IOException {
         LinkedHashSet<String> selected = new LinkedHashSet<>(subpacks);
         Path root = targetResources.toAbsolutePath().normalize();
         Files.createDirectories(root);
@@ -170,6 +180,7 @@ public final class ResourcePackInstaller {
         Path sourceRoot = localRoot.toAbsolutePath().normalize();
         try {
             for (String id : selected) {
+                if (!current.getAsBoolean()) return;
                 Path source = child(sourceRoot, id);
                 if (!Files.isRegularFile(source.resolve("pack.yml"), LinkOption.NOFOLLOW_LINKS)) {
                     throw new IOException("Missing managed resource pack: " + id);
@@ -178,6 +189,7 @@ public final class ResourcePackInstaller {
                 try (var paths = Files.walk(source)) {
                     for (Path path : paths.filter(Files::isRegularFile)
                             .filter(value -> !value.getFileName().toString().equals(STATE_FILE)).toList()) {
+                        if (!current.getAsBoolean()) return;
                         Path target = child(destination, source.relativize(path).toString());
                         Files.createDirectories(target.getParent());
                         Files.copy(path, target);
@@ -193,20 +205,38 @@ public final class ResourcePackInstaller {
                     .append("subpacks:\n");
             for (String id : selected) metadata.append("  ").append(id).append(": true\n");
             Files.writeString(staging.resolve("pack.yml"), metadata.toString(), StandardCharsets.UTF_8);
-            replaceDirectory(staging, bundle, backup);
+            editor.edit(staging);
+            if (current.getAsBoolean()) replaceDirectory(staging, bundle, backup, current);
         } finally {
             deleteRecursively(staging);
         }
     }
 
-    private static void replaceDirectory(Path staging, Path target, Path backup) throws IOException {
+    @FunctionalInterface
+    interface StageEditor {
+        void edit(Path staging) throws IOException;
+    }
+
+    static void replaceDirectory(Path staging, Path target, Path backup, BooleanSupplier current) throws IOException {
+        if (!current.getAsBoolean()) return;
         if (!Files.exists(target, LinkOption.NOFOLLOW_LINKS)) {
+            if (!current.getAsBoolean()) return;
             moveDirectory(staging, target);
+            if (!current.getAsBoolean()) moveDirectory(target, staging);
             return;
         }
         moveDirectory(target, backup);
         try {
+            if (!current.getAsBoolean()) {
+                moveDirectory(backup, target);
+                return;
+            }
             moveDirectory(staging, target);
+            if (!current.getAsBoolean()) {
+                moveDirectory(target, staging);
+                moveDirectory(backup, target);
+                return;
+            }
         } catch (IOException error) {
             if (Files.exists(backup, LinkOption.NOFOLLOW_LINKS)
                     && !Files.exists(target, LinkOption.NOFOLLOW_LINKS)) {

@@ -20,14 +20,14 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
-import xyz.xenondevs.invui.gui.Gui;
-import xyz.xenondevs.invui.gui.PagedGui;
-import xyz.xenondevs.invui.gui.SlotElement;
-import xyz.xenondevs.invui.item.BoundItem;
-import xyz.xenondevs.invui.item.Item;
-import xyz.xenondevs.invui.item.ItemWrapper;
-import xyz.xenondevs.invui.item.ItemBuilder;
-import xyz.xenondevs.invui.window.Window;
+import dev.che1s.craftenginerecipe.platform.menu.gui.Gui;
+import dev.che1s.craftenginerecipe.platform.menu.gui.PagedGui;
+import dev.che1s.craftenginerecipe.platform.menu.gui.SlotElement;
+import dev.che1s.craftenginerecipe.platform.menu.item.BoundItem;
+import dev.che1s.craftenginerecipe.platform.menu.item.Item;
+import dev.che1s.craftenginerecipe.platform.menu.item.ItemWrapper;
+import dev.che1s.craftenginerecipe.platform.menu.item.ItemBuilder;
+import dev.che1s.craftenginerecipe.platform.menu.window.Window;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -94,7 +94,8 @@ final class WorkstationBrowserService {
                                 && this.browser.visibleItemIds(viewer).contains(output.result())
                                 && this.recipeGui.open(viewer, output.result(), true, 0)
                             : this.recipeGui.openWorkstation(viewer, output, 0, generation);
-                    Sounds.play(viewer, opened ? this.config.sounds().click() : this.config.sounds().queryFailure());
+                    if (opened) Sounds.play(viewer, this.config.sounds().click());
+                    else this.recipeGui.showQueryFailure(viewer, usage);
                 })).build();
             }));
             if (content.isEmpty()) {
@@ -108,9 +109,7 @@ final class WorkstationBrowserService {
             List<Integer> categorySlots = BrowserLayout.slotsOf(structure, this.config.categoryIconChar());
             PagedGui.Builder<Item> builder = this.browser.contentBuilder(content, structure,
                     this.backItem(), this.browser.searchItem(MenuView.WORKSTATIONS,
-                            viewer -> this.plugin.dialogs().search().open(viewer,
-                            query -> this.browser.openItemList(viewer, null, query, 0, query),
-                            () -> this.reopen(viewer))), MenuView.WORKSTATIONS);
+                            viewer -> this.plugin.dialogs().search().open(viewer, this.browser)), MenuView.WORKSTATIONS);
             builder.addIngredient(this.config.categoryIconChar(), Item.EMPTY);
             this.browser.bind(builder, this.config, this.config.prevCategory(),
                     this.categoryNavItem(false, type, categorySlots));
@@ -224,7 +223,9 @@ final class WorkstationBrowserService {
     private String localizedStationName(RecipeWorkstation station, Player player) {
         String id = station.id();
         var language = this.plugin.lang(player);
-        return StationNames.resolve(id, language, station.name() == null ? id : station.name());
+        String name = station.localizedName(language.locale());
+        return station.localizedText() == null
+                ? StationNames.resolve(id, language, name == null ? id : name) : name;
     }
 
     private Item categoryNavItem(boolean next, String active, List<Integer> slots) {

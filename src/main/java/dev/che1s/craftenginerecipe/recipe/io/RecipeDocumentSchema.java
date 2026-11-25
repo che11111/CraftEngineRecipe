@@ -3,7 +3,7 @@ package dev.che1s.craftenginerecipe.recipe.io;
 import java.util.List;
 import java.util.Set;
 
-/** Shared recipe-document keys and slot rules used by parsing and validation. */
+/** 解析和校验共用的配方文档键与槽位规则。 */
 final class RecipeDocumentSchema {
     static final List<Integer> KALEIDOSCOPE_INGREDIENT_SLOTS =
             List.of(5, 6, 7, 8, 14, 15, 16, 17, 23, 24, 25, 26);

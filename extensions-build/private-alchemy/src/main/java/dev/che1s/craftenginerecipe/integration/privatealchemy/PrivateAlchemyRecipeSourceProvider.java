@@ -5,10 +5,10 @@ import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 
 /**
- * Minimal private-source extension template.
+ * 最小化的私有来源扩展模板。
  *
- * <p>It remains dormant unless the deliberately private plugin name and main class below are
- * present. Replace this provider and source with the real private data adapter.</p>
+ * <p>只有下方指定的私有插件名称与主类都存在时，模板才会启用。
+ * 使用时请将此提供器和来源实现替换为实际的私有数据适配器。</p>
  */
 public final class PrivateAlchemyRecipeSourceProvider implements RecipeSourceProvider {
     @Override

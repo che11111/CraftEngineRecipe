@@ -45,6 +45,15 @@ class ExternalRecipeServiceTest {
     }
 
     @Test
+    void exportDetectionIgnoresTemporaryCopiesAndRecognizesUppercaseYaml() throws Exception {
+        Files.createDirectories(this.directory.resolve(".test-export-123"));
+        Files.writeString(this.directory.resolve(".test-export-123/crafting.yml"), "Recipes: {}");
+        assertFalse(ExternalRecipeService.hasExportedRecipeFiles(this.directory));
+        Files.writeString(this.directory.resolve("CRAFTING.YAML"), "Recipes: {}");
+        assertTrue(ExternalRecipeService.hasExportedRecipeFiles(this.directory));
+    }
+
+    @Test
     void sourceDirectoriesAreDiscoverableForThirdPartyProviders() {
         assertEquals(Map.of("private-output", "private_alchemy"),
                 ExternalRecipeService.sourceDirectoryIndex(List.of(

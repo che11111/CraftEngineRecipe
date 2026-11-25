@@ -30,14 +30,14 @@ import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import xyz.xenondevs.invui.gui.Gui;
-import xyz.xenondevs.invui.gui.Markers;
-import xyz.xenondevs.invui.gui.PagedGui;
-import xyz.xenondevs.invui.item.Item;
-import xyz.xenondevs.invui.item.ItemBuilder;
-import xyz.xenondevs.invui.item.ItemWrapper;
-import xyz.xenondevs.invui.window.Window;
-import xyz.xenondevs.invui.window.WindowManager;
+import dev.che1s.craftenginerecipe.platform.menu.gui.Gui;
+import dev.che1s.craftenginerecipe.platform.menu.gui.Markers;
+import dev.che1s.craftenginerecipe.platform.menu.gui.PagedGui;
+import dev.che1s.craftenginerecipe.platform.menu.item.Item;
+import dev.che1s.craftenginerecipe.platform.menu.item.ItemBuilder;
+import dev.che1s.craftenginerecipe.platform.menu.item.ItemWrapper;
+import dev.che1s.craftenginerecipe.platform.menu.window.Window;
+import dev.che1s.craftenginerecipe.platform.Platform;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -76,13 +76,20 @@ public final class BrowserService {
     private final MenuLifecycle lifecycle = new MenuLifecycle();
     private final MenuActionGate<UUID> actions = new MenuActionGate<>();
     private final Map<UUID, Player> viewers = new ConcurrentHashMap<>();
+    private final Map<UUID, Window> ownedWindows = new ConcurrentHashMap<>();
     private final Map<UUID, GuiSession.Snapshot> craftableReturnViews = new ConcurrentHashMap<>();
+    private final ViewRequestGate<UUID> craftableRequests = new ViewRequestGate<>();
     private final Object viewerLock = new Object();
 
     /** 同时登记正在构建的窗口，避免重载在构建途中改变配置。 */
     public boolean claim(Player player) {
         synchronized (this.viewerLock) {
-            if (!this.data.isReady() || !player.isOnline()) return false;
+            this.craftableRequests.cancel(player.getUniqueId());
+            if (!this.data.isReady()) {
+                this.plugin.diagnostics().increment(Diagnostics.Counter.DATA_NOT_READY);
+                return false;
+            }
+            if (!player.isOnline()) return false;
             this.viewers.put(player.getUniqueId(), player);
             return true;
         }
@@ -156,23 +163,24 @@ public final class BrowserService {
     public int viewerCount() { return this.viewers.size(); }
     public int pendingActionCount() { return this.actions.pendingCount(); }
 
-    /** 导航前先离开 InvUI 的入站封包循环，并合并积压点击。 */
+    /** 导航前先离开菜单后端的入站事件循环，并合并积压点击。 */
     public void handleClick(Player player, Runnable action) {
         this.plugin.diagnostics().increment(Diagnostics.Counter.MENU_CLICKS);
         this.deferMenuAction(player, action);
     }
 
     public void deferMenuAction(Player player, Runnable action) {
-        Window expected = WindowManager.getInstance().getOpenWindow(player);
-        // 快捷键可能从 InvUI 之外触发，此时旧窗口和替代窗口都可能为 null。
+        Window expected = Platform.current().menus().getOpenWindow(player);
+        // 快捷键可能从菜单事件之外触发，此时旧窗口和替代窗口都可能为 null。
         // 不得覆盖玩家刚打开的 Bukkit 菜单。
         Inventory expectedInventory = player.getOpenInventory().getTopInventory();
         if (!this.actions.offer(player.getUniqueId(), expected, this.recipeIndex.generation(), () -> {
+            this.craftableRequests.cancel(player.getUniqueId());
             try (var timing = this.plugin.diagnostics().measure(Diagnostics.Operation.MENU_ACTION)) {
                 action.run();
             }
         }, task -> this.plugin.tasks().playerLater(player, task, 1) != null,
-                () -> WindowManager.getInstance().getOpenWindow(player), this.recipeIndex::generation,
+                () -> Platform.current().menus().getOpenWindow(player), this.recipeIndex::generation,
                 () -> this.plugin.isEnabled() && player.isOnline() && this.data.isReady()
                         && player.getOpenInventory().getTopInventory() == expectedInventory)) {
             this.plugin.diagnostics().increment(Diagnostics.Counter.CLICK_THROTTLED);
@@ -266,16 +274,51 @@ public final class BrowserService {
     }
 
     private void openCraftableView(Player player) {
+        this.openCraftableView(player, 0);
+    }
+
+    private void openCraftableView(Player player, int contentPage) {
         if (!this.claim(player)) return;
-        CerConfig ui = this.ui(MenuView.CRAFTABLE);
         GuiSession session = GuiSession.of(player);
         this.craftableReturnViews.putIfAbsent(player.getUniqueId(), session.snapshot());
-        // 可合成列表不属于分类导航，统一使用空分类上下文。
-        session.enter(null, 0, null, 0);
-        session.craftableMode(true);
-        List<Key> craftable = CraftableRecipeService.find(player,
-                this.plugin.externalRecipes().snapshot(), this.visibility(player)::canView,
-                this::inventoryItemKey);
+        // 保持当前窗口及会话可用，后台结果准备好后再原子切换视图。
+        var snapshot = this.plugin.externalRecipes().snapshot();
+        var visibility = this.visibility(player);
+        List<RecipeEntry> entries = snapshot.entries().stream().filter(visibility::canView).toList();
+        Map<Key, Integer> available = CraftableRecipeService.captureInventoryCounts(player, this::inventoryItemKey);
+        long generation = this.data.generation();
+        long recipeGeneration = this.recipeIndex.generation();
+        Inventory expectedInventory = player.getOpenInventory().getTopInventory();
+        UUID viewerId = player.getUniqueId();
+        Object request = this.craftableRequests.begin(viewerId);
+        this.plugin.tasks().async(() -> {
+            List<Key> result;
+            try {
+                result = CraftableRecipeService.find(entries, available,
+                        () -> !this.craftableRequests.isCurrent(viewerId, request));
+            } catch (java.util.concurrent.CancellationException ignored) {
+                return;
+            } catch (RuntimeException error) {
+                this.plugin.getLogger().log(java.util.logging.Level.WARNING, "Cannot calculate craftable recipes", error);
+                this.craftableRequests.complete(viewerId, request);
+                return;
+            }
+            this.plugin.tasks().player(player, () -> {
+                if (!this.craftableRequests.complete(player.getUniqueId(), request)
+                        || !this.data.isReady() || this.data.generation() != generation
+                        || this.recipeIndex.generation() != recipeGeneration
+                        || this.plugin.externalRecipes().snapshot() != snapshot
+                        || GuiSession.existing(viewerId) != session
+                        || player.getOpenInventory().getTopInventory() != expectedInventory) return;
+                session.enter(null, 0, null, contentPage);
+                session.craftableMode(true);
+                this.renderCraftableView(player, result);
+            });
+        });
+    }
+
+    private void renderCraftableView(Player player, List<Key> craftable) {
+        CerConfig ui = this.ui(MenuView.CRAFTABLE);
         List<Item> content = new LazyItems<>(craftable,
                 id -> lazyItem(() -> this.itemEntry(player, id, null)));
         if (content.isEmpty()) {
@@ -289,8 +332,37 @@ public final class BrowserService {
     }
 
     public void openNamespaceManager(Player player) {
+        this.openManagement(player);
+    }
+
+    public void openManagement(Player player) {
         if (!player.hasPermission("craftenginerecipe.admin")) return;
         this.management.openHome(player);
+    }
+
+    public void openManagementApplied(Player player) {
+        if (!player.hasPermission("craftenginerecipe.admin")) return;
+        this.management.openApplied(player);
+    }
+
+    public void openManagementUnapplied(Player player) {
+        if (!player.hasPermission("craftenginerecipe.admin")) return;
+        this.management.openUnapplied(player);
+    }
+
+    public void openManagementWorkstations(Player player) {
+        if (!player.hasPermission("craftenginerecipe.admin")) return;
+        this.management.openWorkstations(player);
+    }
+
+    public void openManagementIntegrations(Player player) {
+        if (!player.hasPermission("craftenginerecipe.admin")) return;
+        this.management.openIntegrations(player);
+    }
+
+    public void openManagementMenuPacks(Player player) {
+        if (!player.hasPermission("craftenginerecipe.admin")) return;
+        this.management.openMenuPacks(player);
     }
 
     public void reopenManagement(Player player) {
@@ -493,6 +565,27 @@ public final class BrowserService {
     }
 
     public boolean openSnapshot(Player player, GuiSession.Snapshot saved) {
+        return this.openSnapshot(player, saved, null);
+    }
+
+    /** 在离开原窗口前取得返回动作，防止搜索表单的打开过程改写发起位置。 */
+    public Runnable captureSearchReturn(Player player) {
+        if (!this.ownsWindow(player)) {
+            return () -> this.openDefault(player);
+        }
+        GuiSession.SearchOrigin origin = GuiSession.of(player).searchOrigin();
+        return () -> {
+            if (!this.openSnapshot(player, origin.position(), origin)) this.openDefault(player);
+        };
+    }
+
+    /** 手动选择样式后，搜索仍应归属实际打开的窗口，而非玩家保存的默认样式。 */
+    public boolean ownsWindow(Player player) {
+        Window window = this.ownedWindows.get(player.getUniqueId());
+        return window != null && Platform.current().menus().getOpenWindow(player) == window;
+    }
+
+    private boolean openSnapshot(Player player, GuiSession.Snapshot saved, GuiSession.SearchOrigin origin) {
         if (saved == null) return false;
         GuiSession session = GuiSession.of(player);
         try {
@@ -502,11 +595,20 @@ public final class BrowserService {
                     workstationSelections.put(output.result().toString(), output);
                 }
             }
-            session.restore(saved, workstationSelections::get, this.recipeIndex.generation());
+            if (origin == null) session.restore(saved, workstationSelections::get, this.recipeIndex.generation());
+            else session.restoreSearchOrigin(origin, workstationSelections::get, this.recipeIndex.generation());
         } catch (RuntimeException error) {
             this.plugin.getLogger().warning(this.plugin.lang().text("logs.session-load-failed",
                     "error", "invalid saved menu position"));
             return false;
+        }
+        if (session.managerMode()) {
+            if (!player.hasPermission("craftenginerecipe.admin")) {
+                session.managerMode(false);
+                return false;
+            }
+            this.management.reopen(player);
+            return true;
         }
         if (session.recipeItem() != null) {
             boolean opened = session.entrySelection() != null
@@ -516,6 +618,10 @@ public final class BrowserService {
                             && this.recipeGui.open(player, session.recipeItem(), session.recipeUsageMode(),
                                     session.recipeIndex());
             if (opened) return true;
+        }
+        if (session.craftableMode()) {
+            this.openCraftableView(player, session.contentPage());
+            return true;
         }
         if (session.itemSearchKeyword() != null) {
             this.openItemList(player, null, session.itemSearchKeyword(), session.contentPage(),
@@ -537,6 +643,11 @@ public final class BrowserService {
             this.openVanillaItems(player, session.contentPage());
             return true;
         }
+        if (origin != null && category == null) {
+            this.openItemList(player, null, this.plugin.lang(player).text("ui.common.all-items"),
+                    session.contentPage(), null);
+            return true;
+        }
         return false;
     }
 
@@ -547,6 +658,7 @@ public final class BrowserService {
         CerConfig ui = this.currentUi(player);
         Object token = new Object();
         window.addOpenHandler(() -> {
+            this.ownedWindows.put(player.getUniqueId(), window);
             if (this.lifecycle.opened(player.getUniqueId(), token)) {
                 for (var sound : ui.sounds().openMenu()) {
                     Sounds.play(player, sound.spec(), sound.defaultVolume());
@@ -559,10 +671,12 @@ public final class BrowserService {
                 this.forgetPlayer(player);
                 return;
             }
-            // InvUI 会先关闭旧窗口再打开替代窗口。等待一个 tick，
+            // 后端会先关闭旧窗口再打开替代窗口。等待一个 tick，
             // 用于区分内部导航与真正离开本插件菜单。
             this.plugin.tasks().playerLater(player, () -> {
                 if (this.lifecycle.closed(player.getUniqueId(), token) && player.isOnline()) {
+                    this.ownedWindows.remove(player.getUniqueId(), window);
+                    this.craftableRequests.cancel(player.getUniqueId());
                     for (var sound : ui.sounds().closeMenu()) {
                         Sounds.play(player, sound.spec(), sound.defaultVolume());
                     }
@@ -575,21 +689,25 @@ public final class BrowserService {
     }
 
     public void forgetPlayer(Player player) {
+        this.craftableRequests.cancel(player.getUniqueId());
         this.actions.cancel(player.getUniqueId());
         this.lifecycle.forget(player.getUniqueId());
         this.viewers.remove(player.getUniqueId(), player);
+        this.ownedWindows.remove(player.getUniqueId());
         this.craftableReturnViews.remove(player.getUniqueId());
         this.management.forget(player);
     }
 
     public void rememberPlayer(Player player) {
-        if (GuiSession.of(player).craftableMode()) {
+        GuiSession session = GuiSession.existing(player.getUniqueId());
+        if (session == null) return;
+        if (session.craftableMode()) {
             this.craftableReturnViews.remove(player.getUniqueId());
             this.sessions.clear(player.getUniqueId());
             return;
         }
         if (!this.rememberLastPage(player)) return;
-        this.sessions.remember(player.getUniqueId(), GuiSession.of(player).snapshot());
+        this.sessions.rememberExisting(player.getUniqueId());
     }
 
     /** 搜索对话框拥有独立生命周期；从背包切换到对话框时不播放关闭音效。 */
@@ -599,7 +717,9 @@ public final class BrowserService {
 
     /** Dialog 窗口拥有独立生命周期；从背包切换到对话框时不播放关闭音效。 */
     public void leaveForDialog(Player player) {
+        this.craftableRequests.cancel(player.getUniqueId());
         this.lifecycle.forget(player.getUniqueId());
+        this.ownedWindows.remove(player.getUniqueId());
         this.viewers.put(player.getUniqueId(), player);
         player.closeInventory();
     }
@@ -611,6 +731,7 @@ public final class BrowserService {
     }
 
     private void clearCraftableMode(Player player) {
+        this.craftableRequests.cancel(player.getUniqueId());
         // 离开临时视图时同步清理模式标记和待恢复快照，避免泄漏到下一次打开。
         GuiSession.of(player).craftableMode(false);
         this.craftableReturnViews.remove(player.getUniqueId());
@@ -795,6 +916,7 @@ public final class BrowserService {
 
     /** 重载会等待实体清理完成，但绝不同步等待其他区域线程。 */
     public CompletableFuture<Void> closeAll() {
+        this.craftableRequests.clear();
         this.actions.clear();
         List<CompletableFuture<Void>> pending = new ArrayList<>();
         List<Player> viewers;
@@ -808,7 +930,7 @@ public final class BrowserService {
                 this.recipeGui.cancelRotation(player);
                 GuiSession.clear(player);
                 if (inventory) {
-                    if (WindowManager.getInstance().getOpenWindow(player) != null) player.closeInventory();
+                    if (Platform.current().menus().getOpenWindow(player) != null) player.closeInventory();
                 } else {
                     DialogCompatibility.closeDialog(player);
                 }
@@ -823,6 +945,7 @@ public final class BrowserService {
 
     /** 插件禁用后无法再提交由该插件拥有的任务。 */
     public void shutdown() {
+        this.craftableRequests.clear();
         this.actions.clear();
         this.recipeGui.shutdown();
         for (Player player : List.copyOf(this.viewers.values())) {
@@ -831,12 +954,13 @@ public final class BrowserService {
             this.forgetPlayer(player);
             if (ownedRegion) {
                 if (inventory) {
-                    if (WindowManager.getInstance().getOpenWindow(player) != null) player.closeInventory();
+                    if (Platform.current().menus().getOpenWindow(player) != null) player.closeInventory();
                 }
                 else DialogCompatibility.closeDialog(player);
             }
         }
         this.viewers.clear();
+        this.ownedWindows.clear();
         this.lifecycle.clear();
         GuiSession.clearAll();
     }
@@ -1017,22 +1141,21 @@ public final class BrowserService {
         return id.startsWith("minecraft_cultivation:")
                 || id.startsWith("cultivation_")
                 || id.startsWith("minecraft_data:")
-                || id.startsWith("farmersdelight:skillet/");
+                || id.startsWith("farmersdelight:skillet/")
+                || id.startsWith("farmersdelightpro:skillet/");
     }
 
     public List<Key> searchItems(String keyword, int limit, Predicate<Key> allowed) {
-        var result = new LinkedHashSet<>(this.data.searchIndex().search(keyword, limit, allowed));
-        result.addAll(this.plugin.externalRecipes().snapshot().search().search(keyword, limit, allowed));
-        return result.stream().limit(limit).toList();
+        if (limit <= 0) return List.of();
+        var matches = new dev.che1s.craftenginerecipe.search.RankedMatches(limit);
+        var nativeSearch = this.data.searchIndex();
+        if (nativeSearch != null) nativeSearch.searchInto(keyword, matches, allowed);
+        this.plugin.externalRecipes().snapshot().search().searchInto(keyword, matches, allowed);
+        return matches.result();
     }
 
     private Key externalItemId(ItemStack stack) {
-        for (var item : this.plugin.externalRecipes().snapshot().items().entrySet()) {
-            if (!"cer_external".equals(item.getKey().namespace())) continue;
-            ItemStack exemplar = item.getValue().icon();
-            if (exemplar != null && exemplar.isSimilar(stack)) return item.getKey();
-        }
-        return null;
+        return this.plugin.externalRecipes().snapshot().identities().find(stack);
     }
 
     private Key inventoryItemKey(ItemStack stack) {
@@ -1078,7 +1201,8 @@ public final class BrowserService {
             Player p = click.player();
             boolean usage = click.clickType() == ClickType.RIGHT || click.clickType() == ClickType.SHIFT_RIGHT;
             boolean opened = this.recipeGui.open(p, id, usage, 0);
-            Sounds.play(p, opened ? ui.sounds().click() : ui.sounds().queryFailure());
+            if (opened) Sounds.play(p, ui.sounds().click());
+            else this.recipeGui.showQueryFailure(p, usage);
         })).build();
     }
 

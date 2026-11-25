@@ -15,6 +15,7 @@ import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class WorkstationConfigTest {
     @TempDir Path directory;
@@ -150,6 +151,47 @@ class WorkstationConfigTest {
         String saved = Files.readString(file);
         assertTrue(saved.contains("cer-managed-by: cer-ext-farmersdelight.jar"));
         assertTrue(saved.contains("id: local:station"));
+    }
+
+    @Test
+    void staleWorkstationAndButtonCallbacksCannotMutateTheNewOccupantOfTheirSlot() throws Exception {
+        Path file = this.directory.resolve("navigation/workstations.yml");
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, """
+                entries:
+                  - display:
+                      material: minecraft:book
+                      name: First
+                  - display:
+                      material: minecraft:compass
+                      name: Second
+                """);
+        WorkstationConfig config = new WorkstationConfig(this.directory, Logger.getAnonymousLogger());
+        config.load();
+        var first = (WorkstationConfig.ButtonEntry) config.entries().getFirst();
+        var second = config.entries().get(1);
+        assertTrue(config.moveEntry(1, -1, second));
+        assertFalse(config.updateButton(0, first.button(), first.button()));
+        assertFalse(config.moveEntry(0, 1, first));
+        assertEquals(second, config.entries().getFirst());
+    }
+
+    @Test
+    void configurationMutationsPublishImmutableSnapshotsBeforeDiskWorkStarts() throws Exception {
+        java.util.Queue<Runnable> worker = new java.util.ArrayDeque<>();
+        var persistence = new NavigationPersistence(Logger.getAnonymousLogger(), worker::add);
+        WorkstationConfig config = new WorkstationConfig(this.directory, Logger.getAnonymousLogger(), persistence);
+        config.load();
+        assertEquals(1, config.sync(List.of("test:first")));
+        assertEquals(1, config.sync(List.of("test:first", "test:second")));
+        assertEquals(2, config.entries().size());
+        Path file = this.directory.resolve("navigation/workstations.yml");
+        assertFalse(Files.exists(file));
+        worker.remove().run();
+        assertFalse(Files.readString(file).contains("test:second"));
+        worker.remove().run();
+        assertTrue(Files.readString(file).contains("test:second"));
+        assertTrue(config.pendingWrites().isDone());
     }
 
     private static RecipeWorkstation station(String id) {

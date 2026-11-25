@@ -42,7 +42,7 @@ public final class VanillaTranslations {
         }
     }
 
-    /** Reads only the translation bundle for the exact running Minecraft version. */
+    /** 仅读取与当前运行的 Minecraft 版本完全对应的翻译包。 */
     public static Map<String, String> read(Path jarPath, String minecraftVersion,
                                            String locale) throws IOException {
         String normalizedLocale = locale == null || locale.isBlank()
