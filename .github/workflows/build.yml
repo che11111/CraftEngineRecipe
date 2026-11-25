@@ -53,7 +53,7 @@ jobs:
       - name: Verify release artifacts
         run: |
           test "$(find dist -maxdepth 1 -type f -name 'CraftEngineRecipe-*.jar' | wc -l)" -eq 4
-          test "$(find dist/extensions -maxdepth 1 -type f -name 'cer-ext-*.jar' | wc -l)" -eq 8
+          test "$(find dist/extensions -maxdepth 1 -type f -name 'cer-ext-*.jar' | wc -l)" -eq 9
           for jar in dist/*.jar dist/extensions/*.jar; do
             unzip -tq "$jar" >/dev/null
           done
