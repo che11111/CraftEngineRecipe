@@ -149,7 +149,7 @@ class ExtensionManagerTest {
                     yaml.getStringList("supported-languages"), entry.getKey());
             assertFalse(yaml.getStringList("integration-button.icons").isEmpty(), entry.getKey());
             String expectedMode = List.of("craftengine", "craftengine_cultivation",
-                    "minecraft_cultivation", "trailandtalesdelight").contains(entry.getKey())
+                    "minecraft_cultivation").contains(entry.getKey())
                     ? "enabled" : "ask";
             assertEquals(expectedMode, yaml.getString("integration-defaults.mode"), entry.getKey());
             assertTrue(yaml.isBoolean("integration-defaults.cultivation"), entry.getKey());

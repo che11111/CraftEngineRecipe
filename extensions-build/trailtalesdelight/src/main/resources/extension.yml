@@ -1,6 +1,6 @@
 schema: 1
 id: trailandtalesdelight
-version: "1.2.0.0"
+version: "1.2.0.1"
 requires-cer: ">=1.2.0-alpha5"
 names:
   en_US: Trail & Tales Delight
@@ -47,7 +47,7 @@ dependencies:
         - com.huidu.farmersdelight.FarmersDelightPlugin
       version: ">=1.0.3"
 integration-defaults:
-  mode: enabled
+  mode: ask
   cultivation: false
   export-missing: true
   reexport-on-reload: true

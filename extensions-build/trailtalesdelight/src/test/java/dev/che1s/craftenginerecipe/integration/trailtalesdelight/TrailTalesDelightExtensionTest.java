@@ -26,7 +26,7 @@ class TrailTalesDelightExtensionTest {
         assertEquals("TrailTalesDelight", provider.requiredPluginName());
         assertEquals("dev.che1s.trailtalesdelight.TrailTalesDelightPlugin",
                 provider.requiredPluginMainClass());
-        assertEquals("enabled", provider.defaultMode());
+        assertEquals("ask", provider.defaultMode());
     }
 
     @Test

@@ -8,6 +8,8 @@ flex.no_container: Recueillir à la main ; aucun conteneur requis.
 flex.container: Tenez un conteneur et cliquez avec le bouton droit sur le pot pour collecter la sortie.
 flex.liquid_item: 'Type de bouillon autorisé : {liquid}'
 flex.equivalent_foods: Les ingrédients équivalents sont autorisés selon les groupes d'ingrédients actuels de Kaleidoscope.
+flex.allowed_foods: L’API publique de Kaleidoscope enregistre également {count} objets compatibles pour cette station.
+flex.registered_soup_bases: L’API publique de Kaleidoscope enregistre {count} bases de soupe disponibles.
 flex.seasonings: Les assaisonnements sont autorisés ; ils ne participent pas au calcul de la qualité du rapport idéal.
 flex.quality_ratio: Un rapport plus proche du rapport idéal produit une qualité supérieure.
 flex.extra_penalty: Ajouter trop d’ingrédients non liés réduit la qualité.

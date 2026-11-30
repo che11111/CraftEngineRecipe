@@ -28,7 +28,7 @@ public final class TrailTalesDelightRecipeSourceProvider implements RecipeSource
 
     @Override
     public String defaultMode() {
-        return "enabled";
+        return "ask";
     }
 
     @Override

@@ -31,6 +31,10 @@ public final class KaleidoscopeRecipeSourceProvider implements RecipeSourceProvi
     public RecipeSource create(SourceContext context) {
         Plugin source = context.sourcePlugin();
         if (source == null) throw new IllegalStateException("KaleidoscopeCookeryPlugin is unavailable");
-        return new KaleidoscopeRecipeSource(source, context.text(id()));
+        return new KaleidoscopeRecipeSource(source, context.text(id()), new KaleidoscopeRecipeSource.Options(
+                context.sourceOption(id(), "include-menu-recipes", false),
+                context.sourceOption(id(), "expand-equivalent-foods", true),
+                context.sourceOption(id(), "include-allowed-foods", true),
+                context.sourceOption(id(), "include-soup-bases", true)));
     }
 }

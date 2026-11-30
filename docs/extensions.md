@@ -18,7 +18,7 @@ CER 核心负责配方索引、搜索、分类、GUI 和资源包；需要访问
 
 这是一项项目发布约定，不属于标准三段式 SemVer，也不强制扩展版本的前三段与正在运行的核心版本完全相同。实际兼容范围由 `extension.yml` 的 `requires-cer` 声明；CER 更新到 `1.2.1` 后，只要原扩展仍兼容且满足声明，就可以继续使用，无需仅为对齐编号重新发布。
 
-当前随包扩展统一使用 `1.2.0.0`，核心仍为 `1.2.0-alpha5`，扩展的 `requires-cer: ">=1.2.0-alpha5"` 保持不变。版本命名约定不会自动提高最低核心要求。
+多数随包扩展仍使用 `1.2.0.0`；森罗物语扩展因增加公共 API 聚合读取、Trail & Tales Delight 因改为询问后启用而分别更新为 `1.2.0.1`。核心仍为 `1.2.0-alpha5`，扩展的 `requires-cer: ">=1.2.0-alpha5"` 保持不变。版本命名约定不会自动提高最低核心要求。
 
 从原来的 `1.2.0` 文件迁移时，请用新的 `1.2.0.0` JAR 替换旧文件，每个扩展只保留一个版本，然后完整重启。版本比较将省略的末尾零视为相同，即 `1.2.0` 与 `1.2.0.0` 等价；不要依赖同时保留两份文件来完成这次命名迁移。已有扩展目录不会因替换核心 JAR 而自动更新。
 
@@ -67,7 +67,7 @@ plugins/CraftEngineRecipe/
 ```yaml
 schema: 1
 id: farmersdelight
-version: "1.2.0.0"
+version: "1.2.0.1"
 requires-cer: ">=1.2.0-alpha5"
 names:
   en_US: Farmer's Delight
@@ -309,7 +309,7 @@ presets:
 ## JAR Manifest
 
 ```text
-Implementation-Version: 1.2.0.0
+Implementation-Version: 1.2.0.1
 CraftEngineRecipe-Provider-Class: com.example.MyRecipeSourceProvider
 CraftEngineRecipe-Api-Version: 1
 CraftEngineRecipe-Minecraft: 1.21.7,1.21.8,1.21.9,1.21.10,1.21.11,26.1,26.2,26.3

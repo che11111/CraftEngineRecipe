@@ -38,6 +38,78 @@ class KaleidoscopeRecipeSourceTest {
     }
 
     @Test
+    void importsMenuInjectionsOnlyWhenExplicitlyEnabledAndDeduplicatesByRecipeId() {
+        Registry registry = new Registry();
+        registry.flex.put(Appliance.POT, List.of(flex()));
+        registry.menuFlex.put(Appliance.POT, List.of(flex(), new Flex(
+                k("test:menu_only"), k("test:menu_stew"), Map.of(k("minecraft:beef"), 1),
+                List.of(), k("minecraft:bowl"), true, true, 0, 4)));
+
+        KaleidoscopeRecipeSource disabled = source(registry);
+        assertEquals(1, disabled.capture().size());
+        assertFalse(registry.menuRead);
+
+        registry.menuRead = false;
+        KaleidoscopeRecipeSource enabled = source(registry, null, null, null, null, List.of(),
+                new KaleidoscopeRecipeSource.Options(true, true, true, true));
+        List<DisplayRecipe> entries = enabled.capture();
+
+        assertTrue(registry.menuRead);
+        assertEquals(2, entries.size());
+        assertEquals(2, entries.stream().map(DisplayRecipe::id).distinct().count());
+        assertTrue(entries.stream().anyMatch(entry -> entry.id().contains("test/menu_only")));
+    }
+
+    @Test
+    void expandsEquivalentTagsAndStationAllowedItemsWithoutPluginSpecificLogic() {
+        Registry registry = new Registry();
+        registry.flex.put(Appliance.POT, List.of(flex()));
+        Tags tags = new Tags();
+        tags.members.put(k("test:meat"), Set.of("minecraft:porkchop", "craftengine:test:alternative_meat"));
+        Groups groups = new Groups();
+        groups.canonical.put(k("minecraft:beef"), k("test:meat"));
+        groups.canonical.put(k("minecraft:porkchop"), k("test:meat"));
+        groups.canonical.put(k("test:alternative_meat"), k("test:meat"));
+        groups.canonical.put(k("test:allowed_meat"), k("test:meat"));
+        Allowed allowed = new Allowed(Set.of("test:allowed_meat"));
+
+        KaleidoscopeRecipeSource source = source(registry, tags, groups, allowed, null,
+                List.of(k("minecraft:beef"), k("test:alternative_meat"), k("test:allowed_meat")));
+        DisplayRecipe entry = source.capture().getFirst();
+
+        List<String> choices = entry.ingredients().stream()
+                .filter(ingredient -> ingredient.role() == RecipeIngredient.Role.INGREDIENT)
+                .findFirst().orElseThrow().choices().stream().map(RecipeItem::id).toList();
+        assertEquals(Set.of("minecraft:beef", "minecraft:porkchop", "test:alternative_meat", "test:allowed_meat"),
+                Set.copyOf(choices));
+        assertTrue(entry.description().stream().anyMatch(text -> text.contains("另注册了 1")));
+    }
+
+    @Test
+    void exposesRegisteredSoupBasesOnlyForFlexibleStockpotLiquidConditions() {
+        Registry registry = new Registry();
+        Map<K, Integer> perfect = new LinkedHashMap<>();
+        perfect.put(k("minecraft:beef"), 1);
+        registry.flex.put(Appliance.STOCKPOT, List.of(new Flex(
+                k("test:stockpot"), k("test:soup"), perfect, List.of(), k("minecraft:bowl"),
+                true, true, 0, 0)));
+        Groups groups = new Groups();
+        Soups soups = new Soups(List.of(k("test:broth"), k("minecraft:water")));
+
+        KaleidoscopeRecipeSource source = source(registry, null, groups, null, soups, List.of());
+        DisplayRecipe entry = source.capture().getFirst();
+
+        List<String> liquids = entry.ingredients().stream()
+                .filter(ingredient -> ingredient.role() == RecipeIngredient.Role.INFO)
+                .flatMap(ingredient -> ingredient.choices().stream())
+                .map(RecipeItem::id)
+                .toList();
+        assertTrue(liquids.contains("test:broth"));
+        assertTrue(liquids.contains("minecraft:water_bucket"));
+        assertTrue(entry.description().stream().anyMatch(text -> text.contains("2 种")));
+    }
+
+    @Test
     void mapsSixApplianceGuiTexturesWithoutInventingASteamerTexture() {
         assertEquals("cer_kc_gui:chopping_board_gui", KaleidoscopeRecipeSource.backgroundImage("kc:chopping_board"));
         assertEquals("cer_kc_gui:millstone_gui", KaleidoscopeRecipeSource.backgroundImage("kc:millstone"));
@@ -209,6 +281,23 @@ class KaleidoscopeRecipeSourceTest {
         return new KaleidoscopeRecipeSource(registry, List.of(Appliance.values()), null, null, null, () -> true);
     }
 
+    private static KaleidoscopeRecipeSource source(Registry registry, Tags tags, Groups groups, Allowed allowed,
+                                                   Soups soups, List<K> knownItems) {
+        return source(registry, tags, groups, allowed, soups, knownItems,
+                new KaleidoscopeRecipeSource.Options(false, true, true, true));
+    }
+
+    private static KaleidoscopeRecipeSource source(Registry registry, Tags tags, Groups groups, Allowed allowed,
+                                                   Soups soups, List<K> knownItems,
+                                                   KaleidoscopeRecipeSource.Options options) {
+        return new KaleidoscopeRecipeSource(registry, List.of(Appliance.values()), null, tags, null,
+                groups, allowed, soups, () -> knownItems, () -> true,
+                dev.che1s.craftenginerecipe.api.RecipeLayout.patterned(
+                        List.of("     AAAA", "     AAAA", "     AAAA", "         ", "     BBBB", "     BBBB"),
+                        null),
+                null, options);
+    }
+
     private static Accurate accurate() {
         return new Accurate(k("test:shared"), k("minecraft:beef"),
                 List.of(new Weighted(k("kaleidoscopecookery:dish"), 80), new Weighted(k("minecraft:charcoal"), 20)),
@@ -248,10 +337,15 @@ class KaleidoscopeRecipeSourceTest {
     public static class Registry {
         final Map<Appliance, List<?>> accurate = new EnumMap<>(Appliance.class);
         final Map<Appliance, List<?>> flex = new EnumMap<>(Appliance.class);
+        final Map<Appliance, List<?>> menuAccurate = new EnumMap<>(Appliance.class);
+        final Map<Appliance, List<?>> menuFlex = new EnumMap<>(Appliance.class);
         List<?> chopping = List.of();
         List<?> teapot = List.of();
+        List<?> menuChopping = List.of();
+        List<?> menuTeapot = List.of();
         boolean reading;
         boolean loading;
+        boolean menuRead;
         int snapshots;
         long generation = 7;
         RuntimeException failure;
@@ -276,7 +370,22 @@ class KaleidoscopeRecipeSourceTest {
         }
         public List<?> choppingRecipes() { assertTrue(reading); return chopping; }
         public List<?> teapotRecipes() { assertTrue(reading); return teapot; }
-        public List<?> menuAccurateRecipes(Appliance appliance) { fail("editor-only recipes must not be imported"); return List.of(); }
+        public List<?> menuAccurateRecipes(Appliance appliance) {
+            menuRead = true;
+            return menuAccurate.getOrDefault(appliance, List.of());
+        }
+        public List<?> menuFlexRecipes(Appliance appliance) {
+            menuRead = true;
+            return menuFlex.getOrDefault(appliance, List.of());
+        }
+        public List<?> menuChoppingRecipes() {
+            menuRead = true;
+            return menuChopping;
+        }
+        public List<?> menuTeapotRecipes() {
+            menuRead = true;
+            return menuTeapot;
+        }
     }
 
     public static class Tags {
@@ -287,6 +396,23 @@ class KaleidoscopeRecipeSourceTest {
 
     public static class Knives {
         public Set<String> registeredIds() { return Set.of("craftengine:test:runtime_knife"); }
+    }
+
+    public static class Groups {
+        final Map<K, K> canonical = new LinkedHashMap<>();
+        public K canonical(K key) { return canonical.getOrDefault(key, key); }
+    }
+
+    public static class Allowed {
+        final Set<String> ids;
+        public Allowed(Set<String> ids) { this.ids = Set.copyOf(ids); }
+        public boolean isAllowed(Appliance appliance, K key) { return ids.contains(key.value()); }
+    }
+
+    public static class Soups {
+        final List<K> keys;
+        public Soups(List<K> keys) { this.keys = List.copyOf(keys); }
+        public List<K> keys() { return keys; }
     }
 
     public static class Style {

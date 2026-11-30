@@ -8,6 +8,8 @@ flex.no_container: Von Hand sammeln; kein Behälter erforderlich.
 flex.container: Halten Sie einen Behälter und klicken Sie mit der rechten Maustaste auf den Topf, um die Ausgabe einzusammeln.
 flex.liquid_item: 'Zulässiger Brühentyp: {liquid}'
 flex.equivalent_foods: Entsprechend den aktuellen Zutatengruppen von Kaleidoskop sind gleichwertige Zutaten zulässig.
+flex.allowed_foods: Die öffentliche Kaleidoskop-API registriert zusätzlich {count} kompatible Gegenstände für diese Station.
+flex.registered_soup_bases: Die öffentliche Kaleidoskop-API registriert {count} verfügbare Suppenbasen.
 flex.seasonings: Gewürze sind erlaubt; Sie nehmen nicht an der Idealverhältnis-Qualitätsberechnung teil.
 flex.quality_ratio: Je näher man dem idealen Verhältnis kommt, desto höher ist die Qualität.
 flex.extra_penalty: Die Zugabe zu vieler nicht verwandter Zutaten verringert die Qualität.

@@ -8,6 +8,8 @@ flex.no_container: Recoger a mano; no se requiere contenedor.
 flex.container: Sostenga un contenedor y haga clic derecho en el bote para recolectar la salida.
 flex.liquid_item: 'Tipo de caldo permitido: {liquid}'
 flex.equivalent_foods: Se permiten ingredientes equivalentes según los grupos de ingredientes actuales de Kaleidoscope.
+flex.allowed_foods: La API pública de Kaleidoscope también registra {count} objetos compatibles para esta estación.
+flex.registered_soup_bases: La API pública de Kaleidoscope registra {count} bases de sopa disponibles.
 flex.seasonings: Se permiten condimentos; no participan en el cálculo de la calidad de la relación ideal.
 flex.quality_ratio: Una relación más cercana a la ideal produce una mayor calidad.
 flex.extra_penalty: Agregar demasiados ingredientes no relacionados reduce la calidad.

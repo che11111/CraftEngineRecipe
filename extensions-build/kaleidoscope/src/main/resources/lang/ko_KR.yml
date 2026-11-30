@@ -8,6 +8,8 @@ flex.no_container: 손으로 모으십시오. 컨테이너가 필요하지 않�
 flex.container: 용기를 잡고 냄비를 마우스 오른쪽 버튼으로 클릭하여 결과물을 수집합니다.
 flex.liquid_item: '허용되는 국물 유형: {liquid}'
 flex.equivalent_foods: 만화경의 현재 성분 그룹에 따라 동등한 성분이 허용됩니다.
+flex.allowed_foods: Kaleidoscope 공개 API에는 이 작업대에서 호환되는 아이템이 {count}개 더 등록되어 있습니다.
+flex.registered_soup_bases: Kaleidoscope 공개 API에는 사용 가능한 수프 베이스가 {count}개 등록되어 있습니다.
 flex.seasonings: 조미료는 허용됩니다. 그들은 이상 비율 품질 계산에 참여하지 않습니다.
 flex.quality_ratio: 이상적인 비율에 가까울수록 품질이 높아집니다.
 flex.extra_penalty: 관련 없는 재료를 너무 많이 첨가하면 품질이 저하됩니다.

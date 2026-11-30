@@ -1,6 +1,6 @@
 schema: 1
 id: kaleidoscope
-version: "1.2.0.0"
+version: "1.2.0.1"
 requires-cer: ">=1.2.0-alpha5"
 names:
   en_US: Kaleidoscope Cookery
@@ -13,15 +13,15 @@ names:
   es_ES: Kaleidoscope Cookery
   ru_RU: Kaleidoscope Cookery
 descriptions:
-  en_US: Imports Kaleidoscope accurate cooking, dynamic dishes, chopping board, teapot and steamer recipes.
-  zh_CN: 导入森罗物语的精准加工、动态烹饪、砧板、茶壶和蒸笼配方。
-  zh_TW: 匯入森羅物語的精準加工、動態烹飪、砧板、茶壺與蒸籠配方。
-  ja_JP: Kaleidoscope Cookery の精密調理、動的料理、まな板、ティーポット、蒸し器のレシピをインポートします。
-  ko_KR: Kaleidoscope Cookery의 정밀 조리, 동적 요리, 도마, 찻주전자 및 찜기 레시피를 가져옵니다.
-  de_DE: Importiert Rezepte für präzises Kochen, dynamische Gerichte, Schneidebrett, Teekanne und Dampfgarer von Kaleidoscope Cookery.
-  fr_FR: Importe les recettes de cuisson précise, plats dynamiques, planche à découper, théière et autocuiseur de Kaleidoscope Cookery.
-  es_ES: Importa recetas de cocina precisa, platos dinámicos, tabla de cortar, tetera y vaporera de Kaleidoscope Cookery.
-  ru_RU: Импортирует рецепты точной готовки, динамических блюд, разделочной доски, чайника и пароварки Kaleidoscope Cookery.
+  en_US: Imports Kaleidoscope recipes and public API contributions, including equivalent foods, station-allowed items and soup bases.
+  zh_CN: 导入森罗物语配方及公共 API 内容，包括等效食材、合成站允许物品和汤底。
+  zh_TW: 匯入森羅物語配方及公共 API 內容，包括等效食材、合成站允許物品和湯底。
+  ja_JP: Kaleidoscope Cookery のレシピと公開 API の内容を、代替食材、作業台で使用可能なアイテム、スープベースを含めてインポートします。
+  ko_KR: Kaleidoscope Cookery 레시피와 공개 API 콘텐츠를 동등 식재료, 작업대 허용 아이템, 수프 베이스까지 가져옵니다.
+  de_DE: Importiert Kaleidoscope-Rezepte und öffentliche API-Inhalte einschließlich Ersatzzutaten, erlaubter Stationsgegenstände und Suppenbasen.
+  fr_FR: Importe les recettes et contenus d’API publique de Kaleidoscope, notamment les ingrédients équivalents, les objets autorisés et les bases de soupe.
+  es_ES: Importa recetas y contenido de la API pública de Kaleidoscope, incluidos ingredientes equivalentes, objetos permitidos y bases de sopa.
+  ru_RU: Импортирует рецепты и данные публичного API Kaleidoscope, включая эквивалентные ингредиенты, допустимые предметы станции и основы супа.
 authors:
   - che1s
 supported-languages:
@@ -50,6 +50,10 @@ integration-defaults:
   export-missing: true
   reexport-on-reload: true
   reexport-craftengine-on-ce-reload: true
+  include-menu-recipes: false
+  expand-equivalent-foods: true
+  include-allowed-foods: true
+  include-soup-bases: true
 integration-button:
   icons:
     - kaleidoscopecookery:pot

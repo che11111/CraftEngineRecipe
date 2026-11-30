@@ -8,6 +8,8 @@ flex.no_container: 空手盛出，無需容器。
 flex.container: 手持盛裝容器右鍵鍋盛出。
 flex.liquid_item: 允許湯底之一：{liquid}
 flex.equivalent_foods: 允許等效食材替代，以森羅目前食材分組為準。
+flex.allowed_foods: 森羅公共 API 另註冊了 {count} 種該合成站相容物品。
+flex.registered_soup_bases: 森羅公共 API 註冊了 {count} 種可用湯底。
 flex.seasonings: 允許調味品；調味品不參與理想配比的品質計算。
 flex.quality_ratio: 投料越接近理想配比，品質越高。
 flex.extra_penalty: 多放雜料會拉低品質。

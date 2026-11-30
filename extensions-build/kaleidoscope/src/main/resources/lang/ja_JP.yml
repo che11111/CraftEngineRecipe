@@ -8,6 +8,8 @@ flex.no_container: 手で集めます。コンテナは必要ありません。
 flex.container: コンテナを持ち、ポットを右クリックして出力を収集します。
 flex.liquid_item: '許可されるスープの種類: {liquid}'
 flex.equivalent_foods: Kaleidscope の現在の成分グループに従って、同等の成分が許可されます。
+flex.allowed_foods: Kaleidoscope の公開 API には、この作業台で使用できる互換アイテムがさらに {count} 種類登録されています。
+flex.registered_soup_bases: Kaleidoscope の公開 API には {count} 種類のスープベースが登録されています。
 flex.seasonings: 調味料の使用は許可されています。理想比率の品質計算には参加しません。
 flex.quality_ratio: 理想的な比率に近づくほど、より高い品質が得られます。
 flex.extra_penalty: 無関係な材料を過剰に追加すると、品質が低下します。
