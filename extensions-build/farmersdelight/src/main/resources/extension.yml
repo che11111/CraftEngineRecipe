@@ -1,6 +1,6 @@
 schema: 1
 id: farmersdelight
-version: "1.2.0.0"
+version: "1.2.0.1"
 requires-cer: ">=1.2.0-alpha5"
 names:
   en_US: Farmer's Delight
@@ -52,6 +52,7 @@ integration-defaults:
   export-missing: true
   reexport-on-reload: true
   reexport-craftengine-on-ce-reload: true
+  kaleidoscope-stockpot-projection: true
 integration-button:
   icons:
     - farmersdelight:cooking_pot

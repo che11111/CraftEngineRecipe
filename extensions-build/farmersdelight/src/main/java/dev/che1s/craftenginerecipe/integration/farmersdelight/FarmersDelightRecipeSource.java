@@ -52,6 +52,19 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
     private static final String CUTTING_BOARD_TITLE = "农夫乐事·砧板";
     private static final String SPECIAL_RECIPE_TITLE = "农夫乐事·特殊配方";
     private static final String TRAIL_TALES_RECIPE_TYPE = "trailandtales_delight:trail_recipes";
+    private static final String KALEIDOSCOPE_PLUGIN = "KaleidoscopeCookeryPlugin";
+    private static final String KALEIDOSCOPE_SOURCE = "kaleidoscope";
+    private static final String KC_STOCKPOT_ID = "kc:stockpot";
+    private static final String KC_STOCKPOT_ICON = "kaleidoscopecookery:stockpot";
+    private static final String KC_STOCKPOT_TITLE = "森罗物语·高汤锅";
+    private static final String KC_STOCKPOT_PERMISSION = "kaleidoscopecookery.recipe.browse";
+    private static final List<String> KC_STOCKPOT_PATTERN = List.of(
+            "     AAAA",
+            "     AAAA",
+            "     AAAA",
+            "         ",
+            "     BBBB",
+            "     BBBB");
     private static final int FAKE_BUTTON_SLOT = 0;
     public static final String PLUGIN_NAME = "FarmersDelight";
     private static final String ROOT = "com.huidu.farmersdelight.";
@@ -64,6 +77,8 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
     private final FDReflection reflection;
     private final Function<String, String> resourcePackTranslations;
     private final SourceText text;
+    private final SourceContext context;
+    private final BooleanSupplier projectionGate;
     private final LongSupplier translationRevision;
     private final Set<String> warned = new LinkedHashSet<>();
     private long checkedAt;
@@ -81,6 +96,8 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
         this.resourcePackTranslations = key -> null;
         this.text = SourceText.fallbacks();
         this.translationRevision = () -> 0L;
+        this.context = null;
+        this.projectionGate = null;
     }
 
     public FarmersDelightRecipeSource(SourceContext context) {
@@ -94,6 +111,8 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
         this.resourcePackTranslations = context.resourcePackTranslation();
         this.text = context.text("farmersdelight");
         this.translationRevision = context::translationRevision;
+        this.context = context;
+        this.projectionGate = null;
     }
 
     FarmersDelightRecipeSource(Object source, FDReflection reflection, BooleanSupplier enabled) {
@@ -102,6 +121,12 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
 
     FarmersDelightRecipeSource(Object source, FDReflection reflection, BooleanSupplier enabled,
                                Function<String, String> resourcePackTranslations) {
+        this(source, reflection, enabled, resourcePackTranslations, () -> false);
+    }
+
+    FarmersDelightRecipeSource(Object source, FDReflection reflection, BooleanSupplier enabled,
+                               Function<String, String> resourcePackTranslations,
+                               BooleanSupplier projectionGate) {
         this.logger = Logger.getLogger(FarmersDelightRecipeSource.class.getName());
         this.coreServices = false;
         this.source = source;
@@ -110,9 +135,18 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
         this.resourcePackTranslations = resourcePackTranslations == null ? key -> null : resourcePackTranslations;
         this.text = SourceText.fallbacks();
         this.translationRevision = () -> 0L;
+        this.context = null;
+        this.projectionGate = projectionGate;
     }
 
     @Override public String id() { return "farmersdelight"; }
+
+    @Override
+    public java.util.Map<String, String> outputFileNames() {
+        return projectionEnabled()
+                ? java.util.Map.of(KC_STOCKPOT_ID, "kaleidoscope-stockpot")
+                : java.util.Map.of();
+    }
 
     @Override public boolean ready() {
         if (source == null || !enabled.getAsBoolean()) return false;
@@ -131,6 +165,7 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
         if (checkedAt != 0 && now - checkedAt < POLL_NANOS) return revision;
         checkedAt = now;
         long next = ready() ? stateFingerprint(readState()) : 0;
+        if (next != 0 && projectionEnabled()) next ^= 0x6b63a5d2c4e17f90L;
         long translations = this.translationRevision.getAsLong();
         if (next != fingerprint || translations != translationFingerprint) {
             fingerprint = next;
@@ -163,6 +198,9 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
         }
         for (DisplayRecipe skillet : skilletRecipes()) {
             recipes.add(skillet);
+        }
+        if (projectionEnabled()) {
+            recipes.addAll(kaleidoscopeStockpotProjection(recipes));
         }
         return List.copyOf(recipes);
     }
@@ -321,6 +359,95 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
                 station("farmersdelight:cutting_board", "farmersdelight:cutting_board",
                         t("title.cutting_board", CUTTING_BOARD_TITLE)),
                 titles.layout("recipe-detail-cutting-board", null, key), ingredients, results, List.of(), PERMISSION, unlocked("farmersdelight:cutting_board", key));
+    }
+
+    /**
+     * 仅当两个来源、两个运行时插件以及 FD 的兼容开关都启用时生成投影。
+     * 测试夹具可通过构造器注入判断，避免依赖真实 Bukkit 服务。
+     */
+    private boolean projectionEnabled() {
+        if (this.projectionGate != null) return this.projectionGate.getAsBoolean();
+        if (this.context == null || !this.enabled.getAsBoolean()
+                || !this.context.sourceEnabled("farmersdelight")
+                || !this.context.sourceEnabled(KALEIDOSCOPE_SOURCE)
+                || !this.context.sourceOption("farmersdelight",
+                "kaleidoscope-stockpot-projection", true)) {
+            return false;
+        }
+        Plugin kc = Bukkit.getPluginManager().getPlugin(KALEIDOSCOPE_PLUGIN);
+        if (!(this.source instanceof Plugin fd) || kc == null || !kc.isEnabled()) return false;
+        return fd.getConfig().getBoolean("compatibility.kaleidoscope.enabled", true)
+                && fd.getConfig().getBoolean("compatibility.kaleidoscope.stockpot-recipes", true);
+    }
+
+    /**
+     * 复用已解析的 FD 展示模型，只重建 KC 所需的身份和布局。
+     * 原料候选、数量、容器、结果和来源说明保持不变。
+     */
+    private List<DisplayRecipe> kaleidoscopeStockpotProjection(List<DisplayRecipe> recipes) {
+        List<DisplayRecipe> projected = new ArrayList<>();
+        RecipeLayout layout = RecipeLayout.patterned(KC_STOCKPOT_PATTERN, KC_STOCKPOT_TITLE);
+        List<Integer> ingredientSlots = contentSlots(KC_STOCKPOT_PATTERN, 'A');
+        List<Integer> resultSlots = contentSlots(KC_STOCKPOT_PATTERN, 'B');
+        for (DisplayRecipe recipe : recipes) {
+            if (!isCookingPotRecipe(recipe)) continue;
+            Set<Integer> usedIngredientSlots = new HashSet<>();
+            Set<Integer> usedResultSlots = new HashSet<>();
+            List<RecipeIngredient> ingredients = new ArrayList<>();
+            for (RecipeIngredient ingredient : recipe.ingredients()) {
+                if (isFakeButton(ingredient)) continue;
+                ingredients.add(new RecipeIngredient(ingredient.choices(), ingredient.amount(),
+                        takeSlot(ingredientSlots, usedIngredientSlots), ingredient.role()));
+            }
+            List<RecipeResult> results = new ArrayList<>();
+            for (RecipeResult result : recipe.results()) {
+                results.add(new RecipeResult(result.item(), result.amount(),
+                        takeSlot(resultSlots, usedResultSlots), result.note(), result.viewerLore()));
+            }
+            projected.add(new DisplayRecipe(
+                    kaleidoscopeStockpotId(recipe.id()),
+                    new RecipeWorkstation(KC_STOCKPOT_ID, RecipeItem.of(KC_STOCKPOT_ICON), KC_STOCKPOT_TITLE),
+                    layout,
+                    ingredients,
+                    results,
+                    recipe.description(),
+                    KC_STOCKPOT_PERMISSION,
+                    player -> this.enabled.getAsBoolean()));
+        }
+        return List.copyOf(projected);
+    }
+
+    private static boolean isCookingPotRecipe(DisplayRecipe recipe) {
+        String station = recipe.workstation().id();
+        return "farmersdelight:cooking_pot".equals(station)
+                || station.startsWith("farmersdelight:cooking_pot/");
+    }
+
+    private static boolean isFakeButton(RecipeIngredient ingredient) {
+        return ingredient.role() == RecipeIngredient.Role.INFO
+                && ingredient.choices().size() == 1
+                && "cer_fd_gui".equals(ingredient.choices().getFirst().provider())
+                && "minecraft:air".equals(ingredient.choices().getFirst().id());
+    }
+
+    /** 将来源命名空间也放入投影路径，避免不同来源的同名配方发生碰撞。 */
+    static String kaleidoscopeStockpotId(String sourceId) {
+        int separator = sourceId.indexOf(':');
+        if (separator <= 0 || separator == sourceId.length() - 1) {
+            throw new IllegalArgumentException("invalid Farmer's Delight recipe id: " + sourceId);
+        }
+        return "kc:fd-stockpot/" + sourceId.substring(0, separator) + "/" + sourceId.substring(separator + 1);
+    }
+
+    private static List<Integer> contentSlots(List<String> pattern, char marker) {
+        List<Integer> slots = new ArrayList<>();
+        for (int row = 0; row < pattern.size(); row++) {
+            String line = pattern.get(row);
+            for (int column = 0; column < line.length(); column++) {
+                if (line.charAt(column) == marker) slots.add(row * 9 + column);
+            }
+        }
+        return slots;
     }
 
     private RecipeIngredient ingredient(Object ingredient, RecipeIngredient.Role role, IngredientOptions options) {

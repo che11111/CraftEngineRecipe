@@ -3,6 +3,7 @@ package dev.che1s.craftenginerecipe.api.extension;
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 可选来源扩展提供的完整只读配方快照。
@@ -20,6 +21,14 @@ public interface RecipeSource {
      */
     default String outputDirectory() {
         return id();
+    }
+
+    /**
+     * 可选地覆盖某个工作站生成的文件名前缀，映射值不含 .yml。
+     * 未声明的工作站继续使用根据工作站 ID 生成的默认文件名。
+     */
+    default Map<String, String> outputFileNames() {
+        return Map.of();
     }
 
     boolean ready();

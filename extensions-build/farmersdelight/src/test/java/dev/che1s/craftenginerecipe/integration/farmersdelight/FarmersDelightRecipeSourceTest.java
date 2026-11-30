@@ -3,6 +3,7 @@ package dev.che1s.craftenginerecipe.integration.farmersdelight;
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
+import dev.che1s.craftenginerecipe.api.RecipeResult;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -54,6 +55,70 @@ class FarmersDelightRecipeSourceTest {
         assertFakeButton(recipes.getFirst(), 0);
         assertFakeButton(recipes.getLast(), 0);
         assertEquals("craftengine", recipes.getFirst().results().getFirst().item().provider());
+    }
+
+    @Test void kaleidoscopeProjectionUsesItsOwnIdentityStationLayoutAndPermission() {
+        RawIngredient options = new RawIngredient(List.of(
+                new Stack("farmersdelight:beef", 1),
+                new Stack("minecraft:porkchop", 1)));
+        Pot pot = new Pot("stew", List.of(options), new Stack("minecraft:bowl", 1), true,
+                new Stack("farmersdelight:stew", 3), 0.5f, 100);
+        FarmersDelightRecipeSource source = source(
+                new Fixture(new Snapshot(Map.of("stew", pot), Map.of()), Map.of()),
+                key -> null, () -> true);
+
+        List<DisplayRecipe> recipes = source.capture();
+        DisplayRecipe original = recipes.stream()
+                .filter(recipe -> recipe.id().startsWith("farmersdelight:"))
+                .findFirst().orElseThrow();
+        DisplayRecipe projection = recipes.stream()
+                .filter(recipe -> recipe.id().startsWith("kc:fd-stockpot/"))
+                .findFirst().orElseThrow();
+
+        assertEquals(2, recipes.size());
+        assertEquals("kc:fd-stockpot/farmersdelight/cooking_5fpot/default/stew", projection.id());
+        assertEquals("kc:stockpot", projection.workstation().id());
+        assertEquals("kaleidoscopecookery:stockpot", projection.workstation().icon().id());
+        assertEquals("森罗物语·高汤锅", projection.workstation().name());
+        assertEquals("森罗物语·高汤锅", projection.layout().title());
+        assertFalse(projection.layout().nativeUi());
+        assertEquals("kaleidoscopecookery.recipe.browse", projection.permission());
+        assertEquals(Map.of("kc:stockpot", "kaleidoscope-stockpot"), source.outputFileNames());
+
+        List<RecipeIngredient> originalIngredients = realIngredients(original);
+        assertEquals(originalIngredients.size(), projection.ingredients().size());
+        for (int index = 0; index < originalIngredients.size(); index++) {
+            RecipeIngredient before = originalIngredients.get(index);
+            RecipeIngredient after = projection.ingredients().get(index);
+            assertEquals(before.choices().stream().map(item -> item.provider() + ":" + item.id()).toList(),
+                    after.choices().stream().map(item -> item.provider() + ":" + item.id()).toList());
+            assertEquals(before.amount(), after.amount());
+            assertEquals(before.role(), after.role());
+        }
+        assertEquals(List.of(5, 6), projection.ingredients().stream()
+                .map(RecipeIngredient::slot).toList());
+        RecipeResult originalResult = original.results().getFirst();
+        RecipeResult projectedResult = projection.results().getFirst();
+        assertEquals(originalResult.item().id(), projectedResult.item().id());
+        assertEquals(originalResult.amount(), projectedResult.amount());
+        assertEquals(originalResult.note(), projectedResult.note());
+        assertEquals(41, projectedResult.slot());
+        assertEquals(original.description(), projection.description());
+        assertTrue(projection.description().stream().noneMatch(line -> line.contains("桥接") || line.contains("投影")));
+        assertTrue(projection.ingredients().stream().noneMatch(FarmersDelightRecipeSourceTest::isFakeButton));
+        assertTrue(projection.canView(player(true)));
+        assertFalse(projection.canView(player(false)));
+    }
+
+    @Test void kaleidoscopeProjectionIsAbsentWhenTheGateIsDisabled() {
+        Pot pot = new Pot("stew", List.of(), null, false, new Stack("farmersdelight:stew", 1), 0, 40);
+
+        List<DisplayRecipe> recipes = source(
+                new Fixture(new Snapshot(Map.of("stew", pot), Map.of()), Map.of()),
+                key -> null, () -> false).capture();
+
+        assertEquals(1, recipes.size());
+        assertTrue(recipes.stream().noneMatch(recipe -> recipe.id().startsWith("kc:fd-stockpot/")));
     }
 
     @Test void importsIndependentByproductChancesAndToolsAsOneAlternativeRequirement() {
@@ -671,6 +736,8 @@ class FarmersDelightRecipeSourceTest {
         assertNotEquals(FarmersDelightRecipeSource.recipeId("x", "a/b", "c"), FarmersDelightRecipeSource.recipeId("x", "a", "b/c"));
         assertNotEquals(FarmersDelightRecipeSource.recipeId("x", null, "a:b"), FarmersDelightRecipeSource.recipeId("x", null, "a_3ab"));
         assertTrue(defaultId.matches("[a-z0-9_.-]+:[a-z0-9/._-]+"));
+        assertEquals("kc:fd-stockpot/farmersdelight/cooking_5fpot/default/addon_3astew",
+                FarmersDelightRecipeSource.kaleidoscopeStockpotId(defaultId));
     }
 
     private static FarmersDelightRecipeSource source(Fixture fixture) {
@@ -678,6 +745,12 @@ class FarmersDelightRecipeSourceTest {
     }
 
     private static FarmersDelightRecipeSource source(Fixture fixture, java.util.function.Function<String, String> packTranslations) {
+        return source(fixture, packTranslations, () -> false);
+    }
+
+    private static FarmersDelightRecipeSource source(Fixture fixture,
+                                                      java.util.function.Function<String, String> packTranslations,
+                                                      java.util.function.BooleanSupplier projectionGate) {
         FDReflection reflection = new FDReflection(FarmersDelightRecipeSourceTest.class.getClassLoader(), Map.of(
                 ROOT + "api.FarmersDelightApi", Api.class,
                 ROOT + "gui.RecipeIngredientIcons", Icons.class,
@@ -686,7 +759,8 @@ class FarmersDelightRecipeSourceTest {
                 ROOT + "util.ItemUtils", Utilities.class,
                 ROOT + "gui.RecipeViewGuiConfig", ViewGuiConfig.class,
                 ROOT + "api.recipe.FarmersDelightRecipeDiscovery", Discovery.class));
-        return new FarmersDelightRecipeSource(fixture, reflection, () -> true, packTranslations);
+        return new FarmersDelightRecipeSource(
+                fixture, reflection, () -> true, packTranslations, projectionGate);
     }
 
     private static long poll(FarmersDelightRecipeSource source) throws Exception {

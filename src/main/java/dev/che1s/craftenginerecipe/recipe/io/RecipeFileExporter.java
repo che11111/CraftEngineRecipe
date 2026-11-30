@@ -64,7 +64,12 @@ public final class RecipeFileExporter {
 
     /** 在来源物品所属的调度器上开始准备，并在该调度器上分批推进。 */
     public static Preparation beginPrepare(String source, List<DisplayRecipe> recipes) {
-        return new Preparation(source, recipes);
+        return beginPrepare(source, recipes, Map.of());
+    }
+
+    public static Preparation beginPrepare(String source, List<DisplayRecipe> recipes,
+                                           Map<String, String> outputFileNames) {
+        return new Preparation(source, recipes, outputFileNames);
     }
 
     private static Prepared prepareAll(String source, List<DisplayRecipe> recipes) {
@@ -132,6 +137,7 @@ public final class RecipeFileExporter {
     /** 持有来源模型，直到所有物品堆都在其所属调度器上完成序列化。 */
     public static final class Preparation {
         private final String source;
+        private final Map<String, String> outputFileNames;
         private final List<DisplayRecipe> recipes;
         private final List<RecipeItem> items = new ArrayList<>();
         private final Map<RecipeItem, Map<String, Object>> serialized = new IdentityHashMap<>();
@@ -142,8 +148,10 @@ public final class RecipeFileExporter {
         private int recipeIndex;
         private Prepared result;
 
-        private Preparation(String source, List<DisplayRecipe> recipes) {
+        private Preparation(String source, List<DisplayRecipe> recipes,
+                            Map<String, String> outputFileNames) {
             this.source = java.util.Objects.requireNonNull(source);
+            this.outputFileNames = outputFileNames == null ? Map.of() : Map.copyOf(outputFileNames);
             this.recipes = recipes.stream().sorted(Comparator.comparing(DisplayRecipe::id)).toList();
             Set<RecipeItem> seen = Collections.newSetFromMap(new IdentityHashMap<>());
             for (DisplayRecipe recipe : this.recipes) {
@@ -183,12 +191,14 @@ public final class RecipeFileExporter {
                         this.documents.put(id, Collections.unmodifiableMap(document));
                     }
                 } else {
-                    this.result = new Prepared(this.source, Collections.unmodifiableMap(new LinkedHashMap<>(this.documents)), this.recipes.size());
+                    this.result = new Prepared(this.source, this.outputFileNames,
+                            Collections.unmodifiableMap(new LinkedHashMap<>(this.documents)), this.recipes.size());
                     return true;
                 }
             } while (++steps < maxItems && System.nanoTime() - started < budgetNanos);
             if (this.itemIndex == this.items.size() && this.recipeIndex == this.recipes.size()) {
-                this.result = new Prepared(this.source, Collections.unmodifiableMap(new LinkedHashMap<>(this.documents)), this.recipes.size());
+                this.result = new Prepared(this.source, this.outputFileNames,
+                        Collections.unmodifiableMap(new LinkedHashMap<>(this.documents)), this.recipes.size());
             }
             return this.isComplete();
         }
@@ -204,10 +214,13 @@ public final class RecipeFileExporter {
     /** 仅包含脱离来源对象的文档映射、字符串、数值和已序列化字节数组。 */
     public static final class Prepared {
         private final String source;
+        private final Map<String, String> outputFileNames;
         private final Map<String, Map<String, Object>> documents;
         private final int recipes;
-        private Prepared(String source, Map<String, Map<String, Object>> documents, int recipes) {
+        private Prepared(String source, Map<String, String> outputFileNames,
+                         Map<String, Map<String, Object>> documents, int recipes) {
             this.source = source;
+            this.outputFileNames = Map.copyOf(outputFileNames);
             this.documents = documents;
             this.recipes = recipes;
         }
@@ -250,7 +263,7 @@ public final class RecipeFileExporter {
     private static Map<String, String> render(Prepared prepared) {
         Map<String, String> files = new LinkedHashMap<>();
         prepared.documents.forEach((station, document) ->
-                files.put(uniqueFile(station, files), dump(prepared.source, document)));
+                files.put(uniqueFile(station, prepared.outputFileNames, files), dump(prepared.source, document)));
         return files;
     }
 
@@ -265,11 +278,21 @@ public final class RecipeFileExporter {
     public record Result(boolean installed, int files, int recipes) {
     }
 
-    private static String uniqueFile(String workstation, Map<String, String> existing) {
-        String base = sanitize(workstation);
+    private static String uniqueFile(String workstation, Map<String, String> preferred,
+                                     Map<String, String> existing) {
+        String configured = preferred.get(workstation);
+        String base = configured == null ? sanitize(workstation) : safeFileBase(configured);
         String name = base + ".yml";
         if (!existing.containsKey(name)) return name;
         return base + "-" + Integer.toHexString(workstation.hashCode()) + ".yml";
+    }
+
+    private static String safeFileBase(String value) {
+        String base = value == null ? "" : value.trim();
+        if (!base.matches("[a-z0-9_.-]+") || base.startsWith(".") || base.contains("..")) {
+            throw new IllegalArgumentException("invalid recipe file name: " + value);
+        }
+        return base.endsWith(".yml") ? base.substring(0, base.length() - 4) : base;
     }
 
     private static String sanitize(String workstation) {

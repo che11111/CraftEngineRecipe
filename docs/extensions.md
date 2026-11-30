@@ -18,7 +18,7 @@ CER 核心负责配方索引、搜索、分类、GUI 和资源包；需要访问
 
 这是一项项目发布约定，不属于标准三段式 SemVer，也不强制扩展版本的前三段与正在运行的核心版本完全相同。实际兼容范围由 `extension.yml` 的 `requires-cer` 声明；CER 更新到 `1.2.1` 后，只要原扩展仍兼容且满足声明，就可以继续使用，无需仅为对齐编号重新发布。
 
-多数随包扩展仍使用 `1.2.0.0`；森罗物语扩展因增加公共 API 聚合读取、Trail & Tales Delight 因改为询问后启用而分别更新为 `1.2.0.1`。核心仍为 `1.2.0-alpha5`，扩展的 `requires-cer: ">=1.2.0-alpha5"` 保持不变。版本命名约定不会自动提高最低核心要求。
+多数随包扩展仍使用 `1.2.0.0`；森罗物语扩展因增加公共 API 聚合读取、Trail & Tales Delight 因改为询问后启用、农夫乐事扩展因增加森罗高汤锅投影而分别更新为 `1.2.0.1`。核心仍为 `1.2.0-alpha5`，扩展的 `requires-cer: ">=1.2.0-alpha5"` 保持不变。版本命名约定不会自动提高最低核心要求。
 
 从原来的 `1.2.0` 文件迁移时，请用新的 `1.2.0.0` JAR 替换旧文件，每个扩展只保留一个版本，然后完整重启。版本比较将省略的末尾零视为相同，即 `1.2.0` 与 `1.2.0.0` 等价；不要依赖同时保留两份文件来完成这次命名迁移。已有扩展目录不会因替换核心 JAR 而自动更新。
 
@@ -149,6 +149,8 @@ cer-ext-farmersdelight_v<版本>.jar
 ```
 
 Farmer's Delight Pro 使用独立的 `cer-ext-farmersdelightpro_v<版本>.jar`、Provider ID `farmersdelightpro`、资源包 `cer_fdpro_gui` 和配方目录 `recipes/farmersdelightpro/`。它要求实际插件名 `Farmersdelight-Plugin-Pro`，并优先读取 Pro 的 `getCustomRecipeGroups()`；原版扩展要求实际插件名 `FarmersDelight`，因此两个扩展不会互相误识别。不要同时安装原版 Farmer's Delight 与 Pro。
+
+`cer-ext-farmersdelight` 可在同时启用 Farmer's Delight、Kaleidoscope Cookery 及两者的 CER 来源时，将 `farmersdelight:cooking_pot` 配方投影到 `kc:stockpot`。投影默认开启，配置键为 `integrations.farmersdelight.kaleidoscope-stockpot-projection`，生成在 `recipes/farmersdelight/kaleidoscope-stockpot.yml`；原锅配方继续保留。原料候选、数量、容器、结果与原有说明保持不变，配方 ID 使用 `kc:fd-stockpot/farmersdelight/...`，权限使用 `kaleidoscopecookery.recipe.browse`。关闭投影并重新导出后，该文件会随 Farmer's Delight 来源目录一起移除。
 
 保留 `cer_fd_gui` 等现有 pack ID，是因为生成的配方和菜单背景已经引用这些命名空间。JAR 内的 `resourcepack/` 不会自动发送给客户端，必须由核心提取并合并；直接塞进扩展 JAR 并不会让客户端加载贴图。
 

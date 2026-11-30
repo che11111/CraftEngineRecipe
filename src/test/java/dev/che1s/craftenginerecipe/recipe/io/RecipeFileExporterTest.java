@@ -151,6 +151,67 @@ class RecipeFileExporterTest {
         assertTrue(yaml.contains("说明"));
     }
 
+    @Test
+    void preferredWorkstationFileNameKeepsTheProjectionInItsOwnDocument() throws Exception {
+        DisplayRecipe original = recipe("farmersdelight:cooking_5fpot/default/stew",
+                "farmersdelight:cooking_pot");
+        DisplayRecipe projection = recipe("kc:fd-stockpot/farmersdelight/cooking_5fpot/default/stew",
+                "kc:stockpot");
+        Path recipes = this.directory.resolve("preferred");
+        var preparation = RecipeFileExporter.beginPrepare("farmersdelight",
+                List.of(original, projection), Map.of("kc:stockpot", "kaleidoscope-stockpot"));
+        while (!preparation.advance(32, 2_000_000L)) {
+        }
+
+        RecipeFileExporter.exportPreparedReplacing(
+                recipes, "farmersdelight", preparation.prepared(), () -> true);
+
+        assertTrue(Files.isRegularFile(recipes.resolve("farmersdelight/cooking_pot.yml")));
+        Path projectionFile = recipes.resolve("farmersdelight/kaleidoscope-stockpot.yml");
+        assertTrue(Files.isRegularFile(projectionFile));
+        String projectionYaml = Files.readString(projectionFile);
+        assertTrue(projectionYaml.contains("id: kc:stockpot"));
+        assertTrue(projectionYaml.contains("kc:fd-stockpot/farmersdelight/cooking_5fpot/default/stew"));
+    }
+
+    @Test
+    void replacingAnExportRemovesAProjectionFileThatIsNoLongerGenerated() throws Exception {
+        Path recipes = this.directory.resolve("cleanup");
+        var projected = RecipeFileExporter.beginPrepare("farmersdelight",
+                List.of(recipe("kc:fd-stockpot/farmersdelight/stew", "kc:stockpot")),
+                Map.of("kc:stockpot", "kaleidoscope-stockpot"));
+        while (!projected.advance(32, 2_000_000L)) {
+        }
+        RecipeFileExporter.exportPreparedReplacing(
+                recipes, "farmersdelight", projected.prepared(), () -> true);
+        Path stale = recipes.resolve("farmersdelight/kaleidoscope-stockpot.yml");
+        assertTrue(Files.isRegularFile(stale));
+
+        var originalsOnly = RecipeFileExporter.beginPrepare("farmersdelight",
+                List.of(recipe("farmersdelight:cooking_5fpot/default/stew",
+                        "farmersdelight:cooking_pot")));
+        while (!originalsOnly.advance(32, 2_000_000L)) {
+        }
+        RecipeFileExporter.exportPreparedReplacing(
+                recipes, "farmersdelight", originalsOnly.prepared(), () -> true);
+
+        assertFalse(Files.exists(stale));
+        assertTrue(Files.isRegularFile(recipes.resolve("farmersdelight/cooking_pot.yml")));
+    }
+
+    @Test
+    void rejectsUnsafePreferredWorkstationFileNames() throws Exception {
+        var preparation = RecipeFileExporter.beginPrepare("farmersdelight",
+                List.of(recipe("kc:fd-stockpot/farmersdelight/stew", "kc:stockpot")),
+                Map.of("kc:stockpot", "../kaleidoscope-stockpot"));
+        while (!preparation.advance(32, 2_000_000L)) {
+        }
+
+        assertThrows(IllegalArgumentException.class, () -> RecipeFileExporter.exportPreparedReplacing(
+                this.directory.resolve("unsafe"), "farmersdelight",
+                preparation.prepared(), () -> true));
+    }
+
     private static Map<String, String> contents(Path directory) throws Exception {
         Map<String, String> contents = new LinkedHashMap<>();
         try (var paths = Files.walk(directory)) {
@@ -179,8 +240,12 @@ class RecipeFileExporterTest {
     }
 
     private static DisplayRecipe recipe(String id) {
+        return recipe(id, "private:station");
+    }
+
+    private static DisplayRecipe recipe(String id, String workstationId) {
         return new DisplayRecipe(id,
-                new RecipeWorkstation("private:station",
+                new RecipeWorkstation(workstationId,
                         RecipeItem.of("minecraft:crafting_table"), "Private"),
                 RecipeLayout.defaults(), List.of(),
                 List.of(new RecipeResult(RecipeItem.of("minecraft:stone"), 1, 16, null)),

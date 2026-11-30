@@ -100,7 +100,8 @@ final class RecipeExportCoordinator implements AutoCloseable {
             try {
                 RecipeSource source = this.sources.enabled(id) ? this.sources.source(id) : null;
                 if (source == null) throw new IllegalStateException("source plugin is missing or disabled");
-                request.handles.put(id, new SourceHandle(source, this.sources.outputDirectory(source)));
+                request.handles.put(id, new SourceHandle(source, this.sources.outputDirectory(source),
+                        source.outputFileNames()));
             } catch (IOException | RuntimeException | LinkageError error) {
                 request.captureFailures.put(id, error);
             }
@@ -176,7 +177,8 @@ final class RecipeExportCoordinator implements AutoCloseable {
         }
     }
 
-    private record SourceHandle(RecipeSource source, String output) {}
+    private record SourceHandle(RecipeSource source, String output,
+                                Map<String, String> outputFileNames) {}
 
     private final class Request {
         private final List<String> ids;
@@ -234,19 +236,20 @@ final class RecipeExportCoordinator implements AutoCloseable {
                                 if (exists) {
                                     sources.exported(id, source, new RecipeFileExporter.Result(false, 0, 0));
                                     this.later();
-                                } else this.capture(id, source, output);
+                                } else this.capture(id, source, output, handle.outputFileNames());
                             });
                         } catch (IOException | RuntimeException | LinkageError error) {
                             global(this, () -> this.failed(id, error));
                         }
                     });
-                } else this.capture(id, source, output);
+                } else this.capture(id, source, output, handle.outputFileNames());
             } catch (RuntimeException | LinkageError error) {
                 this.failed(id, error);
             }
         }
 
-        private void capture(String id, RecipeSource source, String output) {
+        private void capture(String id, RecipeSource source, String output,
+                             Map<String, String> outputFileNames) {
             long started = System.nanoTime();
             long generation;
             int workstations;
@@ -259,7 +262,7 @@ final class RecipeExportCoordinator implements AutoCloseable {
                 generation = runtime.generation();
                 var captured = List.copyOf(source.capture());
                 workstations = ExternalRecipeService.workstationCount(captured);
-                preparation = RecipeFileExporter.beginPrepare(id, captured);
+                preparation = RecipeFileExporter.beginPrepare(id, captured, outputFileNames);
             } catch (RuntimeException | LinkageError error) {
                 this.failed(id, error);
                 return;

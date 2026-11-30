@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ExtensionResourceTest {
     @Test
@@ -27,6 +28,14 @@ class ExtensionResourceTest {
             assertEquals(16, image.getWidth());
             assertEquals(16, image.getHeight());
         }
+    }
+
+    @Test
+    void enablesStockpotProjectionByDefaultAtTheExtensionRevisionVersion() throws Exception {
+        YamlConfiguration extension = yaml("extension.yml");
+        assertEquals("1.2.0.1", extension.getString("version"));
+        assertTrue(extension.getBoolean(
+                "integration-defaults.kaleidoscope-stockpot-projection"));
     }
 
     private InputStream resource(String path) {
