@@ -93,7 +93,7 @@ messages:
   integration-unknown-error: Неизвестная ошибка; проверь консоль.
   integration-config-detected: '<#D8B278>Ожидание конфигурации интеграции: интеграции {plugins} и предустановки категорий {presets}.</#D8B278>'
   integration-config-open: <#79CFC9>[Конфигурация открытой интеграции]</#79CFC9>
-  integration-config-open-hover: <#B8C0CC>Открыть настройки интеграции на странице управления /cer</#B8C0CC>
+  integration-config-open-hover: '<#B8C0CC>Открыть настройки интеграции: /cer manage integrations</#B8C0CC>'
   integration-config-empty: <#8793A5>Нет интеграций или предустановок категорий, ожидающих настройки. </#8793A5>
   integration-config-no-detected: <#8793A5> Специально поддерживаемых плагинов или адаптированных пакетов ресурсов обнаружено не было. </#8793A5>
   integration-config-saved: <#98C69A>Конфигурация интеграции сохранена.</#98C69A>

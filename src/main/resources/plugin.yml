@@ -5,7 +5,7 @@ api-version: '${mc.api.version}'
 authors: [che1s]
 description: Recipe browser for CraftEngine with categories and search
 depend: [ CraftEngine ]
-softdepend: [ FarmersDelight, Farmersdelight-Plugin-Pro, KaleidoscopeCookeryPlugin, CustomCrops ]
+softdepend: [ FarmersDelight, Farmersdelight-Plugin-Pro, KaleidoscopeCookeryPlugin, CustomCrops, Slimefun ]
 folia-supported: ${platform.foliaSupported}
 commands:
   cer:

@@ -25,6 +25,9 @@ public final class RecipePresentation {
         if (workstationId.startsWith("customcrops:pot/")) {
             return "cer_ccrops_gui:customcrops_gui";
         }
+        if (workstationId.startsWith("slimefun:")) {
+            return "cer_slimefun_gui:recipe_gui";
+        }
         return switch (workstationId) {
             case "kc:chopping_board" -> "cer_kc_gui:chopping_board_gui";
             case "kc:millstone" -> "cer_kc_gui:millstone_gui";

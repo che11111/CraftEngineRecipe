@@ -93,7 +93,7 @@ messages:
   integration-unknown-error: 未知錯誤，請檢視控制檯
   integration-config-detected: <#D8B278>檢測到待處理的適配配置：適配外掛 {plugins} 項，分類預設 {presets} 項。</#D8B278>
   integration-config-open: <#79CFC9>[開啟適配配置]</#79CFC9>
-  integration-config-open-hover: <#B8C0CC>開啟 /cer manage 管理頁中的適配配置</#B8C0CC>
+  integration-config-open-hover: <#B8C0CC>開啟適配配置：/cer manage integrations</#B8C0CC>
   integration-config-empty: <#8793A5>當前沒有需要處理的適配外掛或分類預設。</#8793A5>
   integration-config-no-detected: <#8793A5>當前沒有檢測到 CER 特別支援的外掛或資源包。</#8793A5>
   integration-config-saved: <#98C69A>適配配置已儲存。</#98C69A>

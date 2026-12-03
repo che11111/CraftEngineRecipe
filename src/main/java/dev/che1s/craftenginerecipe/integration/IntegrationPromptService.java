@@ -4,7 +4,6 @@ import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.config.IntegrationSettings;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickCallback;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 import org.bukkit.Bukkit;
@@ -14,7 +13,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.server.PluginEnableEvent;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -32,6 +30,7 @@ import java.util.function.Function;
  */
 public final class IntegrationPromptService implements Listener {
     private static final String ADMIN_PERMISSION = "craftenginerecipe.admin";
+    static final String OPEN_INTEGRATIONS_COMMAND = "/cer manage integrations";
 
     private final CraftEngineRecipePlugin plugin;
     private final Set<UUID> notified = ConcurrentHashMap.newKeySet();
@@ -138,21 +137,15 @@ public final class IntegrationPromptService implements Listener {
         player.sendMessage(this.plugin.lang(player).message("messages.integration-config-detected",
                 "plugins", String.valueOf(pluginCount),
                 "presets", String.valueOf(presetCount)));
-        UUID playerId = player.getUniqueId();
-        ClickCallback<net.kyori.adventure.audience.Audience> callback = audience -> {
-            Player clicker = audience instanceof Player clicked ? clicked
-                    : Bukkit.getPlayer(playerId);
-            if (clicker != null && clicker.isOnline()) {
-                this.plugin.browser(clicker).openNamespaceManager(clicker);
-            }
-        };
-        Component button = this.plugin.lang(player).component("messages.integration-config-open")
-                .clickEvent(ClickEvent.callback(callback,
-                        ClickCallback.Options.builder().uses(1)
-                                .lifetime(Duration.ofMinutes(10L)).build()))
+        Component button = withIntegrationManagementClick(
+                        this.plugin.lang(player).component("messages.integration-config-open"))
                 .hoverEvent(HoverEvent.showText(this.plugin.lang(player).component(
                         "messages.integration-config-open-hover")));
         player.sendMessage(button);
+    }
+
+    static Component withIntegrationManagementClick(Component component) {
+        return component.clickEvent(ClickEvent.runCommand(OPEN_INTEGRATIONS_COMMAND));
     }
 
     /** 保存管理页中的适配插件选择，并执行必要的导出和索引刷新。 */

@@ -93,7 +93,7 @@ messages:
   integration-unknown-error: Unbekannter Fehler; Überprüfen Sie die Konsole.
   integration-config-detected: '<#D8B278>Ausstehende Integrationskonfiguration: {plugins} Integrationen und {presets} Kategorievoreinstellungen.</#D8B278>'
   integration-config-open: <#79CFC9>[Integrationskonfiguration öffnen]</#79CFC9>
-  integration-config-open-hover: <#B8C0CC>Öffnen Sie die Integrationseinstellungen auf der /cer-Verwaltungsseite</#B8C0CC>
+  integration-config-open-hover: '<#B8C0CC>Integrationseinstellungen öffnen: /cer manage integrations</#B8C0CC>'
   integration-config-empty: <#8793A5>Es gibt keine Integrationen oder Kategorievoreinstellungen, die auf die Konfiguration warten.</#8793A5>
   integration-config-no-detected: <#8793A5>Es wurden keine speziell unterstützten Plugins oder angepassten Ressourcenpakete erkannt.</#8793A5>
   integration-config-saved: <#98C69A>Integrationskonfiguration gespeichert.</#98C69A>

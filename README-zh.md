@@ -6,7 +6,7 @@
 
 <p align="center">基于 CraftEngine 的物品与配方浏览插件，支持分类浏览、拼音搜索和配方用途查询。CER 不仅是配方书，也可以作为完整的 CE 物品图鉴。</p>
 
-> 目前 1.2.0-alpha5 版本可能不太稳定。请先使用 Release 中发布的版本。
+> 目前 1.2.0-alpha6 版本可能不太稳定。请先使用 Release 中发布的版本。
 
 
 <p align="center">
@@ -113,7 +113,7 @@ CER 内置五种主菜单贴图风格，玩家可在服务端已启用的样式�
 - **快速搜索**：支持物品 ID、名称、翻译键、中文拼音及首字母搜索。
 - **游戏内管理**：通过 `/cer manage` 编辑分类、可见权限、隐藏规则、排序、合成器顺序、自定义按钮和菜单包启用状态，支持空白样式预览，以及正式配置与未应用配置互相移动。
 - **统一配方索引**：原版、CraftEngine 和各适配插件的配方可导出到 `recipes/` 后统一浏览，文件修改自动重载；其他插件也可通过 CER Recipe API 接入。
-- **可选配方扩展**：农夫乐事、樱途乐事、森罗物语、CustomCrops 和私有来源适配器以独立 JAR 放在 `plugins/CraftEngineRecipe/extensions/`，无需重新构建主插件；通过 `/cer manage integrations` 管理启用状态。
+- **可选配方扩展**：农夫乐事、樱途乐事、森罗物语、CustomCrops、Slimefun 和私有来源适配器以独立 JAR 放在 `plugins/CraftEngineRecipe/extensions/`，无需重新构建主插件；通过 `/cer manage integrations` 管理启用状态。
 - **主配置管理**：在 `/cer manage` 中打开 `config.yml`，可直接修改数据来源、搜索上限、快捷键与重载行为。
 - **自动与玩家级语言**：插件提供英语、简体中文、繁体中文、日语、韩语、德语、法语、西班牙语和俄语。服务端语言会自动识别，玩家也可在“个性化”中选择这 9 种语言。
 - **个性化与续接**：玩家可选择菜单风格、默认页面和关闭恢复行为；个性化与浏览会话统一保存在 `player-preferences.db`。
@@ -129,7 +129,7 @@ CER 内置五种主菜单贴图风格，玩家可在服务端已启用的样式�
 | <a href="https://github.com/che11111/WoodworkingSaw"><img src="img/compatible-plugin-logos/woodworkingsaw.png" alt="WoodworkingSaw" width="64"></a> | [WoodworkingSaw](https://github.com/che11111/WoodworkingSaw) | 通过 CER Recipe API 直接将 `transformations.yml` 转化规则发布到配方页面；CER 为 API 配方准备了统一的 `cer_api_gui` UI 贴图。 |
 
 
-> CER 为煎锅、Kaleidoscope Cookery 设备、CustomCrops 种植盆页和 API 配方分别绘制了多套专用配方 UI 贴图。
+> CER 为煎锅、Kaleidoscope Cookery 设备、CustomCrops 种植盆页、Slimefun 物品和 API 配方分别提供专用资源包。
 
 ## 运行要求
 
@@ -233,6 +233,7 @@ plugins/CraftEngineRecipe/
 │   ├── cer-ext-trailtalesdelight_v<版本>.jar
 │   ├── cer-ext-kaleidoscope_v<版本>.jar
 │   ├── cer-ext-customcrops_v<版本>.jar
+│   ├── cer-ext-slimefun_v<版本>.jar
 │   └── cer-ext-private-alchemy_v<版本>.jar
 ├── extensions-data/                   # 扩展数据、来源目录所有权与版本标记
 ├── config.yml                         # 主配置：菜单、搜索、快捷键、更新及浏览默认值
@@ -254,10 +255,12 @@ plugins/CraftEngineRecipe/
 │       ├── farmersdelight/{<locale>}.yml        # 农夫乐事标题、条件和配方说明
 │       ├── kaleidoscope/{<locale>}.yml          # 森罗物语设备名称、加工和品质说明
 │       ├── customcrops/{<locale>}.yml           # 星露谷种植盆、季节、环境和肥料文本
+│       ├── slimefun/{<locale>}.yml              # Slimefun 工作台标题、分类和研究说明
 │       ├── cultivation/{<locale>}.yml           # 耕地、种子、基质和种植条件说明
 │       ├── minecraft/{<locale>}.yml             # 原版合成器显示名称
 │       └── private_alchemy/{<locale>}.yml       # 私有来源模板文案
 ├── recipes/                           # CER 实际加载的自定义与导出配方
+│   └── slimefun/                      # 每个 Slimefun RecipeType 一个配方文件
 └── resources/                         # 核心与扩展资源本地副本，用于合并到 CE 资源包
 ```
 

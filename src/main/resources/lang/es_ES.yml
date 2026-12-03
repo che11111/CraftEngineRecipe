@@ -93,7 +93,7 @@ messages:
   integration-unknown-error: Error desconocido; revisa la consola.
   integration-config-detected: '<#D8B278>Configuración de integración pendiente: integraciones {plugins} y ajustes preestablecidos de categoría {presets}.</#D8B278>'
   integration-config-open: <#79CFC9>[Abrir configuración de integración]</#79CFC9>
-  integration-config-open-hover: <#B8C0CC>Obra la configuración de integración en la página de administración /cer</#B8C0CC>
+  integration-config-open-hover: '<#B8C0CC>Abrir la configuración de integración: /cer manage integrations</#B8C0CC>'
   integration-config-empty: <#8793A5>No hay integraciones ni ajustes preestablecidos de categoría en espera de configuración.</#8793A5>
   integration-config-no-detected: <#8793A5>No se detectaron complementos especialmente compatibles ni paquetes de recursos adaptados.</#8793A5>
   integration-config-saved: <#98C69A>Configuración de integración guardada.</#98C69A>

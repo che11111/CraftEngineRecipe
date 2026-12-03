@@ -27,17 +27,18 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
           cache: maven
+          problem-matcher: true
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -53,13 +54,13 @@ jobs:
       - name: Verify release artifacts
         run: |
           test "$(find dist -maxdepth 1 -type f -name 'CraftEngineRecipe-*.jar' | wc -l)" -eq 4
-          test "$(find dist/extensions -maxdepth 1 -type f -name 'cer-ext-*.jar' | wc -l)" -eq 9
+          test "$(find dist/extensions -maxdepth 1 -type f -name 'cer-ext-*.jar' | wc -l)" -eq 10
           for jar in dist/*.jar dist/extensions/*.jar; do
             unzip -tq "$jar" >/dev/null
           done
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: CraftEngineRecipe-${{ github.sha }}
           path: |
@@ -80,7 +81,7 @@ jobs:
 
     steps:
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: CraftEngineRecipe-${{ github.sha }}
           path: release

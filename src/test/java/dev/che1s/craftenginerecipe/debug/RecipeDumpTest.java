@@ -10,7 +10,6 @@ import net.momirealms.craftengine.core.item.ItemBuildContext;
 import net.momirealms.craftengine.core.item.recipe.FixedResultRecipe;
 import net.momirealms.craftengine.core.item.recipe.FunctionalRecipe;
 import net.momirealms.craftengine.core.item.recipe.Ingredient;
-import net.momirealms.craftengine.core.item.recipe.IngredientElement;
 import net.momirealms.craftengine.core.item.recipe.RecipeType;
 import net.momirealms.craftengine.core.item.recipe.input.RecipeInput;
 import net.momirealms.craftengine.core.item.recipe.result.CustomRecipeResult;
@@ -23,6 +22,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -51,8 +51,7 @@ class RecipeDumpTest {
     }
 
     @Test void craftEngineSnapshotIncludesIngredientRulesAndResultWithoutBuildingOrCraftingItems() {
-        var ingredient = Ingredient.of(List.of(IngredientElement.item(Key.of("test:input")), IngredientElement.tag(Key.of("test:tag"))),
-                Set.of(), Set.of(), true, 4, null);
+        var ingredient = ingredient(4, true);
         var result = RecipeDump.nativeRecipe(new NativeRecipe(ingredient));
         assertEquals("test:recipe", result.get("id").getAsString());
         assertEquals("CRAFTING", result.get("type").getAsString());
@@ -78,7 +77,7 @@ class RecipeDumpTest {
     }
 
     @Test void craftEngineRecipesWithAbsentOptionalFunctionsAndPostProcessorsStillExport() {
-        var ingredient = Ingredient.of(List.of(IngredientElement.item(Key.of("test:input"))), Set.of(), Set.of(), true, 1, null);
+        var ingredient = ingredient(1, false);
         var result = RecipeDump.nativeRecipe(new NativeRecipe(ingredient, null));
         assertEquals("test:output", result.getAsJsonObject("result").get("item").getAsString());
         assertEquals(7, result.getAsJsonObject("result").get("amount").getAsInt());
@@ -87,8 +86,7 @@ class RecipeDumpTest {
     }
 
     @Test void legacyTrimRecipesWithoutAnExplicitPatternRetainTheirOtherFields() {
-        var ingredient = Ingredient.of(List.of(IngredientElement.item(Key.of("test:input"))),
-                Set.of(), Set.of(), true, 1, null);
+        var ingredient = ingredient(1, false);
         JsonObject result = new JsonObject();
         RecipeDump.smithingTrimFields(result, ingredient, ingredient, ingredient, null);
 
@@ -96,6 +94,34 @@ class RecipeDumpTest {
         assertEquals(ingredient.count(), result.getAsJsonObject("template").get("amount").getAsInt());
         assertEquals(ingredient.count(), result.getAsJsonObject("base").get("amount").getAsInt());
         assertEquals(ingredient.count(), result.getAsJsonObject("addition").get("amount").getAsInt());
+    }
+
+    private static Ingredient ingredient(int count, boolean includeTag) {
+        try {
+            ClassLoader loader = Ingredient.class.getClassLoader();
+            Class<?> selectorType = selectorType(loader);
+            List<Object> elements = new ArrayList<>();
+            elements.add(selectorType.getMethod("item", Key.class).invoke(null, Key.of("test:input")));
+            if (includeTag) {
+                elements.add(selectorType.getMethod("tag", Key.class).invoke(null, Key.of("test:tag")));
+            }
+            Class<?> predicateType = Class.forName(
+                    "net.momirealms.craftengine.core.item.recipe.predicate.DataComponentPredicate", false, loader);
+            return (Ingredient) Ingredient.class.getMethod(
+                    "of", List.class, Set.class, Set.class, boolean.class, int.class, predicateType)
+                    .invoke(null, elements, Set.of(), Set.of(), true, count, null);
+        } catch (ReflectiveOperationException error) {
+            throw new AssertionError("Cannot create a version-neutral CraftEngine ingredient", error);
+        }
+    }
+
+    private static Class<?> selectorType(ClassLoader loader) throws ClassNotFoundException {
+        try {
+            return Class.forName("net.momirealms.craftengine.core.item.ItemSelector", false, loader);
+        } catch (ClassNotFoundException legacy) {
+            return Class.forName(
+                    "net.momirealms.craftengine.core.item.recipe.IngredientElement", false, loader);
+        }
     }
 
     private record NativeRecipe(Ingredient ingredient, PostProcessor[] postProcessors) implements FixedResultRecipe, FunctionalRecipe {

@@ -40,6 +40,8 @@ class ChestRecipeRendererTest {
         assertTrue(ChestRecipeRenderer.shouldApplyGuiBackground("farmersdelight:skillet", "农夫乐事·煎锅"));
         assertTrue(ChestRecipeRenderer.shouldApplyGuiBackground("customcrops:pot/default", "种植盆 · 卷心菜"));
         assertTrue(ChestRecipeRenderer.shouldApplyGuiBackground("minecraft:cultivation", "耕地"));
+        assertTrue(ChestRecipeRenderer.shouldApplyGuiBackground(
+                "slimefun:enhanced_crafting_table", "粘液科技 · 增强工作台"));
         assertEquals("cer_api_gui:default_recipe_gui",
                 dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                         .backgroundImage("cer_api:addon/recipe", "minecraft:crafting_table"));
@@ -57,6 +59,9 @@ class ChestRecipeRendererTest {
         assertEquals("cer_cultivation_gui:cultivation_gui",
                 dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                         .backgroundImage("minecraft:cultivation"));
+        assertEquals("cer_slimefun_gui:recipe_gui",
+                dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
+                        .backgroundImage("slimefun:enhanced_crafting_table"));
         assertNull(dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                 .backgroundImage("example:unknown"));
     }

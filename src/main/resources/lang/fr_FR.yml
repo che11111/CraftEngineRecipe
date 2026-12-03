@@ -93,7 +93,7 @@ messages:
   integration-unknown-error: Erreur inconnue ; vérifiez la console.
   integration-config-detected: '<#D8B278>Configuration d''intégration en attente : intégrations {plugins} et préréglages de catégorie {presets}.</#D8B278>'
   integration-config-open: <#79CFC9>[Configuration d'intégration ouverte]</#79CFC9>
-  integration-config-open-hover: <#B8C0CC>Ouvrir les paramètres d'intégration dans la page de gestion /cer</#B8C0CC>
+  integration-config-open-hover: '<#B8C0CC>Ouvrir les paramètres d''intégration : /cer manage integrations</#B8C0CC>'
   integration-config-empty: <#8793A5>Il n’y a aucune intégration ou préréglage de catégorie en attente de configuration.</#8793A5>
   integration-config-no-detected: <#8793A5>Aucun plug-in spécialement pris en charge ou pack de ressources adapté n'a été détecté.</#8793A5>
   integration-config-saved: <#98C69A>Configuration d'intégration enregistrée.</#98C69A>

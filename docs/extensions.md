@@ -18,7 +18,7 @@ CER 核心负责配方索引、搜索、分类、GUI 和资源包；需要访问
 
 这是一项项目发布约定，不属于标准三段式 SemVer，也不强制扩展版本的前三段与正在运行的核心版本完全相同。实际兼容范围由 `extension.yml` 的 `requires-cer` 声明；CER 更新到 `1.2.1` 后，只要原扩展仍兼容且满足声明，就可以继续使用，无需仅为对齐编号重新发布。
 
-多数随包扩展仍使用 `1.2.0.0`；森罗物语扩展因增加公共 API 聚合读取、Trail & Tales Delight 因改为询问后启用、农夫乐事扩展因增加森罗高汤锅投影而分别更新为 `1.2.0.1`。核心仍为 `1.2.0-alpha5`，扩展的 `requires-cer: ">=1.2.0-alpha5"` 保持不变。版本命名约定不会自动提高最低核心要求。
+多数随包扩展仍使用 `1.2.0.0`；森罗物语扩展因增加公共 API 聚合读取、Trail & Tales Delight 因改为询问后启用、农夫乐事扩展因增加森罗高汤锅投影、Slimefun 扩展因补齐原生指南材质与 CER 配方背景而分别更新为 `1.2.0.1`。核心已升级为 `1.2.0-alpha6`，扩展的 `requires-cer: ">=1.2.0-alpha5"` 保持不变。版本命名约定不会自动提高最低核心要求。
 
 从原来的 `1.2.0` 文件迁移时，请用新的 `1.2.0.0` JAR 替换旧文件，每个扩展只保留一个版本，然后完整重启。版本比较将省略的末尾零视为相同，即 `1.2.0` 与 `1.2.0.0` 等价；不要依赖同时保留两份文件来完成这次命名迁移。已有扩展目录不会因替换核心 JAR 而自动更新。
 
@@ -35,6 +35,7 @@ plugins/CraftEngineRecipe/
 │   ├── cer-ext-trailtalesdelight_v<版本>.jar
 │   ├── cer-ext-kaleidoscope_v<版本>.jar
 │   ├── cer-ext-customcrops_v<版本>.jar
+│   ├── cer-ext-slimefun_v<版本>.jar
 │   └── cer-ext-private-alchemy_v<版本>.jar
 ├── extensions-data/
 │   ├── craftengine-cultivation/
@@ -45,6 +46,7 @@ plugins/CraftEngineRecipe/
     ├── farmersdelight/
     ├── kaleidoscope/
     ├── customcrops/
+    ├── slimefun/
     └── private_alchemy/
 ```
 
@@ -152,6 +154,8 @@ Farmer's Delight Pro 使用独立的 `cer-ext-farmersdelightpro_v<版本>.jar`�
 
 `cer-ext-farmersdelight` 可在同时启用 Farmer's Delight、Kaleidoscope Cookery 及两者的 CER 来源时，将 `farmersdelight:cooking_pot` 配方投影到 `kc:stockpot`。投影默认开启，配置键为 `integrations.farmersdelight.kaleidoscope-stockpot-projection`，生成在 `recipes/farmersdelight/kaleidoscope-stockpot.yml`；原锅配方继续保留。原料候选、数量、容器、结果与原有说明保持不变，配方 ID 使用 `kc:fd-stockpot/farmersdelight/...`，权限使用 `kaleidoscopecookery.recipe.browse`。关闭投影并重新导出后，该文件会随 Farmer's Delight 来源目录一起移除。
 
+`cer-ext-slimefun` 读取 Slimefun 的 `getEnabledSlimefunItems()`，并通过公开的 `getId()`、`getRecipeType()`、`getRecipe()` 与 `getRecipeOutput()` 生成展示配方。配方按 `RecipeType.getKey()` 分组，每个类型生成一个 `recipes/slimefun/<类型>.yml`；`slimefun:null`、空输入和空产物的条目会跳过。扩展内置 `cer_slimefun_gui` subpack，包含 `粘液科技材质二改优化0.3.1` 的完整本体与附属模型、纹理和 1.21.6+ 物品定义；每个 ItemStack 的完整序列化数据会写入 YAML，客户端模型则由该 subpack 提供。该扩展只发布只读配方页，不注册或改变 Slimefun 的实际合成逻辑。
+
 保留 `cer_fd_gui` 等现有 pack ID，是因为生成的配方和菜单背景已经引用这些命名空间。JAR 内的 `resourcepack/` 不会自动发送给客户端，必须由核心提取并合并；直接塞进扩展 JAR 并不会让客户端加载贴图。
 
 物品 ID 使用标准 `namespace:path` 格式，优先推荐扩展自己资源包中的代表性物品，再列出原版备用物品。上面的农夫乐事示例会优先显示烹饪锅；扩展物品不存在或无法构建时，自动回退到原版炼药锅。依赖不满足的已加载扩展不会创建来源，并会显示在 `/cer manage` 的右键不支持列表中。
@@ -244,7 +248,7 @@ public final class MyRecipeSource implements RecipeSource {
 
 CraftEngine 物品的显示名优先使用 `ItemDefinition.translationKey()`，再从当前玩家的 CraftEngine 资源包和 `configuration/lang/<locale>.yml` 合并翻译中查找。只有翻译键缺失时才回退到 `ItemNameProcessor`、`CustomNameProcessor` 或物品 ID。
 
-扩展自己声明工作台导航顺序和标题表现，核心不包含 FarmersDelight、Kaleidoscope、CustomCrops 或某一语言专用的空格、粗体规则。两个文件职责分离：
+扩展自己声明工作台导航顺序和标题表现，核心不包含 FarmersDelight、Kaleidoscope、CustomCrops、Slimefun 或某一语言专用的空格、粗体规则。两个文件职责分离：
 
 - `workstation-presets.yml`：`navigation/workstations.yml` 的工作台顺序、动态工作台前缀归属和标题表现。
 - `category-presets.yml`：`navigation/categories.yml` 的完整分类预设。
@@ -346,6 +350,7 @@ dist/extensions/cer-ext-farmersdelightpro_v<版本>.jar
 dist/extensions/cer-ext-trailtalesdelight_v<版本>.jar
 dist/extensions/cer-ext-kaleidoscope_v<版本>.jar
 dist/extensions/cer-ext-customcrops_v<版本>.jar
+dist/extensions/cer-ext-slimefun_v<版本>.jar
 dist/extensions/cer-ext-private-alchemy_v<版本>.jar
 ```
 

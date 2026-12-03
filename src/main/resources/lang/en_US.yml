@@ -93,7 +93,7 @@ messages:
   integration-unknown-error: Unknown error; check the console.
   integration-config-detected: '<#D8B278>Pending integration configuration: {plugins} integrations and {presets} category presets.</#D8B278>'
   integration-config-open: <#79CFC9>[Open integration configuration]</#79CFC9>
-  integration-config-open-hover: <#B8C0CC>Open integration settings in the /cer manage page</#B8C0CC>
+  integration-config-open-hover: '<#B8C0CC>Open integration settings: /cer manage integrations</#B8C0CC>'
   integration-config-empty: <#8793A5>There are no integrations or category presets awaiting configuration.</#8793A5>
   integration-config-no-detected: <#8793A5>No specially supported plugins or adapted resource packs were detected.</#8793A5>
   integration-config-saved: <#98C69A>Integration configuration saved.</#98C69A>

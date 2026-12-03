@@ -99,7 +99,7 @@ messages:
   integration-unknown-error: 未知错误，请查看控制台
   integration-config-detected: '<#D8B278>检测到待处理的适配配置：适配插件 {plugins} 项，分类预设 {presets} 项。</#D8B278>'
   integration-config-open: '<#79CFC9>[打开适配配置]</#79CFC9>'
-  integration-config-open-hover: '<#B8C0CC>打开 /cer manage 管理页中的适配配置</#B8C0CC>'
+  integration-config-open-hover: '<#B8C0CC>打开适配配置：/cer manage integrations</#B8C0CC>'
   integration-config-empty: '<#8793A5>当前没有需要处理的适配插件或分类预设。</#8793A5>'
   integration-config-no-detected: '<#8793A5>当前没有检测到 CER 特别支持的插件或资源包。</#8793A5>'
   integration-config-saved: '<#98C69A>适配配置已保存。</#98C69A>'

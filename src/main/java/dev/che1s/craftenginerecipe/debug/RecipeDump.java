@@ -6,6 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
+import dev.che1s.craftenginerecipe.compat.CraftEngineCompatibility;
 import dev.che1s.craftenginerecipe.platform.Platform;
 import dev.che1s.craftenginerecipe.recipe.RecipeEntry;
 import net.momirealms.craftengine.core.item.recipe.*;
@@ -164,9 +165,7 @@ final class RecipeDump {
         out.addProperty("amount", ingredient.count());
         JsonArray elements = new JsonArray();
         for (var element : ingredient.elements()) {
-            if (element instanceof IngredientElement.Item item) elements.add(item.id().toString());
-            else if (element instanceof IngredientElement.Tag tag) elements.add("#" + tag.tag());
-            else elements.add(element.toString());
+            elements.add(CraftEngineCompatibility.selector(element).displayText());
         }
         out.add("elements", elements);
         JsonArray items = new JsonArray();

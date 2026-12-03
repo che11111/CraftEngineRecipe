@@ -171,6 +171,9 @@ class LanguageBundleCoverageTest {
                     locale + " reload usage");
             assertTrue(values.get("messages.manage-usage").contains("/cer manage"),
                     locale + " manage usage");
+            assertTrue(values.get("messages.integration-config-open-hover")
+                            .contains("/cer manage integrations"),
+                    locale + " integration prompt command");
             assertFalse(values.get("messages.manage-usage").contains("|menu]"),
                     locale + " removed menu entry");
             assertTrue(values.get("messages.menu-packs-usage").replace("\\<", "<")

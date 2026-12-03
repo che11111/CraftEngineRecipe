@@ -6,7 +6,7 @@
 
 <p align="center">An item and recipe browser for CraftEngine, with category browsing, pinyin search, and recipe-usage lookup. CER is not only a recipe book; it can also serve as a complete catalog of CraftEngine items.</p>
 
-> Version 1.2.0-alpha5 may still be unstable. Please use a version published in Releases first.
+> Version 1.2.0-alpha6 may still be unstable. Please use a version published in Releases first.
 
 
 <p align="center">
@@ -113,7 +113,7 @@ Only a selection is shown here. For more CER interface textures, visit the [Inte
 - **Fast search**: search by item ID, name, translation key, Chinese pinyin, or pinyin initials.
 - **In-game management**: use `/cer manage` to edit categories, visibility permissions, hiding rules, ordering, workstation order, custom buttons, and menu-pack availability, including blank style previews and moving entries between applied and unapplied configurations.
 - **Unified recipe index**: vanilla, CraftEngine, and supported integration recipes can be exported under `recipes/` and browsed together, with automatic reload after file edits; other plugins can also connect through the CER Recipe API.
-- **Optional recipe extensions**: Farmer's Delight, Trail & Tales Delight, Kaleidoscope Cookery, CustomCrops, and private source adapters ship as separate JARs under `plugins/CraftEngineRecipe/extensions/`, so the core plugin does not need to be rebuilt. Manage their enabled state through `/cer manage integrations`.
+- **Optional recipe extensions**: Farmer's Delight, Trail & Tales Delight, Kaleidoscope Cookery, CustomCrops, Slimefun, and private source adapters ship as separate JARs under `plugins/CraftEngineRecipe/extensions/`, so the core plugin does not need to be rebuilt. Manage their enabled state through `/cer manage integrations`.
 - **Main configuration management**: open `config.yml` from `/cer manage` to edit data sources, search limits, hotkeys, and reload behavior.
 - **Automatic and per-player localization**: CER ships English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish, and Russian. The server language is detected automatically, and players can choose any of the nine languages in Personalization.
 - **Personalization and resume**: players can choose a menu style, landing page, and reopen behavior; preferences and browsing sessions are stored together in `player-preferences.db`.
@@ -129,7 +129,7 @@ Only a selection is shown here. For more CER interface textures, visit the [Inte
 | <a href="https://github.com/che11111/WoodworkingSaw"><img src="img/compatible-plugin-logos/woodworkingsaw.png" alt="WoodworkingSaw" width="64"></a> | [WoodworkingSaw](https://github.com/che11111/WoodworkingSaw) | Publishes `transformations.yml` transformation rules directly to recipe pages through the CER Recipe API. CER provides the shared `cer_api_gui` interface textures for API recipes. |
 
 
-> CER provides dedicated recipe interface textures for the skillet, Kaleidoscope Cookery appliances, CustomCrops planter pages, and API recipes.
+> CER provides dedicated resource packs for the skillet, Kaleidoscope Cookery appliances, CustomCrops planter pages, Slimefun items, and API recipes.
 
 ## Requirements
 
@@ -233,6 +233,7 @@ plugins/CraftEngineRecipe/
 │   ├── cer-ext-trailtalesdelight_v<version>.jar
 │   ├── cer-ext-kaleidoscope_v<version>.jar
 │   ├── cer-ext-customcrops_v<version>.jar
+│   ├── cer-ext-slimefun_v<version>.jar
 │   └── cer-ext-private-alchemy_v<version>.jar
 ├── extensions-data/                   # Extension data, source-directory ownership, and version markers
 ├── config.yml                         # Main settings: menus, search, hotkeys, updates, and browser defaults
@@ -254,10 +255,12 @@ plugins/CraftEngineRecipe/
 │       ├── farmersdelight/{<locale>}.yml        # Farmer's Delight titles, conditions, and recipe notes
 │       ├── kaleidoscope/{<locale>}.yml          # Kaleidoscope appliance, processing, and quality text
 │       ├── customcrops/{<locale>}.yml           # CustomCrops planter, season, environment, and fertilizer text
+│       ├── slimefun/{<locale>}.yml              # Slimefun workstation titles, groups, and research notes
 │       ├── cultivation/{<locale>}.yml           # Cultivation stations, seeds, substrates, and planting notes
 │       ├── minecraft/{<locale>}.yml             # Vanilla workstation display names
 │       └── private_alchemy/{<locale>}.yml       # Private source template text
 ├── recipes/                           # Custom and exported recipes loaded by CER
+│   └── slimefun/                      # One recipe document per Slimefun RecipeType
 └── resources/                         # Local copies of core and extension resources merged into CraftEngine packs
 ```
 

@@ -93,7 +93,7 @@ messages:
   integration-unknown-error: 不明なエラー。コンソールを確認してください。
   integration-config-detected: '<#D8B278>保留中の統合構成: {plugins} 統合および {presets} カテゴリ プリセット。</#D8B278>'
   integration-config-open: <#79CFC9>[オープン統合構成]</#79CFC9>
-  integration-config-open-hover: <#B8C0CC>/cer 管理ページで統合設定を開く</#B8C0CC>
+  integration-config-open-hover: '<#B8C0CC>統合設定を開く: /cer manage integrations</#B8C0CC>'
   integration-config-empty: <#8793A5>構成を待っている統合またはカテゴリ プリセットはありません。</#8793A5>
   integration-config-no-detected: <#8793A5>特別にサポートされているプラグインまたは適応されたリソース パックは検出されませんでした。</#8793A5>
   integration-config-saved: <#98C69A>統合構成が保存されました。</#98C69A>

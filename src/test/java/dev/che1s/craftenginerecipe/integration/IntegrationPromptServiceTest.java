@@ -1,6 +1,8 @@
 package dev.che1s.craftenginerecipe.integration;
 
 import dev.che1s.craftenginerecipe.config.IntegrationSettings;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
 import org.junit.jupiter.api.Test;
 
 import java.util.LinkedHashMap;
@@ -9,6 +11,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class IntegrationPromptServiceTest {
     @Test
@@ -44,5 +47,15 @@ class IntegrationPromptServiceTest {
                         java.util.Set.of("farmersdelight"));
 
         assertEquals(List.of(), transition.newlyEnabled());
+    }
+
+    @Test
+    void promptButtonRunsIntegrationManagementCommand() {
+        Component button = IntegrationPromptService.withIntegrationManagementClick(Component.text("open"));
+
+        assertNotNull(button.clickEvent());
+        assertEquals(ClickEvent.Action.RUN_COMMAND, button.clickEvent().action());
+        assertEquals("/cer manage integrations",
+                ((ClickEvent.Payload.Text) button.clickEvent().payload()).value());
     }
 }
