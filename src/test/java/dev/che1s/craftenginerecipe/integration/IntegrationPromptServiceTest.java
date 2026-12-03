@@ -3,6 +3,7 @@ package dev.che1s.craftenginerecipe.integration;
 import dev.che1s.craftenginerecipe.config.IntegrationSettings;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import org.junit.jupiter.api.Test;
 
 import java.util.LinkedHashMap;
@@ -12,6 +13,7 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class IntegrationPromptServiceTest {
     @Test
@@ -55,7 +57,8 @@ class IntegrationPromptServiceTest {
 
         assertNotNull(button.clickEvent());
         assertEquals(ClickEvent.Action.RUN_COMMAND, button.clickEvent().action());
-        assertEquals("/cer manage integrations",
-                ((ClickEvent.Payload.Text) button.clickEvent().payload()).value());
+        String serialized = GsonComponentSerializer.gson().serialize(button);
+        assertTrue(serialized.contains("run_command"));
+        assertTrue(serialized.contains("/cer manage integrations"));
     }
 }

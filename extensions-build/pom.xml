@@ -96,7 +96,19 @@
         <module>trailtalesdelight</module>
         <module>kaleidoscope</module>
         <module>customcrops</module>
-        <module>slimefun</module>
         <module>private-alchemy</module>
     </modules>
+    <profiles>
+        <profile>
+            <id>local-slimefun</id>
+            <activation>
+                <file>
+                    <exists>slimefun/pom.xml</exists>
+                </file>
+            </activation>
+            <modules>
+                <module>slimefun</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>

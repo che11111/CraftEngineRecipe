@@ -110,7 +110,11 @@ cer_find_extension_jar() {
 }
 
 mkdir -p "$cer_stage/extensions"
-for cer_extension in craftengine craftengine-cultivation minecraft-cultivation farmersdelight farmersdelightpro trailtalesdelight kaleidoscope customcrops slimefun private-alchemy; do
+cer_extensions="craftengine craftengine-cultivation minecraft-cultivation farmersdelight farmersdelightpro trailtalesdelight kaleidoscope customcrops private-alchemy"
+if [ -f "$cer_project/extensions-build/slimefun/pom.xml" ]; then
+    cer_extensions="craftengine craftengine-cultivation minecraft-cultivation farmersdelight farmersdelightpro trailtalesdelight kaleidoscope customcrops slimefun private-alchemy"
+fi
+for cer_extension in $cer_extensions; do
     cer_extension_jar=$(cer_find_extension_jar "$cer_extension" \
         "$cer_project/extensions-build/$cer_extension/target")
     cp "$cer_extension_jar" "$cer_stage/extensions/"
