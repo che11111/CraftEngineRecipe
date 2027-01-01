@@ -15,7 +15,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Collection;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,17 +27,27 @@ import java.util.Map;
 final class SiteLanguages {
     private static final Gson JSON = new Gson();
 
-    // 首次安装时写入的 1.2.0.7 默认页脚也会出现在磁盘词典中。
-    private static final Map<String, String> PREVIOUS_COPYRIGHT = Map.of(
-            "zh_CN", "部分物品图标来自第三方插件，版权归各自权利人所有。部分页面贴图由 CraftEngineRecipe（CER）提供，版权归原作者所有。请在相应许可范围内使用或转载 CER 资源，其他用途请先取得权利人授权。",
-            "zh_TW", "部分物品圖示來自第三方外掛，著作權歸各自權利人所有。部分頁面材質由 CraftEngineRecipe（CER）提供，著作權歸原作者所有。請依相關授權使用或轉載 CER 資源，其他用途請先取得權利人同意。",
-            "en_US", "Some item icons come from third-party plugins and belong to their respective rights holders. CraftEngineRecipe (CER) provides some page textures, whose copyright belongs to their creators. Use or redistribute CER assets under the applicable license. Ask the rights holder for permission for any other use.",
-            "de_DE", "Einige Gegenstandssymbole stammen aus Drittanbieter-Plugins. Die Rechte liegen bei den jeweiligen Rechteinhabern. Einige Seitentexturen werden von CraftEngineRecipe (CER) bereitgestellt und sind urheberrechtlich durch ihre Urheber geschützt. Für die Nutzung und Weitergabe von CER-Ressourcen gilt die jeweilige Lizenz. Für andere Nutzungen ist die Zustimmung der Rechteinhaber erforderlich.",
-            "es_ES", "Algunos iconos de objetos proceden de plugins de terceros y pertenecen a sus respectivos titulares. CraftEngineRecipe (CER) proporciona algunas texturas de las páginas, cuyos derechos pertenecen a sus autores. Utiliza y redistribuye los recursos de CER conforme a la licencia correspondiente. Para otros usos, solicita permiso al titular.",
-            "fr_FR", "Certaines icônes d’objets proviennent de plugins tiers et appartiennent à leurs ayants droit respectifs. CraftEngineRecipe (CER) fournit certaines textures des pages, dont les droits appartiennent à leurs auteurs. Utilisez et redistribuez les ressources de CER dans les limites de leur licence. Pour tout autre usage, demandez l’autorisation des ayants droit.",
-            "ja_JP", "一部のアイテムアイコンは外部プラグインに由来し、著作権は各権利者に帰属します。ページの一部のテクスチャは CraftEngineRecipe（CER）が提供し、著作権は各作者に帰属します。CER の素材はライセンスの範囲内で使用・再配布してください。それ以外の用途には権利者の許可が必要です。",
-            "ko_KR", "일부 아이템 아이콘은 타사 플러그인에서 제공하며 저작권은 각 권리자에게 있습니다. 일부 페이지 텍스처는 CraftEngineRecipe(CER)에서 제공하며 저작권은 원작자에게 있습니다. CER 리소스는 해당 라이선스 범위 안에서 사용하거나 재배포하세요. 그 밖의 용도로 사용하려면 권리자의 허락을 받으세요.",
-            "ru_RU", "Часть значков предметов взята из сторонних плагинов. Права на них принадлежат соответствующим правообладателям. Некоторые текстуры страниц предоставлены CraftEngineRecipe (CER), авторские права принадлежат их создателям. Используйте и распространяйте ресурсы CER в рамках соответствующей лицензии. Для других целей получите разрешение правообладателя.");
+    // 旧版安装会将默认页脚写入 ui.json。按语言精确匹配两版默认文案的 UTF-8 SHA-256，
+    // 使未改动的词条跟随新翻译，同时保留管理员编辑过的页脚。
+    private static final Map<String, List<String>> LEGACY_FOOTERS = Map.of(
+            "zh_CN", List.of("62e52965fd4dc984820d0385f2cba3584acd61452e6dd58e2d8e1770fe547a94",
+                    "42091edaf6108149ca7893f0cab55282d50a778abb62cedf84f9bdfead97e22b"),
+            "zh_TW", List.of("31968c8bb7f729250d32106161770f9fe5ca2a93f8cec67fec1672dfaf43b7e9",
+                    "e69598698197c8036d38c95903e13e7a8b0fe786542b20774282f86881e6598c"),
+            "en_US", List.of("6826315f98258a02f10a7177c354843a4496a5d3def45316c06484f3377613fe",
+                    "5525252bc5483a7255eb999959ae0960b50706d8040fcf4b9abe3bc62bba305a"),
+            "de_DE", List.of("b222782f10cba37070b726a3b368666cbe4e4b39ea594d2a5f340612ef825afc",
+                    "35eb08b342b9bdc791abae8031c499ecbd14fac1d204a578d7f32d254c48b1fc"),
+            "es_ES", List.of("1a68bc93c16ea4760be36ce4462eb45ef19b54c8c1d02e7d073e47bf274e9859",
+                    "584bc7be3b552af550dc6f0145a779d2702f984e01fbcf47519137112cbe9cca"),
+            "fr_FR", List.of("e80ca590170b7a355513b307337add00883b866f850aee9d0c4410234301835c",
+                    "eb3121b0c639e97f401d66eade820fd0cde99d09411e0c3a6b0a80798017f834"),
+            "ja_JP", List.of("184c0d375d465d5d82602bcf83acd36b00a2ebdf66c650f0dd6fba6604356631",
+                    "1c70d3ced6e65d43fa752144af94a353aa318150fd92b206cb71ce8dcc829ce7"),
+            "ko_KR", List.of("196ccc6532dd0e0391e3213c5a361b86609bd7ea21f6981e354f3ebb861fab48",
+                    "731c77b879dcbd896a980c93b2d758d09e9acded04f144516a846d74c55eb75c"),
+            "ru_RU", List.of("f0fbe3b635ff5f430120b06499d2e43861945a39f3a6cec39c5db979ce6c74fb",
+                    "a95e0f767232cd3107ceff62f13740ec6c800de1c88f31944f42bf62bf166265"));
 
     private SiteLanguages() {}
 
@@ -76,13 +89,22 @@ final class SiteLanguages {
                 JsonObject edits = dictionary(reader, file.toString());
                 JsonElement copyright = edits.get("copyright");
                 if (copyright != null && copyright.isJsonPrimitive()
-                        && copyright.getAsString().equals(PREVIOUS_COPYRIGHT.get(locale))) {
+                        && isLegacyFooter(locale, copyright.getAsString())) {
                     edits.remove("copyright");
                 }
                 override(result, edits, file.toString());
             }
         }
         return result;
+    }
+
+    private static boolean isLegacyFooter(String locale, String text) {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8));
+            return LEGACY_FOOTERS.getOrDefault(locale, List.of()).contains(HexFormat.of().formatHex(digest));
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new AssertionError(impossible);
+        }
     }
 
     private static JsonObject dictionary(Reader reader, String source) throws IOException {

@@ -24,7 +24,9 @@ class SiteLanguagesTest {
         var expected = translations(SiteLanguages.interfaceText(root, "en_US"));
         for (String locale : locales) {
             assertTrue(Files.isRegularFile(root.resolve(locale).resolve("ui.json")), locale);
-            assertEquals(expected, translations(SiteLanguages.interfaceText(root, locale)), locale);
+            var ui = SiteLanguages.interfaceText(root, locale);
+            assertEquals(expected, translations(ui), locale);
+            assertFalse(ui.get("copyright").getAsString().contains("CER-Web"), locale);
         }
         assertEquals(SiteLanguages.interfaceText(root, "en_US"), SiteLanguages.interfaceText(root, "nl_NL"));
     }
@@ -39,12 +41,26 @@ class SiteLanguagesTest {
         Files.writeString(file, edits.toString());
 
         JsonObject merged = SiteLanguages.interfaceText(root, "zh_CN");
-        assertEquals("部分物品图标来自第三方插件，部分页面贴图由 CraftEngineRecipe（CER）提供，版权归各自原作者所有。部署 CER-Web 需取得许可，并在相应许可范围内使用 CER 资源。",
+        assertEquals("部分物品图标来自第三方插件，部分页面贴图由 CraftEngineRecipe（CER）提供，版权归各自原作者所有。",
                 merged.get("copyright").getAsString());
         assertEquals("我的配方页", merged.getAsJsonObject("navigation").get("browse").getAsString());
         edits.addProperty("copyright", "自定义页脚");
         Files.writeString(file, edits.toString());
         assertEquals("自定义页脚", SiteLanguages.interfaceText(root, "zh_CN").get("copyright").getAsString());
+    }
+
+    @Test void installedDeploymentNoticeIsReplacedOnlyForAnExactMatch() throws IOException {
+        String current = SiteLanguages.interfaceText(root, "en_US").get("copyright").getAsString();
+        Path file = Files.createDirectories(root.resolve("en_US")).resolve("ui.json");
+        JsonObject edits = new JsonObject();
+        edits.addProperty("copyright", current + " You must obtain permission to deploy CER-Web and use CER assets within the scope of the applicable license.");
+        Files.writeString(file, edits.toString());
+        assertEquals(current, SiteLanguages.interfaceText(root, "en_US").get("copyright").getAsString());
+
+        String custom = current + " CER-Web · Example Server";
+        edits.addProperty("copyright", custom);
+        Files.writeString(file, edits.toString());
+        assertEquals(custom, SiteLanguages.interfaceText(root, "en_US").get("copyright").getAsString());
     }
 
     private Map<String, Set<String>> translations(JsonObject object) {

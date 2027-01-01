@@ -5,18 +5,18 @@
 
 <p align="center">CraftEngineRecipe (CER) brings all your CraftEngine items and recipes together in one catalog. Players can browse by category, search using pinyin, and look up how to craft an item or which recipes use it.</p>
 
-> `1.2.0-alpha10` may still be unstable. We recommend using a version published on the [Releases page](https://github.com/che11111/CraftEngineRecipe/releases).
+> This branch targets `1.2.0-alpha17`. For production servers, choose a compatible build from the [Releases page](https://github.com/che11111/CraftEngineRecipe/releases).
 
 <p align="center">
   <img src="https://img.shields.io/badge/Minecraft-1.21--1.21.11%20%2F%2026.1.2%20%2F%2026.2%20%2F%2026.3%20%2F%2026.4.1-3fb950" alt="Minecraft 1.21-1.21.11 / 26.1.2 / 26.2 / 26.3 / 26.4.1">
-  <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide/requirements/"><img src="https://img.shields.io/badge/CraftEngine-API_26.12.1%20%2F%20Extensions_26.9.2+-5865F2" alt="Compiled against the CraftEngine 26.12.1 API. Bundled source extensions require 26.9.2 or later."></a>
+  <a href="https://che11111.github.io/CraftEngineRecipe/docs/guide/requirements/"><img src="https://img.shields.io/badge/CraftEngine-API_26.12.1%20%2F%20Extensions_26.9.2+-5865F2" alt="Compiled against the CraftEngine 26.12.1 API. Bundled source extensions require 26.9.2 or later."></a>
   <img src="https://img.shields.io/badge/Java-21%20%2F%2025-orange" alt="Java 21 / 25">
   <img src="https://img.shields.io/badge/Paper-supported-blue" alt="Paper supported">
-  <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide/requirements/#folia-support"><img src="https://img.shields.io/badge/Folia-experimental-blueviolet" alt="Experimental Folia support. See the wiki for details."></a>
+  <a href="https://che11111.github.io/CraftEngineRecipe/docs/guide/requirements/#folia-support"><img src="https://img.shields.io/badge/Folia-experimental-blueviolet" alt="Experimental Folia support. See the wiki for details."></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/che11111/CraftEngineRecipe/blob/main/README-zh.md">简体中文</a> · <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/intro/">User Wiki</a> · <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide/getting-started/">Quick Start</a> · <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide/troubleshooting/">FAQ</a>
+  <a href="https://github.com/che11111/CraftEngineRecipe/blob/main/README-zh.md">简体中文</a> · <a href="https://che11111.github.io/CraftEngineRecipe/docs/intro/">User Wiki</a> · <a href="https://cer-web.cheeee.workers.dev/">CER Web Demo</a> · <a href="https://che11111.github.io/CraftEngineRecipe/docs/guide/getting-started/">Quick Start</a> · <a href="https://che11111.github.io/CraftEngineRecipe/docs/guide/troubleshooting/">FAQ</a>
 </p>
 
 ## Supported Plugins

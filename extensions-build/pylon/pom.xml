@@ -10,7 +10,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>pylon-extension</artifactId>
-    <version>1.2.0.9</version>
+    <version>1.2.0.10</version>
     <packaging>jar</packaging>
     <build>
         <finalName>cer-ext-pylon_v${project.version}</finalName>

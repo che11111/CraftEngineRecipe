@@ -5,18 +5,18 @@
 
 <p align="center">CraftEngineRecipe（CER）将 CraftEngine 的物品和配方整理成一本完整的物品图鉴。玩家可以按分类浏览、用拼音搜索，也可以查询物品的制作方法和用途。</p>
 
-> `1.2.0-alpha10` 可能仍不稳定，建议优先使用 [Releases](https://github.com/che11111/CraftEngineRecipe/releases) 中发布的版本。
+> 当前分支的开发版本为 `1.2.0-alpha17`。正式服务器建议优先使用 [Releases](https://github.com/che11111/CraftEngineRecipe/releases) 中发布的版本。
 
 <p align="center">
   <img src="https://img.shields.io/badge/Minecraft-1.21--1.21.11%20%2F%2026.1.2%20%2F%2026.2%20%2F%2026.3%20%2F%2026.4.1-3fb950" alt="Minecraft 1.21-1.21.11 / 26.1.2 / 26.2 / 26.3 / 26.4.1">
-  <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide-zh/requirements/"><img src="https://img.shields.io/badge/CraftEngine-API_26.12.1%20%2F%20Extensions_26.9.2+-5865F2" alt="编译使用 CraftEngine 26.12.1 API，内置来源扩展要求 CraftEngine 26.9.2 或更高版本"></a>
+  <a href="https://che11111.github.io/CraftEngineRecipe/docs/guide-zh/requirements/"><img src="https://img.shields.io/badge/CraftEngine-API_26.12.1%20%2F%20Extensions_26.9.2+-5865F2" alt="编译使用 CraftEngine 26.12.1 API，内置来源扩展要求 CraftEngine 26.9.2 或更高版本"></a>
   <img src="https://img.shields.io/badge/Java-21%20%2F%2025-orange" alt="Java 21 / 25">
   <img src="https://img.shields.io/badge/Paper-supported-blue" alt="支持 Paper">
-  <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide-zh/requirements/#folia-适配"><img src="https://img.shields.io/badge/Folia-experimental-blueviolet" alt="实验性支持 Folia，详情见中文 Wiki"></a>
+  <a href="https://che11111.github.io/CraftEngineRecipe/docs/guide-zh/requirements/#folia-适配"><img src="https://img.shields.io/badge/Folia-experimental-blueviolet" alt="实验性支持 Folia，详情见中文 Wiki"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/che11111/CraftEngineRecipe/blob/main/README.md">English</a> · <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/intro-zh/">中文 Wiki</a> · <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide-zh/getting-started/">快速开始</a> · <a href="https://che11111.github.io/CraftEngineRecipe-wiki/docs/guide-zh/troubleshooting/">常见问题</a>
+  <a href="https://github.com/che11111/CraftEngineRecipe/blob/main/README.md">English</a> · <a href="https://che11111.github.io/CraftEngineRecipe/docs/intro-zh/">中文 Wiki</a> · <a href="https://cer-web.cheeee.workers.dev/">CER Web 演示</a> · <a href="https://che11111.github.io/CraftEngineRecipe/docs/guide-zh/getting-started/">快速开始</a> · <a href="https://che11111.github.io/CraftEngineRecipe/docs/guide-zh/troubleshooting/">常见问题</a>
 </p>
 
 ## 适配插件

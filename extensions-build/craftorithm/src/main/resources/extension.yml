@@ -1,6 +1,6 @@
 schema: 1
 id: craftorithm
-version: "1.2.0.1"
+version: "1.2.0.2"
 requires-cer: ">=1.2.0-alpha11"
 names:
   en_US: Craftorithm
@@ -33,7 +33,7 @@ dependencies:
       version: ">=1.16.7.0-0"
       primary: true
 integration-defaults:
-  mode: enabled
+  mode: ask
   export-missing: true
   reexport-on-reload: true
   reexport-craftengine-on-ce-reload: false

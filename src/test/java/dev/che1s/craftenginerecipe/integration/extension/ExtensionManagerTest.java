@@ -174,6 +174,15 @@ class ExtensionManagerTest {
     }
 
     @Test
+    void craftorithmPylonAndMekanizedRequireAdminConfirmationByDefault() {
+        for (String id : List.of("craftorithm", "pylon", "mekanized")) {
+            Path file = Path.of("extensions-build", id, "src/main/resources/extension.yml");
+            var descriptor = YamlConfiguration.loadConfiguration(file.toFile());
+            assertEquals("ask", ExtensionManager.loadIntegrationDefaults(descriptor).mode(), id);
+        }
+    }
+
+    @Test
     void bundledExtensionsShipUniformDeclarations() throws Exception {
         Map<String, String> modules = Map.of(
                 "craftengine", "craftengine",

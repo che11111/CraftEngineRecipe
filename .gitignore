@@ -11,6 +11,9 @@ lib/
 # 仅供本地使用的参考内容 / Local-only reference material
 其他/
 
+# 本地 CER Web 导出示例 / Local CER Web demo export
+/webdemo/
+
 # IntelliJ IDEA
 .idea/
 *.iml

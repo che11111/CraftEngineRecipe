@@ -10,7 +10,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>craftorithm-extension</artifactId>
-    <version>1.2.0.1</version>
+    <version>1.2.0.2</version>
     <packaging>jar</packaging>
     <build>
         <finalName>cer-ext-craftorithm_v${project.version}</finalName>

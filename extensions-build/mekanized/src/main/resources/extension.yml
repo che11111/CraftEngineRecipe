@@ -1,6 +1,6 @@
 schema: 1
 id: mekanized
-version: "1.0.5"
+version: "1.0.6"
 requires-cer: ">=1.2.0-alpha15"
 names:
   en_US: Mekanized
@@ -26,7 +26,7 @@ dependencies:
       version: ">=0.1.0"
       primary: true
 integration-defaults:
-  mode: enabled
+  mode: ask
   export-missing: true
   reexport-on-reload: true
   reexport-craftengine-on-ce-reload: false

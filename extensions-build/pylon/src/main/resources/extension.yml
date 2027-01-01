@@ -1,6 +1,6 @@
 schema: 1
 id: pylon
-version: "1.2.0.9"
+version: "1.2.0.10"
 requires-cer: ">=1.2.0-alpha15"
 names:
   en_US: Pylon
@@ -36,7 +36,7 @@ dependencies:
       main-classes: [io.github.pylonmc.rebar.Rebar]
       version: ">=0.46.0-26.3"
 integration-defaults:
-  mode: enabled
+  mode: ask
   export-missing: true
   reexport-on-reload: true
   reexport-craftengine-on-ce-reload: false

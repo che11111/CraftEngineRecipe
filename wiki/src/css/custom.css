@@ -1,0 +1,113 @@
+:root {
+  --ifm-color-primary: #2e8555;
+  --ifm-color-primary-dark: #29784c;
+  --ifm-color-primary-darker: #277148;
+  --ifm-color-primary-darkest: #205d3b;
+  --ifm-color-primary-light: #33925d;
+  --ifm-color-primary-lighter: #359962;
+  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #25c2a0;
+  --ifm-color-primary-dark: #21af90;
+  --ifm-color-primary-darker: #1fa588;
+  --ifm-color-primary-darkest: #1a8870;
+  --ifm-color-primary-light: #29d5b0;
+  --ifm-color-primary-lighter: #32d8b4;
+  --ifm-color-primary-lightest: #4fddbf;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+}
+
+.cer-demos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.cer-demos figure {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.cer-demos figcaption {
+  margin-bottom: 0.75rem;
+}
+
+.cer-demos img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Keep the integration table's logo column readable on narrow screens. */
+.markdown td > img[src*="/compatible-plugin-logos/"] {
+  display: block;
+  min-width: 48px;
+  margin-inline: auto;
+}
+
+/* Keep complete CER addresses visible even when the sidebar narrows the article. */
+.cer-id-table {
+  container-type: inline-size;
+}
+
+.cer-id-table table {
+  display: table;
+  width: 100%;
+}
+
+.cer-id-table td code {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.cer-id-table td:first-child a {
+  white-space: nowrap;
+}
+
+@container (max-width: 44rem) {
+  .cer-id-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .cer-id-table tr {
+    display: block;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .cer-id-table td {
+    display: block;
+    border: none;
+    padding: 0.125rem 0;
+  }
+
+  .cer-id-table td:first-child {
+    font-weight: bold;
+  }
+
+  .cer-id-table td:nth-child(2) {
+    text-wrap: balance;
+  }
+
+  .cer-id-table td:nth-child(2) code {
+    font-size: 0.8rem;
+    word-break: break-all;
+  }
+}

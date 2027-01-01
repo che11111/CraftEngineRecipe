@@ -9,7 +9,6 @@ public final class CraftorithmProvider implements RecipeSourceProvider {
 
     @Override public String id() { return ID; }
     @Override public String displayName() { return "Craftorithm"; }
-    @Override public String defaultMode() { return "enabled"; }
     @Override public String requiredPluginName() { return "Craftorithm"; }
     @Override public String requiredPluginMainClass() { return "pers.yufiria.craftorithm.Craftorithm"; }
 

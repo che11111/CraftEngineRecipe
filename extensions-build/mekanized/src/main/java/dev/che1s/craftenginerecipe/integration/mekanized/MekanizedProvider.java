@@ -48,7 +48,6 @@ public final class MekanizedProvider implements RecipeSourceProvider {
     @Override public String displayName() { return "Mekanized"; }
     @Override public String requiredPluginName() { return MEKANIZED_PLUGIN; }
     @Override public String requiredPluginMainClass() { return "fr.robie.mekanized.MekanizedPlugin"; }
-    @Override public String defaultMode() { return "enabled"; }
 
     @Override
     public ChestPresentation chestPresentation(DisplayRecipe recipe, SourceContext context) {
