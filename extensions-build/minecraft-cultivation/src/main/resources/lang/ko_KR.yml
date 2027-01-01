@@ -1,4 +1,4 @@
-# Generated ko_KR translation from en_US.yml.
+# 依据 en_US.yml 生成 ko_KR 翻译。 / Generated ko_KR translation from en_US.yml.
 station: 바닐라·재배
 seed.lore: <#98C69A>기질 심기:</#98C69A><white> 기질 아이콘 참조</white>
 note.special_substrate: 특수 기질 또는 액체
@@ -27,3 +27,9 @@ note.cocoa: 정글 통나무 옆에 식물
 note.nether_wart: 영혼의 모래 위에 식물을 심다
 note.chorus_flower: 엔드 스톤에 식물을 심습니다.
 note.lily_pad: 물 표면에 놓으십시오.
+tree.station: "바닐라·나무"
+tree.outputs: "아이콘은 나무가 자라면서 생성되는 블록 종류를 보여 줍니다. 수량은 나무 모양에 따라 달라집니다."
+tree.note.square: "같은 종류의 묘목 4개를 같은 높이에 2×2 정사각형으로 붙여 심으세요."
+tree.note.azalea: "진달래 덤불에 뼛가루를 사용하면 일정 확률로 나무가 자랍니다. 줄기 바로 아래의 블록은 뿌리내린 흙으로 변합니다."
+tree.note.propagule: "맹그로브나무 주아를 바닥에 심으세요. 물속에서도 자랄 수 있습니다. 뿌리가 진흙 속으로 자란 부분에는 진흙에 묻힌 맹그로브나무 뿌리가 생깁니다."
+tree.note.poplar: "포플러 한 그루에는 한 가지 색의 잎이 납니다. 빨간색, 주황색, 노란색이 나올 확률은 같습니다."

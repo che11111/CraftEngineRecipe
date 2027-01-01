@@ -1,13 +1,11 @@
-# Generated ja_JP translation from en_US.yml.
+# 依据 en_US.yml 生成 ja_JP 翻译。 / Generated ja_JP translation from en_US.yml.
 separator: ', '
 title.station: カスタム作物·{pot}
 title.recipe: CustomCrops·{suffix}
 title.suffix.default: 植木鉢
-title.suffix.aquatic_crops: 水耕栽培ポット
 title.suffix.nether: ネザーポット
 title.suffix.end: エンドポット
 pot.default: ハシシュ乱用
-pot.aquatic_crops: 水耕栽培ポット
 pot.nether: ネザーポット
 pot.end: ポットを終了
 season.spring: スプリング

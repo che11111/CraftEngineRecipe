@@ -1,0 +1,6 @@
+type: anvil
+recipe_id: cer_web_check/reforge_chipped_anvil
+base: minecraft:chipped_anvil
+addition: minecraft:iron_block
+result: minecraft:anvil
+cost_level: 2

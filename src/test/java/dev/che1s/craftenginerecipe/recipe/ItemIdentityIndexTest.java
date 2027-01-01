@@ -40,6 +40,13 @@ class ItemIdentityIndexTest {
     }
 
     @Test
+    void plainMaterialsDoNotAcquireTheIdentityOfAnExternalDisplayIcon() {
+        var display = item("magma_cube_event", Material.NAME_TAG, "", new Counters());
+        var snapshot = ExternalRecipeSnapshot.compile(List.of(recipe("event", display)));
+        assertNull(snapshot.identities().find(new FakeStack(Material.NAME_TAG, "", new Counters())));
+    }
+
+    @Test
     void firstCatalogIdWinsEvenWhenItsIconArrivesAfterAnIdenticalLaterIdsIcon() {
         RecipeItem firstWithoutIcon = RecipeItem.of("private", "first");
         RecipeItem second = item("second", Material.PAPER, "shared", new Counters());
@@ -103,6 +110,8 @@ class ItemIdentityIndexTest {
             this.counters = counters;
         }
 
+        @Override public boolean hasItemMeta() { return !this.variant.isEmpty(); }
+        @Override public org.bukkit.inventory.meta.ItemMeta getItemMeta() { return null; }
         @Override public Material getType() {
             if (this.counters.forbidCapture) throw new AssertionError("Bukkit stack read during worker preparation");
             return this.material;

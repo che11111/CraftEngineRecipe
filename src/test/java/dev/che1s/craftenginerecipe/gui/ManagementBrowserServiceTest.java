@@ -12,6 +12,8 @@ import java.util.Map;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ManagementBrowserServiceTest {
     @Test
@@ -27,6 +29,22 @@ class ManagementBrowserServiceTest {
         assertEquals('L', structure[5].charAt(1));
         assertEquals('R', structure[5].charAt(2));
         assertEquals('J', structure[5].charAt(8));
+    }
+
+    @Test
+    void orderingAStationOnlySelectsItsAdjacentSiblingInThatFolder() {
+        var folders = List.of("slimefun", "minecraft", "slimefun/advanced", "minecraft", "slimefun");
+        assertEquals(4, ManagementBrowserService.siblingIndex(folders, 0, 1, path -> path));
+        assertEquals(0, ManagementBrowserService.siblingIndex(folders, 4, -1, path -> path));
+        assertEquals(-1, ManagementBrowserService.siblingIndex(folders, 2, 1, path -> path));
+    }
+
+    @Test
+    void newFolderAcceptsOneNamedLevel() {
+        assertTrue(FolderMovePicker.validName("进阶合成"));
+        for (String path : List.of("", ".", "..", "A/B", "A\nB")) {
+            assertFalse(FolderMovePicker.validName(path), path);
+        }
     }
 
     @Test

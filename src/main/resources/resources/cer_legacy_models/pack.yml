@@ -1,4 +1,4 @@
 namespace: cer_legacy_models
-author: CraftEngineRecipe
+author: CraftEngineRecipe,che1s
 version: '1'
 description: CraftEngineRecipe legacy GUI carriers

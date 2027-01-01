@@ -1,0 +1,2576 @@
+# 仅当物品说明与来源原文匹配时应用。 / Apply only when the original item lore matches.
+# 描述参照 Cultivation 原作者的英文文本。 / Descriptions use the original English text from https://github.com/Sefiraat/Cultivation
+items:
+  CLT_APRICOT:
+    source-lore:
+    - ''
+    - 你可以用这些制作精灵球。
+    - …
+    - 什么意思，为什么你说那是不同的东西…？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - You can make Pokéballs out of these.
+    - '...'
+    - What do you mean that's different thing...?
+    - ''
+    - Produce
+  CLT_ARTICHOKE:
+    source-lore:
+    - ''
+    - 撕开它的心脏!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Rip out it's HEART!
+    - ''
+    - Produce
+  CLT_ASPARAGUS:
+    source-lore:
+    - ''
+    - 以后去厕所的时候小心点。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Careful when visiting the bathroom later.
+    - ''
+    - Produce
+  CLT_AUBERGINE:
+    source-lore:
+    - ''
+    - 有着明亮的紫色，100%不是鸡蛋的形状。
+    - 最好叫它茄子，对吧？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Bright purple and 100% NOT egg shaped.
+    - Better call it an eggplant, right?
+    - ''
+    - Produce
+  CLT_AVOCADO:
+    source-lore:
+    - ''
+    - 潮人的梦乡。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - What hipsters dream about.
+    - ''
+    - Produce
+  CLT_BACON_SANDWICH:
+    source-lore:
+    - ''
+    - 简单的经典!
+    - ''
+    - '恢复: 4 点血量'
+    - '效果 1: 力量 + 1'
+    - '效果 2: 速度 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A simple classic!
+    - ''
+    - 'Healing: 4 HP'
+    - 'Effect 1: Strength + 1'
+    - 'Effect 2: Speed + 1'
+    - ''
+    - Food
+  CLT_BAGEL:
+    source-lore:
+    - ''
+    - 是烤的？还是…
+    - ''
+    - '恢复: 5 点血量'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Toasted? or...
+    - ''
+    - 'Healing: 5 HP'
+    - ''
+    - Food
+  CLT_BAGEL_BITE:
+    source-lore:
+    - ''
+    - 在任何时间都可以吃披萨！
+    - ''
+    - '效果 1: 每吃一口都感觉烧起来了！'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Eat pizza anytime!
+    - ''
+    - 'Effect 1: Feel the burn with every bite!'
+    - ''
+    - Food
+  CLT_BAGEL_CREAM_CHEESE:
+    source-lore:
+    - ''
+    - 真的很好吃，你也许会想再来一个。
+    - ''
+    - '恢复: 10 点血量'
+    - '效果 1: 生命提升 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - It's so good you'll probably want another.
+    - ''
+    - 'Healing: 10 HP'
+    - 'Effect 1: Health Boost + 1'
+    - ''
+    - Food
+  CLT_BANANA:
+    source-lore:
+    - ''
+    - 我喜欢这东西！
+    - ''
+    - 产品
+    lore:
+    - ''
+    - I like the look and peel of this!
+    - ''
+    - Produce
+  CLT_BASIL:
+    source-lore:
+    - ''
+    - 一片甜美的叶子，带着柔和的胡椒味，回味无穷。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A sweet leaf with a soft peppery aftertaste.
+    - ''
+    - Produce
+  CLT_BAY_LEAF:
+    source-lore:
+    - ''
+    - 一种具有多种用途的香料。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A strong aromat with many uses.
+    - ''
+    - Produce
+  CLT_BELL_PEPPER:
+    source-lore:
+    - ''
+    - 真的会触发警报。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Really rings true.
+    - ''
+    - Produce
+  CLT_BISCUIT:
+    source-lore:
+    - ''
+    - 味道不错的小点心。
+    - ''
+    - '效果 1: 将你射向空中'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A little snack with a huge taste.
+    - ''
+    - 'Effect 1: Launches you into the air'
+    - ''
+    - Food
+  CLT_BISCUIT_BASE:
+    source-lore:
+    - ''
+    - 虽然现在是平的，
+    - 但你并不能吃。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just 'cause it's flat now doesnt mean
+    - you can eat it raw.
+    - ''
+    - Produce
+  CLT_BISCUIT_DOUGH:
+    source-lore:
+    - ''
+    - 记得提醒自己“不要生吃”
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just remind yourself "Don't eat it raw."
+    - ''
+    - Produce
+  CLT_BLACK_BEANS:
+    source-lore:
+    - ''
+    - 美味的素食蛋白质。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A delicious vegetarian protein.
+    - ''
+    - Produce
+  CLT_BLUE_CANDY:
+    source-lore:
+    - ''
+    - 令人愉快的甜美糖果。
+    - ''
+    - '效果 1: 召唤一只悦灵'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A delightfully sweet candy.
+    - ''
+    - 'Effect 1: Summons an allay'
+    - ''
+    - Food
+  CLT_BOWL_OF_STEVE:
+    source-lore:
+    - ''
+    - 什么玩意 &%£$
+    - ''
+    - '效果 1: 血量减少至 1 点'
+    - '效果 2: 挖掘疲劳 + 10'
+    - '效果 3: 缓慢 + 5'
+    - '效果 4: 力量 + 10'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - What the actual &%£$
+    - ''
+    - 'Effect 1: Reduces your health to 1'
+    - 'Effect 2: Mining Fatigue + 10'
+    - 'Effect 3: Slowness + 5'
+    - 'Effect 4: Strength + 10'
+    - ''
+    - Food
+  CLT_BROCCOLI:
+    source-lore:
+    - ''
+    - 你是拿着树的巨人吗？
+    - 不，只是一棵小树 :)
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Are you a giant holding a tree?
+    - Naw, just a tiny tree :)
+    - ''
+    - Produce
+  CLT_BRUSSELS_SPROUTS:
+    source-lore:
+    - ''
+    - 一种喜悦。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A gassious delight.
+    - ''
+    - Produce
+  CLT_CABBAGE:
+    source-lore:
+    - ''
+    - 一包卷心菜。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A baggage of cabbage.
+    - ''
+    - Produce
+  CLT_CAESAR_SALAD:
+    source-lore:
+    - ''
+    - 健康经典。
+    - ''
+    - '恢复: 8 点血量'
+    - '效果 1: 速度 + 1'
+    - '效果 2: 隐身 + 1'
+    - '效果 3: 缓降 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A healthy classic.
+    - ''
+    - 'Healing: 8 HP'
+    - 'Effect 1: Speed + 1'
+    - 'Effect 2: Invisibility + 1'
+    - 'Effect 3: Slow Falling + 1'
+    - ''
+    - Food
+  CLT_CAJUN_GARLIC_BUTTER_COD:
+    source-lore:
+    - ''
+    - 一道非常简单的美味佳肴。
+    - ''
+    - '恢复: 8 点血量'
+    - '效果 1: 生命恢复 + 2'
+    - '效果 2: 速度 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A very simple dish busting with flavour.
+    - ''
+    - 'Healing: 8 HP'
+    - 'Effect 1: Regeneration + 2'
+    - 'Effect 2: Speed + 1'
+    - ''
+    - Food
+  CLT_CAULIFLOWER:
+    source-lore:
+    - ''
+    - 小型云!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A portable cloud!
+    - ''
+    - Produce
+  CLT_CAYENNE_PEPPER:
+    source-lore:
+    - ''
+    - 辛辣。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A soft spicy treat.
+    - ''
+    - Produce
+  CLT_CELERIAC:
+    source-lore:
+    - ''
+    - 在许多传统食谱中都用到的根茎。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A hearty root that's rooted (heh) in many
+    - traditional recipes.
+    - ''
+    - Produce
+  CLT_CELERY:
+    source-lore:
+    - ''
+    - 真的只是粘稠的水，
+    - 除非你能说服我。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Literally just stringy water. Convince
+    - me otherwise.
+    - ''
+    - Produce
+  CLT_CHEESE_BURGER:
+    source-lore:
+    - ''
+    - 一个很简单的芝士汉堡，
+    - 但没有什么比这更好的了！
+    - ''
+    - '恢复: 4 点血量'
+    - '效果 1: 生命恢复 + 3'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A simple cheese burger, but nothing beats it!
+    - ''
+    - 'Healing: 4 HP'
+    - 'Effect 1: Regeneration + 3'
+    - ''
+    - Food
+  CLT_CHEESY_SCALLOPED_COURGETTE:
+    source-lore:
+    - ''
+    - 经典美食的低碳版本。
+    - ''
+    - '恢复: 4 点血量'
+    - '效果 1: 夜视 + 1'
+    - '效果 1: 隐身 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A low carb version of an amazing classic.
+    - ''
+    - 'Healing: 4 HP'
+    - 'Effect 1: Night Vision + 1'
+    - 'Effect 1: Invisibility + 1'
+    - ''
+    - Food
+  CLT_CHERRY:
+    source-lore:
+    - ''
+    - 哦，我以为它们是冰糖渍的，真遗憾!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Oh, I thought they grew Glacé'd, shame!
+    - ''
+    - Produce
+  CLT_CHESTNUT:
+    source-lore:
+    - ''
+    - 应该立即烘烤。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Designed to be baked, immediately.
+    - ''
+    - Produce
+  CLT_CHICKEN_ALFREDO_MAC_AND_CHEESE:
+    source-lore:
+    - ''
+    - 普通经典的华丽转折。
+    - ''
+    - '恢复: 2 点血量'
+    - '效果 1: 防火 + 2'
+    - '效果 2: 抗性提升 + 3'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A posh twist on a common classic.
+    - ''
+    - 'Healing: 2 HP'
+    - 'Effect 1: Fire Resistance + 2'
+    - 'Effect 2: Resistance + 3'
+    - ''
+    - Food
+  CLT_CHICKEN_PASTA_BAKE:
+    source-lore:
+    - ''
+    - 学生的主食。
+    - ''
+    - '恢复: 10 点血量'
+    - '效果 1: 夜视 + 1'
+    - '效果 2: 水下呼吸 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A student staple.
+    - ''
+    - 'Healing: 10 HP'
+    - 'Effect 1: Night Vision + 1'
+    - 'Effect 2: Water Breathing + 1'
+    - ''
+    - Food
+  CLT_CHICKEN_POT_PIE:
+    source-lore:
+    - ''
+    - 真正打动人心温暖之餐。
+    - ''
+    - '恢复: 20 点血量'
+    - '效果 1: 跳跃提升 + 2'
+    - '效果 2: 饱和 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A warming meal that really hits home.
+    - ''
+    - 'Healing: 20 HP'
+    - 'Effect 1: Jump Boost + 2'
+    - 'Effect 2: Saturation + 1'
+    - ''
+    - Food
+  CLT_CHICKPEAS:
+    source-lore:
+    - ''
+    - 黑眼豆可以唱歌，
+    - 鹰嘴豆只能做成泥。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Black eyed peas can sing a tune, chickpeas can only hummus one.
+    - ''
+    - Produce
+  CLT_CHICORY:
+    source-lore:
+    - ''
+    - 一种有坚果味的苦味根茎。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A nutty, bitter root.
+    - ''
+    - Produce
+  CLT_CHILLY_PEPPER:
+    source-lore:
+    - ''
+    - 我能吃下整个辣椒，面色不改。
+    - 好吧，一半。
+    - 嘶…四分之一。
+    - …
+    - 好的，我可以用舌头舔一下。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - I can eat a whole pepper without crying.
+    - Well, half.
+    - WEEEELLL.... 1/4
+    - '...'
+    - Ok I can touch one on my tounge
+    - ''
+    - Produce
+  CLT_CHIVES:
+    source-lore:
+    - ''
+    - 感觉像洋葱的调料。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A sweat, onion-tasting, herb.
+    - ''
+    - Produce
+  CLT_CILANTRO:
+    source-lore:
+    - ''
+    - 一种柔和的香料，带有柑橘的味道。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A soft spice with a hit of citrus.
+    - ''
+    - Produce
+  CLT_CINNAMON:
+    source-lore:
+    - ''
+    - 做成棒咀嚼的时候还是挺好吃的。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Great to chew on in it's stick form.
+    - ''
+    - Produce
+  CLT_CINNAMON_ROLL:
+    source-lore:
+    - ''
+    - 一种甜美的美食卷，让人感到愉悦。
+    - 食用后会让世界翻转！
+    - ''
+    - '恢复: 4 点血量'
+    - '效果 1: 漂浮 + 1'
+    - '效果 2: 缓降 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A sweet delight rolled up for fun.
+    - Eating it turns the world on it's head!
+    - ''
+    - 'Healing: 4 HP'
+    - 'Effect 1: Levitation + 1'
+    - 'Effect 2: Slow Falling + 1'
+    - ''
+    - Food
+  CLT_CLOVE:
+    source-lore:
+    - ''
+    - 超级温暖，有强烈的味道。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A super warm and intense flavour.
+    - ''
+    - Produce
+  CLT_COMPRESSED_BISCUIT:
+    source-lore:
+    - ''
+    - 味道更不错的小点心。
+    - ''
+    - '效果 1: 将你射向空中'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A little snack with a huge-er taste.
+    - ''
+    - 'Effect 1: Launches you into the air'
+    - ''
+    - Food
+  CLT_COOKED_BURGER_PATTY:
+    source-lore:
+    - ''
+    - 正在流汁
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Practically dripping
+    - ''
+    - Produce
+  CLT_COUNTER_BLENDER:
+    source-lore:
+    - ''
+    - 右键点击进行搅拌。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Right click this block to blend produce.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_BOILING:
+    source-lore:
+    - ''
+    - 可以进行煮沸。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Can boil certain items.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_CHOPPING:
+    source-lore:
+    - ''
+    - 右键点击进行切碎。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Right click this block to chop produce.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_FINISHING:
+    source-lore:
+    - ''
+    - 可将产品/副产品制作为
+    - 食物或其他副产品。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Used to craft products/by-products into
+    - other by-products or finished foods.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_FRYING:
+    source-lore:
+    - ''
+    - 可进行油炸。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Can fry certain produce items.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_GRILL:
+    source-lore:
+    - ''
+    - 可进行烧烤。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Can grill certain produce items.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_GRINDER:
+    source-lore:
+    - ''
+    - 右键点击进行剁碎。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Right click this block to grind produce.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_MASHER:
+    source-lore:
+    - ''
+    - 右键点击进行捣碎。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Right click this block to mash produce.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_NOTHING:
+    source-lore:
+    - ''
+    - 仅用于装饰!
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Just for decoration!
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_OVEN:
+    source-lore:
+    - ''
+    - 可以进行烘焙。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Can bake certain produce items.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COUNTER_SLICING:
+    source-lore:
+    - ''
+    - 右键点击进行切片。
+    - ''
+    - 提示：放置后，可通过潜行+右键点击
+    - 来将当前手持的物品作为厨房的新外观。
+    - 快去试试吧！
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Right click this block to slice produce.
+    - ''
+    - Once placed, sneak and right-click
+    - to give the counter the appearance of your held item.
+    - Give it a try!
+    - ''
+    - Machine
+  CLT_COURGETTE:
+    source-lore:
+    - ''
+    - 专家建议：将其研磨到任何
+    - 意大利空心粉酱中
+    - 已获得深度和质感。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - 'Pro Tip: Grate this into any pasta sauce'
+    - for depth and texture.
+    - ''
+    - Produce
+  CLT_CREAM_CHEESE:
+    source-lore:
+    - ''
+    - 奶油味比芝士味更重一些。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - More creamy than cheesy.
+    - ''
+    - Produce
+  CLT_CROP_STICKS:
+    source-lore:
+    - ''
+    - 必须给放置的种子添加作物架
+    - 才能让种子生长。
+    - 放置第二个作物架
+    - 可以进行作物培育。
+    - ''
+    - 工具
+    lore:
+    - ''
+    - Crop sticks must be applied to a
+    - placed seed in order for it to grow.
+    - Placing a second set will cross-crop
+    - the plant allowing it to spread and/or
+    - breed.
+    - ''
+    - Tool
+  CLT_CUCUMBER:
+    source-lore:
+    - ''
+    - 就是水在绿色壳子中，
+    - 除非你证明我错了。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Water in a green shell, prove me
+    - wrong.
+    - ''
+    - Produce
+  CLT_CUMIN:
+    source-lore:
+    - ''
+    - 温暖的柑橘类植物。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A warm citrusy plant.
+    - ''
+    - Produce
+  CLT_CURRY_LEAF:
+    source-lore:
+    - ''
+    - 是许多美食的基础。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - The basis of so many wonderful foods.
+    - ''
+    - Produce
+  CLT_DILL:
+    source-lore:
+    - ''
+    - 吃起来有点像草。
+    - 为什么会有人喜欢这个呢？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just taste like grass to me. Why
+    - do people like this?
+    - ''
+    - Produce
+  CLT_DOUGH:
+    source-lore:
+    - ''
+    - 只是普通的面团。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just plain ol' dough!
+    - ''
+    - Produce
+  CLT_EGG_SALAD:
+    source-lore:
+    - ''
+    - 你敢在火车上打开这个吗？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Open this on a train, I dare you!
+    - ''
+    - Produce
+  CLT_EGG_SALAD_SANDWICH:
+    source-lore:
+    - ''
+    - 闻起来有点怪，但是很好吃!
+    - ''
+    - '恢复: 10 点血量'
+    - '效果 1: 急迫 + 2'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Smells a bit, but tastes amazing!
+    - ''
+    - 'Healing: 10 HP'
+    - 'Effect 1: Haste + 2'
+    - ''
+    - Food
+  CLT_FENNEL:
+    source-lore:
+    - ''
+    - 像是八角和甘草的混合物。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Like a mix of Anise and Liquorice.
+    - ''
+    - Produce
+  CLT_FRUIT_SALAD:
+    source-lore:
+    - ''
+    - '如果你觉得这是沙拉, '
+    - '你想吃多少就吃多少, '
+    - 因为它很健康。
+    - ''
+    - '恢复: 4 点血量'
+    - '效果 1: 速度 + 3'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - If you call it a salad, you can eat as much
+    - as you like, 'cause it's healthy.
+    - ''
+    - 'Healing: 4 HP'
+    - 'Effect 1: Speed + 3'
+    - ''
+    - Food
+  CLT_FUGU:
+    source-lore:
+    - ''
+    - 准备投掷骰子？
+    - ''
+    - '恢复: 2 点血量'
+    - '效果 1: 力量 + 5'
+    - '效果 2: 有 33% 几率直接死亡！'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Ready to roll the dice?
+    - ''
+    - 'Healing: 2 HP'
+    - 'Effect 1: Strength + 5'
+    - 'Effect 2: 33% chance of instant death!'
+    - ''
+    - Food
+  CLT_GARDEN_CLOCHE:
+    source-lore:
+    - ''
+    - 自动种植植物。
+    - ''
+    - '每粘液刻消耗电力: 100'
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Grows plants inside it automatically.
+    - ''
+    - 'Energy per Slimefun tick: 100'
+    - ''
+    - Machine
+  CLT_GARLIC:
+    source-lore:
+    - ''
+    - 赶紧，在吸血鬼来之前！
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Quick, before the vampires come!
+    - ''
+    - Produce
+  CLT_GARLIC_BUTTER_MUSHROOMS:
+    source-lore:
+    - ''
+    - 也许是全世界最好吃的。
+    - ''
+    - '恢复: 4 点血量'
+    - '效果 1: 发光 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - May easily be the best food item on earth.
+    - ''
+    - 'Healing: 4 HP'
+    - 'Effect 1: Glowing + 1'
+    - ''
+    - Food
+  CLT_GINGER:
+    source-lore:
+    - ''
+    - 切碎的生姜放入沸水中，
+    - 可治疗所有疾病!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Chopped Ginger in boiling water, heals all ailments!
+    - ''
+    - Produce
+  CLT_GRAPE:
+    source-lore:
+    - ''
+    - 非常饱满!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - So plump!
+    - ''
+    - Produce
+  CLT_GRAPE_JELLY:
+    source-lore:
+    - ''
+    - 用勺子吃是犯罪。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Eating it with a spoon is a criminal offence.
+    - ''
+    - Produce
+  CLT_GREEN_APPLE:
+    source-lore:
+    - ''
+    - 这张纸条上写着…亲爱的老师？？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - The note says... Dear Teacher?
+    - ''
+    - Produce
+  CLT_GREEN_BEANS:
+    source-lore:
+    - ''
+    - 这命名真有创造性！
+    - ''
+    - 产品
+    lore:
+    - ''
+    - How creatively named!
+    - ''
+    - Produce
+  CLT_GREEN_ONION:
+    source-lore:
+    - ''
+    - 很适合做玉米饼!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Goes great on tacos!
+    - ''
+    - Produce
+  CLT_GRILLED_SALMON_SALAD:
+    source-lore:
+    - ''
+    - 酥脆可口，调料丰富。
+    - ''
+    - '恢复: 8 点血量'
+    - '效果 1: 生命恢复 + 1'
+    - '效果 2: 生命提升 + 5'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Delightfully flaky and brilliantly seasoned.
+    - ''
+    - 'Healing: 8 HP'
+    - 'Effect 1: Regeneration + 1'
+    - 'Effect 2: Health Boost + 5'
+    - ''
+    - Food
+  CLT_HAZELNUT:
+    source-lore:
+    - ''
+    - 我不管你怎样，
+    - 你现在必须把它做成咖啡！
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Do whatever you need to turn this into
+    - a coffee for me, now!
+    - ''
+    - Produce
+  CLT_HORSERADISH:
+    source-lore:
+    - ''
+    - 如果你能咬住你就能获得$100。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - $100 if you bite right into it.
+    - ''
+    - Produce
+  CLT_JALAPENO:
+    source-lore:
+    - ''
+    - 辣辣辣。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - HOT HOT HOT.
+    - ''
+    - Produce
+  CLT_JASMINE:
+    source-lore:
+    - ''
+    - 用来制作好茶。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Makes for a wonderful tea.
+    - ''
+    - Produce
+  CLT_JUNIPER_BERRY:
+    source-lore:
+    - ''
+    - 晒一晒就好。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Dried to a peppery perfection.
+    - ''
+    - Produce
+  CLT_KAFFIR_LIME:
+    source-lore:
+    - ''
+    - 一片具有强大活力的叶子。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A leaf with a mighty zest.
+    - ''
+    - Produce
+  CLT_KALE:
+    source-lore:
+    - ''
+    - 我只是!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Help, im a 2020 smoothie hipster!
+    - ''
+    - Produce
+  CLT_KETCHUP:
+    source-lore:
+    - ''
+    - 奶油形态的西红柿。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just tomatoes in a creamy form.
+    - ''
+    - Produce
+  CLT_KEY_LIME_PIE:
+    source-lore:
+    - ''
+    - 最好的派。
+    - ''
+    - '恢复: 12 点血量'
+    - '效果 1: 急迫 + 4'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Simply the best!
+    - ''
+    - 'Healing: 12 HP'
+    - 'Effect 1: Haste + 4'
+    - ''
+    - Food
+  CLT_KIWI:
+    source-lore:
+    - ''
+    - 我是勉强把这个加进来的。
+    - 奇异果是邪恶的，
+    - 任何人接触到奇异果
+    - 都会丢失100分。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - I put this in the addon under duress.
+    - Kiwis are evil and anyone who
+    - uses them will automatically lose
+    - 100 points.
+    - ''
+    - Produce
+  CLT_LASAGNA:
+    source-lore:
+    - ''
+    - 层层的美味。
+    - ''
+    - '恢复: 满'
+    - '效果 1: 生命恢复 + 1'
+    - '效果 2: 抗性提升 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Layers of awesomeness.
+    - ''
+    - 'Healing: Full'
+    - 'Effect 1: Regeneration + 1'
+    - 'Effect 2: Resistance + 1'
+    - ''
+    - Food
+  CLT_LAVENDER:
+    source-lore:
+    - ''
+    - 能让我缓慢地进入梦乡。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A smell that can make me drift slowly to sleep.
+    - ''
+    - Produce
+  CLT_LEEK:
+    source-lore:
+    - ''
+    - 因为某些原因它在滴水？
+    - 也许是长出了韭菜？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - for some reason it's dripping with water?
+    - Perhaps it's sprung a leek?
+    - ''
+    - Produce
+  CLT_LEMON:
+    source-lore:
+    - ''
+    - 为什么愁眉苦脸？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Why the sour look?
+    - ''
+    - Produce
+  CLT_LEMON_DROP:
+    source-lore:
+    - ''
+    - 调色盘清洗剂。
+    - ''
+    - '效果 1: 清除所有的效果，让你可以再次食用。'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A palette cleanser.
+    - ''
+    - 'Effect 1: Clears all effects so you can eat again.'
+    - ''
+    - Food
+  CLT_LETTUCE:
+    source-lore:
+    - ''
+    - 稀薄，水分多，很美味。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Thin, watery and yet delicious.
+    - ''
+    - Produce
+  CLT_LICORICE:
+    source-lore:
+    - ''
+    - 快，快跑!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Run, run away now!
+    - ''
+    - Produce
+  CLT_LIME:
+    source-lore:
+    - ''
+    - 从前有一种美味的水果…
+    - ''
+    - 产品
+    lore:
+    - ''
+    - One upon a lime there was a delicious fruit...
+    - ''
+    - Produce
+  CLT_MACE:
+    source-lore:
+    - ''
+    - 用来甩到攻击者的脸上。
+    - …
+    - 什么叫这不是狼牙棒？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Used to spray in the face of attackers.
+    - '...'
+    - What do you mean that's not the right type of mace?
+    - ''
+    - Produce
+  CLT_MANGO:
+    source-lore:
+    - ''
+    - MAN, I gotta GO.
+    - 写物品描述真的很难…
+    - ''
+    - 产品
+    lore:
+    - ''
+    - MAN, I gotta GO.
+    - Lore is hard...
+    - ''
+    - Produce
+  CLT_MARJORAM:
+    source-lore:
+    - ''
+    - 我现在有点急事，
+    - 我们能不能晚点再谈？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - I'm in a bit of a curry, could we talk later?
+    - ''
+    - Produce
+  CLT_MARROW:
+    source-lore:
+    - ''
+    - 你知道嫩葫芦可以在你骨头里吗？
+    - （这单词还有髓的意思）
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Did you know marrows are found within
+    - your bones?
+    - Yup, Sefi Smort.
+    - ''
+    - Produce
+  CLT_MAYONNAISE:
+    source-lore:
+    - ''
+    - 丝滑的蛋黄酱，几乎可以搭配任何食物。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A silky smooth mayo that can go with nearly anything.
+    - ''
+    - Produce
+  CLT_MEATBALLS:
+    source-lore:
+    - ''
+    - 肉做成的球。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Balls of meat, who'd-a-thunk it.
+    - ''
+    - Produce
+  CLT_MEATLOAF:
+    source-lore:
+    - ''
+    - 没有什么比这更好了！
+    - ''
+    - '恢复: 满'
+    - '效果 1: 生命提升 + 4'
+    - '效果 2: 抗性提升 + 3'
+    - '效果 3: 急迫 + 2'
+    - '效果 4: 缓慢 + 2'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Nothing like it! Let's go.
+    - ''
+    - 'Healing: Full'
+    - 'Effect 1: Health Boost + 4'
+    - 'Effect 2: Resistance + 3'
+    - 'Effect 3: Haste + 2'
+    - 'Effect 4: Slowness + 2'
+    - ''
+    - Food
+  CLT_MINT:
+    source-lore:
+    - ''
+    - 嚼嚼嚼。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Chew chew chew.
+    - ''
+    - Produce
+  CLT_MUSTARD:
+    source-lore:
+    - ''
+    - 有点刺激!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Has a little kick to it!
+    - ''
+    - Produce
+  CLT_MUSTARD_SEEDS:
+    source-lore:
+    - ''
+    - 咀嚼它们，我敢打赌！
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Chew them, I dare you!
+    - ''
+    - Produce
+  CLT_NETTLES:
+    source-lore:
+    - ''
+    - 请在拿起之前带上手套。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Please put on your gloves before holding these.
+    - ''
+    - Produce
+  CLT_OKRA:
+    source-lore:
+    - ''
+    - 它应该在俄克拉荷马州有很多，对吧？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Grown alot in okra-homa... right, RIGHT?
+    - ''
+    - Produce
+  CLT_ONION:
+    source-lore:
+    - ''
+    - 等等，你为什么在哭？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Wait, why are you crying?
+    - ''
+    - Produce
+  CLT_ORANGE:
+    source-lore:
+    - ''
+    - 难道这不应该上个发条么？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Isn't this meant to be clockwork?
+    - ''
+    - Produce
+  CLT_ORANGE_JUICE:
+    source-lore:
+    - ''
+    - 这真是开始一天的最好方式。
+    - ''
+    - '效果 1: 速度 + 4'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - It really is the best way to start the day.
+    - ''
+    - 'Effect 1: Speed + 4'
+    - ''
+    - Food
+  CLT_OREGANO:
+    source-lore:
+    - ''
+    - 厨房常备的调料。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A classic staple cupboard herb.
+    - ''
+    - Produce
+  CLT_PARSLEY:
+    source-lore:
+    - ''
+    - 史上最难吃的调料。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Worst. Herb. Ever.
+    - ''
+    - Produce
+  CLT_PARSNIP:
+    source-lore:
+    - ''
+    - 需要马上烤干。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Requires roasting immediately.
+    - ''
+    - Produce
+  CLT_PASTA:
+    source-lore:
+    - ''
+    - 只是普通的通心粉，简单但美味。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just plain pasta, simple yet wonderful.
+    - ''
+    - Produce
+  CLT_PEA:
+    source-lore:
+    - ''
+    - 常常在一个豆荚中成对出现，
+    - 我听说是这样的。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Often found in pairs within a pod, or so I hear.
+    - ''
+    - Produce
+  CLT_PEACH:
+    source-lore:
+    - ''
+    - 我们不想讨论Emoji。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - We don't talk about the Emoji
+    - ''
+    - Produce
+  CLT_PEANUT:
+    source-lore:
+    - ''
+    - Reece's 我来了！
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Reece's here I come!
+    - ''
+    - Produce
+  CLT_PEANUT_BUTTER:
+    source-lore:
+    - ''
+    - 类似于液体黄金。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Akin only to liquid gold.
+    - ''
+    - Produce
+  CLT_PEANUT_BUTTER_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 三明治的巅峰之作。
+    - ''
+    - '治疗: 10 点血量'
+    - '效果 1: 力量 + 3'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - It really is the pinnacle of sandwich technology.
+    - ''
+    - 'Healing: 10 HP'
+    - 'Effect 1: Strength + 3'
+    - ''
+    - Food
+  CLT_PEAR:
+    source-lore:
+    - ''
+    - 你不觉得这看上去很不戳吗？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Wouldn't you say this looks pear-fect?
+    - ''
+    - Produce
+  CLT_PECAN:
+    source-lore:
+    - ''
+    - 非常适合做成派。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just begging to be made into a pie.
+    - ''
+    - Produce
+  CLT_PECAN_PIE:
+    source-lore:
+    - ''
+    - 唯一一个不会被批判的
+    - 吃纯糖的方法。
+    - ''
+    - '恢复: 8 点血量'
+    - '效果 1: 漂浮 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - The only way to eat pure sugar without
+    - being totally judged.
+    - ''
+    - 'Healing: 8 HP'
+    - 'Effect 1: Levitation + 1'
+    - ''
+    - Food
+  CLT_PEPPER:
+    source-lore:
+    - ''
+    - 比盐辣一点。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Spicier than salt.
+    - ''
+    - Produce
+  CLT_PEPPERONI:
+    source-lore:
+    - ''
+    - 我可以请以吃掉一整根。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - I could eat an entire log of this, easy.
+    - ''
+    - Produce
+  CLT_PICO_DE_GALLO:
+    source-lore:
+    - ''
+    - 充满纯正美味的温和莎莎酱。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A mild salsa full of pure delicious.
+    - ''
+    - Produce
+  CLT_PIE_CRUST:
+    source-lore:
+    - ''
+    - 直接把这个当主食吃
+    - 应该也是可以的。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - If it were legal to eat this own it's own
+    - it'd be my main food source.
+    - ''
+    - Produce
+  CLT_PINEAPPLE:
+    source-lore:
+    - ''
+    - 这应该加到每一块披萨上。
+    - 怎么？你想打一架吗！
+    - ''
+    - 产品
+    lore:
+    - ''
+    - This belongs on every pizza in existence.
+    - Wanna fight about it!?
+    - ''
+    - Produce
+  CLT_PINTO_BEANS:
+    source-lore:
+    - ''
+    - 现在是墨西哥卷饼时间。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Kaching! It's burrito time.
+    - ''
+    - Produce
+  CLT_PIZZA_CHEESE:
+    source-lore:
+    - ''
+    - 为什么有人会只要芝士？我不知道。
+    - ''
+    - '恢复: 8 点血量'
+    - '效果 1: 缓慢 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Why anyone would order just cheese? I dont know.
+    - ''
+    - 'Healing: 8 HP'
+    - 'Effect 1: Slowness + 1'
+    - ''
+    - Food
+  CLT_PIZZA_MUSHROOM:
+    source-lore:
+    - ''
+    - 简单的富含蛋白质的素披萨。
+    - ''
+    - '恢复: 12 点血量'
+    - '效果 1: 缓慢 + 1'
+    - '效果 1: 急迫 + 2'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A simple vegetarian pizza full of proteins.
+    - ''
+    - 'Healing: 12 HP'
+    - 'Effect 1: Slowness + 1'
+    - 'Effect 1: Haste + 2'
+    - ''
+    - Food
+  CLT_PIZZA_PEPPERONI:
+    source-lore:
+    - ''
+    - 风味十足的纽约经典。
+    - ''
+    - '恢复: 12 点血量'
+    - '效果 1: 速度 + 1'
+    - '效果 1: 急迫 + 1'
+    - '效果 1: 跳跃提升 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A New York classic full of flavour.
+    - ''
+    - 'Healing: 12 HP'
+    - 'Effect 1: Speed + 1'
+    - 'Effect 1: Haste + 1'
+    - 'Effect 1: Jump Boost + 1'
+    - ''
+    - Food
+  CLT_PLANT_AIR:
+    source-lore:
+    - ''
+    - 一种静静地哼唱着周围自然旋律的植物。
+    - ''
+    - 原始植物不会生产物品，
+    - 仅用于培育。
+    - ''
+    - 植物
+    lore:
+    - ''
+    - A plant that quietly hums with
+    - the melody of the surrounding nature.
+    - ''
+    - Primitive plants do not produce items.
+    - They are used only for breeding.
+    - ''
+    - Plant
+  CLT_PLANT_ANALYSER:
+    source-lore:
+    - ''
+    - 一个基本的工具
+    - 可以查看植物的信息
+    - ''
+    - '右键点击: 查看植物种类与生长情况。'
+    - '潜行+右键点击: 显示植物/灌木的名称。'
+    - ''
+    - 工具
+    lore:
+    - ''
+    - A very basic tool that allows
+    - you to see a growing plant's details
+    - ''
+    - Right-click to see the plant species and growth stage.
+    - Sneak and right-click to show the name of a plant or bush.
+    - ''
+    - Tool
+  CLT_PLANT_DARKNESS:
+    source-lore:
+    - ''
+    - 一种在无尽的愤怒中沸腾的植物。
+    - ''
+    - 原始植物不会生产物品，
+    - 仅用于培育。
+    - ''
+    - 植物
+    lore:
+    - ''
+    - A plant that seethes in unbridled
+    - rage.
+    - ''
+    - Primitive plants do not produce items.
+    - They are used only for breeding.
+    - ''
+    - Plant
+  CLT_PLANT_EARTH:
+    source-lore:
+    - ''
+    - 一种能填充周围世界的植物。
+    - ''
+    - 原始植物不会生产物品，
+    - 仅用于培育。
+    - ''
+    - 植物
+    lore:
+    - ''
+    - A plant that enriches the world
+    - surrounding it.
+    - ''
+    - Primitive plants do not produce items.
+    - They are used only for breeding.
+    - ''
+    - Plant
+  CLT_PLANT_LIGHT:
+    source-lore:
+    - ''
+    - 一种散发着纯爱气息的植物。
+    - ''
+    - 原始植物不会生产物品，
+    - 仅用于培育。
+    - ''
+    - 植物
+    lore:
+    - ''
+    - A plant that exudes an aura
+    - of pure love.
+    - ''
+    - Primitive plants do not produce items.
+    - They are used only for breeding.
+    - ''
+    - Plant
+  CLT_PLANT_POWER:
+    source-lore:
+    - ''
+    - 一种积极地散发力量的植物。
+    - ''
+    - 原始植物不会生产物品，
+    - 仅用于培育。
+    - ''
+    - 植物
+    lore:
+    - ''
+    - A plant that positively exudes power.
+    - ''
+    - Primitive plants do not produce items.
+    - They are used only for breeding.
+    - ''
+    - Plant
+  CLT_RADDISH:
+    source-lore:
+    - ''
+    - 新鲜、清脆、阳光。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Little pockets of fresh, crisp, sunshine.
+    - ''
+    - Produce
+  CLT_RADICCHIO:
+    source-lore:
+    - ''
+    - 写这些物品描述真的花了很久。
+    - 我不需要菊苣。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Writing all this lore takes so long.
+    - It's radicchio-less.
+    - ''
+    - Produce
+  CLT_RAMEN_BEEF:
+    source-lore:
+    - ''
+    - 并不是健康的选择。
+    - ''
+    - '效果 1: 生命提升 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A not-so-healthy choice.
+    - ''
+    - 'Effect 1: Health Boost + 1'
+    - ''
+    - Food
+  CLT_RAMEN_BEEF_HEARTY:
+    source-lore:
+    - ''
+    - 健康的选择。
+    - ''
+    - '恢复: 满'
+    - '效果 1: 生命提升 + 2'
+    - '效果 2: 速度 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A healthy choice.
+    - ''
+    - 'Healing: Full'
+    - 'Effect 1: Health Boost + 2'
+    - 'Effect 2: Speed + 1'
+    - ''
+    - Food
+  CLT_RAMEN_CHICKEN:
+    source-lore:
+    - ''
+    - 并不是充实的选择。
+    - ''
+    - '效果 1: 生命提升 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A not-so-filling choice.
+    - ''
+    - 'Effect 1: Health Boost + 1'
+    - ''
+    - Food
+  CLT_RAMEN_CHICKEN_HEARTY:
+    source-lore:
+    - ''
+    - 充实的选择。
+    - ''
+    - '恢复: 满'
+    - '效果 1: 生命提升 + 2'
+    - '效果 2: 速度 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A filling choice.
+    - ''
+    - 'Healing: Full'
+    - 'Effect 1: Health Boost + 2'
+    - 'Effect 2: Speed + 1'
+    - ''
+    - Food
+  CLT_RAMEN_SEAFOOD:
+    source-lore:
+    - ''
+    - 并不是令人满意的选择。
+    - ''
+    - '效果 1: 生命提升 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A not-so-satisfying choice.
+    - ''
+    - 'Effect 1: Health Boost + 1'
+    - ''
+    - Food
+  CLT_RAMEN_SEAFOOD_HEARTY:
+    source-lore:
+    - ''
+    - 令人满意的选择。
+    - ''
+    - '恢复: 满'
+    - '效果 1: 生命提升 + 2'
+    - '效果 2: 速度 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A satisfying choice.
+    - ''
+    - 'Healing: Full'
+    - 'Effect 1: Health Boost + 2'
+    - 'Effect 2: Speed + 1'
+    - ''
+    - Food
+  CLT_RAPESEED:
+    source-lore:
+    - ''
+    - 通常用来产油。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Oft-used to create oils.
+    - ''
+    - Produce
+  CLT_RHUBARB:
+    source-lore:
+    - ''
+    - 记得去掉叶子!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just be sure to remove the leaves!
+    - ''
+    - Produce
+  CLT_RICE:
+    source-lore:
+    - ''
+    - 真是太香了！
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Remember, you only live rice!
+    - ''
+    - Produce
+  CLT_ROSEMARY:
+    source-lore:
+    - ''
+    - 经常与百里香搞混。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Often misses thyme.
+    - ''
+    - Produce
+  CLT_RUNNER_BEANS:
+    source-lore:
+    - ''
+    - 总是试图逃跑。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Always trying to get away.
+    - ''
+    - Produce
+  CLT_RUTABAGA:
+    source-lore:
+    - ''
+    - 不说这个是斯威德，其实是很痛苦的。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - It actually hurts not calling this a swede.
+    - ''
+    - Produce
+  CLT_SALMON_NIGIRI:
+    source-lore:
+    - ''
+    - 令人愉悦又微妙的味道。
+    - ''
+    - '恢复: 4 点血量'
+    - '效果 1: 生命恢复 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A delightful yet subtle flavour.
+    - ''
+    - 'Healing: 4 HP'
+    - 'Effect 1: Regeneration + 1'
+    - ''
+    - Food
+  CLT_SASSAFRAS:
+    source-lore:
+    - ''
+    - 可食用的根汁啤酒。
+    - 真的，你去搜一下，我马上去买。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Edible Root Beer, seriously google
+    - it, I buy it constantly now.
+    - ''
+    - Produce
+  CLT_SAUSAGE:
+    source-lore:
+    - ''
+    - 培根的兄弟。
+    - ''
+    - '恢复: 2 点血量'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Bacon's brother.
+    - ''
+    - 'Healing: 2 HP'
+    - ''
+    - Food
+  CLT_SEED_PACK:
+    source-lore:
+    - ''
+    - 右键点击以打开。
+    - ''
+    - '设置为: 空'
+    - ''
+    - 工具
+    lore:
+    - ''
+    - Right click to open this pack.
+    - ''
+    - 'Set to: Empty'
+    - ''
+    - Tool
+  CLT_SHAKSHUKA:
+    source-lore:
+    - ''
+    - 一道温暖人心的菜，可以吃上好几天的鸡蛋。
+    - ''
+    - '恢复: 8 点血量'
+    - '效果 1: 村庄英雄 + 1'
+    - '效果 2: 幸运 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - A heart warming dish with eggs for days.
+    - ''
+    - 'Healing: 8 HP'
+    - 'Effect 1: Hero of the Village + 1'
+    - 'Effect 2: Luck + 1'
+    - ''
+    - Food
+  CLT_SHALLOT:
+    source-lore:
+    - ''
+    - 我确实很喜欢葱。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - I do love a lot of shallot.
+    - ''
+    - Produce
+  CLT_SHEPHERDS_PIE:
+    source-lore:
+    - ''
+    - 温暖、丰盛、简单而美好。
+    - ''
+    - '恢复: 20 点血量'
+    - '效果 1: 生命恢复 + 2'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Warm, hearty and simply wonderful.
+    - ''
+    - 'Healing: 20 HP'
+    - 'Effect 1: Regeneration + 2'
+    - ''
+    - Food
+  CLT_SHISO:
+    source-lore:
+    - ''
+    - 薄荷与爱的结合。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Mint with a side of love.
+    - ''
+    - Produce
+  CLT_SOFT_BOILED_EGG:
+    source-lore:
+    - ''
+    - 只是普通的水煮蛋，没什么好说的。
+    - ''
+    - '恢复: 1 点血量'
+    - '效果 1: 有时会召唤出一只坤坤。'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Just a boiled egg, what's more to say.
+    - ''
+    - 'Healing: 1 HP'
+    - 'Effect 1: Occasionally summons a chicken.'
+    - ''
+    - Food
+  CLT_SOYLENT:
+    source-lore:
+    - ''
+    - 包含身体所需的所有营养！
+    - ''
+    - '效果 1: 不祥之兆 + 1'
+    - '效果 2: 虚弱 + 4'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Everything the body needs!
+    - ''
+    - 'Effect 1: Bad Omen + 1'
+    - 'Effect 2: Weakness + 4'
+    - ''
+    - Food
+  CLT_SOY_BEANS:
+    source-lore:
+    - ''
+    - 大豆奶来咯。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Soy milk cometh.
+    - ''
+    - Produce
+  CLT_SPAGHETTI:
+    source-lore:
+    - ''
+    - 真好吃。
+    - ''
+    - '恢复: 2 点血量'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Just keep slurping.
+    - ''
+    - 'Healing: 2 HP'
+    - ''
+    - Food
+  CLT_SPAGHETTI_AND_MEATBALLS:
+    source-lore:
+    - ''
+    - 简单，经典，丰盛。
+    - ''
+    - '恢复: 8 点血量'
+    - '效果 1: 不祥之兆 + 1'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Simple, classic and hearty.
+    - ''
+    - 'Healing: 8 HP'
+    - 'Effect 1: Bad Omen + 1'
+    - ''
+    - Food
+  CLT_SPINACH:
+    source-lore:
+    - ''
+    - 因爱而枯萎。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Wilted with love.
+    - ''
+    - Produce
+  CLT_STAR_ANISE:
+    source-lore:
+    - ''
+    - 最佳和最独特的口味之一。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - One of the best and most unique flavours.
+    - ''
+    - Produce
+  CLT_STRAWBERRY:
+    source-lore:
+    - ''
+    - 只要加奶油!
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Just add cream!
+    - ''
+    - Produce
+  CLT_STRAWBERRY_JELLY:
+    source-lore:
+    - ''
+    - 用勺子吃是犯罪。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Eating it with a spoon is a criminal offence.
+    - ''
+    - Produce
+  CLT_SUGARED_SKULL:
+    source-lore:
+    - ''
+    - 这真的是食物吗…？
+    - ''
+    - '效果 1: 黑暗 + 3'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Is this even food...?
+    - ''
+    - 'Effect 1: Darkness + 3'
+    - ''
+    - Food
+  CLT_SWEETCORN:
+    source-lore:
+    - ''
+    - 也许是最好的蔬菜。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Perhaps the best vegetable around.
+    - ''
+    - Produce
+  CLT_SWEET_BEEHIVE:
+    source-lore:
+    - ''
+    - 不知道为什么你要做这个!
+    - ''
+    - '效果 1: 召唤蜜蜂'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Not sure what made you want to cook this!
+    - ''
+    - 'Effect 1: Summons bees'
+    - ''
+    - Food
+  CLT_SWEET_POTATO:
+    source-lore:
+    - ''
+    - Yam yam yam。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Yam yam yam.
+    - ''
+    - Produce
+  CLT_TAQUITO:
+    source-lore:
+    - ''
+    - Zim 会感到自豪的！
+    - ''
+    - '恢复: 4 点血量'
+    - '效果 1: 召唤Gir来帮忙（放松，只是个铁傀儡）。'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Zim would be proud!
+    - ''
+    - 'Healing: 4 HP'
+    - 'Effect 1: Summons Gir to help (relax, it''s just an iron golem).'
+    - ''
+    - Food
+  CLT_TARRAGON:
+    source-lore:
+    - ''
+    - 我会把这个放在任何东西上。
+    - 其实我并不是一个好厨师。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - I literally put this on anything.
+    - 'Spoiler: Im not a good chef.'
+    - ''
+    - Produce
+  CLT_TATER_TOTS:
+    source-lore:
+    - ''
+    - 小土豆烤饼。
+    - ''
+    - '恢复: 1 点血量'
+    - '效果 1: 速度 + 2'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Little potato poppables.
+    - ''
+    - 'Healing: 1 HP'
+    - 'Effect 1: Speed + 2'
+    - ''
+    - Food
+  CLT_THYME:
+    source-lore:
+    - ''
+    - 经常与迷迭香搞混。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Often missed rosemary.
+    - ''
+    - Produce
+  CLT_TOMATO:
+    source-lore:
+    - ''
+    - 直接从藤蔓上…灌木丛中采摘？
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Right off of the vine.... err... bush?
+    - ''
+    - Produce
+  CLT_TORTILLAS:
+    source-lore:
+    - ''
+    - 玉米面点心
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Corn-flour delights
+    - ''
+    - Produce
+  CLT_TURMERIC:
+    source-lore:
+    - ''
+    - 强烈的麝香味使许多菜肴更加丰富。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - A strong musky presence to fill out many dishes.
+    - ''
+    - Produce
+  CLT_TURNIP:
+    source-lore:
+    - ''
+    - 将解决生活中的所有问题。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Will solve all of life's problems.
+    - ''
+    - Produce
+  CLT_VANILLA:
+    source-lore:
+    - ''
+    - 说明：直接倒进一杯拿铁里。
+    - ''
+    - 产品
+    lore:
+    - ''
+    - 'Instructions: Dip directly into a Latte'
+    - ''
+    - Produce
+  CLT_WASABI:
+    source-lore:
+    - ''
+    - 救命…芥末…
+    - ''
+    - 产品
+    lore:
+    - ''
+    - Help... wasabi...
+    - ''
+    - Produce
+  CLT_WITHER_ROSE_SALAD:
+    source-lore:
+    - ''
+    - 充满力量但是有很大的副作用。
+    - ''
+    - '恢复: 满'
+    - '效果 1: 生命提升 + 20'
+    - '效果 2: 凋零 + 2'
+    - ''
+    - 食物
+    lore:
+    - ''
+    - Teeming with power but with a harsh side-effect.
+    - ''
+    - 'Healing: Full'
+    - 'Effect 1: Health Boost + 20'
+    - 'Effect 2: Wither + 2'
+    - ''
+    - Food

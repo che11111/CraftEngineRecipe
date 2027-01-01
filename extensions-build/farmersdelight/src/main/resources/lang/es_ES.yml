@@ -1,4 +1,4 @@
-# Generated es_ES translation from en_US.yml.
+# 依据 en_US.yml 生成 es_ES 翻译。 / Generated es_ES translation from en_US.yml.
 title.cooking_pot: Delicia del granjero·Olla de cocina
 title.cooking_pot_group: Delicia del granjero·Olla de cocina·{group}
 title.cutting_board: Delicia del granjero·Tabla de cortar
@@ -6,6 +6,7 @@ title.special: Delicia del granjero·Recetas especiales
 title.skillet: Delicia del granjero·Sartén
 title.unknown_addon: Delicia del granjero·Recetas adicionales
 title.addon_prefix: 'Delicia del granjero·'
+title.kaleidoscope_stockpot: "Cocina Caleidoscopio·Olla"
 addon.keg: Barril de fermentación
 addon.grill: parrilla
 addon.skewer: Cuenca de brocheta

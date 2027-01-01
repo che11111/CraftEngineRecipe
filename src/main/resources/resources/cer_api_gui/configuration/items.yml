@@ -1,0 +1,12 @@
+items:
+  cer_api_gui:recipe_info:
+    material: paper
+    data:
+      item_name: ' '
+    model:
+      type: minecraft:model
+      path: cer_api_gui:item/recipe_info
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: cer_api_gui:item/recipe_info

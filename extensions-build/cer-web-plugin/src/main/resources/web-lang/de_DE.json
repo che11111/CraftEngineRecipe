@@ -1,0 +1,151 @@
+{
+  "copyright": "Einige Gegenstandssymbole stammen aus Plugins von Drittanbietern. Einige Texturen der Website stellt CraftEngineRecipe (CER) bereit. Das Urheberrecht liegt bei den jeweiligen Urhebern. Für die Bereitstellung von CER-Web ist eine Genehmigung erforderlich. CER-Ressourcen dürfen nur im Rahmen der jeweiligen Lizenz verwendet werden.",
+  "navigation": {
+    "browse": "Rezeptbrowser",
+    "exhibition": "Rezeptausstellung",
+    "settings": "Einstellungen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "back": "Zurück",
+    "close": "Schließen"
+  },
+  "browser": {
+    "exportImage": "Rezeptbild exportieren",
+    "exportingImage": "Wird exportiert…",
+    "exportImageFailed": "Das Rezeptbild konnte nicht exportiert werden. Bitte erneut versuchen.",
+    "search": "Name, Gegenstand oder Rezept suchen",
+    "noMatches": "Keine passenden Rezepte",
+    "recipeCount": "{count} Rezepte",
+    "showRecipes": "Herstellung",
+    "showUses": "Verwendung",
+    "recipeInfo": "Rezeptinfo",
+    "preview": "Rezeptvorschau"
+  },
+  "stations": {
+    "directories": "Werkbankordner",
+    "uncategorized": "Ohne Kategorie",
+    "heading": "Werkstationen",
+    "all": "Alle Werkstationen"
+  },
+  "settings": {
+    "stationLayout": "Werkbanklayout am Desktop",
+    "stationLayoutHint": "Die Seitenansicht zeigt Werkbankordner, Werkbänke, Gegenstände und Rezepte in vier Spalten. Schmale Bildschirme verwenden die obere Leiste.",
+    "stationLayoutOptions": {
+      "top": "Obere Leiste",
+      "sidebar": "Vier Spalten"
+    },
+    "theme": "Design",
+    "themeOptions": {
+      "system": "Systemeinstellung",
+      "light": "Hellmodus",
+      "dark": "Dunkelmodus"
+    },
+    "language": "Sprache",
+    "sounds": "Spielgeräusche",
+    "fold": "Spielerinventar einklappen",
+    "foldHint": "In der 256 × 256 Pixel großen Truhentextur (oben Y=0) werden die Zeilen {from} bis einschließlich {to} ausgeblendet ({height} px). Der untere Rand bleibt sichtbar.",
+    "loadFailed": "Die gewählte Sprache konnte nicht geladen werden."
+  },
+  "exhibition": {
+    "totals": {
+      "recipes": "Rezepte",
+      "stations": "Werkstationen",
+      "items": "Gegenstände insgesamt",
+      "ingredients": "Verschiedene Zutaten",
+      "products": "Verschiedene Produkte"
+    },
+    "highlights": {
+      "stations": "Werkstationen mit den meisten Rezepten",
+      "ingredients": "Häufigste Zutaten",
+      "products": "Produkte mit den meisten Rezepten"
+    },
+    "rankings": {
+      "source": "Produktquelle",
+      "allSources": "Alle Quellen",
+      "showTopTen": "Top 10 anzeigen",
+      "showTopThree": "Auf Top 3 reduzieren",
+      "emptySource": "Für diese Quelle gibt es keine Produkte in der Rangliste.",
+      "title": "Herstellungsketten im Vergleich",
+      "sortBy": {
+        "overall": "Gesamtrangliste",
+        "steps": "Meiste Arbeitsschritte",
+        "itemKinds": "Meiste Gegenstandsarten",
+        "itemQuantity": "Meiste Gegenstände insgesamt",
+        "branches": "Meiste Zweige"
+      },
+      "metrics": {
+        "overall": "Gesamtpunktzahl",
+        "steps": "Arbeitsschritte gesamt",
+        "itemKinds": "Gegenstandsarten",
+        "itemQuantity": "Gegenstände insgesamt",
+        "branches": "Zweige",
+        "depth": "Längster Pfad (Schritte)"
+      },
+      "product": "Produkt",
+      "loading": "Ranglisten werden berechnet…"
+    }
+  },
+  "chain": {
+    "heading": "Herstellungskette",
+    "view": "Kette ansehen",
+    "canvas": "Kettendiagramm öffnen",
+    "materials": "Grundmaterialien",
+    "craftOrder": "Reihenfolge",
+    "batches": "{count} Durchgänge",
+    "externalInput": "Extern für Zyklus",
+    "noInputs": "Keine Zutaten",
+    "expandAll": "Alle öffnen",
+    "collapseAll": "Alle schließen",
+    "workstations": "Arbeitsstation-Rezepte",
+    "stationNotFound": "Für diese Arbeitsstation ist kein Herstellungsrezept enthalten."
+  },
+  "graph": {
+    "legend": {
+      "title": "Diagrammlegende",
+      "ingredient": "Gestrichelter Rahmen · Zutat",
+      "station": "Kreis · Arbeitsstation",
+      "product": "Durchgezogener Rahmen · Rezeptschritt und Zielprodukt",
+      "stationRecipe": "Gestrichelter Rahmen · Rezept der Arbeitsstation",
+      "dependency": "Gestrichelte Linie · Von einem Rezept verwendete Arbeitsstation",
+      "flow": "Durchgezogene Linie · Zutat oder Herstellungsergebnis",
+      "selection": "Bezug zur Auswahl"
+    },
+    "heading": "Herstellungsgraph",
+    "cut": "Zweig abschneiden",
+    "restore": "Ansicht wiederherstellen",
+    "restoreConfirm": "Die vollständige Ansicht wiederherstellen und deine Änderungen verwerfen?",
+    "emptyCanvas": "Die Kette wurde abgeschnitten. Wähle „Ansicht wiederherstellen“, um die gesamte Kette wieder anzuzeigen.",
+    "zoomOut": "Verkleinern",
+    "zoomIn": "Vergrößern",
+    "fit": "Einpassen",
+    "target": "Ziel",
+    "ingredient": "Zutat",
+    "step": "Arbeitsschritt",
+    "viewStep": "Rezept anzeigen",
+    "focusTarget": "Zum Ziel",
+    "fullscreen": "Vollbild",
+    "exitFullscreen": "Vollbild beenden",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert",
+    "copyManually": "Diesen Link manuell kopieren",
+    "download": "HD-Bild herunterladen",
+    "downloadFailed": "Das Bild konnte nicht gespeichert werden.",
+    "station": "Arbeitsstation",
+    "stationRecipe": "Arbeitsstationsrezept",
+    "stationLink": "Gestrichelte Linie: Arbeitsstation für dieses Rezept"
+  },
+  "itemData": {
+    "heading": "Gegenstandsdaten",
+    "id": "CER-Gegenstands-ID",
+    "provider": "Anbieter",
+    "material": "Grundmaterial",
+    "model": "Gegenstandsmodell",
+    "durability": "Verbleibende Haltbarkeit",
+    "enchantments": "Verzauberungen",
+    "stored": "Gespeicherte Verzauberungen",
+    "potion": "Basistrank",
+    "decodedData": "Dekodierte Rohdaten des Gegenstands (Base64)",
+    "loadingData": "Gegenstandsdaten werden geladen…",
+    "unavailable": "Gegenstandsdaten sind nicht verfügbar."
+  }
+}

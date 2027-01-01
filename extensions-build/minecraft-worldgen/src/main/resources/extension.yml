@@ -1,0 +1,37 @@
+schema: 1
+id: minecraft_worldgen
+version: "1.2.0.3"
+requires-cer: ">=1.2.0-alpha14"
+names:
+  en_US: Minecraft World Generation
+  zh_CN: 原版自然生成
+  zh_TW: 原版自然生成
+  ja_JP: Minecraft のワールド生成
+  ko_KR: 마인크래프트 세계 생성
+  de_DE: Minecraft-Weltgenerierung
+  fr_FR: Génération du monde Minecraft
+  es_ES: Generación de mundos de Minecraft
+  ru_RU: Генерация мира Minecraft
+descriptions:
+  en_US: Shows loaded ore and vegetation features, placement rules and harvest drops.
+  zh_CN: 展示已加载世界中的矿脉、花草地物、放置条件及采集掉落。
+  zh_TW: 顯示已載入世界中的礦脈、花草地物、放置條件與採集掉落物。
+  ja_JP: 読み込まれたワールドの鉱脈や植生の地物、配置条件、採取時のドロップを表示します。
+  ko_KR: 불러온 세계의 광맥과 식생 지형지물, 배치 조건, 채집 시 얻는 아이템을 표시합니다.
+  de_DE: Zeigt Erz- und Vegetationsvorkommen in geladenen Welten, ihre Platzierungsregeln und die Beute beim Abbau.
+  fr_FR: Affiche les filons et la végétation des mondes chargés, leurs règles de placement et les objets obtenus à la récolte.
+  es_ES: Muestra las vetas y la vegetación de los mundos cargados, sus reglas de ubicación y los objetos que se obtienen al recolectarlas.
+  ru_RU: Показывает рудные жилы и растительность загруженных миров, условия их размещения и предметы, получаемые при сборе.
+author: che1s
+supported-languages: [en_US, zh_CN, zh_TW, ja_JP, ko_KR, de_DE, fr_FR, es_ES, ru_RU]
+language-source: minecraft_worldgen
+resource-packs: [cer_minecraft_worldgen_gui]
+dependencies:
+  plugins: []
+integration-defaults:
+  mode: enabled
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: false
+integration-button:
+  icons: [minecraft:grass_block]

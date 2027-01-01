@@ -1,4 +1,4 @@
-# Generated ru_RU translation from en_US.yml.
+# 依据 en_US.yml 生成 ru_RU 翻译。 / Generated ru_RU translation from en_US.yml.
 title.cooking_pot: Фермерское наслаждение·Кастрюля
 title.cooking_pot_group: Фермерское наслаждение·Кастрюля·{group}
 title.cutting_board: Фермерское наслаждение·Разделочная доска
@@ -6,6 +6,7 @@ title.special: Фермерское наслаждение·Особые рец�
 title.skillet: Фермерское наслаждение·Сковорода
 title.unknown_addon: Фермерское наслаждение·Дополнительные рецепты
 title.addon_prefix: 'Фермерское наслаждение·'
+title.kaleidoscope_stockpot: "Калейдоскоп Кулинария·Кастрюля"
 addon.keg: Бочка для ферментации
 addon.grill: Гриль
 addon.skewer: Шашлычный бассейн

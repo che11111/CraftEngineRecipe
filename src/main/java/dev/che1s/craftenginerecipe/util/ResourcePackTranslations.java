@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -75,6 +76,11 @@ public final class ResourcePackTranslations {
      */
     public static ReadResult read(Path zip, List<String> languages) throws IOException {
         Objects.requireNonNull(zip, "zip");
+        // A fresh CraftEngine installation creates this optional ZIP on the first pack workflow.
+        // Keep reporting unreadable archives and missing custom output paths.
+        if (zip.endsWith("generated/resource_pack.zip") && Files.notExists(zip)) {
+            return new ReadResult(Map.of(), 0, List.of());
+        }
         List<String> locales = normalizeLanguages(languages);
         Map<String, String> translations = new LinkedHashMap<>();
         List<String> problems = new ArrayList<>();

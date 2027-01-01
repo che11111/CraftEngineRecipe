@@ -1,0 +1,171 @@
+# 英文说明仅在来源物品的原始 Lore 完全匹配时生效。
+# English descriptions apply only when the full original item Lore matches.
+items:
+  CRINGLE_CHAOS_BELL:
+    source-lore:
+      - ""
+      - "迷惑并显示附近玩家"
+      - ""
+      - "不影响敲钟人自身"
+    lore:
+      - ""
+      - "<white>Disorients and reveals nearby players."
+      - ""
+      - "<gray>The bell's user is unaffected."
+  CRINGLE_CORRUPT_BELL:
+    source-lore:
+      - ""
+      - "标记周围玩家"
+      - "并给予腐败效果"
+      - ""
+      - "不影响敲钟人自身"
+    lore:
+      - ""
+      - "<white>Marks nearby players"
+      - "<white>and afflicts them with corruption."
+      - ""
+      - "<gray>The bell's user is unaffected."
+  CRINGLE_CRACKED_SOUL:
+    source-lore:
+      - ""
+      - "灵魂中被玷污的碎片"
+      - "摸上去很烫"
+      - "☢ 辐射等级: 中"
+      - "⇨ Hazmat Suit required!"
+    lore:
+      - ""
+      - "<gold>A tainted fragment of a soul."
+      - "<gold>Hot to the touch."
+      - "<green>☢ Radiation level: Moderate"
+      - "<dark_gray>⇨ Hazmat Suit required!"
+  CRINGLE_FADED_SOUL:
+    source-lore:
+      - ""
+      - "当某人失足于黑暗中"
+      - "便成为了古老的遗迹"
+    lore:
+      - ""
+      - "<gray>When someone falls into darkness,"
+      - "<gray>all that remains is an ancient relic."
+  CRINGLE_FADING_SOUL:
+    source-lore:
+      - ""
+      - "来自某些人的灵魂"
+      - "逐渐地被人淡忘"
+    lore:
+      - ""
+      - "<gray>A soul that once belonged to someone,"
+      - "<gray>slowly lost to memory."
+  CRINGLE_GLISTENING_SOUL:
+    source-lore:
+      - ""
+      - "它的光是多么耀眼!"
+      - "但它是否真的可燃?"
+    lore:
+      - ""
+      - "<dark_purple>How brightly it shines!"
+      - "<dark_purple>But will it actually burn?"
+  CRINGLE_HARDENED_GEL:
+    source-lore:
+      - ""
+      - "软硬兼施"
+      - "也许是某种收藏品"
+    lore:
+      - ""
+      - "<aqua>Both supple and tough."
+      - "<aqua>Perhaps it's a collector's item."
+  CRINGLE_HOLY_BELL:
+    source-lore:
+      - ""
+      - "给予附近玩家增益Buff"
+      - ""
+      - "不影响敲钟人自身"
+    lore:
+      - ""
+      - "<white>Grants beneficial effects to nearby players."
+      - ""
+      - "<gray>The bell's user is unaffected."
+  CRINGLE_OLD_BELL:
+    source-lore:
+      - ""
+      - "削弱并显示附近玩家"
+      - ""
+      - "不影响敲钟人自身"
+    lore:
+      - ""
+      - "<white>Weakens and reveals nearby players."
+      - ""
+      - "<gray>The bell's user is unaffected."
+  CRINGLE_PRIMORDIAL_BELL:
+    source-lore:
+      - ""
+      - "鼓舞附近的玩家"
+      - ""
+      - "不影响敲钟人自身"
+    lore:
+      - ""
+      - "<white>Inspires nearby players."
+      - ""
+      - "<gray>The bell's user is unaffected."
+  CRINGLE_PURIFIED_SOUL:
+    source-lore:
+      - ""
+      - "最纯粹的灵魂"
+      - "带给人间温暖"
+    lore:
+      - ""
+      - "<gold>The purest of souls"
+      - "<gold>brings warmth to the world."
+  CRINGLE_ROGUE_BELL:
+    source-lore:
+      - ""
+      - "他曾经是世上最邪恶的人"
+      - "现在它为了赎罪"
+      - "便以神的名义带给人们救赎"
+      - ""
+      - "不影响敲钟人自身"
+    lore:
+      - ""
+      - "<white>He was once the most wicked man in the world."
+      - "<white>Now, to atone for his sins,"
+      - "<white>he offers people redemption in the name of his god."
+      - ""
+      - "<gray>The bell's user is unaffected."
+  CRINGLE_ROYAL_GEL:
+    source-lore:
+      - ""
+      - "使粘液看上去高贵了起来"
+    lore:
+      - ""
+      - "<gold>Gives slime a touch of royalty."
+  CRINGLE_SOUL_OF_CHAOS:
+    source-lore:
+      - ""
+      - "灵魂与你窃窃私语"
+      - "你能听见他们的呼唤吗?"
+      - ""
+      - "TheSoulOfChaos"
+    lore:
+      - ""
+      - "<dark_purple>The souls whisper to you."
+      - "<dark_purple>Can you hear their call?"
+      - ""
+      - "<dark_red>TheSoulOfChaos"
+  CRINGLE_SPECTRE_OF_CHAOS:
+    source-lore:
+      - ""
+      - "用于召唤混沌幽灵"
+      - ""
+      - "必须在合适的召唤祭坛上使用"
+    lore:
+      - ""
+      - "<gray>Used to summon the Specter of Chaos."
+      - ""
+      - "<red>Use it at a suitable Summoning Altar."
+  CRINGLE_SUMMONING_PEDESTAL:
+    source-lore:
+      - ""
+      - "召唤祭坛的组成部分"
+    lore:
+      - ""
+      - "<red>Part of the Summoning Altar."

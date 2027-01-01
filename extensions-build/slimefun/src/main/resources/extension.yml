@@ -1,0 +1,52 @@
+schema: 1
+id: slimefun
+version: "1.2.0.5"
+requires-cer: ">=1.2.0-alpha5"
+names:
+  en_US: Slimefun
+  zh_CN: 粘液科技
+  zh_TW: 黏液科技
+  ja_JP: Slimefun
+  ko_KR: Slimefun
+  de_DE: Slimefun
+  fr_FR: Slimefun
+  es_ES: Slimefun
+  ru_RU: Slimefun
+descriptions:
+  en_US: Imports registered Slimefun items and recipes, grouped by RecipeType.
+  zh_CN: 导入 Slimefun 已注册的物品和配方，并按配方类型建立工作台。
+  zh_TW: 匯入 Slimefun 已註冊的物品與配方，並依配方類型建立工作台。
+  ja_JP: 登録済みの Slimefun アイテムとレシピをインポートし、RecipeType ごとに作業台を作成します。
+  ko_KR: 등록된 Slimefun 아이템과 레시피를 가져와 RecipeType별 작업대로 구성합니다.
+  de_DE: Importiert registrierte Slimefun-Gegenstände und Rezepte, gruppiert nach RecipeType.
+  fr_FR: Importe les objets et recettes Slimefun enregistrés, regroupés par RecipeType.
+  es_ES: Importa objetos y recetas de Slimefun registrados, agrupados por RecipeType.
+  ru_RU: Импортирует зарегистрированные предметы и рецепты Slimefun с группировкой по RecipeType.
+author: che1s
+supported-languages:
+  - en_US
+  - zh_CN
+  - zh_TW
+  - ja_JP
+  - ko_KR
+  - de_DE
+  - fr_FR
+  - es_ES
+  - ru_RU
+language-source: slimefun
+resource-packs:
+  - cer_slimefun_gui
+dependencies:
+  plugins:
+    - name: Slimefun
+      main-classes:
+        - io.github.thebusybiscuit.slimefun4.implementation.Slimefun
+      primary: true
+integration-defaults:
+  mode: ask
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: true
+integration-button:
+  icons:
+    - minecraft:slime_block

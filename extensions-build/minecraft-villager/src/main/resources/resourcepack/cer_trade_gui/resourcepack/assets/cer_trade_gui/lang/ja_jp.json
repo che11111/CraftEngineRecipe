@@ -1,0 +1,20 @@
+{
+  "entity.minecraft.villager.armorer": "防具鍛冶",
+  "entity.minecraft.villager.butcher": "肉屋",
+  "entity.minecraft.villager.cartographer": "製図家",
+  "entity.minecraft.villager.cleric": "聖職者",
+  "entity.minecraft.villager.farmer": "農民",
+  "entity.minecraft.villager.fisherman": "釣り人",
+  "entity.minecraft.villager.fletcher": "矢師",
+  "entity.minecraft.villager.leatherworker": "革細工師",
+  "entity.minecraft.villager.librarian": "司書",
+  "entity.minecraft.villager.mason": "石工",
+  "entity.minecraft.villager.shepherd": "羊飼い",
+  "entity.minecraft.villager.toolsmith": "道具鍛冶",
+  "entity.minecraft.villager.weaponsmith": "武器鍛冶",
+  "merchant.level.1": "新米",
+  "merchant.level.2": "見習い",
+  "merchant.level.3": "一人前",
+  "merchant.level.4": "熟練者",
+  "merchant.level.5": "達人"
+}

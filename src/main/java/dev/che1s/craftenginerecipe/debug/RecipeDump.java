@@ -6,6 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
+import dev.che1s.craftenginerecipe.api.CerItemId;
 import dev.che1s.craftenginerecipe.compat.CraftEngineCompatibility;
 import dev.che1s.craftenginerecipe.platform.Platform;
 import dev.che1s.craftenginerecipe.recipe.RecipeEntry;
@@ -182,11 +183,13 @@ final class RecipeDump {
         var recipe = entry.display();
         JsonObject out = new JsonObject();
         out.addProperty("source", entry.source());
+        out.addProperty("address", entry.recipeAddress());
         out.addProperty("id", recipe.id());
         out.addProperty("permission", recipe.permission());
         out.addProperty("hasVisibilityPredicate", recipe.visibility() != null);
         JsonObject station = new JsonObject();
         station.addProperty("id", recipe.workstation().id());
+        station.addProperty("address", entry.stationAddress());
         station.addProperty("name", recipe.workstation().name());
         station.add("icon", item(recipe.workstation().icon()));
         out.add("workstation", station);
@@ -220,6 +223,7 @@ final class RecipeDump {
     private static JsonObject item(RecipeItem item) {
         JsonObject out = new JsonObject();
         out.addProperty("provider", item.provider());
+        out.addProperty("address", CerItemId.format(item));
         out.addProperty("id", item.id());
         out.addProperty("name", item.localizedName("en_US"));
         if (!item.localizedNames().isEmpty()) out.add("localized-names", JSON.toJsonTree(item.localizedNames()));

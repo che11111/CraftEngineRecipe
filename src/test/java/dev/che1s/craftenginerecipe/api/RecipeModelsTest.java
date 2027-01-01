@@ -56,7 +56,9 @@ class RecipeModelsTest {
         assertThrows(IllegalArgumentException.class, () -> new RecipeLayout(0, null, -1, -1, -1, -1, -1));
         assertThrows(IllegalArgumentException.class, () -> new RecipeLayout(3, null, 4, 4, -1, -1, -1));
         assertEquals(128, new RecipeIngredient(List.of(item), 128, -1, null).amount());
-        assertEquals(new RecipeLayout(6, null, 4, 49, 45, 48, 53), RecipeLayout.defaults());
+        RecipeLayout explicit = new RecipeLayout(6, null, 4, 49, 45, 48, 53);
+        assertFalse(explicit.automatic());
+        assertEquals(explicit.asAutomatic(), RecipeLayout.defaults());
     }
 
     @Test

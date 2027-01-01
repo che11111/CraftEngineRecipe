@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-fold-inventory="true" data-station-layout="sidebar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CraftEngineRecipe</title>
+  <script>
+    document.documentElement.toggleAttribute("data-system-dark", matchMedia("(prefers-color-scheme: dark)").matches);
+    try {
+      document.documentElement.dataset.foldInventory = String(localStorage.getItem("cer-fold-inventory") !== "false");
+      if (localStorage.getItem("cer-station-layout") === "top") document.documentElement.dataset.stationLayout = "top";
+      const theme = localStorage.getItem("cer-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="icon" href="assets/CraftEngineRecipe.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/explorer.css">
+  <link rel="stylesheet" href="css/chain-graph.css">
+  <script defer src="data/recipes.js"></script>
+  <script defer src="js/chains/chains.js"></script>
+  <script defer src="js/chains/station-branches.js"></script>
+  <script defer src="js/shared/site-state.js"></script>
+  <script defer src="js/shared/audio.js"></script>
+  <script defer src="js/shared/settings.js"></script>
+  <script defer src="js/browser/item-display.js"></script>
+  <script defer src="js/browser/item-details.js"></script>
+  <script defer src="js/browser/stations.js"></script>
+  <script defer src="js/browser/recipe-panel.js"></script>
+  <script defer src="js/chains/chain-layout.js"></script>
+  <script defer src="js/exhibition/chain-boards.js"></script>
+  <script defer src="js/exhibition/exhibition.js"></script>
+  <script defer src="js/chains/graph-toolbar.js"></script>
+  <script defer src="js/chains/graph-share.js"></script>
+  <script defer src="js/chains/graph-overlay.js"></script>
+  <script defer src="js/chains/graph-stage.js"></script>
+  <script defer src="js/chains/graph-viewport.js"></script>
+  <script defer src="js/chains/chain-export.js"></script>
+  <script defer src="js/browser/viewer-export.js"></script>
+  <script defer src="js/chains/chain-graph.js"></script>
+  <script defer src="js/chains/chain-details.js"></script>
+  <script defer src="js/chains/chain-view.js"></script>
+  <script defer src="js/shared/locale.js"></script>
+  <script defer src="js/browser/browser.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="assets/CraftEngineRecipe.png" alt="CraftEngineRecipe" tabindex="0" role="button" aria-haspopup="dialog" width="48" height="48"><h1 id="heading"></h1></div>
+    <nav class="site-views">
+      <a id="browse-link" href="#browse"></a>
+      <a id="exhibition-link" href="#exhibition"></a>
+      <a id="settings-link" href="#settings"></a>
+    </nav>
+    <div class="preferences">
+      <button id="theme" type="button" aria-pressed="false"><i aria-hidden="true"></i></button>
+      <select id="locale"></select>
+    </div>
+  </header>
+  <p id="language-error" role="alert" hidden></p>
+  <section id="workstations">
+    <div class="station-head"><h2 id="station-heading"></h2><button id="all-stations" type="button"></button></div>
+    <div id="station-groups"></div>
+    <div id="station"></div>
+  </section>
+  <main id="settings" hidden>
+    <div class="settings-panel">
+      <div class="settings-row">
+        <label for="settings-theme" id="theme-label"></label>
+        <select id="settings-theme">
+          <option value="system"></option>
+          <option value="light"></option>
+          <option value="dark"></option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label for="settings-locale" id="language-label"></label>
+        <select id="settings-locale"></select>
+      </div>
+      <div class="settings-row">
+        <div class="setting-description">
+          <label for="settings-station-layout" id="station-layout-label"></label>
+          <small id="station-layout-hint"></small>
+        </div>
+        <select id="settings-station-layout" aria-describedby="station-layout-hint">
+          <option value="top"></option>
+          <option value="sidebar" selected></option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label for="game-sounds" id="sounds-label"></label>
+        <input type="checkbox" role="switch" id="game-sounds" checked>
+      </div>
+      <div class="settings-row">
+        <div class="setting-description">
+          <label for="fold-inventory" id="fold-label"></label>
+          <small id="fold-hint"></small>
+        </div>
+        <input type="checkbox" role="switch" id="fold-inventory" aria-describedby="fold-hint" checked>
+      </div>
+    </div>
+  </main>
+  <main id="gallery" hidden>
+    <dl id="catalog-stats"></dl>
+    <section id="longest" aria-labelledby="longest-heading" hidden>
+      <h2 id="longest-heading"></h2>
+      <div class="board-controls">
+        <div id="board-switches" role="group" aria-labelledby="longest-heading">
+          <button type="button" aria-controls="longest-list"></button>
+          <button type="button" aria-controls="longest-list"></button>
+          <button type="button" aria-controls="longest-list"></button>
+          <button type="button" aria-controls="longest-list"></button>
+          <button type="button" aria-controls="longest-list"></button>
+        </div>
+        <label class="board-source"><span id="board-source-label"></span>
+          <select id="board-source" aria-controls="longest-list"></select>
+        </label>
+      </div>
+      <p id="board-status" role="status"></p>
+      <div id="board-columns" aria-hidden="true"></div>
+      <ol id="longest-list"></ol>
+      <button type="button" id="board-limit" aria-controls="longest-list" aria-expanded="false" hidden></button>
+    </section>
+    <div id="highlights"></div>
+  </main>
+  <main id="browser-content">
+    <section id="station-directories" aria-labelledby="station-directory-heading" hidden>
+      <div class="station-head"><h2 id="station-directory-heading"></h2></div>
+    </section>
+    <section class="navigation">
+      <div class="filters">
+        <label class="search"><input id="search" type="search" autocomplete="off"></label>
+      </div>
+      <div id="count" aria-live="polite"></div>
+      <nav id="list"></nav>
+      <div class="pager"><button id="prevList">‹</button><output id="listPage"></output><button id="nextList">›</button></div>
+    </section>
+    <section class="detail">
+      <div class="detail-heading"><button id="back" hidden>←</button><div><h2 id="name"></h2><code id="address"></code></div></div>
+      <div id="viewer"></div>
+      <div class="viewer-controls">
+        <div class="pager"><button id="previous">←</button><output id="position"></output><button id="next">→</button></div>
+        <button type="button" id="view-item-data" aria-haspopup="dialog" hidden></button>
+        <button type="button" id="export-recipe-image" disabled></button>
+      </div>
+      <p id="recipe-image-error" role="alert" hidden></p>
+      <div id="details"></div>
+      <details id="recipe-chain" hidden><summary aria-labelledby="chain-heading"><span id="chain-heading"></span></summary><div id="chain-content"></div></details>
+    </section>
+  </main>
+  <footer id="site-copyright"></footer>
+  <dialog id="icon-dialog" aria-labelledby="icon-name">
+    <div class="icon-sheet">
+      <button id="icon-close" type="button" autofocus>×</button>
+      <div class="icon-stage"><img id="icon-enlarged" alt=""></div>
+      <h2 id="icon-name"></h2><code id="icon-id"></code>
+      <details id="icon-details" hidden>
+        <summary id="item-data-heading"></summary>
+        <dl id="item-data-fields"></dl>
+      </details>
+    </div>
+  </dialog>
+  <div id="item-tip" class="item-tip" role="tooltip" hidden></div>
+</body>
+</html>

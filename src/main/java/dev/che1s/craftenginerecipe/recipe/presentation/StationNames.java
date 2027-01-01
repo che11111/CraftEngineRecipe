@@ -1,5 +1,6 @@
 package dev.che1s.craftenginerecipe.recipe.presentation;
 
+import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
 
 /** 按所选玩家的语言解析合成器显示名称。 */
@@ -7,11 +8,23 @@ public final class StationNames {
     private StationNames() {
     }
 
+    public static String resolve(RecipeWorkstation station, LanguageManager.Localized language) {
+        String name = station.localizedName(language.locale());
+        if (station.localizedText() != null && name != null && !name.isBlank()) return name;
+        String id = dev.che1s.craftenginerecipe.api.CerAddress.localStationId(station.id());
+        String nativeKey = MinecraftStationText.key(id);
+        if (nativeKey != null) name = language.text("ui.workstations.categories." + nativeKey.substring("station.".length()));
+        return resolve(id, language, name == null || name.isBlank() ? id : name);
+    }
+
     public static String resolve(String id, LanguageManager.Localized language, String fallback) {
         if (id == null || language == null) return fallback;
         String nativeTitle = MinecraftStationText.resolve(id,
                 key -> language.integrationText("minecraft", key));
         if (nativeTitle != null) return nativeTitle;
+        if (id.equals("minecraft:tree_growth")) {
+            return text(language, "cultivation", "tree.station", fallback);
+        }
         if (id.equals("minecraft:cultivation")) {
             return text(language, "cultivation", "station", fallback);
         }
@@ -24,7 +37,8 @@ public final class StationNames {
         }
         if (id.startsWith("customcrops:pot/")) {
             String pot = id.substring("customcrops:pot/".length());
-            String potName = text(language, "customcrops", "pot." + pot, pot);
+            String potName = text(language, "customcrops", "pot." + pot, null);
+            if (potName == null) return fallback;
             return format(text(language, "customcrops", "title.station", fallback), "pot", potName);
         }
         if (id.equals("farmersdelight:skillet")) {

@@ -1,4 +1,4 @@
-# Generated es_ES translation from en_US.yml.
+# 依据 en_US.yml 生成 es_ES 翻译。 / Generated es_ES translation from en_US.yml.
 station: Vainilla·Cultivo
 seed.lore: <#98C69A>Sustrato de plantación:</#98C69A><white> ver el icono del sustrato</white>
 note.special_substrate: Sustrato o líquido especial
@@ -27,3 +27,6 @@ note.cocoa: Planta al lado de un tronco de la selva.
 note.nether_wart: Planta en la arena del alma.
 note.chorus_flower: Planta en piedra final
 note.lily_pad: Colocar en la superficie del agua.
+tree.station: "Vainilla·Árboles"
+tree.outputs: "Los iconos indican los bloques que puede generar el árbol. La cantidad depende de su forma."
+tree.ce_growth: "Con luz de {min} a {max} sobre el brote, la probabilidad de crecer en cada tick aleatorio es del {tick}. El polvo de hueso tiene un {meal} de éxito."

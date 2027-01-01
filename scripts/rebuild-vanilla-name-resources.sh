@@ -1,5 +1,5 @@
 #!/bin/sh
-# 重新生成核心 JAR 随包附带的精简版九语言物品与方块名称快照。
+# 重新生成核心 JAR 随包附带的九语言物品、方块与药水效果文字。
 # VANILLA_LANG_DIR 必须指向旧版 vanilla-lang 缓存，目录结构为
 # 格式：minecraft-<version>/{en_us,zh_cn,...}.json。
 set -eu
@@ -31,7 +31,7 @@ for version in sorted(path for path in source.iterdir() if path.is_dir()):
         raw = json.loads(path.read_text(encoding="utf-8"))
         bundle[locale] = {
             key: value for key, value in raw.items()
-            if key.startswith(("item.minecraft.", "block.minecraft."))
+            if key.startswith(("item.minecraft.", "block.minecraft.", "effect.", "potion.", "enchantment."))
             and isinstance(value, str)
         }
     output = target / f"{version.name}.json"

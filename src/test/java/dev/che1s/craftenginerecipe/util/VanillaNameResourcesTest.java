@@ -19,7 +19,21 @@ class VanillaNameResourcesTest {
         assertEquals("小麦", names.get("zh_CN").get("item.minecraft.wheat"));
         assertEquals("リンゴ", names.get("ja_JP").get("item.minecraft.apple"));
         assertEquals("耕地", names.get("zh_CN").get("block.minecraft.farmland"));
+        assertEquals("迅捷", names.get("zh_CN").get("effect.minecraft.speed"));
+        assertEquals("%s（%s）", names.get("zh_CN").get("potion.withDuration"));
+        assertTrue(names.values().stream().allMatch(strings -> strings.containsKey("potion.withAmplifier")));
         assertTrue(names.get("ru_RU").containsKey("item.minecraft.wheat"));
+    }
+
+    @Test
+    void winterBlocksUseThe2641NamesOnlyOnTheNewServer() throws Exception {
+        var loader = getClass().getClassLoader();
+        var names = VanillaNameResources.read(loader, "26.4.1-R0.1-SNAPSHOT");
+        assertEquals(9, names.size());
+        String key = "block.minecraft.snow_bricks";
+        assertTrue(names.values().stream().allMatch(locale -> locale.containsKey(key)));
+        assertEquals("雪砖", names.get("zh_CN").get(key));
+        assertFalse(VanillaNameResources.read(loader, "26.3").get("zh_CN").containsKey(key));
     }
 
     @Test

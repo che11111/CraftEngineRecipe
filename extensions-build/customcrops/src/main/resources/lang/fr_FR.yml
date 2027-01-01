@@ -1,13 +1,11 @@
-# Generated fr_FR translation from en_US.yml.
+# 依据 en_US.yml 生成 fr_FR 翻译。 / Generated fr_FR translation from en_US.yml.
 separator: ', '
 title.station: Cultures personnalisées·{pot}
 title.recipe: CustomCrops·{suffix}
 title.suffix.default: Pot
-title.suffix.aquatic_crops: Pot hydroponique
 title.suffix.nether: Pot du Nether
 title.suffix.end: Pot de l'End
 pot.default: Pot
-pot.aquatic_crops: Pot hydroponique
 pot.nether: Pot du Néant
 pot.end: Pot d'extrémité
 season.spring: Printemps

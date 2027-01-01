@@ -6,6 +6,32 @@
 set -eu
 
 cer_project=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+# 打包与 CI 校验共用模块清单。每行输出产物名称和源码目录，以 | 分隔。
+cer_list_extension_modules() {
+    python3 - "$cer_project/extensions-build/pom.xml" <<'PY_MODULES'
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+pom = Path(sys.argv[1])
+tree = ET.parse(pom).getroot()
+modules = tree.findall("./{*}modules/{*}module")
+for profile in tree.findall("./{*}profiles/{*}profile"):
+    required = profile.findtext("./{*}activation/{*}file/{*}exists")
+    if required and (pom.parent / required.strip()).is_file():
+        modules.extend(profile.findall("./{*}modules/{*}module"))
+for node in modules:
+    module = node.text.strip()
+    artifact = "web" if module == "cer-web-plugin" else module
+    print(f"{artifact}|{module}")
+PY_MODULES
+}
+
+if [ "${1:-}" = "--list-extensions" ]; then
+    cer_list_extension_modules
+    exit 0
+fi
+
 cer_maven=${CER_MAVEN:-mvn}
 if ! command -v "$cer_maven" >/dev/null 2>&1; then
     printf 'Maven not found: %s. Set CER_MAVEN to its executable path.\n' "$cer_maven" >&2
@@ -40,7 +66,7 @@ cer_version=
 trap 'rm -rf "$cer_stage"' 0
 trap 'exit 1' HUP INT TERM
 
-for cer_label in 1.21-1.21.11 26.1 26.2 26.3; do
+for cer_label in 1.21-1.21.11 26.1 26.2 26.3 26.4.1; do
     printf '\nBuilding Minecraft %s...\n' "$cer_label"
     JAVA_HOME=${JAVA_HOME:-"$(dirname "$(dirname "$cer_java")")"} \
         "$cer_maven" -B -ntp -f "$cer_project/pom.xml" "$@" -P"mc-$cer_label" clean install
@@ -110,15 +136,13 @@ cer_find_extension_jar() {
 }
 
 mkdir -p "$cer_stage/extensions"
-cer_extensions="craftengine craftengine-cultivation minecraft-cultivation farmersdelight farmersdelightpro trailtalesdelight kaleidoscope customcrops private-alchemy"
-if [ -f "$cer_project/extensions-build/slimefun/pom.xml" ]; then
-    cer_extensions="craftengine craftengine-cultivation minecraft-cultivation farmersdelight farmersdelightpro trailtalesdelight kaleidoscope customcrops slimefun private-alchemy"
-fi
-for cer_extension in $cer_extensions; do
+cer_list_extension_modules > "$cer_stage/extension-modules.txt"
+
+while IFS='|' read -r cer_extension cer_module_dir; do
     cer_extension_jar=$(cer_find_extension_jar "$cer_extension" \
-        "$cer_project/extensions-build/$cer_extension/target")
+        "$cer_project/extensions-build/$cer_module_dir/target")
     cp "$cer_extension_jar" "$cer_stage/extensions/"
-done
+done < "$cer_stage/extension-modules.txt"
 
 # 核心 JAR 内嵌三个小型基础扩展。首次运行创建 extensions/ 时再由插件释放。
 # 发布目录仍完整收集全部扩展，便于服主单独升级或重新安装内置来源。

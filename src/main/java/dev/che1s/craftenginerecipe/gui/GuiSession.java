@@ -33,6 +33,9 @@ public final class GuiSession {
     private String workstationId;
     private int workstationPage;
     private int workstationCategoryOffset;
+    private String workstationFolder;
+    private String categoryFolder;
+    private String categoryNamespace;
     private String workstationKeyword;
     private String itemSearchKeyword;
     private String searchDraft;
@@ -53,7 +56,18 @@ public final class GuiSession {
                            String workstationId, int workstationPage, String workstationKeyword,
                            String recipeItem, int recipeIndex, boolean recipeUsageMode,
                            boolean recipeWorkstationSelection, List<HistoryPage> recipeHistory, int contentPage,
-                           String itemSearchKeyword) {
+                           String itemSearchKeyword, int workstationOffset, String workstationFolder,
+                           String categoryFolder, String categoryNamespace) {
+        public Snapshot(String category, int categoryPage, String parentCategory, boolean unapplied,
+                        String workstationId, int workstationPage, String workstationKeyword,
+                        String recipeItem, int recipeIndex, boolean recipeUsageMode,
+                        boolean recipeWorkstationSelection, List<HistoryPage> recipeHistory, int contentPage,
+                        String itemSearchKeyword) {
+            this(category, categoryPage, parentCategory, unapplied, workstationId, workstationPage, workstationKeyword,
+                    recipeItem, recipeIndex, recipeUsageMode, recipeWorkstationSelection, recipeHistory,
+                    contentPage, itemSearchKeyword, 0, null, null, null);
+        }
+
         public Snapshot {
             recipeHistory = recipeHistory == null ? List.of() : List.copyOf(recipeHistory);
         }
@@ -86,6 +100,8 @@ public final class GuiSession {
         this.leaveWorkstations();
         this.craftableMode = false;
         this.managerMode = false;
+        this.categoryFolder = null;
+        this.categoryNamespace = null;
         this.currentCategory = category;
         this.categoryPage = categoryPage;
         this.contentPage = Math.max(0, contentPage);
@@ -207,7 +223,8 @@ public final class GuiSession {
                 this.recipeHistory.stream().map(page -> new HistoryPage(page.item().toString(), page.usageMode(),
                         page.index(), page.selection() != null)).toList(),
                 this.contentPage,
-                this.itemSearchKeyword);
+                this.itemSearchKeyword, this.workstationCategoryOffset, this.workstationFolder,
+                this.categoryFolder, this.categoryNamespace);
     }
 
     public SearchOrigin searchOrigin() {
@@ -244,7 +261,10 @@ public final class GuiSession {
         this.recipeItem = snapshot.recipeItem() == null ? null : Key.of(snapshot.recipeItem());
         this.recipeIndex = Math.max(0, snapshot.recipeIndex());
         this.recipeUsageMode = snapshot.recipeUsageMode();
-        this.workstationCategoryOffset = 0;
+        this.workstationCategoryOffset = Math.max(0, snapshot.workstationOffset());
+        this.workstationFolder = snapshot.workstationFolder();
+        this.categoryFolder = snapshot.categoryFolder();
+        this.categoryNamespace = snapshot.categoryNamespace();
         this.recipeSelection = null;
         this.entrySelection = snapshot.recipeWorkstationSelection() && this.recipeItem != null
                 ? selectionResolver.apply(this.recipeItem.toString()) : null;
@@ -278,6 +298,7 @@ public final class GuiSession {
     }
 
     public void workstation(RecipeType type, int page, String keyword) {
+        this.workstationFolder = null;
         this.workstation = type;
         this.workstationId = RecipeIndex.stationId(type);
         this.workstationPage = page;
@@ -288,6 +309,7 @@ public final class GuiSession {
     }
 
     public void workstation(String id, int page, String keyword) {
+        this.workstationFolder = null;
         this.workstationId = id;
         this.workstation = RecipeIndex.nativeType(id);
         this.workstationPage = page;
@@ -296,6 +318,14 @@ public final class GuiSession {
         this.recipeSelection = null;
         this.entrySelection = null;
     }
+
+    String categoryFolder() { return this.categoryFolder; }
+    void categoryFolder(String path) { this.categoryFolder = path; }
+    String categoryNamespace() { return this.categoryNamespace; }
+    void categoryNamespace(String namespace) { this.categoryNamespace = namespace; }
+    String workstationFolder() { return this.workstationFolder; }
+    void workstationFolder(String path) { this.workstationFolder = path; }
+    boolean inWorkstations() { return this.workstationId != null || this.workstationFolder != null; }
 
     public String workstationId() { return this.workstationId; }
     public RecipeEntry.Output entrySelection() { return this.entrySelection; }
@@ -330,6 +360,7 @@ public final class GuiSession {
         this.recipeGeneration = generation;
     }
     public void leaveWorkstations() {
+        this.workstationFolder = null;
         this.workstation = null;
         this.workstationId = null;
         this.workstationPage = 0;

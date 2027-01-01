@@ -1,0 +1,36 @@
+schema: 2
+folder:
+  id: redstone_machines
+  icons: [minecraft:white_stained_glass]
+  name:
+    en_US: "Redstone Machine Workstations"
+    zh_CN: "生电机器工作站"
+    zh_TW: "生電機器工作站"
+    ja_JP: "レッドストーン装置の作業台"
+    ko_KR: "레드스톤 장치 작업대"
+    de_DE: "Werkstationen für Redstone-Maschinen"
+    fr_FR: "Postes de travail des machines à redstone"
+    es_ES: "Estaciones de trabajo de máquinas de redstone"
+    ru_RU: "Рабочие станции редстоуновых механизмов"
+  lore:
+    zh_CN:
+      - "浏览工作站"
+    en_US:
+      - "Browse workstations"
+    zh_TW:
+      - "瀏覽工作站"
+    ja_JP:
+      - "作業台を表示"
+    ko_KR:
+      - "작업대 둘러보기"
+    de_DE:
+      - "Arbeitsstationen anzeigen"
+    fr_FR:
+      - "Voir les ateliers"
+    es_ES:
+      - "Ver estaciones"
+    ru_RU:
+      - "Показать рабочие станции"
+navigation: []
+presentation:
+  station-prefixes: ["redstone_machines:"]

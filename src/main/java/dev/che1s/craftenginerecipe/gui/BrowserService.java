@@ -1,6 +1,10 @@
 package dev.che1s.craftenginerecipe.gui;
 
+import dev.che1s.craftenginerecipe.api.VanillaHead;
+import dev.che1s.craftenginerecipe.api.VanillaEnchantedBook;
+import dev.che1s.craftenginerecipe.api.VanillaPotion;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
+import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.config.CerConfig;
 import dev.che1s.craftenginerecipe.config.MenuView;
 import dev.che1s.craftenginerecipe.category.CategoryNamespaces;
@@ -89,6 +93,10 @@ public final class BrowserService {
                 this.plugin.diagnostics().increment(Diagnostics.Counter.DATA_NOT_READY);
                 return false;
             }
+            if (this.plugin.externalRecipes().initialLoadPending()) {
+                player.sendMessage(this.plugin.lang(player).message("messages.recipes-loading"));
+                return false;
+            }
             if (!player.isOnline()) return false;
             this.viewers.put(player.getUniqueId(), player);
             return true;
@@ -147,7 +155,7 @@ public final class BrowserService {
         GuiSession session = GuiSession.of(player);
         if (session.managerMode()) return MenuView.MANAGEMENT;
         if (session.craftableMode()) return MenuView.CRAFTABLE;
-        if (session.workstationId() != null) return MenuView.WORKSTATIONS;
+        if (session.inWorkstations()) return MenuView.WORKSTATIONS;
         if (session.unapplied()) return MenuView.UNAPPLIED;
         return MenuView.NAMESPACES;
     }
@@ -197,7 +205,16 @@ public final class BrowserService {
         GuiSession session = GuiSession.of(player);
         session.managerMode(false);
         session.leaveWorkstations();
-        for (BrowserCategoryView.BarEntry entry : this.categoryView.barEntries(player)) {
+        for (BrowserCategoryView.BarEntry entry : this.categoryView.children(player, "")) {
+            if (entry instanceof BrowserCategoryView.FolderEntry folder) {
+                this.openCategoryFolder(player, folder.path(), 0, 0);
+                return;
+            }
+            if (entry instanceof BrowserCategoryView.NamespaceEntry namespace
+                    && this.data.namespaces().canView(player, namespace.namespace().id())) {
+                this.openNamespaceItems(player, namespace.namespace().id(), 0);
+                return;
+            }
             if (entry instanceof BrowserCategoryView.VanillaItemsEntry
                     && this.data.namespaces().canView(player, "minecraft")) {
                 this.openVanillaItems(player);
@@ -506,6 +523,10 @@ public final class BrowserService {
                         "messages.target-block-unavailable", "messages.target-block-no-recipe");
     }
 
+    public boolean openRecipeById(Player player, Key id) {
+        return this.openProducedRecipe(player, id, "messages.hand-item-unavailable", "messages.hand-no-recipe");
+    }
+
     private boolean openProducedRecipe(Player player, Key id, String unavailableMessage, String noRecipeMessage) {
         return this.openQueriedRecipe(player, id, false, unavailableMessage, noRecipeMessage);
     }
@@ -628,8 +649,16 @@ public final class BrowserService {
                     session.itemSearchKeyword());
             return true;
         }
-        if (session.workstationId() != null) {
+        if (session.inWorkstations()) {
             this.workstations.reopen(player);
+            return true;
+        }
+        if (session.categoryFolder() != null) {
+            this.openCategoryFolder(player, session.categoryFolder(), session.categoryPage(), session.contentPage());
+            return true;
+        }
+        if (session.categoryNamespace() != null) {
+            this.openNamespaceItems(player, session.categoryNamespace(), session.contentPage());
             return true;
         }
         Key category = session.currentCategory();
@@ -680,7 +709,9 @@ public final class BrowserService {
                     for (var sound : ui.sounds().closeMenu()) {
                         Sounds.play(player, sound.spec(), sound.defaultVolume());
                     }
-                    if (reason == InventoryCloseEvent.Reason.PLAYER) this.rememberPlayer(player);
+                    // 后端可能把玩家主动关闭报告为 PLUGIN/UNKNOWN；能到达这里说明
+                    // 生命周期已确认没有替代窗口，属于一次真正离开。
+                    if (rememberOnFinalClose(reason)) this.rememberPlayer(player);
                     this.viewers.remove(player.getUniqueId(), player);
                 }
             }, 1);
@@ -696,6 +727,10 @@ public final class BrowserService {
         this.ownedWindows.remove(player.getUniqueId());
         this.craftableReturnViews.remove(player.getUniqueId());
         this.management.forget(player);
+    }
+
+    static boolean rememberOnFinalClose(InventoryCloseEvent.Reason reason) {
+        return reason != InventoryCloseEvent.Reason.DISCONNECT;
     }
 
     public void rememberPlayer(Player player) {
@@ -750,6 +785,58 @@ public final class BrowserService {
                     .setUpperGui(gui)
                     .build());
         }
+    }
+
+    void openCategoryFolder(Player player, String path, int offset, int page) {
+        this.clearCraftableMode(player);
+        if (!this.claim(player)) return;
+        List<BrowserCategoryView.BarEntry> entries = this.categoryView.children(player, path);
+        if (entries.isEmpty() && !path.isEmpty()) {
+            this.openDefault(player);
+            return;
+        }
+        GuiSession session = GuiSession.of(player);
+        session.enter(null, offset, null, page);
+        session.categoryFolder(path);
+        MenuView view = this.browserView(player);
+        CerConfig ui = this.ui(view);
+        List<Item> content = new LazyItems<>(entries, entry -> lazyItem(() -> this.categoryView.item(player, entry, null, ui)));
+        Gui gui = this.buildLayout(player, content, null, offset, page, false, view);
+        String title = path.isEmpty() ? this.plugin.lang(player).text("ui.common.all-items")
+                : FolderItems.name(this.plugin, player, path, false);
+        this.openWindow(Window.builder().setViewer(player).setTitle(ui.titleWithName(ui.browserTitle(),
+                ui.styledName(ui.categoryTitleNamePrefix(), title))).setUpperGui(gui).build());
+    }
+
+    void openNamespaceItems(Player player, String namespace, int page) {
+        var definition = this.data.namespaces().findNamespace(namespace);
+        if (definition == null || !definition.categoryEntry() || !this.data.namespaces().isApplied(namespace)
+                || !this.data.namespaces().canView(player, namespace)) {
+            this.openDefault(player);
+            return;
+        }
+        if (namespace.equals("minecraft")) {
+            this.openVanillaItems(player, page);
+            return;
+        }
+        var catalog = this.plugin.externalRecipes().snapshot().items();
+        Set<Key> items = this.visibility(player).externalItems().stream()
+                .filter(key -> {
+                    var item = catalog.get(key);
+                    return item != null && dev.che1s.craftenginerecipe.recipe.ExternalRecipeService.itemNamespace(item).equals(namespace);
+                }).sorted(java.util.Comparator.comparing(key -> catalog.get(key).id()))
+                .collect(java.util.stream.Collectors.toCollection(LinkedHashSet::new));
+        this.enterNamespace(player, namespace, page);
+        this.openItemList(player, null, this.categoryView.namespaceName(player, definition), page, null, items);
+    }
+
+    private void enterNamespace(Player player, String namespace, int page) {
+        var session = GuiSession.of(player);
+        int offset = this.categoryView.directory(session).equals(this.plugin.folders().folder(
+                dev.che1s.craftenginerecipe.config.NavigationFolders.Kind.CATEGORY, namespace))
+                ? session.categoryPage() : 0;
+        session.enter(null, offset, null, page);
+        session.categoryNamespace(namespace);
     }
 
     public void openCategory(Player player, Key categoryId, int categoryPage) {
@@ -855,7 +942,7 @@ public final class BrowserService {
     private void openVanillaItems(Player player, int contentPage) {
         CategoryNamespaces.NamespaceEntry namespace = this.data.namespaces().findNamespace("minecraft");
         Set<Key> items = this.visibleVanillaItems(player, namespace);
-        GuiSession.of(player).enter(null, 0, null, contentPage);
+        this.enterNamespace(player, "minecraft", contentPage);
         String configured = LocalizedConfigText.resolve(this.plugin.lang(player),
                 this.data.namespaces().iconNameOf("minecraft").resolve(this.plugin.lang(player)));
         String name = configured == null || configured.isBlank()
@@ -989,7 +1076,8 @@ public final class BrowserService {
                 this.categoryView.fillCategoryBar(gui, player, active, page, slots, view));
         builder.addPageChangeHandler((previous, current) -> GuiSession.of(player).contentPage(current));
         PagedGui<Item> gui = builder.build();
-        gui.setPage(Math.max(0, Math.min(contentPage, gui.getPageCount() - 1)));
+        gui.setPage(contentPage);
+        GuiSession.of(player).contentPage(gui.getPage());
         return gui;
     }
 
@@ -1158,16 +1246,32 @@ public final class BrowserService {
         return this.plugin.externalRecipes().snapshot().identities().find(stack);
     }
 
-    private Key inventoryItemKey(ItemStack stack) {
-        // 解析顺序：外部配方物品 -> CE 自定义物品 -> 原版物品。
+    public Key inventoryItemKey(ItemStack stack) {
+        // 注册的身份优先于仅凭展示图标进行的样本匹配。
         if (stack == null || stack.getType().isAir()) return null;
-        Key id = this.externalItemId(stack);
-        if (id == null) id = CraftEngineItems.getCustomItemId(stack);
-        if (id == null) id = Key.of(stack.getType().getKey().toString());
-        return id;
+        var meta = stack.getItemMeta();
+        if (meta != null) {
+            String slimefun = meta.getPersistentDataContainer().get(
+                    new org.bukkit.NamespacedKey("slimefun", "slimefun_item"), org.bukkit.persistence.PersistentDataType.STRING);
+            if (slimefun != null && !slimefun.isBlank()) {
+                String raw = "slimefun:" + slimefun.toLowerCase(java.util.Locale.ROOT)
+                        .replaceAll("[^a-z0-9/._-]+", "_").replaceAll("^_+|_+$", "");
+                var key = ExternalRecipeSnapshot.key(dev.che1s.craftenginerecipe.api.RecipeItem.of("slimefun", raw));
+                return this.plugin.externalRecipes().resolveItemKey(key);
+            }
+        }
+        Key id = CraftEngineItems.getCustomItemId(stack);
+        if (id == null) id = this.externalItemId(stack);
+        if (id == null) {
+            String variant = VanillaHead.itemId(stack);
+            if (variant == null) variant = VanillaPotion.itemId(stack);
+            if (variant == null) variant = VanillaEnchantedBook.itemId(stack);
+            id = Key.of(variant == null ? stack.getType().getKey().toString() : variant);
+        }
+        return this.plugin.externalRecipes().resolveItemKey(id);
     }
 
-    List<Category> allTopCategories() {
+    public List<Category> allTopCategories() {
         return this.categoryView.allTopCategories();
     }
 
@@ -1189,6 +1293,19 @@ public final class BrowserService {
         return BrowserCategoryView.directoryLore(source);
     }
 
+    RecipeItem catalogItem(Key key) {
+        var snapshot = this.plugin.externalRecipes().snapshot();
+        var registered = snapshot.items().get(snapshot.canonicalItemKey(key));
+        return registered != null ? registered : ExternalRecipeSnapshot.identity(key);
+    }
+
+    boolean pickItem(Player player, ClickType type, RecipeItem item) {
+        var result = AdminItemPick.give(player, type, () -> ItemBridge.obtainable(item, player));
+        if (result == AdminItemPick.Result.IGNORED) return false;
+        player.sendActionBar(this.plugin.lang(player).component("item-pick." + result.name().toLowerCase(java.util.Locale.ROOT)));
+        return true;
+    }
+
     private Item itemEntry(Player player, Key id, Category owner) {
         CerConfig ui = this.currentUi(player);
         ItemStack icon = ItemBridge.build(id, player);
@@ -1199,6 +1316,7 @@ public final class BrowserService {
         ItemStack decorated = ItemBridge.appendLore(icon, lore);
         return Item.builder().setItemProvider(decorated).addClickHandler(click -> this.handleClick(click.player(), () -> {
             Player p = click.player();
+            if (this.pickItem(p, click.clickType(), this.catalogItem(id))) return;
             boolean usage = click.clickType() == ClickType.RIGHT || click.clickType() == ClickType.SHIFT_RIGHT;
             boolean opened = this.recipeGui.open(p, id, usage, 0);
             if (opened) Sounds.play(p, ui.sounds().click());
@@ -1243,7 +1361,7 @@ public final class BrowserService {
     void returnToBrowser(Player player) {
         GuiSession session = GuiSession.of(player);
         session.clearRecipeContext();
-        if (session.workstationId() != null) this.workstations.reopen(player);
+        if (session.inWorkstations()) this.workstations.reopen(player);
         else this.returnToCategories(player);
     }
 
@@ -1264,6 +1382,14 @@ public final class BrowserService {
             return;
         }
         session.leaveWorkstations();
+        if (session.categoryFolder() != null) {
+            this.openCategoryFolder(player, session.categoryFolder(), session.categoryPage(), session.contentPage());
+            return;
+        }
+        if (session.categoryNamespace() != null) {
+            this.openNamespaceItems(player, session.categoryNamespace(), session.contentPage());
+            return;
+        }
         Key category = session.currentCategory();
         if (category != null && this.data.category(category).isPresent()) {
             this.openCategory(player, category, session.categoryPage(), session.contentPage());
@@ -1275,7 +1401,7 @@ public final class BrowserService {
     }
 
     private boolean isVanillaHome(Player player) {
-        for (BrowserCategoryView.BarEntry entry : this.categoryView.barEntries(player)) {
+        for (BrowserCategoryView.BarEntry entry : this.categoryView.leaves(player)) {
             if (entry instanceof BrowserCategoryView.VanillaItemsEntry) {
                 return this.data.namespaces().canView(player, "minecraft");
             }
@@ -1295,7 +1421,7 @@ public final class BrowserService {
             this.openCraftableView(player);
             return;
         }
-        if (session.workstationId() != null) {
+        if (session.inWorkstations()) {
             this.workstations.reopen(player);
         } else {
             this.returnToCategories(player);
@@ -1318,7 +1444,7 @@ public final class BrowserService {
 
     void openOrToggleWorkstations(Player player) {
         this.clearCraftableMode(player);
-        if (this.config.workstationsToggle() && GuiSession.of(player).workstationId() != null) {
+        if (this.config.workstationsToggle() && GuiSession.of(player).inWorkstations()) {
             this.returnToCategories(player);
         } else {
             this.workstations.open(player);

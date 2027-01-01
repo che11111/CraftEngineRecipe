@@ -1,0 +1,5 @@
+author: CraftEngineRecipe,che1s
+version: 0.5.0
+description: CraftEngineRecipe Slimefun 配方 GUI
+namespace: cer_slimefun_gui
+enable: true

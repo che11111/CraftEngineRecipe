@@ -1,0 +1,23 @@
+schema: 1
+presets:
+  - id: slimefun
+    folder: slimefun
+    icons: [minecraft:slime_ball]
+    visibility: player
+    sort-by-namespace: true
+    hide-items-without-recipes: true
+    icon-name:
+      zh_CN: '<#D8B278>粘液科技</#D8B278>'
+      en_US: '<#D8B278>Slimefun</#D8B278>'
+      zh_TW: '<#D8B278>黏液科技</#D8B278>'
+      ja_JP: '<#D8B278>Slimefun</#D8B278>'
+      ko_KR: '<#D8B278>Slimefun</#D8B278>'
+      de_DE: '<#D8B278>Slimefun</#D8B278>'
+      fr_FR: '<#D8B278>Slimefun</#D8B278>'
+      es_ES: '<#D8B278>Slimefun</#D8B278>'
+      ru_RU: '<#D8B278>Slimefun</#D8B278>'
+    item-lore:
+      zh_CN:
+        - '<#B8C0CC>浏览已导入的 Slimefun 物品配方</#B8C0CC>'
+      en_US:
+        - '<#B8C0CC>Browse imported Slimefun item recipes</#B8C0CC>'

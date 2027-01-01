@@ -1,12 +1,19 @@
 package dev.che1s.craftenginerecipe.integration.extension;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
+import dev.che1s.craftenginerecipe.category.LocalizedCategoryText;
+import dev.che1s.craftenginerecipe.util.CompatibilityWarnings;
+import dev.che1s.craftenginerecipe.api.extension.ChestPresentation;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 import dev.che1s.craftenginerecipe.api.extension.SourceText;
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.DefaultRecipePage;
+import dev.che1s.craftenginerecipe.api.CerAddress;
+import dev.che1s.craftenginerecipe.gui.ChestPageResolver;
 import dev.che1s.craftenginerecipe.i18n.IntegrationText;
 import dev.che1s.craftenginerecipe.recipe.io.CustomRecipeLoader;
+import dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation;
 import dev.che1s.craftenginerecipe.util.PackagedNameOverrides;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -16,6 +23,8 @@ import org.bukkit.plugin.Plugin;
 import java.io.IOException;
 import java.io.FilterInputStream;
 import java.io.InputStreamReader;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
@@ -24,7 +33,9 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -54,9 +65,12 @@ public final class ExtensionManager {
 
     private final CraftEngineRecipePlugin plugin;
     private final Path directory;
-    private final Map<String, LoadedExtension> extensions = new LinkedHashMap<>();
-    private final List<UnavailableExtension> unavailable = new ArrayList<>();
-    private final Map<String, String> resourcePackOwners = new LinkedHashMap<>();
+    // 发布新映射时一次性替换，GUI 和异步读取不会看到半加载的扩展集合。
+    private volatile Map<String, LoadedExtension> extensions = Map.of();
+    private volatile List<UnavailableExtension> unavailable = List.of();
+    private volatile Map<String, String> resourcePackOwners = Map.of();
+    private final java.util.Set<String> warnedRecipeLayouts = new java.util.HashSet<>();
+    private long warningGeneration = Long.MIN_VALUE;
     private List<String> jarFingerprint = List.of();
 
     public ExtensionManager(CraftEngineRecipePlugin plugin) {
@@ -92,19 +106,33 @@ public final class ExtensionManager {
         }
     }
 
+    /** 仅重载配方时也会检查放错目录的 CERWeb，此时无需重新加载来源。 */
+    public void checkWebPlugin() {
+        try {
+            this.scanJars();
+        } catch (IOException error) {
+            this.plugin.getLogger().warning("Cannot scan extension directory " + this.directory + ": " + error.getMessage());
+        }
+    }
+
     private List<Path> scanJars() throws IOException {
         try (var paths = Files.list(this.directory)) {
-            return paths.filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
+            List<Path> extensions = paths.filter(path -> Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
                     .filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".jar"))
                     .sorted(Comparator.comparing(path -> path.getFileName().toString()))
                     .toList();
+            var server = this.plugin.getServer();
+            Path plugins = server.getPluginsFolder().toPath();
+            String updateFolder = server.getUpdateFolder();
+            Path updates = updateFolder == null || updateFolder.isBlank() ? null : server.getUpdateFolderFile().toPath();
+            return WebPluginInstaller.separate(extensions, plugins, updates, this.plugin.getLogger());
         }
     }
 
     private void load(List<Path> jars) throws IOException {
-        this.close();
-        this.unavailable.clear();
-        this.resourcePackOwners.clear();
+        Map<String, LoadedExtension> loaded = new LinkedHashMap<>();
+        List<UnavailableExtension> unavailableExtensions = new ArrayList<>();
+        Map<String, String> owners = new LinkedHashMap<>();
         this.jarFingerprint = fingerprint(jars);
         List<Path> selected = selectLatestByCanonicalName(jars);
         if (selected.size() < jars.size()) {
@@ -113,10 +141,15 @@ public final class ExtensionManager {
                     + "canonical extension name is loaded");
         }
         for (Path jar : selected) {
-            this.loadJar(jar);
+            this.loadJar(jar, loaded, unavailableExtensions, owners);
         }
+        List<LoadedExtension> previous = List.copyOf(this.extensions.values());
+        this.extensions = Collections.unmodifiableMap(new LinkedHashMap<>(loaded));
+        this.unavailable = List.copyOf(unavailableExtensions);
+        this.resourcePackOwners = Collections.unmodifiableMap(new LinkedHashMap<>(owners));
         this.plugin.getLogger().info("Loaded " + this.extensions.size()
                 + " CraftEngineRecipe extension(s) from " + this.directory);
+        closeLoaders(previous);
     }
 
     static List<String> fingerprint(List<Path> jars) throws IOException {
@@ -180,7 +213,9 @@ public final class ExtensionManager {
         }
     }
 
-    private void loadJar(Path jar) {
+    private void loadJar(Path jar, Map<String, LoadedExtension> loaded,
+                         List<UnavailableExtension> unavailableExtensions,
+                         Map<String, String> owners) {
         URLClassLoader loader = null;
         RecipeSourceProvider provider = null;
         String providerClass = null;
@@ -198,7 +233,7 @@ public final class ExtensionManager {
             }
         } catch (IOException | InvalidConfigurationException | RuntimeException error) {
             String reason = error.getMessage() == null ? error.toString() : error.getMessage();
-            this.unavailable.add(new UnavailableExtension(id, displayName, jar, version, reason));
+            unavailableExtensions.add(new UnavailableExtension(id, displayName, jar, version, reason));
             this.plugin.getLogger().warning("Cannot inspect extension " + jar.getFileName() + ": "
                     + reason);
             return;
@@ -222,11 +257,11 @@ public final class ExtensionManager {
             this.checkMinecraftCompatibility(attributes.getValue(MANIFEST_MINECRAFT));
 
             loader = new URLClassLoader(new URL[]{jar.toUri().toURL()}, this.plugin.getClass().getClassLoader());
-            Class<?> loaded = Class.forName(providerClass, true, loader);
-            if (!RecipeSourceProvider.class.isAssignableFrom(loaded)) {
+            Class<?> providerType = Class.forName(providerClass, true, loader);
+            if (!RecipeSourceProvider.class.isAssignableFrom(providerType)) {
                 throw new IllegalArgumentException(providerClass + " does not implement RecipeSourceProvider");
             }
-            provider = (RecipeSourceProvider) loaded.getDeclaredConstructor().newInstance();
+            provider = (RecipeSourceProvider) providerType.getDeclaredConstructor().newInstance();
             if (provider.requiredApiVersion() != RecipeSourceProvider.API_VERSION) {
                 throw new IllegalArgumentException("provider requires API " + provider.requiredApiVersion());
             }
@@ -235,13 +270,13 @@ public final class ExtensionManager {
             if (id == null || !id.matches("[a-z0-9_.-]+")) {
                 throw new IllegalArgumentException("invalid provider id: " + id);
             }
-            if (this.extensions.containsKey(id)) {
+            if (loaded.containsKey(id)) {
                 throw new IllegalArgumentException("duplicate provider id '" + id + "' in "
-                        + this.extensions.get(id).jar().getFileName());
+                        + loaded.get(id).jar().getFileName());
             }
             ExtensionDefinition definition = this.loadDefinition(loader, jar, id);
-            this.registerDefinition(id, jar, definition);
-            this.extensions.put(id, new LoadedExtension(
+            this.registerDefinition(id, jar, definition, owners);
+            loaded.put(id, new LoadedExtension(
                     id, jar, loader, provider, version, definition));
         } catch (ReflectiveOperationException | LinkageError | IOException | RuntimeException error) {
             if (loader != null) {
@@ -251,7 +286,7 @@ public final class ExtensionManager {
                 }
             }
             String reason = error.getMessage() == null ? error.toString() : error.getMessage();
-            this.unavailable.add(new UnavailableExtension(id, displayName, jar, version, reason));
+            unavailableExtensions.add(new UnavailableExtension(id, displayName, jar, version, reason));
             this.plugin.getLogger().warning("Cannot load extension " + jar.getFileName() + ": "
                     + reason);
         }
@@ -293,6 +328,39 @@ public final class ExtensionManager {
         return this.extensions.values().stream().map(LoadedExtension::provider).toList();
     }
 
+    public ChestPresentation chestPresentation(DisplayRecipe recipe) {
+        if (RecipePresentation.nativePageOverflows(recipe)) return defaultAfterOverflow(recipe);
+        ChestPresentation theme = null;
+        for (LoadedExtension extension : this.extensions.values()) {
+            if (!this.sourceEnabled(extension.id())) continue;
+            try {
+                var context = new ExtensionSourceContext(this, this.plugin, extension, null);
+                theme = extension.provider().chestPresentation(recipe, context);
+                if (theme != null) break;
+            } catch (RuntimeException | LinkageError error) {
+                CompatibilityWarnings.warn("chestPresentation." + extension.id(), error);
+            }
+        }
+        return ChestPageResolver.resolve(recipe, theme, this::warnOverflow);
+    }
+
+    public ChestPresentation defaultAfterOverflow(DisplayRecipe recipe) {
+        return ChestPageResolver.fallback(recipe, this::warnOverflow);
+    }
+
+    private synchronized void warnOverflow(DisplayRecipe recipe, DefaultRecipePage fallback) {
+        long generation = this.plugin.recipeIndex().generation();
+        if (warningGeneration != generation) {
+            warnedRecipeLayouts.clear();
+            warningGeneration = generation;
+        }
+        if (warnedRecipeLayouts.add(recipe.id())) {
+            this.plugin.getLogger().warning(this.plugin.lang().text("logs.recipe-layout-overflow",
+                    "recipe", recipe.id(), "inputs", String.valueOf(recipe.ingredients().size()),
+                    "outputs", String.valueOf(recipe.results().size()), "layout", fallback.id()));
+        }
+    }
+
     public List<String> ids() {
         return List.copyOf(this.extensions.keySet());
     }
@@ -329,6 +397,52 @@ public final class ExtensionManager {
         return extension == null ? List.of() : extension.definition().buttonIcons();
     }
 
+    public List<String> categoryIcons(java.util.function.Predicate<String> matchesNamespace) {
+        var icons = new LinkedHashSet<String>();
+        for (LoadedExtension extension : this.extensions.values()) {
+            for (var preset : extension.definition().categoryPresets()) {
+                if (preset.get("icons") instanceof List<?> candidates
+                        && matchesNamespace.test(string(preset.get("id")))) {
+                    for (Object candidate : candidates) {
+                        if (candidate instanceof String icon && !icon.isBlank()) icons.add(icon.trim());
+                    }
+                }
+            }
+        }
+        return List.copyOf(icons);
+    }
+
+    public List<String> workstationFolderIcons(java.util.function.Predicate<String> matchesFolder) {
+        var icons = new LinkedHashSet<String>();
+        for (LoadedExtension extension : this.extensions.values()) {
+            var preset = extension.definition().presentation();
+            if (!preset.folderIcons().isEmpty() && matchesFolder.test(preset.folder())) {
+                icons.addAll(preset.folderIcons());
+            }
+        }
+        return List.copyOf(icons);
+    }
+
+    public LocalizedCategoryText workstationFolderName(String folderId) {
+        for (LoadedExtension extension : this.extensions.values()) {
+            var presentation = extension.definition().presentation();
+            if (folderId.equals(presentation.folder()) && !presentation.folderName().isBlank()) {
+                return presentation.folderName();
+            }
+        }
+        return LocalizedCategoryText.emptyText();
+    }
+
+    public LocalizedCategoryText workstationFolderLore(String folderId) {
+        for (LoadedExtension extension : this.extensions.values()) {
+            var presentation = extension.definition().presentation();
+            if (folderId.equals(presentation.folder()) && !presentation.folderLore().isBlank()) {
+                return presentation.folderLore();
+            }
+        }
+        return LocalizedCategoryText.emptyLines();
+    }
+
     public List<String> resourcePacks(String id) {
         LoadedExtension extension = this.extensions.get(id);
         return extension == null ? List.of() : extension.definition().resourcePacks();
@@ -342,16 +456,13 @@ public final class ExtensionManager {
     }
 
     public List<String> languageSources() {
-        LinkedHashSet<String> sources = new LinkedHashSet<>();
-        this.extensions.values().stream()
-                .map(extension -> extension.definition().languageSource())
-                .filter(value -> value != null && !value.isBlank())
-                .forEach(sources::add);
-        return List.copyOf(sources);
+        return this.extensions.values().stream().filter(extension -> !extension.definition().languageSource().isBlank())
+                .map(LoadedExtension::id).toList();
     }
 
     public java.io.InputStream languageResource(String source, String locale) {
-        LoadedExtension extension = this.extensions.values().stream()
+        LoadedExtension extension = this.extensions.get(source);
+        if (extension == null) extension = this.extensions.values().stream()
                 .filter(loaded -> source.equals(loaded.definition().languageSource()))
                 .findFirst().orElse(null);
         if (extension == null) return null;
@@ -408,7 +519,7 @@ public final class ExtensionManager {
             }
             Map<String, String> names = localizedText(yaml, "names");
             Map<String, String> descriptions = localizedText(yaml, "descriptions");
-            List<String> authors = stringList(yaml, "authors");
+            List<String> authors = stringList(yaml.get("author", yaml.get("authors")));
             List<String> supportedLanguages = stringList(yaml, "supported-languages").stream()
                     .map(String::toLowerCase)
                     .distinct()
@@ -454,19 +565,26 @@ public final class ExtensionManager {
         }
     }
 
-    private static IntegrationDefaults loadIntegrationDefaults(YamlConfiguration yaml) {
+    static IntegrationDefaults loadIntegrationDefaults(YamlConfiguration yaml) {
         var section = yaml.getConfigurationSection("integration-defaults");
         if (section == null) return IntegrationDefaults.EMPTY;
         String mode = section.getString("mode", "").trim().toLowerCase(Locale.ROOT);
         if (!mode.isBlank() && !List.of("ask", "enabled", "disabled").contains(mode)) {
             throw new IllegalArgumentException("invalid integration-defaults.mode: " + mode);
         }
-        Map<String, Boolean> options = new LinkedHashMap<>();
-        for (String key : section.getKeys(false)) {
+        Map<String, Object> options = new LinkedHashMap<>();
+        Map<String, List<String>> comments = new LinkedHashMap<>();
+        for (String key : section.getKeys(true)) {
+            List<String> description = section.getComments(key);
+            if (!description.isEmpty()) comments.put(key, description);
             if (key.equals("mode") || section.isConfigurationSection(key)) continue;
-            options.put(key, bool(section.get(key)));
+            Object value = section.get(key);
+            if (!(value instanceof String || value instanceof Boolean)) {
+                throw new IllegalArgumentException("integration-defaults." + key + " must be a string or boolean");
+            }
+            options.put(key, value);
         }
-        return new IntegrationDefaults(mode, options);
+        return new IntegrationDefaults(mode, options, comments);
     }
 
     public WorkstationTitleStyle workstationTitleStyle(String stationId, String locale) {
@@ -485,13 +603,13 @@ public final class ExtensionManager {
         return best == null ? WorkstationTitleStyle.DEFAULT : best.style(locale);
     }
 
-    private static WorkstationPresentation loadWorkstationPresets(URLClassLoader loader, Path jar) {
+    static WorkstationPresentation loadWorkstationPresets(URLClassLoader loader, Path jar) {
         try (var stream = loader.getResourceAsStream(WORKSTATION_PRESETS_RESOURCE)) {
             if (stream == null) return WorkstationPresentation.EMPTY;
             YamlConfiguration yaml = new YamlConfiguration();
             yaml.load(new InputStreamReader(stream, StandardCharsets.UTF_8));
-            int schema = yaml.getInt("schema", 1);
-            if (schema != 1) {
+            int schema = yaml.getInt("schema");
+            if (schema != 2) {
                 throw new IllegalArgumentException("unsupported workstation-presets.yml schema " + schema);
             }
             List<String> navigation = yaml.getMapList("navigation").stream()
@@ -514,11 +632,30 @@ public final class ExtensionManager {
                             section.getBoolean(path + "bold", false)));
                 }
             }
-            return new WorkstationPresentation(navigation, prefixes, styles);
+            var folder = yaml.getConfigurationSection("folder");
+            if (yaml.contains("folder") && folder == null) {
+                throw new IllegalArgumentException("folder must contain a folder.id");
+            }
+            String folderId = folder == null ? "" : folder.getString("id", "");
+            List<String> folderIcons = folder == null ? List.of() : folder.getStringList("icons");
+            if (folder != null && !folder.getString("icon", "").isBlank()) {
+                var icons = new ArrayList<String>();
+                icons.add(folder.getString("icon"));
+                icons.addAll(folderIcons);
+                folderIcons = icons.stream().distinct().toList();
+            }
+            return new WorkstationPresentation(navigation, prefixes, styles, folderId, folderIcons,
+                    LocalizedCategoryText.text(folder == null ? null : localizedValue(folder, "name")),
+                    LocalizedCategoryText.lines(folder == null ? null : localizedValue(folder, "lore")));
         } catch (IOException | InvalidConfigurationException | RuntimeException error) {
             throw new IllegalArgumentException("Cannot read " + WORKSTATION_PRESETS_RESOURCE + " from "
                     + jar.getFileName() + ": " + error.getMessage(), error);
         }
+    }
+
+    private static Object localizedValue(org.bukkit.configuration.ConfigurationSection section, String key) {
+        var localized = section.getConfigurationSection(key);
+        return localized == null ? section.get(key) : localized.getValues(false);
     }
 
     private static List<Map<String, Object>> loadCategoryPresets(URLClassLoader loader, Path jar) {
@@ -541,6 +678,28 @@ public final class ExtensionManager {
             throw new IllegalArgumentException("Cannot read " + CATEGORY_PRESETS_RESOURCE + " from "
                     + jar.getFileName() + ": " + error.getMessage(), error);
         }
+    }
+
+    public String suggestedFolder(boolean workstation, String id) {
+        String folder = "";
+        int best = -1;
+        for (LoadedExtension extension : this.extensions.values()) {
+            if (workstation) {
+                var presentation = extension.definition().presentation();
+                if (presentation.navigation().contains(id)) return presentation.folder();
+                for (String prefix : presentation.stationPrefixes()) {
+                    if (id.startsWith(prefix) && prefix.length() > best) {
+                        best = prefix.length();
+                        folder = presentation.folder();
+                    }
+                }
+            } else {
+                for (var preset : extension.definition().categoryPresets()) {
+                    if (id.equals(preset.get("id"))) return string(preset.get("folder"));
+                }
+            }
+        }
+        return folder;
     }
 
     public List<BundledCategoryPreset> bundledCategoryPresets() {
@@ -587,6 +746,10 @@ public final class ExtensionManager {
 
     /** 查询包含已停用扩展在内的归属，避免重新加入这些扩展发现的合成器。 */
     public String configuredOwnerForWorkstation(String stationId) {
+        if (CerAddress.WORLDGEN_STATION.equals(stationId)) {
+            String active = this.managedByForWorkstation(stationId);
+            if (!active.isBlank()) return active;
+        }
         return this.workstationOwner(stationId, false);
     }
 
@@ -597,6 +760,9 @@ public final class ExtensionManager {
         for (LoadedExtension extension : this.extensions.values()) {
             if (activeOnly && !this.isActive(extension)) continue;
             if (extension.definition().presentation().navigation().contains(stationId)) {
+                if (CerAddress.WORLDGEN_STATION.equals(stationId) && extension.id().equals("minecraft_worldgen")) {
+                    return canonicalJarName(extension.jar().getFileName().toString());
+                }
                 if (explicit.isBlank()) {
                     explicit = canonicalJarName(extension.jar().getFileName().toString());
                 }
@@ -997,9 +1163,14 @@ public final class ExtensionManager {
 
     public void close() {
         List<LoadedExtension> loaded = new ArrayList<>(this.extensions.values());
-        this.extensions.clear();
-        this.resourcePackOwners.clear();
-        for (LoadedExtension extension : loaded) {
+        this.extensions = Map.of();
+        this.unavailable = List.of();
+        this.resourcePackOwners = Map.of();
+        closeLoaders(loaded);
+    }
+
+    private void closeLoaders(Collection<LoadedExtension> extensions) {
+        for (LoadedExtension extension : extensions) {
             try {
                 extension.loader().close();
             } catch (IOException error) {
@@ -1009,16 +1180,50 @@ public final class ExtensionManager {
         }
     }
 
-    private void registerDefinition(String id, Path jar, ExtensionDefinition definition) {
+    private void registerDefinition(String id, Path jar, ExtensionDefinition definition,
+                                    Map<String, String> owners) throws IOException {
         String jarName = jar.getFileName().toString();
         for (String pack : definition.resourcePacks()) {
-            String previous = this.resourcePackOwners.get(pack);
+            String previous = owners.get(pack);
             if (previous != null && !previous.equals(jarName)) {
-                throw new IllegalArgumentException("resource pack '" + pack + "' from extension " + id
-                        + " is already owned by " + previous);
+                Path previousJar = this.directory.resolve(previous);
+                if (!sameResourcePackContents(previousJar, jar, pack)) {
+                    throw new IllegalArgumentException("resource pack '" + pack + "' from extension " + id
+                            + " differs from the copy in " + previous);
+                }
             }
         }
-        definition.resourcePacks().forEach(pack -> this.resourcePackOwners.put(pack, jarName));
+        definition.resourcePacks().forEach(pack -> owners.putIfAbsent(pack, jarName));
+    }
+
+    static boolean sameResourcePackContents(Path firstJar, Path secondJar, String pack) throws IOException {
+        Map<String, String> first = resourcePackContents(firstJar, pack);
+        return !first.isEmpty() && first.equals(resourcePackContents(secondJar, pack));
+    }
+
+    private static Map<String, String> resourcePackContents(Path jarPath, String pack) throws IOException {
+        String prefix = "resourcepack/" + pack + "/";
+        Map<String, String> contents = new HashMap<>();
+        try (JarFile jar = new JarFile(jarPath.toFile(), false)) {
+            var entries = jar.entries();
+            while (entries.hasMoreElements()) {
+                var entry = entries.nextElement();
+                if (entry.isDirectory() || !entry.getName().startsWith(prefix)) continue;
+                try (var input = jar.getInputStream(entry)) {
+                    contents.put(entry.getName().substring(prefix.length()),
+                            java.util.HexFormat.of().formatHex(sha256(input.readAllBytes())));
+                }
+            }
+        }
+        return Map.copyOf(contents);
+    }
+
+    private static byte[] sha256(byte[] content) {
+        try {
+            return MessageDigest.getInstance("SHA-256").digest(content);
+        } catch (NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException("SHA-256 is unavailable", impossible);
+        }
     }
 
     public record LoadedExtension(String id, Path jar, URLClassLoader loader,
@@ -1084,21 +1289,47 @@ public final class ExtensionManager {
         }
     }
 
-    public record IntegrationDefaults(String mode, Map<String, Boolean> options) {
+    public record IntegrationDefaults(String mode, Map<String, ?> options, Map<String, List<String>> comments) {
         public static final IntegrationDefaults EMPTY = new IntegrationDefaults("", Map.of());
 
+        public IntegrationDefaults(String mode, Map<String, ?> options) {
+            this(mode, options, Map.of());
+        }
+
         public IntegrationDefaults {
+            comments = Map.copyOf(comments);
             mode = mode == null ? "" : mode.trim().toLowerCase(Locale.ROOT);
             options = Map.copyOf(options);
         }
 
         public boolean option(String name, boolean fallback) {
-            return name == null ? fallback : this.options.getOrDefault(name, fallback);
+            return name != null && this.options.get(name) instanceof Boolean value ? value : fallback;
+        }
+
+        public String option(String name, String fallback) {
+            return name != null && this.options.get(name) instanceof String value ? value : fallback;
         }
     }
 
     public record WorkstationPresentation(List<String> navigation, List<String> stationPrefixes,
-                                          Map<String, WorkstationTitleStyle> styles) {
+                                          Map<String, WorkstationTitleStyle> styles, String folder,
+                                          List<String> folderIcons, LocalizedCategoryText folderName,
+                                          LocalizedCategoryText folderLore) {
+        public WorkstationPresentation(List<String> navigation, List<String> stationPrefixes,
+                                      Map<String, WorkstationTitleStyle> styles, String folder,
+                                      List<String> folderIcons) {
+            this(navigation, stationPrefixes, styles, folder, folderIcons,
+                    LocalizedCategoryText.emptyText(), LocalizedCategoryText.emptyLines());
+        }
+
+        public WorkstationPresentation(List<String> navigation, List<String> stationPrefixes,
+                                      Map<String, WorkstationTitleStyle> styles, String folder) {
+            this(navigation, stationPrefixes, styles, folder, List.of());
+        }
+
+        public WorkstationPresentation(List<String> navigation, List<String> stationPrefixes, Map<String, WorkstationTitleStyle> styles) {
+            this(navigation, stationPrefixes, styles, "");
+        }
         public static final WorkstationPresentation EMPTY =
                 new WorkstationPresentation(List.of(), List.of(), Map.of());
 
@@ -1106,6 +1337,9 @@ public final class ExtensionManager {
             navigation = List.copyOf(navigation);
             stationPrefixes = List.copyOf(stationPrefixes);
             styles = Map.copyOf(styles);
+            folderIcons = List.copyOf(folderIcons);
+            folderName = folderName == null ? LocalizedCategoryText.emptyText() : folderName;
+            folderLore = folderLore == null ? LocalizedCategoryText.emptyLines() : folderLore;
         }
 
         public WorkstationTitleStyle style(String locale) {
@@ -1177,7 +1411,7 @@ public final class ExtensionManager {
         @Override
         public Path extensionDataFolder() {
             Path folder = this.core.getDataFolder().toPath()
-                    .resolve("extensions-data").resolve(this.extension.id());
+                    .resolve("extdata").resolve(this.extension.id());
             try {
                 Files.createDirectories(folder);
             } catch (IOException error) {
@@ -1203,7 +1437,9 @@ public final class ExtensionManager {
 
         @Override
         public SourceText text(String integrationId) {
-            return IntegrationText.of(integrationId, this.core.lang());
+            String source = this.extension.definition().languageSource().equals(integrationId)
+                    ? this.extension.id() : integrationId;
+            return IntegrationText.of(source, this.core.lang());
         }
 
         @Override
@@ -1242,6 +1478,11 @@ public final class ExtensionManager {
         }
 
         @Override
+        public String sourceOption(String sourceId, String option, String fallback) {
+            return this.core.integrations().option(sourceId, option, fallback);
+        }
+
+        @Override
         public boolean coreOption(String path, boolean fallback) {
             return this.core.getConfig().getBoolean(path, fallback);
         }
@@ -1254,6 +1495,11 @@ public final class ExtensionManager {
         @Override
         public long craftEngineDataGeneration() {
             return this.core.data().generation();
+        }
+
+        @Override
+        public void runOnGlobalThread(Runnable action) {
+            this.core.tasks().global(action);
         }
 
         @Override

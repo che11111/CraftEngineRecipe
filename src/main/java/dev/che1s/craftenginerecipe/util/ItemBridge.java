@@ -1,5 +1,8 @@
 package dev.che1s.craftenginerecipe.util;
 
+import dev.che1s.craftenginerecipe.api.VanillaHead;
+import dev.che1s.craftenginerecipe.api.VanillaEnchantedBook;
+import dev.che1s.craftenginerecipe.api.VanillaPotion;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.book.RecipeBookService;
@@ -33,9 +36,10 @@ public final class ItemBridge {
 
     public static ItemStack build(Key id, Player player, int count) {
         var plugin = CraftEngineRecipePlugin.get();
-        if (id != null && "cer_external".equals(id.namespace()) && plugin != null) {
-            RecipeItem external = plugin.externalRecipes().snapshot().items().get(id);
-            if (external != null && !external.provider().equals("craftengine") && !external.provider().equals("minecraft")) {
+        if (id != null && ("cer_external".equals(id.namespace()) || id.toString().startsWith(VanillaHead.PREFIX)) && plugin != null) {
+            var snapshot = plugin.externalRecipes().snapshot();
+            RecipeItem external = snapshot.items().get(snapshot.canonicalItemKey(id));
+            if (external != null && external.hasIcon()) {
                 return build(external, player, count);
             }
         }
@@ -43,26 +47,54 @@ public final class ItemBridge {
     }
 
     private static ItemStack buildNative(Key id, Player player, int count) {
-        ItemStack stack = null;
+        ItemStack stack = nativeStack(id, player);
+        if (stack == null) return barrier(Component.text(id.toString()));
+        stack = localizeNativeName(id, stack, player);
+        if (count > 1) stack.setAmount(Math.min(count, stack.getMaxStackSize()));
+        return stack;
+    }
+
+    private static ItemStack nativeStack(Key id, Player player) {
+        if (id.toString().startsWith(VanillaHead.PREFIX)) return VanillaHead.fromId(id.toString());
+        var book = VanillaEnchantedBook.parse(id.toString());
+        if (book != null) return book.stack();
+        VanillaPotion potion = VanillaPotion.parse(id.toString());
+        if (potion != null) return potion.stack();
         try {
-            BukkitItemDefinition def = CraftEngineItems.byId(id);
-            if (def != null) {
-                stack = player != null ? def.buildBukkitItem(player) : def.buildBukkitItem();
+            BukkitItemDefinition definition = CraftEngineItems.byId(id);
+            if (definition != null) {
+                ItemStack stack = player == null ? definition.buildBukkitItem() : definition.buildBukkitItem(player);
+                if (stack != null && !stack.getType().isAir()) return stack.clone();
             }
         } catch (RuntimeException | LinkageError error) {
             CompatibilityWarnings.warn("ItemBridge.build", error);
         }
-        if (stack == null || stack.getType() == Material.AIR) {
-            Material vanilla = matchVanilla(id);
-            if (vanilla == null || !vanilla.isItem()) return barrier(Component.text(id.toString()));
-            stack = new ItemStack(vanilla);
-        } else {
-            stack = stack.clone();
+        Material vanilla = matchVanilla(id);
+        return vanilla != null && vanilla.isItem() ? new ItemStack(vanilla) : null;
+    }
+
+    /** 在所属线程采集来源物品，保留原始数据，不添加界面名称、提示或玩家语言覆盖。 */
+    public static ItemStack sourceStack(RecipeItem item) {
+        ItemStack stored = item.icon();
+        if (stored != null) return stored;
+        if (item.provider().equals("minecraft") || item.provider().equals("craftengine")) {
+            return nativeStack(Key.of(item.id()), null);
         }
-        stack = localizeNativeName(id, stack, player);
-        if (count <= 1) return stack;
-        stack.setAmount(Math.min(count, stack.getMaxStackSize()));
-        return stack;
+        return null;
+    }
+
+    /** 从来源取得供玩家放入背包的物品堆栈，尚未添加菜单名称、操作提示或槽位标记。 */
+    public static ItemStack obtainable(RecipeItem item, Player player) {
+        if (item.provider().equals("craftengine")) return nativeStack(Key.of(item.id()), player);
+        if (item.provider().equals("minecraft")) {
+            Material material = matchVanilla(Key.of(item.id()));
+            ItemStack stored = item.icon();
+            if (stored != null && stored.getType() == material) return stored;
+            return nativeStack(Key.of(item.id()), player);
+        }
+        ItemStack stored = storedIcon(item);
+        // 普通材质物品也可以代表钓鱼事件、机器或指南按钮。
+        return stored != null && stored.hasItemMeta() ? stored : null;
     }
 
     private static ItemStack localizeNativeName(Key id, ItemStack stack, Player player) {
@@ -83,8 +115,9 @@ public final class ItemBridge {
             if (name == null || name.isBlank()) {
                 name = translations.get("block.minecraft." + path);
             }
-            if ((name == null || name.isBlank()) && material.isItem()) {
-                name = translations.get(material.getTranslationKey());
+            if ((name == null || name.isBlank()) && material.isItem() && VanillaPotion.parse(id.toString()) == null
+                    && VanillaEnchantedBook.parse(id.toString()) == null) {
+                name = translations.get(material.translationKey());
             }
         }
         if (name == null || name.isBlank()) return stack;
@@ -103,13 +136,22 @@ public final class ItemBridge {
         return build(id, player, 1);
     }
 
-    public static ItemStack build(RecipeItem item, Player player, int count) {
+    private static ItemStack storedIcon(RecipeItem item) {
         ItemStack stack = item.icon();
         var plugin = CraftEngineRecipePlugin.get();
-        if (stack == null && !item.provider().equals("craftengine") && !item.provider().equals("minecraft") && plugin != null) {
-            RecipeItem known = plugin.externalRecipes().snapshot().items().get(dev.che1s.craftenginerecipe.recipe.ExternalRecipeSnapshot.key(item));
+        if (stack == null && plugin != null && (item.id().startsWith(VanillaHead.PREFIX)
+                || !item.provider().equals("craftengine") && !item.provider().equals("minecraft"))) {
+            var snapshot = plugin.externalRecipes().snapshot();
+            RecipeItem known = snapshot.items().get(snapshot.canonicalItemKey(
+                    dev.che1s.craftenginerecipe.recipe.ExternalRecipeSnapshot.key(item)));
             if (known != null) stack = known.icon();
         }
+        return stack;
+    }
+
+    public static ItemStack build(RecipeItem item, Player player, int count) {
+        var plugin = CraftEngineRecipePlugin.get();
+        ItemStack stack = storedIcon(item);
         if (stack == null && item.provider().equals("cer_api") && item.id().equals("note")) {
             // API 备注没有来源图标；保留可悬浮的 PAPER 载体，但将模型替换为空气。
             stack = icon("minecraft:air", Material.PAPER, null, null);
@@ -221,6 +263,20 @@ public final class ItemBridge {
             CompatibilityWarnings.warn("ItemBridge.platformItem", error);
         }
         return emptySlot();
+    }
+
+    public static ItemStack firstAvailableIcon(List<String> candidates, Player player, Material fallback) {
+        for (String candidate : candidates) {
+            try {
+                ItemStack stack = build(Key.of(candidate.trim()), player);
+                if (stack != null && !stack.getType().isAir() && stack.getType() != Material.BARRIER) {
+                    return stack;
+                }
+            } catch (IllegalArgumentException ignored) {
+                // 尝试扩展声明的下一个图标。
+            }
+        }
+        return new ItemStack(fallback);
     }
 
     public static ItemStack button(Material material, Component name, List<Component> lore) {

@@ -1,0 +1,5178 @@
+# 本体英文物品名依据 Slimefun4 的稳定 ID，说明与中文分支原生物品核对。
+# Core English names follow Slimefun4 item IDs. Lore was checked against native items in the Chinese fork.
+# 上游来源 / Upstream (GPL-3.0): https://github.com/Slimefun/Slimefun4/tree/82419dca893feffde0d2b26da25a77a205d75049
+# 中文分支 / Chinese fork: https://github.com/SlimefunGuguProject/Slimefun4/tree/331a7f5989310aa80f3e4282758f61fe002ae743
+# source-name 和 source-lore 匹配原始文本，保留定制名称、不同参数和变体说明。
+# Source fields match the original text to preserve custom names, different stats and variant descriptions.
+items:
+  ADVANCED_CIRCUIT_BOARD:
+    source-name: 高级电路板
+    name: <aqua>Advanced Circuit Board
+  ADVANCED_INDUSTRIAL_MINER:
+    source-name: 进阶工业矿机
+    name: <red>Advanced Industrial Miner
+    source-lore:
+      - ''
+      - 进阶工业矿机能够开采其下方 11x11
+      - 的范围中的所有矿物.
+      - 将燃油或岩浆放入机器的箱子中
+      - 为它添加燃料.
+      - ''
+      - + 精准采集
+    lore:
+      - <gray>Mines ores beneath the machine in an 11 × 11 area.
+      - <gray>Load its chest with fuel or lava.
+      - <blue>+ Silk Touch
+  ALUMINUM_BRASS_INGOT:
+    source-name: 铝黄铜锭
+    name: <aqua>Aluminum Brass Ingot
+  ALUMINUM_BRONZE_INGOT:
+    source-name: 铝青铜锭
+    name: <aqua>Aluminum Bronze Ingot
+  ALUMINUM_DUST:
+    source-name: 铝粉
+    name: <gold>Aluminum Dust
+  ALUMINUM_INGOT:
+    source-name: 铝锭
+    name: <aqua>Aluminum Ingot
+  ANCIENT_ALTAR:
+    source-name: 古代祭坛
+    name: <light_purple>Ancient Altar
+    source-lore:
+      - ''
+      - 在世界里建造祭坛
+      - 并用古老的仪式合成物品
+    lore:
+      - <dark_purple>Build the altar in the world to craft items through ancient rituals.
+  ANCIENT_PEDESTAL:
+    source-name: 古代基座
+    name: <light_purple>Ancient Pedestal
+    source-lore:
+      - ''
+      - 古代祭坛的一部分
+    lore:
+      - <dark_purple>Part of an Ancient Altar.
+  ANCIENT_RUNE_AIR:
+    source-name: 古代符文 [气]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><aqua><bold>Air<reset><dark_gray><bold>]
+  ANCIENT_RUNE_EARTH:
+    source-name: 古代符文 [地]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><red><bold>Earth<reset><dark_gray><bold>]
+  ANCIENT_RUNE_ENCHANTMENT:
+    source-name: 古代符文 [附魔]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><gold><bold>Enchantment<reset><dark_gray><bold>]
+    source-lore:
+      - 把符文丢向你已经丢出的
+      - 需要被 附魔 的物品
+      - 该物品会获得一个随机的附魔属性.
+    lore:
+      - <yellow>Drop an item on the ground, then drop this rune onto it.
+      - <yellow>The item gains a random enchantment.
+  ANCIENT_RUNE_ENDER:
+    source-name: 古代符文 [末影]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><dark_purple><bold>Ender<reset><dark_gray><bold>]
+  ANCIENT_RUNE_FIRE:
+    source-name: 古代符文 [火]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><dark_red><bold>Fire<reset><dark_gray><bold>]
+  ANCIENT_RUNE_LIGHTNING:
+    source-name: 古代符文 [雷]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><yellow><bold>Lightning<reset><dark_gray><bold>]
+  ANCIENT_RUNE_RAINBOW:
+    source-name: 古代符文 [虹]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><light_purple><bold>Rainbow<reset><dark_gray><bold>]
+  ANCIENT_RUNE_SOULBOUND:
+    source-name: 古代符文 [灵魂绑定]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><dark_purple><bold>Soulbound<reset><dark_gray><bold>]
+    source-lore:
+      - 先把你要绑定的物品丢到地上
+      - 然后把这个符文丢向那个物品
+      - 就能灵魂绑定 那个物品.
+      - ' '
+      - 建议你在 重要 物品上使用.
+      - ' '
+      - 绑定后的物品死亡后不会掉落.
+    lore:
+      - <yellow>Drop this rune onto a dropped item to bind it to your soul.
+      - <yellow>Save it for an item you value.
+      - <yellow>A soulbound item stays with you when you die.
+  ANCIENT_RUNE_VILLAGERS:
+    source-name: 古代符文 [村民]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><dark_red><bold>Villagers<reset><dark_gray><bold>]
+    source-lore:
+      - 右键村民清除
+      - 它的职业和交易列表.
+      - 村民将会在一段时间后
+      - 自己寻找新的工作.
+    lore:
+      - <yellow>Right-click a villager to clear its profession and trades.
+      - <yellow>It will look for a new job after a while.
+  ANCIENT_RUNE_WATER:
+    source-name: 古代符文 [水]
+    name: <gray>Ancient Rune <dark_gray><bold>[<reset><dark_blue><bold>Water<reset><dark_gray><bold>]
+  ANDROID_INTERFACE_FUEL:
+    source-name: 机器人交互接口 (燃料)
+    name: <gray>Android Interface <red>(Fuel)
+    source-lore:
+      - ''
+      - 当脚本告诉它这样做时
+      - 储存在交互接口的物品
+      - 将会被放入机器人的燃料槽
+    lore:
+      - <gray>An android can use a script to move items
+      - <gray>from this interface into its fuel slot.
+  ANDROID_INTERFACE_ITEMS:
+    source-name: 机器人交互接口 (物品)
+    name: <gray>Android Interface <blue>(Items)
+    source-lore:
+      - ''
+      - 当脚本告诉它该这样做时
+      - 储存在机器人物品栏的物品
+      - 将会被放入交互界面
+    lore:
+      - <gray>An android can use a script to unload
+      - <gray>its inventory into this interface.
+  ANDROID_MEMORY_CORE:
+    source-name: 机器人内存核心
+    name: <aqua>Android Memory Core
+  ANGEL_TALISMAN:
+    source-name: 天使护身符
+    name: <green>Talisman of the Angel
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 有 75% 的几率减免你的摔落伤害
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Has a 75% chance to prevent fall damage.
+  ANIMAL_GROWTH_ACCELERATOR:
+    source-name: 动物生长加速器
+    name: <aqua>Animal Growth Accelerator
+    source-lore:
+      - ''
+      - 需要 有机食物
+      - ''
+      - 终极 机器
+      - ⇨ ⚡ 1024 J 可储存
+      - ⇨ ⚡ 28 J/s
+    lore:
+      - ''
+      - <gray>Requires Organic Food
+      - ''
+      - <gray>End-game Machine
+      - <gray>⇨ ⚡ Stores 1024 J
+      - <gray>⇨ ⚡ 28 J/s
+  ANVIL_TALISMAN:
+    source-name: 铁砧护身符
+    name: <green>Talisman of the Anvil
+    source-lore:
+      - ''
+      - 每个护身符可以防止
+      - 一个工具因耐久不足而损坏
+      - 然后就会被消耗
+      - ''
+      - '警告:'
+      - 由于过于强大的工具的复杂性
+      - 此护身符不能修复过于强大的工具
+    lore:
+      - <gray>Prevents one tool from breaking when it runs out of durability.
+      - <gray>The talisman is consumed in the process.
+      - <dark_red>Does not repair especially powerful tools.
+  APPLE_JUICE:
+    source-name: 苹果汁
+    name: <red>Apple Juice
+    source-lore:
+      - ''
+      - 恢复 3.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 3.0 hunger points.
+  ARMORED_JETBOOTS:
+    source-name: 装甲喷气靴
+    name: <blue>Armored Jet Boots
+    source-lore:
+      - ''
+      - '⇨ 材料: 钢'
+      - ⇨ ⚡ 0 / 50 J
+      - '⇨ 速度: 0.45'
+      - '⇨ 准确度: 70%'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Steel'
+      - <gray>⇨ ⚡ 0 / 50 J
+      - '<gray>⇨ Speed: 0.45'
+      - '<gray>⇨ Accuracy: 70%'
+      - ''
+      - <gray>Hold Sneak to use.
+  ARMORED_JETPACK:
+    source-name: 装甲喷气背包
+    name: <blue>Armored Jetpack
+    source-lore:
+      - '⇨ 材料: 钢'
+      - ''
+      - ⇨ ⚡ 0 / 50 J
+      - '⇨ 推力: 0.5'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - '<gray>⇨ Material: Steel'
+      - ''
+      - <gray>⇨ ⚡ 0 / 50 J
+      - '<gray>⇨ Thrust: 0.5'
+      - ''
+      - <gray>Hold Sneak to use.
+  ARMOR_AUTO_CRAFTER:
+    source-name: 自动合成机 (盔甲锻造)
+    name: <dark_green>Auto-Crafter <dark_gray>(Armor Forge)
+    source-lore:
+      - ''
+      - 将机器放在任意能装物品的方块上
+      - 就能自动合成盔甲锻造台可以合成的东西
+      - ''
+      - 高级 机器
+      - ⇨ ⚡ 合成物品消耗 32 J
+    lore:
+      - ''
+      - <gray>Place it on top of a block with an inventory.
+      - <gray>Automatically crafts Armor Forge recipes.
+      - ''
+      - <gray>Advanced Machine
+      - <gray>⇨ ⚡ 32 J per craft
+  ARMOR_FORGE:
+    source-name: 盔甲锻造台
+    name: <gold>Armor Forge
+    source-lore:
+      - ''
+      - 给你创造强大防具的力量
+    lore:
+      - <gray>Use it to forge powerful armor.
+  AUTOMATED_PANNING_MACHINE:
+    source-name: 自动淘金机
+    name: <yellow>Automated Panning Machine
+    source-lore:
+      - ''
+      - 升级版淘金筛
+    lore:
+      - <gray>An automated upgrade to the Gold Pan.
+  AUTO_ANVIL:
+    source-name: 自动铁砧
+    name: <gray>Auto Anvil
+    source-lore:
+      - ''
+      - 高级 机器
+      - '⇨ 可修复百分比: 10%'
+      - ⇨ ⚡ 24 J/s
+    lore:
+      - ''
+      - <gray>Advanced Machine
+      - '<gray>⇨ Durability restored: 10%'
+      - <gray>⇨ ⚡ 24 J/s
+  AUTO_ANVIL_2:
+    source-name: 自动铁砧 Mk.II
+    name: <gray>Auto Anvil Mk.II
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 可修复百分比: 25%'
+      - ⇨ ⚡ 32 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Durability restored: 25%'
+      - <gray>⇨ ⚡ 32 J/s
+  AUTO_BREEDER:
+    source-name: 自动喂食机
+    name: <yellow>Auto-Breeder
+    source-lore:
+      - ''
+      - 需要 有机食物
+      - ''
+      - 终极 机器
+      - ⇨ ⚡ 1024 J 可储存
+      - ⇨ ⚡ 60 J/个动物
+    lore:
+      - ''
+      - <gray>Requires Organic Food
+      - ''
+      - <gray>End-game Machine
+      - <gray>⇨ ⚡ Stores 1024 J
+      - <gray>⇨ ⚡ 60 J/animal
+  AUTO_BREWER:
+    source-name: 自动酿造机
+    name: <gold>Auto Brewer
+    source-lore:
+      - ''
+      - 中型 机器
+      - '⇨ ⚡ 速度: 1.0x'
+      - ⇨ ⚡ 12 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Machine
+      - '<gray>⇨ ⚡ Speed: 1.0x'
+      - <gray>⇨ ⚡ 12 J/s
+  AUTO_DISENCHANTER:
+    source-name: 自动祛魔机
+    name: <dark_purple>Auto Disenchanter
+    source-lore:
+      - ''
+      - 中型 机器
+      - '⇨ ⚡ 速度: 1.0x'
+      - ⇨ ⚡ 18 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Machine
+      - '<gray>⇨ ⚡ Speed: 1.0x'
+      - <gray>⇨ ⚡ 18 J/s
+  AUTO_DISENCHANTER_2:
+    source-name: 自动祛魔机 - II
+    name: <dark_purple>Auto Disenchanter <gray>- <yellow>II
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ ⚡ 速度: 3.0x'
+      - ⇨ ⚡ 48 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ ⚡ Speed: 3.0x'
+      - <gray>⇨ ⚡ 48 J/s
+  AUTO_DRIER:
+    source-name: 自动烘干机
+    name: <gold>Auto Drier
+    source-lore:
+      - ''
+      - 中型 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 10 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 10 J/s
+  AUTO_ENCHANTER:
+    source-name: 自动附魔机
+    name: <dark_purple>Auto Enchanter
+    source-lore:
+      - ''
+      - 中型 机器
+      - '⇨ ⚡ 速度: 1.0x'
+      - ⇨ ⚡ 18 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Machine
+      - '<gray>⇨ ⚡ Speed: 1.0x'
+      - <gray>⇨ ⚡ 18 J/s
+  AUTO_ENCHANTER_2:
+    source-name: 自动附魔机 - II
+    name: <dark_purple>Auto Enchanter <gray>- <yellow>II
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ ⚡ 速度: 3.0x'
+      - ⇨ ⚡ 48 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ ⚡ Speed: 3.0x'
+      - <gray>⇨ ⚡ 48 J/s
+  BANDAGE:
+    source-name: 绷带
+    name: <red>Bandage
+    source-lore:
+      - ''
+      - 2级医疗供给
+      - ''
+      - 恢复4点血量
+      - 可以熄灭身上的火
+      - ''
+      - 右键 使用
+    lore:
+      - ''
+      - <gray>Level 2 medical supply
+      - ''
+      - <gray>Restores 4 health points.
+      - <gray>Extinguishes fire.
+      - ''
+      - <gray>Right-click to use.
+  BASIC_CIRCUIT_BOARD:
+    source-name: 基础电路板
+    name: <aqua>Basic Circuit Board
+  BATTERY:
+    source-name: 电池
+    name: <gold>Battery
+  BEEF_JERKY:
+    source-name: 牛肉干
+    name: <gold>Beef Jerky
+    source-lore:
+      - ''
+      - 横扫饥饿!
+    lore:
+      - ''
+      - <gray>Satisfies hunger.
+  BEE_BOOTS:
+    source-name: 蜜蜂护靴
+    name: <yellow><bold>Bee Boots
+    source-lore:
+      - 嗡嗡嗡
+      - ''
+      - 再次起飞时绝对没问题
+      - ''
+      - + 跳跃提升
+      - + 减免摔落伤害
+    lore:
+      - <gray>Bzzzzzzz!
+      - <gray>Ready for the next takeoff.
+      - <blue>+ Jump Boost
+      - <blue>+ Fall damage reduction
+  BEE_HELMET:
+    source-name: 蜜蜂头盔
+    name: <yellow><bold>Bee Helmet
+    source-lore:
+      - ' '
+      - 嗡嗡嗡
+    lore:
+      - <gray>Bzzzzzzz!
+  BEE_LEGGINGS:
+    source-name: 蜜蜂护腿
+    name: <yellow><bold>Bee Leggings
+    source-lore:
+      - ' '
+      - 嗡嗡嗡
+    lore:
+      - <gray>Bzzzzzzz!
+  BEE_WINGS:
+    source-name: 蜂翅
+    name: <yellow><bold>Bee Wings
+    source-lore:
+      - ' '
+      - 嗡嗡嗡
+      - ' '
+      - 在接近地面时
+      - 会启用缓降模式
+      - ' '
+    lore:
+      - <gray>Bzzzzzzz!
+      - <blue>Activates Slow Falling when you approach the ground.
+  BIG_CAPACITOR:
+    source-name: 大型储能电容
+    name: <green>Big Energy Capacitor
+    source-lore:
+      - '范围: 6 格'
+      - ''
+      - 中型 电容
+      - ⇨ ⚡ 1024 J 可储存
+    lore:
+      - '<gray>Range: 6 blocks'
+      - ''
+      - <gray>Intermediate Capacitor
+      - <gray>⇨ ⚡ Stores 1024 J
+  BILLON_INGOT:
+    source-name: 银铜合金锭
+    name: <aqua>Billon Ingot
+  BILLON_JETBOOTS:
+    source-name: 喷气靴 - III
+    name: <blue>Jet Boots <gray>- <yellow>III
+    source-lore:
+      - ''
+      - '⇨ 材料: 银铜合金'
+      - ⇨ ⚡ 0 / 40 J
+      - '⇨ 速度: 0.45'
+      - '⇨ 准确度: 65%'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Billon'
+      - <gray>⇨ ⚡ 0 / 40 J
+      - '<gray>⇨ Speed: 0.45'
+      - '<gray>⇨ Accuracy: 65%'
+      - ''
+      - <gray>Hold Sneak to use.
+  BILLON_JETPACK:
+    source-name: 电力喷气背包 - III
+    name: <blue>Electric Jetpack <gray>- <yellow>III
+    source-lore:
+      - ''
+      - '⇨ 材料: 银铜合金'
+      - ⇨ ⚡ 0 / 45 J
+      - '⇨ 推力: 0.45'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Billon'
+      - <gray>⇨ ⚡ 0 / 45 J
+      - '<gray>⇨ Thrust: 0.45'
+      - ''
+      - <gray>Hold Sneak to use.
+  BILLON_MULTI_TOOL:
+    source-name: 多功能工具 - III
+    name: <blue>Multi Tool <gray>- <yellow>III
+    source-lore:
+      - ''
+      - '⇨ 材料: 银铜合金'
+      - ⇨ ⚡ 0 / 40 J
+      - ''
+      - 右键 使用
+      - 按住 Shift + 右键 以更改模式
+    lore:
+      - ''
+      - '<gray>⇨ Material: Billon'
+      - <gray>⇨ ⚡ 0 / 40 J
+      - ''
+      - <gray>Right-click to use.
+      - <gray>Sneak and right-click to change mode.
+  BIO_REACTOR:
+    source-name: 生物发电机
+    name: <dark_green>Bio Reactor
+    source-lore:
+      - ''
+      - 普通 发电机
+      - ⇨ ⚡ 128 J 可储存
+      - ⇨ ⚡ 8 J/s
+    lore:
+      - ''
+      - <gray>Basic Generator
+      - <gray>⇨ ⚡ Stores 128 J
+      - <gray>⇨ ⚡ 8 J/s
+  BIRTHDAY_CAKE:
+    source-name: 生日蛋糕
+    name: <aqua>Birthday Cake
+  BLADE_OF_VAMPIRES:
+    source-name: 吸血鬼之刀
+    name: <red>Blade of Vampires
+    source-lore:
+      - 生命窃取 I
+      - ''
+      - 在攻击时有 45% 的几率
+      - 使自己恢复 2 点血量
+    lore:
+      - <gray>Life Steal I
+      - <gray>Attacks have a 45% chance to restore 2 health points.
+  BLANK_RUNE:
+    source-name: 空白符文
+    name: <dark_gray>Blank Rune
+  BLISTERING_INGOT:
+    source-name: 起泡锭 (33%)
+    name: <gold>Blistering Ingot <gray>(33%)
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 高'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: High'
+      - <gray>⇨ Wear a Hazmat Suit!
+  BLISTERING_INGOT_2:
+    source-name: 起泡锭 (66%)
+    name: <gold>Blistering Ingot <gray>(66%)
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 高'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: High'
+      - <gray>⇨ Wear a Hazmat Suit!
+  BLISTERING_INGOT_3:
+    source-name: 起泡锭
+    name: <gold>Blistering Ingot
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 高'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: High'
+      - <gray>⇨ Wear a Hazmat Suit!
+  BLOCK_PLACER:
+    source-name: 方块放置机
+    name: <green>Block Placer
+    source-lore:
+      - ''
+      - 所有在这个发射器内的方块
+      - 都会被自动放置
+    lore:
+      - <gray>Automatically places blocks loaded into the dispenser.
+  BOOK_BINDER:
+    source-name: 附魔书整合机
+    name: <gold>Book Binder
+    source-lore:
+      - ''
+      - 将多个附魔书全部绑定到一本上.
+      - ''
+      - 中型 机器
+      - ⇨ ⚡ 16 J/s
+    lore:
+      - ''
+      - <gray>Combines multiple enchanted books into one.
+      - ''
+      - <gray>Intermediate Machine
+      - <gray>⇨ ⚡ 16 J/s
+  BOOSTED_URANIUM:
+    source-name: 钚铀混合氧化物核燃料
+    name: <dark_green>Boosted Uranium
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 极高'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: Very high'
+      - <gray>⇨ Wear a Hazmat Suit!
+  BOOTS_OF_THE_STOMPER:
+    source-name: 践踏者之靴
+    name: <aqua>Boots of the Stomper
+    source-lore:
+      - ''
+      - 你受到的所有摔落伤害
+      - 将转给附近的生物/玩家
+      - ''
+      - + 减免摔落伤害
+    lore:
+      - <blue>Nearby mobs and players take your fall damage.
+      - <blue>+ Fall damage immunity
+  BOUND_BACKPACK:
+    source-name: 灵魂绑定背包
+    name: <red>Soulbound Backpack
+    source-lore:
+      - ''
+      - '大小: 36'
+      - '所有者: '
+      - ''
+      - 右键 打开
+    lore:
+      - ''
+      - '<gray>Size: 36'
+      - '<gray>Owner:'
+      - ''
+      - <gray>Right-click to open.
+  BRASS_INGOT:
+    source-name: 黄铜锭
+    name: <aqua>Brass Ingot
+  BROKEN_SPAWNER:
+    source-name: 已损坏的刷怪笼
+    name: <red>Broken Spawner
+    source-lore:
+      - '类型: <类型>'
+      - ''
+      - 已损坏, 需要在古代祭坛中修复
+    lore:
+      - '<gray>Type: Unknown'
+      - <red>Repair it at an Ancient Altar.
+  BRONZE_INGOT:
+    source-name: 青铜锭
+    name: <aqua>Bronze Ingot
+  BUCKET_OF_FUEL:
+    source-name: 燃料桶
+    name: <white>Bucket of Fuel
+  BUCKET_OF_OIL:
+    source-name: 原油桶
+    name: <white>Bucket of Oil
+  BUTTER:
+    source-name: 黄油
+    name: <white>Butter
+  CACTUS_BOOTS:
+    source-name: 仙人掌靴子
+    name: <dark_green>Cactus Boots
+  CACTUS_CHESTPLATE:
+    source-name: 仙人掌胸甲
+    name: <dark_green>Cactus Chestplate
+  CACTUS_HELMET:
+    source-name: 仙人掌头盔
+    name: <dark_green>Cactus Helmet
+  CACTUS_LEGGINGS:
+    source-name: 仙人掌护腿
+    name: <dark_green>Cactus Leggings
+  CAN:
+    source-name: 锡罐
+    name: <white>Tin Can
+  CARBON:
+    source-name: 碳
+    name: <yellow>Carbon
+  CARBONADO:
+    source-name: 黑金刚石
+    name: <aqua><bold>Carbonado
+    source-lore:
+      - ''
+      - '"黑色钻石"'
+    lore:
+      - <dark_gray>The black diamond.
+  CARBONADO_EDGED_CAPACITOR:
+    source-name: 黑金刚石镶边储能电容
+    name: <green>Carbonado Edged Energy Capacitor
+    source-lore:
+      - '范围: 6 格'
+      - ''
+      - 终极 电容
+      - ⇨ ⚡ 65536 J 可储存
+    lore:
+      - '<gray>Range: 6 blocks'
+      - ''
+      - <gray>End-game Capacitor
+      - <gray>⇨ ⚡ Stores 65536 J
+  CARBONADO_EDGED_FURNACE:
+    source-name: 黑金刚石镶边熔炉
+    name: <gray>Carbonado Edged Furnace
+    source-lore:
+      - ''
+      - '燃烧速度: 20x'
+      - '燃料效率: 10x'
+      - '产物翻倍倍数: 3x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 20x'
+      - '<gray>Fuel efficiency: 10x'
+      - '<gray>Output multiplier: 3x'
+  CARBONADO_JETBOOTS:
+    source-name: 喷气靴 - VII
+    name: <blue>Jet Boots <gray>- <yellow>VII
+    source-lore:
+      - ''
+      - '⇨ 材料: 黑金刚石'
+      - ⇨ ⚡ 0 / 125 J
+      - '⇨ 速度: 0.7'
+      - '⇨ 准确度: 99.9%'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Carbonado'
+      - <gray>⇨ ⚡ 0 / 125 J
+      - '<gray>⇨ Speed: 0.7'
+      - '<gray>⇨ Accuracy: 99.9%'
+      - ''
+      - <gray>Hold Sneak to use.
+  CARBONADO_JETPACK:
+    source-name: 电力喷气背包 - VII
+    name: <blue>Electric Jetpack <gray>- <yellow>VII
+    source-lore:
+      - ''
+      - '⇨ 材料: 黑金刚石'
+      - ⇨ ⚡ 0 / 150 J
+      - '⇨ 推力: 0.7'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Carbonado'
+      - <gray>⇨ ⚡ 0 / 150 J
+      - '<gray>⇨ Thrust: 0.7'
+      - ''
+      - <gray>Hold Sneak to use.
+  CARBONADO_MULTI_TOOL:
+    source-name: 多功能工具 - VII
+    name: <blue>Multi Tool <gray>- <yellow>VII
+    source-lore:
+      - ''
+      - '⇨ 材料: 黑金刚石'
+      - ⇨ ⚡ 0 / 100 J
+      - ''
+      - 右键 使用
+      - 按住 Shift + 右键 以更改模式
+    lore:
+      - ''
+      - '<gray>⇨ Material: Carbonado'
+      - <gray>⇨ ⚡ 0 / 100 J
+      - ''
+      - <gray>Right-click to use.
+      - <gray>Sneak and right-click to change mode.
+  CARBON_CHUNK:
+    source-name: 碳块
+    name: <dark_red>Carbon Chunk
+  CARBON_PRESS:
+    source-name: 碳压机
+    name: <red>Carbon Press
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 20 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 20 J/s
+  CARBON_PRESS_2:
+    source-name: 碳压机 - II
+    name: <red>Carbon Press <gray>- <yellow>II
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 3x'
+      - ⇨ ⚡ 50 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 3x'
+      - <gray>⇨ ⚡ 50 J/s
+  CARBON_PRESS_3:
+    source-name: 碳压机 - III
+    name: <red>Carbon Press <gray>- <yellow>III
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 15x'
+      - ⇨ ⚡ 180 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 15x'
+      - <gray>⇨ ⚡ 180 J/s
+  CARGO_MANAGER:
+    source-name: 货运管理器
+    name: <gold>Cargo Manager
+    source-lore:
+      - ''
+      - 物品传输网络的核心组件
+    lore:
+      - <gray>The hub of a cargo network.
+  CARGO_MOTOR:
+    source-name: 货运马达
+    name: <dark_aqua>Cargo Motor
+    source-lore:
+      - ''
+      - 货运网络相关机器重要的零件
+    lore:
+      - <gray>A component used in cargo machines.
+  CARGO_NODE:
+    source-name: 货运节点 (连接器)
+    name: <gray>Cargo Node <red>(Connector)
+    source-lore:
+      - ''
+      - 货运连接管道
+    lore:
+      - <gray>Connects parts of a cargo network.
+  CARGO_NODE_INPUT:
+    source-name: 货运节点 (输入)
+    name: <gray>Cargo Node <red>(Input)
+    source-lore:
+      - ''
+      - 货运输入管道
+    lore:
+      - <gray>Feeds items into a cargo network.
+  CARGO_NODE_OUTPUT:
+    source-name: 货运节点 (输出)
+    name: <gray>Cargo Node <red>(Output)
+    source-lore:
+      - ''
+      - 货运输出管道
+    lore:
+      - <gray>Moves items out of a cargo network.
+  CARGO_NODE_OUTPUT_ADVANCED:
+    source-name: 高级货运节点 (输出)
+    name: <gold>Advanced Cargo Node <red>(Output)
+    source-lore:
+      - ''
+      - 货运输出管道
+    lore:
+      - <gray>Moves items out of a cargo network.
+  CARROT_JUICE:
+    source-name: 胡萝卜汁
+    name: <gold>Carrot Juice
+    source-lore:
+      - ''
+      - 恢复 3.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 3.0 hunger points.
+  CARROT_PIE:
+    source-name: 胡萝卜派
+    name: <gold>Carrot Pie
+  CAVEMAN_TALISMAN:
+    source-name: 穴居人护身符
+    name: <green>Talisman of the Caveman
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 在你挖矿时有 50% 的几率
+      - 获得片刻的急迫效果
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Mining has a 50% chance to grant brief Haste.
+  CHAIN:
+    source-name: 锁链
+    name: <aqua>Chain
+  CHARGING_BENCH:
+    source-name: 充电台
+    name: <gold>Charging Bench
+    source-lore:
+      - ''
+      - 能够给物品充电, 比如喷气背包
+      - ''
+      - 基础 机器
+      - ⇨ ⚡ 128 J 可储存
+      - '⇨ ⚡ 能源损失率: 50%'
+    lore:
+      - ''
+      - <gray>Charges equipment such as jetpacks.
+      - ''
+      - <gray>Basic Machine
+      - <gray>⇨ ⚡ Stores 128 J
+      - '<gray>⇨ ⚡ Energy loss: 50%'
+  CHEESE:
+    source-name: 奶酪
+    name: <white>Cheese
+  CHICKEN_JERKY:
+    source-name: 鸡肉干
+    name: <gold>Chicken Jerky
+    source-lore:
+      - ''
+      - 横扫饥饿!
+    lore:
+      - ''
+      - <gray>Satisfies hunger.
+  CHRISTMAS_APPLE_CIDER:
+    source-name: 苹果酒
+    name: <red>Apple Cider
+    source-lore:
+      - ''
+      - 恢复 7.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 7.0 hunger points.
+  CHRISTMAS_APPLE_PIE:
+    source-name: 苹果派
+    name: <white>Apple Pie
+  CHRISTMAS_CAKE:
+    source-name: 圣诞蛋糕
+    name: <red>C<green>h<red>r<green>i<red>s<green>t<red>m<green>a<red>s<green> <red>C<green>a<red>k<green>e
+  CHRISTMAS_CARAMEL:
+    source-name: 焦糖
+    name: <gold>Caramel
+  CHRISTMAS_CARAMEL_APPLE:
+    source-name: 焦糖苹果
+    name: <gold>Caramel Apple
+  CHRISTMAS_CHOCOLATE_APPLE:
+    source-name: 巧克力苹果
+    name: <gold>Chocolate Apple
+  CHRISTMAS_CHOCOLATE_MILK:
+    source-name: 巧克力牛奶
+    name: <gold>Chocolate Milk
+    source-lore:
+      - ''
+      - 恢复 3.5 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 3.5 hunger points.
+  CHRISTMAS_COOKIE:
+    source-name: 圣诞曲奇
+    name: <red>C<green>h<red>r<green>i<red>s<green>t<red>m<green>a<red>s<green> <red>C<green>o<red>o<green>k<red>i<green>e
+  CHRISTMAS_EGG_NOG:
+    source-name: 蛋酒
+    name: <green>Egg Nog
+    source-lore:
+      - ''
+      - 恢复 7.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 7.0 hunger points.
+  CHRISTMAS_FRUIT_CAKE:
+    source-name: 水果蛋糕
+    name: <red>F<green>r<red>u<green>i<red>t<green> <red>C<green>a<red>k<green>e
+  CHRISTMAS_HOT_CHOCOLATE:
+    source-name: 热可可
+    name: <gold>Hot Chocolate
+    source-lore:
+      - ''
+      - 恢复 7.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 7.0 hunger points.
+  CHRISTMAS_MILK:
+    source-name: 一杯牛奶
+    name: <gold>Glass of Milk
+    source-lore:
+      - ''
+      - 恢复 2.5 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 2.5 hunger points.
+  CHRISTMAS_PRESENT:
+    source-name: 圣诞礼物
+    name: <red>C<green>h<red>r<green>i<red>s<green>t<red>m<green>a<red>s<green> <red>P<green>r<red>e<green>s<red>e<green>n<red>t
+    source-lore:
+      - 来自 TheBusyBiscuit 的礼物
+      - '收件人: 你'
+      - ''
+      - 右键 打开
+    lore:
+      - <gray>A gift from TheBusyBiscuit.
+      - '<gray>To: You'
+      - <yellow>Right-click <gray>to open.
+  CLIMBING_PICK:
+    source-name: 攀岩镐
+    name: <aqua>Climbing Pick
+    source-lore:
+      - ''
+      - 让你能够在右键后
+      - 攀爬到指定平面上.
+      - 附魔效率之后攀爬速度将会提升
+    lore:
+      - <gray>Right-click a surface to climb it.
+      - <gray>Efficiency makes you climb faster.
+  CLOTH:
+    source-name: 布
+    name: <aqua>Cloth
+  COAL_GENERATOR:
+    source-name: 煤发电机
+    name: <red>Coal Generator
+    source-lore:
+      - ''
+      - 普通 发电机
+      - ⇨ ⚡ 64 J 可储存
+      - ⇨ ⚡ 16 J/s
+    lore:
+      - ''
+      - <gray>Basic Generator
+      - <gray>⇨ ⚡ Stores 64 J
+      - <gray>⇨ ⚡ 16 J/s
+  COAL_GENERATOR_2:
+    source-name: 煤发电机 (II)
+    name: <red>Coal Generator <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 高级 发电机
+      - ⇨ ⚡ 256 J 可储存
+      - ⇨ ⚡ 30 J/s
+    lore:
+      - ''
+      - <gray>Advanced Generator
+      - <gray>⇨ ⚡ Stores 256 J
+      - <gray>⇨ ⚡ 30 J/s
+  COBALT_INGOT:
+    source-name: 钴锭
+    name: <blue>Cobalt Ingot
+  COBALT_PICKAXE:
+    source-name: 钴镐
+    name: <blue>Cobalt Pickaxe
+    source-lore:
+      - 超级钴镐
+    lore:
+      - <light_purple>Super Cobalt Pickaxe
+  COMBUSTION_REACTOR:
+    source-name: 燃烧反应机
+    name: <red>Combustion Reactor
+    source-lore:
+      - ''
+      - 高级 发电机
+      - ⇨ ⚡ 256 J 可储存
+      - ⇨ ⚡ 24 J/s
+    lore:
+      - ''
+      - <gray>Advanced Generator
+      - <gray>⇨ ⚡ Stores 256 J
+      - <gray>⇨ ⚡ 24 J/s
+  COMMON_TALISMAN:
+    source-name: 普通护身符
+    name: <gold>Common Talisman
+  COMPOSTER:
+    source-name: 搅拌机
+    name: <green>Composter
+    source-lore:
+      - ''
+      - 随着时间的推移可以转换各种材料...
+    lore:
+      - <gray>Converts materials over time.
+  COMPRESSED_CARBON:
+    source-name: 压缩碳
+    name: <red>Compressed Carbon
+  COMPRESSOR:
+    source-name: 压缩机
+    name: <aqua>Compressor
+    source-lore:
+      - ''
+      - 压缩物品
+    lore:
+      - <gray>Compresses items.
+  COOLER:
+    source-name: 小冰柜
+    name: <aqua>Cooler
+    source-lore:
+      - 可以储存果汁和冰沙
+      - 当小冰柜在你的物品栏里时
+      - 在你饥饿时将会自动消耗里面的食物
+      - ''
+      - '大小: 27'
+      - '所有者: '
+      - ''
+      - 右键 打开
+    lore:
+      - <gray>Holds juices and smoothies.
+      - <gray>Automatically consumes a stored drink when you are hungry.
+      - '<gray>Size: 27'
+      - '<gray>Owner:'
+      - <yellow>Right-click <gray>to open.
+  COOLING_UNIT:
+    source-name: 冷却装置
+    name: <aqua>Cooling Unit
+  COPPER_DUST:
+    source-name: 铜粉
+    name: <gold>Copper Dust
+  COPPER_INGOT:
+    source-name: 铜锭
+    name: <aqua>Copper Ingot
+  COPPER_WIRE:
+    source-name: 铜线
+    name: <gold>Copper Wire
+    source-lore:
+      - ''
+      - 电子配件中的重要组成部分
+    lore:
+      - <gray>A component used in electronics.
+  CORINTHIAN_BRONZE_INGOT:
+    source-name: 科林斯青铜锭
+    name: <aqua>Corinthian Bronze Ingot
+  CRAFTER_SMART_PORT:
+    source-name: 合成机智能交互接口
+    name: <green>Smart Crafter Interface
+    source-lore:
+      - ''
+      - 可以根据合成表材料数量分配输入数量
+      - 并拥有指定输出槽
+    lore:
+      - <dark_purple>Distributes inputs in the proportions required by the recipe.
+      - <dark_purple>Has a dedicated output slot.
+  CRAFTING_MOTOR:
+    source-name: 合成机马达
+    name: <gold>Crafting Motor
+    source-lore:
+      - ''
+      - 自动合成机重要的零件
+    lore:
+      - <gray>A component used in auto-crafters.
+  CROP_GROWTH_ACCELERATOR:
+    source-name: 作物生长加速器
+    name: <green>Crop Growth Accelerator
+    source-lore:
+      - ''
+      - 需要 有机肥料
+      - ''
+      - 终极 机器
+      - '⇨ 半径: 7x7'
+      - '⇨ 速度: 3/次'
+      - ⇨ ⚡ 1024 J 可储存
+      - ⇨ ⚡ 50 J/s
+    lore:
+      - ''
+      - <gray>Requires Organic Fertilizer
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Radius: 7x7'
+      - '<gray>⇨ Speed: 3 per cycle'
+      - <gray>⇨ ⚡ Stores 1024 J
+      - <gray>⇨ ⚡ 50 J/s
+  CROP_GROWTH_ACCELERATOR_2:
+    source-name: 作物生长加速器 (II)
+    name: <green>Crop Growth Accelerator <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 需要 有机肥料
+      - ''
+      - 终极 机器
+      - '⇨ 半径: 9x9'
+      - '⇨ 速度: 4/次'
+      - ⇨ ⚡ 1024 J 可储存
+      - ⇨ ⚡ 60 J/s
+    lore:
+      - ''
+      - <gray>Requires Organic Fertilizer
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Radius: 9x9'
+      - '<gray>⇨ Speed: 4 per cycle'
+      - <gray>⇨ ⚡ Stores 1024 J
+      - <gray>⇨ ⚡ 60 J/s
+  CRUCIBLE:
+    source-name: 坩埚
+    name: <red>Crucible
+    source-lore:
+      - ''
+      - 用来把物品变为液体
+    lore:
+      - <gray>Melts items into liquids.
+  CRUSHED_ORE:
+    source-name: 已粉碎的矿石
+    name: <gold>Crushed Ore
+  DAMASCUS_STEEL_BOOTS:
+    source-name: 大马士革钢靴子
+    name: <gray>Damascus Steel Boots
+  DAMASCUS_STEEL_CHESTPLATE:
+    source-name: 大马士革钢胸甲
+    name: <gray>Damascus Steel Chestplate
+  DAMASCUS_STEEL_HELMET:
+    source-name: 大马士革钢头盔
+    name: <gray>Damascus Steel Helmet
+  DAMASCUS_STEEL_INGOT:
+    source-name: 大马士革钢锭
+    name: <aqua>Damascus Steel Ingot
+  DAMASCUS_STEEL_JETBOOTS:
+    source-name: 喷气靴 - V
+    name: <blue>Jet Boots <gray>- <yellow>V
+    source-lore:
+      - ''
+      - '⇨ 材料: 大马士革钢'
+      - ⇨ ⚡ 0 / 75 J
+      - '⇨ 速度: 0.55'
+      - '⇨ 准确度: 75%'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Damascus Steel'
+      - <gray>⇨ ⚡ 0 / 75 J
+      - '<gray>⇨ Speed: 0.55'
+      - '<gray>⇨ Accuracy: 75%'
+      - ''
+      - <gray>Hold Sneak to use.
+  DAMASCUS_STEEL_JETPACK:
+    source-name: 电力喷气背包 - V
+    name: <blue>Electric Jetpack <gray>- <yellow>V
+    source-lore:
+      - ''
+      - '⇨ 材料: 大马士革钢'
+      - ⇨ ⚡ 0 / 75 J
+      - '⇨ 推力: 0.55'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Damascus Steel'
+      - <gray>⇨ ⚡ 0 / 75 J
+      - '<gray>⇨ Thrust: 0.55'
+      - ''
+      - <gray>Hold Sneak to use.
+  DAMASCUS_STEEL_LEGGINGS:
+    source-name: 大马士革钢护腿
+    name: <gray>Damascus Steel Leggings
+  DAMASCUS_STEEL_MULTI_TOOL:
+    source-name: 多功能工具 - V
+    name: <blue>Multi Tool <gray>- <yellow>V
+    source-lore:
+      - ''
+      - '⇨ 材料: 大马士革钢'
+      - ⇨ ⚡ 0 / 60 J
+      - ''
+      - 右键 使用
+      - 按住 Shift + 右键 以更改模式
+    lore:
+      - ''
+      - '<gray>⇨ Material: Damascus Steel'
+      - <gray>⇨ ⚡ 0 / 60 J
+      - ''
+      - <gray>Right-click to use.
+      - <gray>Sneak and right-click to change mode.
+  DEBUG_FISH:
+    source-name: 这鱼多少钱?
+    name: <dark_aqua>How much is the Fish?
+  DIET_COOKIE:
+    source-name: 减肥曲奇
+    name: <gold>Diet Cookie
+    source-lore:
+      - ''
+      - 一个非常轻的曲奇
+    lore:
+      - <gray>A very light cookie.
+  DUCT_TAPE:
+    source-name: 强力胶布
+    name: <dark_gray>Duct Tape
+    source-lore:
+      - ''
+      - 可以用这个在自动铁砧里
+      - 修复物品
+    lore:
+      - <gray>Used to repair items in an Auto Anvil.
+  DURALUMIN_INGOT:
+    source-name: 硬铝锭
+    name: <aqua>Duralumin Ingot
+  DURALUMIN_JETBOOTS:
+    source-name: 喷气靴 - I
+    name: <blue>Jet Boots <gray>- <yellow>I
+    source-lore:
+      - ''
+      - '⇨ 材料: 硬铝'
+      - ⇨ ⚡ 0 / 20 J
+      - '⇨ 速度: 0.35'
+      - '⇨ 准确度: 50%'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Duralumin'
+      - <gray>⇨ ⚡ 0 / 20 J
+      - '<gray>⇨ Speed: 0.35'
+      - '<gray>⇨ Accuracy: 50%'
+      - ''
+      - <gray>Hold Sneak to use.
+  DURALUMIN_JETPACK:
+    source-name: 电力喷气背包 - I
+    name: <blue>Electric Jetpack <gray>- <yellow>I
+    source-lore:
+      - ''
+      - '⇨ 材料: 硬铝'
+      - ⇨ ⚡ 0 / 20 J
+      - '⇨ 推力: 0.35'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Duralumin'
+      - <gray>⇨ ⚡ 0 / 20 J
+      - '<gray>⇨ Thrust: 0.35'
+      - ''
+      - <gray>Hold Sneak to use.
+  DURALUMIN_MULTI_TOOL:
+    source-name: 多功能工具 - I
+    name: <blue>Multi Tool <gray>- <yellow>I
+    source-lore:
+      - ''
+      - '⇨ 材料: 硬铝'
+      - ⇨ ⚡ 0 / 20 J
+      - ''
+      - 右键 使用
+      - 按住 Shift + 右键 以更改模式
+    lore:
+      - ''
+      - '<gray>⇨ Material: Duralumin'
+      - <gray>⇨ ⚡ 0 / 20 J
+      - ''
+      - <gray>Right-click to use.
+      - <gray>Sneak and right-click to change mode.
+  EASTER_APPLE_PIE:
+    source-name: 苹果派
+    name: <white>Apple Pie
+  EASTER_EGG:
+    source-name: 复活节彩蛋
+    name: <white>Easter Egg
+    source-lore:
+      - 复活节快乐! 拆开礼物看看吧.
+      - ''
+      - 右键 打开
+    lore:
+      - <yellow>Happy Easter! Right-click to open your present.
+  ELECTRIC_DUST_WASHER:
+    source-name: 电动洗矿机
+    name: <dark_aqua>Electric Dust Washer
+    source-lore:
+      - ''
+      - 基础 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 6 J/s
+    lore:
+      - ''
+      - <gray>Basic Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 6 J/s
+  ELECTRIC_DUST_WASHER_2:
+    source-name: 电动洗矿机 (II)
+    name: <dark_aqua>Electric Dust Washer <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 基础 机器
+      - '⇨ 速度: 2x'
+      - ⇨ ⚡ 10 J/s
+    lore:
+      - ''
+      - <gray>Basic Machine
+      - '<gray>⇨ Speed: 2x'
+      - <gray>⇨ ⚡ 10 J/s
+  ELECTRIC_DUST_WASHER_3:
+    source-name: 电动洗矿机 (III)
+    name: <dark_aqua>Electric Dust Washer <gray>(<yellow>III<gray>)
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 10x'
+      - ⇨ ⚡ 30 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 10x'
+      - <gray>⇨ ⚡ 30 J/s
+  ELECTRIC_FURNACE:
+    source-name: 电炉
+    name: <red>Electric Furnace
+    source-lore:
+      - ''
+      - 基础 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 4 J/s
+    lore:
+      - ''
+      - <gray>Basic Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 4 J/s
+  ELECTRIC_FURNACE_2:
+    source-name: 电炉 - II
+    name: <red>Electric Furnace <gray>- <yellow>II
+    source-lore:
+      - ''
+      - 中型 机器
+      - '⇨ 速度: 2x'
+      - ⇨ ⚡ 6 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Machine
+      - '<gray>⇨ Speed: 2x'
+      - <gray>⇨ ⚡ 6 J/s
+  ELECTRIC_FURNACE_3:
+    source-name: 电炉 - III
+    name: <red>Electric Furnace <gray>- <yellow>III
+    source-lore:
+      - ''
+      - 中型 机器
+      - '⇨ 速度: 4x'
+      - ⇨ ⚡ 10 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Machine
+      - '<gray>⇨ Speed: 4x'
+      - <gray>⇨ ⚡ 10 J/s
+  ELECTRIC_GOLD_PAN:
+    source-name: 电动淘金机
+    name: <gold>Electric Gold Pan
+    source-lore:
+      - ''
+      - 基础 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 2 J/s
+    lore:
+      - ''
+      - <gray>Basic Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 2 J/s
+  ELECTRIC_GOLD_PAN_2:
+    source-name: 电动淘金机 (II)
+    name: <gold>Electric Gold Pan <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 基础 机器
+      - '⇨ 速度: 3x'
+      - ⇨ ⚡ 4 J/s
+    lore:
+      - ''
+      - <gray>Basic Machine
+      - '<gray>⇨ Speed: 3x'
+      - <gray>⇨ ⚡ 4 J/s
+  ELECTRIC_GOLD_PAN_3:
+    source-name: 电动淘金机 (III)
+    name: <gold>Electric Gold Pan <gray>(<yellow>III<gray>)
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 10x'
+      - ⇨ ⚡ 14 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 10x'
+      - <gray>⇨ ⚡ 14 J/s
+  ELECTRIC_INGOT_FACTORY:
+    source-name: 电动铸锭机
+    name: <red>Electric Ingot Factory
+    source-lore:
+      - ''
+      - 基础 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 8 J/s
+    lore:
+      - ''
+      - <gray>Basic Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 8 J/s
+  ELECTRIC_INGOT_FACTORY_2:
+    source-name: 电动铸锭机 (II)
+    name: <red>Electric Ingot Factory <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 基础 机器
+      - '⇨ 速度: 2x'
+      - ⇨ ⚡ 14 J/s
+    lore:
+      - ''
+      - <gray>Basic Machine
+      - '<gray>⇨ Speed: 2x'
+      - <gray>⇨ ⚡ 14 J/s
+  ELECTRIC_INGOT_FACTORY_3:
+    source-name: 电动铸锭机 (III)
+    name: <red>Electric Ingot Factory <gray>(<yellow>III<gray>)
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 8x'
+      - ⇨ ⚡ 40 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 8x'
+      - <gray>⇨ ⚡ 40 J/s
+  ELECTRIC_INGOT_PULVERIZER:
+    source-name: 电力打粉机
+    name: <red>Electric Ingot Pulverizer
+    source-lore:
+      - ''
+      - 将锭变为粉
+      - ''
+      - 中型 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 14 J/s
+    lore:
+      - ''
+      - <gray>Grinds ingots into dust.
+      - ''
+      - <gray>Intermediate Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 14 J/s
+  ELECTRIC_MOTOR:
+    source-name: 电动马达
+    name: <red>Electric Motor
+  ELECTRIC_ORE_GRINDER:
+    source-name: 电力碎矿机
+    name: <red>Electric Ore Grinder
+    source-lore:
+      - ''
+      - 矿物粉碎机与磨石的完美结合
+      - ''
+      - 高级 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 12 J/s
+    lore:
+      - ''
+      - <gray>Combines an Ore Crusher and a Grind Stone.
+      - ''
+      - <gray>Advanced Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 12 J/s
+  ELECTRIC_ORE_GRINDER_2:
+    source-name: 电力碎矿机 (II)
+    name: <red>Electric Ore Grinder <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 矿物粉碎机与磨石的完美结合
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 4x'
+      - ⇨ ⚡ 30 J/s
+    lore:
+      - ''
+      - <gray>Combines an Ore Crusher and a Grind Stone.
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 4x'
+      - <gray>⇨ ⚡ 30 J/s
+  ELECTRIC_ORE_GRINDER_3:
+    source-name: 电力碎矿机 (III)
+    name: <red>Electric Ore Grinder <gray>(<yellow>III<gray>)
+    source-lore:
+      - ''
+      - 矿物粉碎机与磨石的完美结合
+      - ''
+      - 终极 机器
+      - '⇨ ⚡ 速度: 10.0x'
+      - ⇨ ⚡ 90 J/s
+    lore:
+      - ''
+      - <gray>Combines an Ore Crusher and a Grind Stone.
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ ⚡ Speed: 10.0x'
+      - <gray>⇨ ⚡ 90 J/s
+  ELECTRIC_PRESS:
+    source-name: 压缩机
+    name: <yellow>Electric Press
+    source-lore:
+      - ''
+      - 中型 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 16 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 16 J/s
+  ELECTRIC_PRESS_2:
+    source-name: 压缩机 - II
+    name: <yellow>Electric Press <gray>- <yellow>II
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 3x'
+      - ⇨ ⚡ 40 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 3x'
+      - <gray>⇨ ⚡ 40 J/s
+  ELECTRIC_SMELTERY:
+    source-name: 电力冶炼炉
+    name: <red>Electric Smeltery
+    source-lore:
+      - ''
+      - 仅支持合金, 不能将粉冶炼成锭
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 20 J/s
+    lore:
+      - ''
+      - <gray>Smelts alloys, not dust into ingots.
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 20 J/s
+  ELECTRIC_SMELTERY_2:
+    source-name: 电力冶炼炉 - II
+    name: <red>Electric Smeltery <gray>- <yellow>II
+    source-lore:
+      - ''
+      - 仅支持合金, 不能将粉冶炼成锭
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 3x'
+      - ⇨ ⚡ 40 J/s
+    lore:
+      - ''
+      - <gray>Smelts alloys, not dust into ingots.
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 3x'
+      - <gray>⇨ ⚡ 40 J/s
+  ELECTRIFIED_CRUCIBLE:
+    source-name: 电动坩埚
+    name: <red>Electrified Crucible
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 48 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 48 J/s
+  ELECTRIFIED_CRUCIBLE_2:
+    source-name: 电动坩埚 - II
+    name: <red>Electrified Crucible <gray>- <yellow>II
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 2x'
+      - ⇨ ⚡ 80 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 2x'
+      - <gray>⇨ ⚡ 80 J/s
+  ELECTRIFIED_CRUCIBLE_3:
+    source-name: 电动坩埚 - III
+    name: <red>Electrified Crucible <gray>- <yellow>III
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 4x'
+      - ⇨ ⚡ 120 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 4x'
+      - <gray>⇨ ⚡ 120 J/s
+  ELECTRO_MAGNET:
+    source-name: 电磁铁
+    name: <red>Electromagnet
+  ELEVATOR_PLATE:
+    source-name: 电梯板
+    name: <aqua>Elevator Plate
+    source-lore:
+      - ''
+      - 在每一层放置电梯板
+      - 你就能够在每一层之间传送.
+      - ''
+      - 右键电梯板 以为此层命名
+    lore:
+      - <gray>Place a plate on each floor to travel between floors.
+      - <yellow>Right-click a plate to name its floor.
+  ELYTRA_CAP:
+    source-name: 鞘翅帽
+    name: <dark_purple>Elytra Cap
+    source-lore:
+      - ''
+      - 能使你在用鞘翅飞行途中
+      - 不会摔下来变成肉酱
+    lore:
+      - <gray>Protects you from collisions while flying with an elytra.
+  ELYTRA_SCALE:
+    source-name: 鞘翅鳞片
+    name: <aqua>Elytra Scale
+  ENDER_ANGEL_TALISMAN:
+    source-name: 末影天使护身符
+    name: <dark_purple>Ender Talisman of the Angel
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 有 75% 的几率减免你的摔落伤害
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Has a 75% chance to prevent fall damage.
+  ENDER_ANVIL_TALISMAN:
+    source-name: 末影铁砧护身符
+    name: <dark_purple>Ender Talisman of the Anvil
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 每个护身符可以防止
+      - 一个工具因耐久不足而损坏
+      - 然后就会被消耗
+      - ''
+      - '警告:'
+      - 由于过于强大的工具的复杂性
+      - 此护身符不能修复过于强大的工具
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Prevents one tool from breaking when it runs out of durability.
+      - <gray>The talisman is consumed in the process.
+      - <dark_red>Does not repair especially powerful tools.
+  ENDER_BACKPACK:
+    source-name: 末影背包
+    name: <gold>Ender Backpack
+    source-lore:
+      - 便携式末影箱
+      - ''
+      - 右键 打开
+    lore:
+      - <green><italic>A portable Ender Chest.
+      - <yellow>Right-click <gray>to open.
+  ENDER_BOOTS:
+    source-name: 末影靴子
+    name: <dark_purple><bold>Ender Boots
+    source-lore:
+      - ''
+      - 任意移动
+      - ''
+      - + 使用末影珍珠时无伤害
+    lore:
+      - <green><italic>Here one moment, gone the next.
+      - <blue>+ No ender pearl damage
+  ENDER_CAVEMAN_TALISMAN:
+    source-name: 末影穴居人护身符
+    name: <dark_purple>Ender Talisman of the Caveman
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 在你挖矿时有 50% 的几率
+      - 获得片刻的急迫效果
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Mining has a 50% chance to grant brief Haste.
+  ENDER_CHESTPLATE:
+    source-name: 末影胸甲
+    name: <dark_purple><bold>Ender Chestplate
+    source-lore:
+      - ''
+      - 任意移动
+    lore:
+      - <green><italic>Here one moment, gone the next.
+  ENDER_FARMER_TALISMAN:
+    source-name: 末影农夫护身符
+    name: <dark_purple>Ender Talisman of the Farmer
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 将有 20% 的几率双倍掉落
+      - 你收割的农作物
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Has a 20% chance to double the crops you harvest.
+  ENDER_FIRE_TALISMAN:
+    source-name: 末影消防员护身符
+    name: <dark_purple>Ender Talisman of the Firefighter
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 在你着火时
+      - 给予你防火效果
+      - 然后就会被消耗
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Grants Fire Resistance if you catch fire, then is consumed.
+  ENDER_HELMET:
+    source-name: 末影头盔
+    name: <dark_purple><bold>Ender Helmet
+    source-lore:
+      - ''
+      - 任意移动
+    lore:
+      - <green><italic>Here one moment, gone the next.
+  ENDER_HUNTER_TALISMAN:
+    source-name: 末影猎人护身符
+    name: <dark_purple>Ender Talisman of the Hunter
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 将有 20% 的几率双倍掉落
+      - 你杀死的生物的掉落物
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Has a 20% chance to double the drops from mobs you kill.
+  ENDER_KNIGHT_TALISMAN:
+    source-name: 末影骑士护身符
+    name: <dark_purple>Ender Talisman of the Knight
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 在你被攻击后
+      - 有 30% 的几率获得五秒的生命恢复
+      - 然后就会被消耗
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>When you take a hit, has a 30% chance to grant
+      - <gray>5 seconds of Regeneration, then is consumed.
+  ENDER_LAVA_TALISMAN:
+    source-name: 末影岩浆行者护身符
+    name: <dark_purple>Ender Talisman of the Lava Walker
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 获得火焰保护效果
+      - 仅在你行走在岩浆上时可用
+      - 然后就会被消耗
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Grants Fire Resistance when you step on lava, then is consumed.
+  ENDER_LEGGINGS:
+    source-name: 末影护腿
+    name: <dark_purple><bold>Ender Leggings
+    source-lore:
+      - ''
+      - 任意移动
+    lore:
+      - <green><italic>Here one moment, gone the next.
+  ENDER_LUMP_1:
+    source-name: 末影结晶 - I
+    name: <dark_purple>Ender Lump <gray>- <yellow>I
+    source-lore:
+      - ''
+      - '等级: I'
+    lore:
+      - ''
+      - '<gray>Tier: I'
+  ENDER_LUMP_2:
+    source-name: 末影结晶 - II
+    name: <dark_purple>Ender Lump <gray>- <yellow>II
+    source-lore:
+      - ''
+      - '等级: II'
+    lore:
+      - ''
+      - '<gray>Tier: II'
+  ENDER_LUMP_3:
+    source-name: 末影结晶 - III
+    name: <dark_purple>Ender Lump <gray>- <yellow>III
+    source-lore:
+      - ''
+      - '等级: III'
+    lore:
+      - ''
+      - '<gray>Tier: III'
+  ENDER_MAGICIAN_TALISMAN:
+    source-name: 末影魔法师护身符
+    name: <dark_purple>Ender Talisman of the Magician
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 在附魔时有 80% 的几率
+      - 得到一个额外的附魔
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Has an 80% chance to add an enchantment when you enchant.
+  ENDER_MINER_TALISMAN:
+    source-name: 末影矿工护身符
+    name: <dark_purple>Ender Talisman of the Miner
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 将有 20% 的几率双倍掉落
+      - 你挖出的矿物
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Has a 20% chance to double the ore you mine.
+  ENDER_TALISMAN:
+    source-name: 末影护身符
+    name: <dark_purple>Ender Talisman
+  ENDER_TRAVELLER_TALISMAN:
+    source-name: 末影旅行者护身符
+    name: <dark_purple>Ender Talisman of the Traveller
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 在你开始疾跑时有 60% 的几率
+      - 给予你速度效果
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Has a 60% chance to grant Speed when you start sprinting.
+  ENDER_WARRIOR_TALISMAN:
+    source-name: 末影战士护身符
+    name: <dark_purple>Ender Talisman of the Warrior
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 你被攻击后将会获得力量3的效果
+      - 然后就会被消耗
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Grants Strength III when you are hit, then is consumed.
+  ENDER_WATER_TALISMAN:
+    source-name: 末影潜水者护身符
+    name: <dark_purple>Ender Talisman of the Water Breather
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 一旦你即将溺水而死
+      - 护身符将会给予你水下呼吸
+      - 然后就会被消耗
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Grants Water Breathing when you begin to drown, then is consumed.
+  ENDER_WHIRLWIND_TALISMAN:
+    source-name: 末影旋风护身符
+    name: <dark_purple>Ender Talisman of the Whirlwind
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 将有 60% 的几率
+      - 反弹所有冲向你的弹射物
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Has a 60% chance to reflect incoming projectiles.
+  ENDER_WISE_TALISMAN:
+    source-name: 末影智者的护身符
+    name: <dark_purple>Ender Talisman of the Wise
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 获得的经验将有 20% 的几率变为双倍
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>Has a 20% chance to double experience gains.
+  ENDER_WIZARD_TALISMAN:
+    source-name: 末影巫师护身符
+    name: <dark_purple>Ender Talisman of the Wizard
+    source-lore:
+      - 注入末影精华
+      - ''
+      - ''
+      - 当这个护身符在你的末影箱里时
+      - 在你附魔时可获得时运4/5
+      - 但它也可能降低该物品
+      - 其他附魔的等级
+    lore:
+      - <gray><italic>Infused with Ender Essence
+      - <gray>Keep the talisman in your Ender Chest.
+      - <gray>May grant Fortune IV or V when you enchant,
+      - <gray>but can lower the levels of other enchantments.
+  ENERGIZED_CAPACITOR:
+    source-name: 终极储能电容
+    name: <green>Energized Energy Capacitor
+    source-lore:
+      - '范围: 6 格'
+      - ''
+      - 终极 电容
+      - ⇨ ⚡ 524288 J 可储存
+    lore:
+      - '<gray>Range: 6 blocks'
+      - ''
+      - <gray>End-game Capacitor
+      - <gray>⇨ ⚡ Stores 524288 J
+  ENERGY_CONNECTOR:
+    source-name: 能源连接器
+    name: <yellow>Energy Connector
+    source-lore:
+      - '范围: 6 格'
+      - ''
+      - 用于连接机器和发电机
+      - 可以连接到附近的能源网络
+    lore:
+      - '<gray>Range: 6 blocks'
+      - ''
+      - <gray>Connects machines and generators
+      - <gray>to a nearby energy network.
+  ENERGY_REGULATOR:
+    source-name: 能源调节器
+    name: <gold>Energy Regulator
+    source-lore:
+      - ''
+      - 能源网络的核心部分
+    lore:
+      - <gray>Controls an energy network.
+  ENHANCED_AUTO_CRAFTER:
+    source-name: 自动合成机 (高级)
+    name: <dark_green>Auto-Crafter <dark_gray>(Enhanced)
+    source-lore:
+      - ''
+      - 将机器放在任意能装物品的方块上
+      - 就能自动合成任何东西!
+      - 可以合成 高级工作台 能合成的物品
+      - ''
+      - 高级 机器
+      - ⇨ ⚡ 合成物品消耗 16 J
+    lore:
+      - ''
+      - <gray>Place it on top of a block with an inventory.
+      - <gray>Automatically crafts items.
+      - <gray>Uses Enhanced Crafting Table recipes.
+      - ''
+      - <gray>Advanced Machine
+      - <gray>⇨ ⚡ 16 J per craft
+  ENHANCED_CRAFTING_TABLE:
+    source-name: 增强型工作台
+    name: <yellow>Enhanced Crafting Table
+    source-lore:
+      - ''
+      - 一个原始的工作台
+      - 无法承受强大的力量...
+    lore:
+      - <gray>A regular crafting table cannot withstand this much power.
+  ENHANCED_FURNACE:
+    source-name: 强化熔炉 - I
+    name: <gray>Enhanced Furnace - <yellow>I
+    source-lore:
+      - ''
+      - '燃烧速度: 1x'
+      - '燃料效率: 1x'
+      - '产物翻倍倍数: 1x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 1x'
+      - '<gray>Fuel efficiency: 1x'
+      - '<gray>Output multiplier: 1x'
+  ENHANCED_FURNACE_10:
+    source-name: 强化熔炉 - X
+    name: <gray>Enhanced Furnace - <yellow>X
+    source-lore:
+      - ''
+      - '燃烧速度: 5x'
+      - '燃料效率: 5x'
+      - '产物翻倍倍数: 2x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 5x'
+      - '<gray>Fuel efficiency: 5x'
+      - '<gray>Output multiplier: 2x'
+  ENHANCED_FURNACE_11:
+    source-name: 强化熔炉 - XI
+    name: <gray>Enhanced Furnace - <yellow>XI
+    source-lore:
+      - ''
+      - '燃烧速度: 5x'
+      - '燃料效率: 5x'
+      - '产物翻倍倍数: 3x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 5x'
+      - '<gray>Fuel efficiency: 5x'
+      - '<gray>Output multiplier: 3x'
+  ENHANCED_FURNACE_2:
+    source-name: 强化熔炉 - II
+    name: <gray>Enhanced Furnace - <yellow>II
+    source-lore:
+      - ''
+      - '燃烧速度: 2x'
+      - '燃料效率: 1x'
+      - '产物翻倍倍数: 1x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 2x'
+      - '<gray>Fuel efficiency: 1x'
+      - '<gray>Output multiplier: 1x'
+  ENHANCED_FURNACE_3:
+    source-name: 强化熔炉 - III
+    name: <gray>Enhanced Furnace - <yellow>III
+    source-lore:
+      - ''
+      - '燃烧速度: 2x'
+      - '燃料效率: 2x'
+      - '产物翻倍倍数: 1x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 2x'
+      - '<gray>Fuel efficiency: 2x'
+      - '<gray>Output multiplier: 1x'
+  ENHANCED_FURNACE_4:
+    source-name: 强化熔炉 - IV
+    name: <gray>Enhanced Furnace - <yellow>IV
+    source-lore:
+      - ''
+      - '燃烧速度: 3x'
+      - '燃料效率: 2x'
+      - '产物翻倍倍数: 1x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 3x'
+      - '<gray>Fuel efficiency: 2x'
+      - '<gray>Output multiplier: 1x'
+  ENHANCED_FURNACE_5:
+    source-name: 强化熔炉 - V
+    name: <gray>Enhanced Furnace - <yellow>V
+    source-lore:
+      - ''
+      - '燃烧速度: 3x'
+      - '燃料效率: 2x'
+      - '产物翻倍倍数: 2x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 3x'
+      - '<gray>Fuel efficiency: 2x'
+      - '<gray>Output multiplier: 2x'
+  ENHANCED_FURNACE_6:
+    source-name: 强化熔炉 - VI
+    name: <gray>Enhanced Furnace - <yellow>VI
+    source-lore:
+      - ''
+      - '燃烧速度: 3x'
+      - '燃料效率: 3x'
+      - '产物翻倍倍数: 2x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 3x'
+      - '<gray>Fuel efficiency: 3x'
+      - '<gray>Output multiplier: 2x'
+  ENHANCED_FURNACE_7:
+    source-name: 强化熔炉 - VII
+    name: <gray>Enhanced Furnace - <yellow>VII
+    source-lore:
+      - ''
+      - '燃烧速度: 4x'
+      - '燃料效率: 3x'
+      - '产物翻倍倍数: 2x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 4x'
+      - '<gray>Fuel efficiency: 3x'
+      - '<gray>Output multiplier: 2x'
+  ENHANCED_FURNACE_8:
+    source-name: 强化熔炉 - VIII
+    name: <gray>Enhanced Furnace - <yellow>VIII
+    source-lore:
+      - ''
+      - '燃烧速度: 4x'
+      - '燃料效率: 4x'
+      - '产物翻倍倍数: 2x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 4x'
+      - '<gray>Fuel efficiency: 4x'
+      - '<gray>Output multiplier: 2x'
+  ENHANCED_FURNACE_9:
+    source-name: 强化熔炉 - IX
+    name: <gray>Enhanced Furnace - <yellow>IX
+    source-lore:
+      - ''
+      - '燃烧速度: 5x'
+      - '燃料效率: 4x'
+      - '产物翻倍倍数: 2x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 5x'
+      - '<gray>Fuel efficiency: 4x'
+      - '<gray>Output multiplier: 2x'
+  ENRICHED_NETHER_ICE:
+    source-name: 浓缩下界冰
+    name: <yellow>Enriched Nether Ice
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 极高'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: Very high'
+      - <gray>⇨ Wear a Hazmat Suit!
+  ESSENCE_OF_AFTERLIFE:
+    source-name: 来世精华
+    name: <dark_red>Essence of Afterlife
+  EXPLOSIVE_BOW:
+    source-name: 爆裂之弓
+    name: <red>Explosive Bow
+    source-lore:
+      - 被爆裂之弓射出的箭击中将会飞上天
+    lore:
+      - <gray>Arrows from this bow launch their targets into the air.
+  EXPLOSIVE_PICKAXE:
+    source-name: 爆炸镐
+    name: <yellow>Explosive Pickaxe
+    source-lore:
+      - ''
+      - 用爆炸快速开采矿物
+      - ''
+      - 支持时运附魔
+    lore:
+      - <gray>Uses explosions to mine quickly.
+      - <gray>Compatible with Fortune.
+  EXPLOSIVE_SHOVEL:
+    source-name: 爆炸铲
+    name: <yellow>Explosive Shovel
+    source-lore:
+      - ''
+      - 让你一下子就能挖掉很多方块
+    lore:
+      - <gray>Digs up several blocks at once.
+  FARMER_SHOES:
+    source-name: 农夫的靴子
+    name: <yellow>Farmer Shoes
+    source-lore:
+      - ''
+      - 能够防止你踩坏农田
+    lore:
+      - <gray>Protects farmland from trampling.
+  FARMER_TALISMAN:
+    source-name: 农夫护身符
+    name: <green>Talisman of the Farmer
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 将有 20% 的几率双倍掉落
+      - 你收割的农作物
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Has a 20% chance to double the crops you harvest.
+  FERROSILICON:
+    source-name: 硅铁
+    name: <aqua>Ferrosilicon
+  FERTILIZER:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+  FERTILIZER_APPLE:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 苹果
+    lore:
+      - '<gray>Contents: Apple'
+  FERTILIZER_BEETROOT:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 甜菜
+    lore:
+      - '<gray>Contents: Beetroot'
+  FERTILIZER_CARROT:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 胡萝卜
+    lore:
+      - '<gray>Contents: Carrots'
+  FERTILIZER_COCOA:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 可可豆
+    lore:
+      - '<gray>Contents: Cocoa beans'
+  FERTILIZER_KELP:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 干海带
+    lore:
+      - '<gray>Contents: Dried kelp'
+  FERTILIZER_MELON:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 西瓜
+    lore:
+      - '<gray>Contents: Melon'
+  FERTILIZER_POTATO:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 土豆
+    lore:
+      - '<gray>Contents: Potatoes'
+  FERTILIZER_SEAGRASS:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - '内含: 海草'
+    lore:
+      - '<gray>Contents: Seagrass'
+  FERTILIZER_SEEDS:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 小麦种子
+    lore:
+      - '<gray>Contents: Wheat seeds'
+  FERTILIZER_SWEET_BERRIES:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 浆果
+    lore:
+      - '<gray>Contents: Sweet berries'
+  FERTILIZER_WHEAT:
+    source-name: 有机肥料
+    name: <green>Organic Fertilizer
+    source-lore:
+      - 内含 小麦
+    lore:
+      - '<gray>Contents: Wheat'
+  FILLED_FLASK_OF_KNOWLEDGE:
+    source-name: 学识之瓶
+    name: <green>Flask of Knowledge
+  FIRE_TALISMAN:
+    source-name: 消防员护身符
+    name: <green>Talisman of the Firefighter
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 在你着火时
+      - 给予你防火效果
+      - 然后就会被消耗
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Grants Fire Resistance if you catch fire, then is consumed.
+  FISH_JERKY:
+    source-name: 鱼干
+    name: <gold>Fish Jerky
+    source-lore:
+      - ''
+      - 横扫饥饿!
+    lore:
+      - ''
+      - <gray>Satisfies hunger.
+  FLASK_OF_KNOWLEDGE:
+    source-name: 学识之瓶
+    name: <red>Flask of Knowledge
+    source-lore:
+      - ''
+      - 允许你将经验储存在瓶子里
+      - 需要消耗 1 个等级
+    lore:
+      - <gray>Bottles some of your experience.
+      - '<green>Cost: 1 level'
+  FLUID_PUMP:
+    source-name: 流体泵
+    name: <blue>Fluid Pump
+    source-lore:
+      - ''
+      - 高级 机器
+      - ⇨ ⚡ 32 J/个方块
+    lore:
+      - ''
+      - <gray>Advanced Machine
+      - <gray>⇨ ⚡ 32 J/block
+  FOOD_COMPOSTER:
+    source-name: 食品堆肥器
+    name: <red>Food Composter
+    source-lore:
+      - ''
+      - 可制造 有机肥料
+      - ''
+      - 高级 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 256 J 可储存
+      - ⇨ ⚡ 16 J/s
+    lore:
+      - ''
+      - <gray>Produces Organic Fertilizer.
+      - ''
+      - <gray>Advanced Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ Stores 256 J
+      - <gray>⇨ ⚡ 16 J/s
+  FOOD_COMPOSTER_2:
+    source-name: 食品堆肥器 (II)
+    name: <red>Food Composter <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 可制造 有机肥料
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 10x'
+      - ⇨ ⚡ 512 J 可储存
+      - ⇨ ⚡ 52 J/s
+    lore:
+      - ''
+      - <gray>Produces Organic Fertilizer.
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 10x'
+      - <gray>⇨ ⚡ Stores 512 J
+      - <gray>⇨ ⚡ 52 J/s
+  FOOD_FABRICATOR:
+    source-name: 食品加工机
+    name: <red>Food Fabricator
+    source-lore:
+      - ''
+      - 可制造 有机食物
+      - ''
+      - 高级 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 256 J 可储存
+      - ⇨ ⚡ 14 J/s
+    lore:
+      - ''
+      - <gray>Produces Organic Food.
+      - ''
+      - <gray>Advanced Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ Stores 256 J
+      - <gray>⇨ ⚡ 14 J/s
+  FOOD_FABRICATOR_2:
+    source-name: 食品加工机 (II)
+    name: <red>Food Fabricator <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 可制造 有机食物
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 6x'
+      - ⇨ ⚡ 512 J 可储存
+      - ⇨ ⚡ 48 J/s
+    lore:
+      - ''
+      - <gray>Produces Organic Food.
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 6x'
+      - <gray>⇨ ⚡ Stores 512 J
+      - <gray>⇨ ⚡ 48 J/s
+  FORTUNE_COOKIE:
+    source-name: 幸运饼干
+    name: <gold>Fortune Cookie
+    source-lore:
+      - ''
+      - 告诉你未来发生的事 :o
+    lore:
+      - <gray>Reveals your fortune.
+  FREEZER:
+    source-name: 冰箱
+    name: <aqua>Freezer
+    source-lore:
+      - ''
+      - 高级 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 256 J 可储存
+      - ⇨ ⚡ 18 J/s
+    lore:
+      - ''
+      - <gray>Advanced Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ Stores 256 J
+      - <gray>⇨ ⚡ 18 J/s
+  FREEZER_2:
+    source-name: 冰箱 (II)
+    name: <aqua>Freezer <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 2x'
+      - ⇨ ⚡ 256 J 可储存
+      - ⇨ ⚡ 30 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 2x'
+      - <gray>⇨ ⚡ Stores 256 J
+      - <gray>⇨ ⚡ 30 J/s
+  FREEZER_3:
+    source-name: 冰箱 (III)
+    name: <aqua>Freezer <gray>(<yellow>III<gray>)
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ ⚡ 速度: 3.0x'
+      - ⇨ ⚡ 256 J 可储存
+      - ⇨ ⚡ 42 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ ⚡ Speed: 3.0x'
+      - <gray>⇨ ⚡ Stores 256 J
+      - <gray>⇨ ⚡ 42 J/s
+  GEO_MINER:
+    source-name: 自然资源开采机
+    name: <gold>GEO Miner
+    source-lore:
+      - ''
+      - 从区块中开采出资源
+      - 可以开采出不能被矿镐挖出的资源
+      - ''
+      - 高级 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 48 J/s
+      - ''
+      - '! 确保你已经进行了 GEO 地形扫描'
+    lore:
+      - ''
+      - <gray>Extracts natural resources from a chunk,
+      - <gray>including resources unreachable by a pickaxe.
+      - ''
+      - <gray>Advanced Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 48 J/s
+      - ''
+      - <gray>Survey the chunk with a GEO Scanner first.
+  GILDED_BACKPACK:
+    source-name: 镀金背包
+    name: <yellow>Gilded Backpack
+    source-lore:
+      - ''
+      - '大小: 45'
+      - '所有者: '
+      - ''
+      - 右键 打开
+    lore:
+      - ''
+      - '<gray>Size: 45'
+      - '<gray>Owner:'
+      - ''
+      - <gray>Right-click to open.
+  GILDED_IRON:
+    source-name: 镀金铁锭
+    name: <gold><bold>Gilded Iron
+  GILDED_IRON_BOOTS:
+    source-name: 镀金铁靴子
+    name: <gold>Gilded Iron Boots
+  GILDED_IRON_CHESTPLATE:
+    source-name: 镀金铁胸甲
+    name: <gold>Gilded Iron Chestplate
+  GILDED_IRON_HELMET:
+    source-name: 镀金铁头盔
+    name: <gold>Gilded Iron Helmet
+  GILDED_IRON_LEGGINGS:
+    source-name: 镀金铁护腿
+    name: <gold>Gilded Iron Leggings
+  GLOWSTONE_BOOTS:
+    source-name: 萤石靴子
+    name: <yellow><bold>Glowstone Boots
+    source-lore:
+      - ''
+      - 像太阳一样闪耀!
+      - ''
+      - + 夜视效果
+    lore:
+      - <yellow>Shines like the sun!
+      - <blue>+ Night Vision
+  GLOWSTONE_CHESTPLATE:
+    source-name: 萤石胸甲
+    name: <yellow><bold>Glowstone Chestplate
+    source-lore:
+      - ''
+      - 像太阳一样闪耀!
+      - ''
+      - + 夜视效果
+    lore:
+      - <yellow>Shines like the sun!
+      - <blue>+ Night Vision
+  GLOWSTONE_HELMET:
+    source-name: 萤石头盔
+    name: <yellow><bold>Glowstone Helmet
+    source-lore:
+      - ''
+      - 像太阳一样闪耀!
+      - ''
+      - + 夜视效果
+    lore:
+      - <yellow>Shines like the sun!
+      - <blue>+ Night Vision
+  GLOWSTONE_LEGGINGS:
+    source-name: 萤石护腿
+    name: <yellow><bold>Glowstone Leggings
+    source-lore:
+      - ''
+      - 像太阳一样闪耀!
+      - ''
+      - + 夜视效果
+    lore:
+      - <yellow>Shines like the sun!
+      - <blue>+ Night Vision
+  GLOW_BERRY_JUICE:
+    source-name: 发光浆果汁
+    name: <gold>Glow Berry Juice
+    source-lore:
+      - ''
+      - 恢复 3.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 3.0 hunger points.
+  GOLDEN_APPLE_JUICE:
+    source-name: 金苹果汁
+    name: <aqua>Golden Apple Juice
+  GOLD_10K:
+    source-name: 金锭 (10克拉)
+    name: <white>Gold Ingot <gray>(10-Carat)
+  GOLD_12K:
+    source-name: 金锭 (12克拉)
+    name: <white>Gold Ingot <gray>(12-Carat)
+  GOLD_12K_BOOTS:
+    source-name: 金靴子
+    name: <gold>Golden Boots <gray>(12-Carat)
+    source-lore:
+      - 12克拉
+    lore:
+      - <gray>12 carats
+  GOLD_12K_CHESTPLATE:
+    source-name: 金胸甲
+    name: <gold>Golden Chestplate <gray>(12-Carat)
+    source-lore:
+      - 12克拉
+    lore:
+      - <gray>12 carats
+  GOLD_12K_HELMET:
+    source-name: 金头盔
+    name: <gold>Golden Helmet <gray>(12-Carat)
+    source-lore:
+      - 12克拉
+    lore:
+      - <gray>12 carats
+  GOLD_12K_LEGGINGS:
+    source-name: 金护腿
+    name: <gold>Golden Leggings <gray>(12-Carat)
+    source-lore:
+      - 12克拉
+    lore:
+      - <gray>12 carats
+  GOLD_14K:
+    source-name: 金锭 (14克拉)
+    name: <white>Gold Ingot <gray>(14-Carat)
+  GOLD_16K:
+    source-name: 金锭 (16克拉)
+    name: <white>Gold Ingot <gray>(16-Carat)
+  GOLD_18K:
+    source-name: 金锭 (18克拉)
+    name: <white>Gold Ingot <gray>(18-Carat)
+  GOLD_20K:
+    source-name: 金锭 (20克拉)
+    name: <white>Gold Ingot <gray>(20-Carat)
+  GOLD_22K:
+    source-name: 金锭 (22克拉)
+    name: <white>Gold Ingot <gray>(22-Carat)
+  GOLD_24K:
+    source-name: 金锭 (24克拉)
+    name: <white>Gold Ingot <gray>(24-Carat)
+  GOLD_24K_BLOCK:
+    source-name: 金块 (24克拉)
+    name: <white>Gold Block <gray>(24-Carat)
+  GOLD_4K:
+    source-name: 金锭 (4克拉)
+    name: <white>Gold Ingot <gray>(4-Carat)
+  GOLD_6K:
+    source-name: 金锭 (6克拉)
+    name: <white>Gold Ingot <gray>(6-Carat)
+  GOLD_8K:
+    source-name: 金锭 (8克拉)
+    name: <white>Gold Ingot <gray>(8-Carat)
+  GOLD_DUST:
+    source-name: 金粉
+    name: <gold>Gold Dust
+  GOLD_PAN:
+    source-name: 淘金盘
+    name: <gold>Gold Pan
+    source-lore:
+      - 可以获得各种各样的矿物
+      - ''
+      - 右键 从沙砾中淘金
+    lore:
+      - <green><italic>Recovers minerals from gravel.
+      - <yellow>Right-click <gray>gravel to pan it.
+  GPS_ACTIVATION_DEVICE_PERSONAL:
+    source-name: GPS 激活设备 (私人)
+    name: <white>GPS Activation Device <green>(Personal)
+    source-lore:
+      - ''
+      - 把它放在传送矩阵上
+      - 并且踩下这个踏板以选择
+      - 要传送的路径点
+      - ''
+      - 这种激活装置仅允许
+      - 放置它的人使用
+    lore:
+      - <gray>Place it on a teleporter matrix and step on it to choose a waypoint.
+      - <gray>Only the player who placed it can activate it.
+  GPS_ACTIVATION_DEVICE_SHARED:
+    source-name: GPS 激活设备 (公共)
+    name: <white>GPS Activation Device <dark_aqua>(Shared)
+    source-lore:
+      - ''
+      - 把它放在传送矩阵上
+      - 并且踩下这个踏板以选择
+      - 要传送的路径点
+    lore:
+      - <gray>Place it on a teleporter matrix and step on it to choose a waypoint.
+  GPS_CONTROL_PANEL:
+    source-name: GPS 控制面板
+    name: <aqua>GPS Control Panel
+    source-lore:
+      - ''
+      - 允许你追踪你的 GPS 卫星
+      - 并且管理已有的路径点
+    lore:
+      - <gray>Tracks your GPS satellites and manages saved waypoints.
+  GPS_EMERGENCY_TRANSMITTER:
+    source-name: GPS 应急发射器
+    name: <red>GPS Emergency Transmitter
+    source-lore:
+      - ''
+      - 当你死亡的时候
+      - 如果应急发射器在你的背包内
+      - 将会自动把你的死亡位置设为路径点
+    lore:
+      - <gray>Saves your death location as a waypoint
+      - <gray>if you are carrying the transmitter when you die.
+  GPS_GEO_SCANNER:
+    source-name: GPS 地形扫描器
+    name: <aqua>GPS Geo-Scanner
+    source-lore:
+      - ''
+      - 扫描一个区块中有多少自然资源
+      - 例如 原油
+    lore:
+      - <gray>Surveys a chunk for natural resources, including oil.
+  GPS_MARKER_TOOL:
+    source-name: GPS 设置路径点工具
+    name: <aqua>GPS Marker Tool
+    source-lore:
+      - ''
+      - 允许你在放置标记工具的位置
+      - 设置一个传送点并命名
+    lore:
+      - <gray>Place it to create and name a waypoint.
+  GPS_TELEPORTATION_MATRIX:
+    source-name: GPS 传送矩阵
+    name: <aqua>GPS Teleporter Matrix
+    source-lore:
+      - ''
+      - 这是 GPS 传送的主要零件
+      - 这个矩阵允许玩家传送至
+      - 已设置的路径点
+    lore:
+      - <gray>The central teleporter component.
+      - <gray>Takes players to their saved waypoints.
+  GPS_TELEPORTER_PYLON:
+    source-name: GPS 信号塔
+    name: <dark_purple>GPS Teleporter Pylon
+    source-lore:
+      - ''
+      - 传送器组件
+    lore:
+      - <gray>A teleporter component.
+  GPS_TRANSMITTER:
+    source-name: GPS 发射器
+    name: <aqua>GPS Transmitter
+    source-lore:
+      - ''
+      - ⇨ ⚡ 16 J 可储存
+      - ⇨ ⚡ 2 J/s
+    lore:
+      - ''
+      - <gray>⇨ ⚡ Stores 16 J
+      - <gray>⇨ ⚡ 2 J/s
+  GPS_TRANSMITTER_2:
+    source-name: 高级 GPS 发射器
+    name: <red>Advanced GPS Transmitter
+    source-lore:
+      - ''
+      - ⇨ ⚡ 64 J 可储存
+      - ⇨ ⚡ 6 J/s
+    lore:
+      - ''
+      - <gray>⇨ ⚡ Stores 64 J
+      - <gray>⇨ ⚡ 6 J/s
+  GPS_TRANSMITTER_3:
+    source-name: 黑金刚石 GPS 发射器
+    name: <dark_red>Carbonado GPS Transmitter
+    source-lore:
+      - ''
+      - ⇨ ⚡ 256 J 可储存
+      - ⇨ ⚡ 22 J/s
+    lore:
+      - ''
+      - <gray>⇨ ⚡ Stores 256 J
+      - <gray>⇨ ⚡ 22 J/s
+  GPS_TRANSMITTER_4:
+    source-name: 充能 GPS 发射器
+    name: <yellow>Energized GPS Transmitter
+    source-lore:
+      - ''
+      - ⇨ ⚡ 1024 J 可储存
+      - ⇨ ⚡ 92 J/s
+    lore:
+      - ''
+      - <gray>⇨ ⚡ Stores 1024 J
+      - <gray>⇨ ⚡ 92 J/s
+  GRANDMAS_WALKING_STICK:
+    source-name: 奶奶的拐杖
+    name: <gray>Grandmas Walking Stick
+  GRANDPAS_WALKING_STICK:
+    source-name: 爷爷的拐杖
+    name: <gray>Grandpas Walking Stick
+  GRAPPLING_HOOK:
+    source-name: 抓钩
+    name: <gold>Grappling Hook
+    source-lore:
+      - ''
+      - 右键 使用
+    lore:
+      - <yellow>Right-click <gray>to use.
+  GRIND_STONE:
+    source-name: 磨石
+    name: <aqua>Grind Stone
+    source-lore:
+      - ''
+      - 更高效的磨物品
+    lore:
+      - <gray>Grinds items more efficiently.
+  HARDENED_GLASS:
+    source-name: 钢化玻璃
+    name: <gray>Hardened Glass
+    source-lore:
+      - ''
+      - 可以抵抗爆炸
+    lore:
+      - <gray>Resists explosions.
+  HARDENED_METAL_INGOT:
+    source-name: 硬化金属
+    name: <aqua><bold>Hardened Metal
+  HAZMAT_CHESTPLATE:
+    source-name: 防化服
+    name: <red>Hazmat Suit
+    source-lore:
+      - ''
+      - 让你能在火焰和岩浆里行走
+      - ''
+      - '装备全套效果:'
+      - '- 免疫辐射伤害'
+      - '- 免疫蜜蜂蛰咬伤害'
+    lore:
+      - <gray>Protects you in fire and lava.
+      - '<gray>Full set: immunity to radiation and bee stings.'
+  HAZMAT_LEGGINGS:
+    source-name: 防化护腿
+    name: <red>Hazmat Suit Leggings
+    source-lore:
+      - ''
+      - '装备全套效果:'
+      - '- 免疫辐射伤害'
+      - '- 免疫蜜蜂蛰咬伤害'
+    lore:
+      - '<gray>Full set: immunity to radiation and bee stings.'
+  HEATED_PRESSURE_CHAMBER:
+    source-name: 加热压力舱
+    name: <red>Heated Pressure Chamber
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 1x'
+      - ⇨ ⚡ 10 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 1x'
+      - <gray>⇨ ⚡ 10 J/s
+  HEATED_PRESSURE_CHAMBER_2:
+    source-name: 加热压力舱 - II
+    name: <red>Heated Pressure Chamber <gray>- <yellow>II
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 速度: 5x'
+      - ⇨ ⚡ 44 J/s
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Speed: 5x'
+      - <gray>⇨ ⚡ 44 J/s
+  HEATING_COIL:
+    source-name: 加热线圈
+    name: <red>Heating Coil
+  HEAVY_CREAM:
+    source-name: 浓奶油
+    name: <white>Heavy Cream
+  HOLOGRAM_PROJECTOR:
+    source-name: 全息投影仪
+    name: <aqua>Hologram Projector
+    source-lore:
+      - ''
+      - 投影出可编辑的全息文字
+    lore:
+      - <gray>Projects a hologram with editable text.
+  HOOK:
+    source-name: 钩子
+    name: <aqua>Hook
+  HUNTER_TALISMAN:
+    source-name: 猎人护身符
+    name: <green>Talisman of the Hunter
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 将有 20% 的几率双倍掉落
+      - 你杀死的生物的掉落物
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Has a 20% chance to double the drops from mobs you kill.
+  ICY_BOW:
+    source-name: 冰封之弓
+    name: <aqua>Icy Bow
+    source-lore:
+      - 被此弓射出的箭击中
+      - 将会因寒冷而无法移动 (2秒内)
+    lore:
+      - <gray>Arrows from this bow freeze their targets for 2 seconds.
+  IGNITION_CHAMBER:
+    source-name: 自动点火机
+    name: <dark_red>Automatic Ignition Chamber
+    source-lore:
+      - 以防你的冶炼炉失去火焰
+      - 把打火石放入后
+      - 放置于冶炼炉的发射器旁边
+    lore:
+      - <gray>Load it with flint and steel and place it beside the Smeltery's dispenser
+      - <gray>to relight the Smeltery when the fire goes out.
+  INDUSTRIAL_MINER:
+    source-name: 工业矿机
+    name: <aqua>Industrial Miner
+    source-lore:
+      - ''
+      - 工业矿机能够开采其下方 7x7
+      - 的范围内的所有矿物.
+      - 将煤炭或其他燃料放入
+      - 机器的箱子中为它添加燃料.
+    lore:
+      - <gray>Mines ores beneath the machine in a 7 × 7 area.
+      - <gray>Load its chest with coal or another fuel.
+  INFERNAL_BONEMEAL:
+    source-name: 地狱骨粉
+    name: <dark_red>Infernal Bonemeal
+    source-lore:
+      - ''
+      - 加速地狱疣的生长速度
+    lore:
+      - <gray>Speeds up nether wart growth.
+  INFUSED_ELYTRA:
+    source-name: 鞘翅 (经验修补)
+    name: <dark_purple>Infused Elytra
+  INFUSED_HOPPER:
+    source-name: 吸入漏斗
+    name: <dark_purple>Infused Hopper
+    source-lore:
+      - ''
+      - 自动吸入在漏斗附近
+      - 7x7x7 范围内的所有物品
+    lore:
+      - <gray>Collects loose items within a 7 × 7 × 7 area.
+  INFUSED_MAGNET:
+    source-name: 吸入磁铁
+    name: <green>Infused Magnet
+    source-lore:
+      - ''
+      - 注入了魔法的磁铁
+      - 能够将附近的物品
+      - 放入你的背包
+      - ''
+      - 按住 Shift 吸取周围的物品
+    lore:
+      - <gray>Keep this magnet in your inventory to attract nearby items.
+      - <yellow>Hold Shift <gray>to collect them.
+  IRON_DUST:
+    source-name: 铁粉
+    name: <gold>Iron Dust
+  IRON_GOLEM_ASSEMBLER:
+    source-name: 铁傀儡装配机
+    name: <gold>Iron Golem Assembler
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 冷却时间: 30 秒'
+      - ⇨ ⚡ 4096 J 可储存
+      - ⇨ ⚡ 2048 J/个铁傀儡
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Cooldown: 30 seconds'
+      - <gray>⇨ ⚡ Stores 4096 J
+      - <gray>⇨ ⚡ 2048 J/iron golem
+  JUICER:
+    source-name: 榨汁机
+    name: <green>Juicer
+    source-lore:
+      - ''
+      - 让你创造美味的果汁
+    lore:
+      - <gray>Makes juice.
+  KELP_COOKIE:
+    source-name: 海带曲奇
+    name: <dark_green>Kelp Cookie
+  KNIGHT_TALISMAN:
+    source-name: 骑士护身符
+    name: <green>Talisman of the Knight
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 在你被攻击后
+      - 有 30% 的几率获得五秒的生命恢复
+      - 然后就会被消耗
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>When you take a hit, has a 30% chance to grant
+      - <gray>5 seconds of Regeneration, then is consumed.
+  LARGE_BACKPACK:
+    source-name: 中型背包
+    name: <yellow>Large Backpack
+    source-lore:
+      - ''
+      - '大小: 27'
+      - '所有者: '
+      - ''
+      - 右键 打开
+    lore:
+      - ''
+      - '<gray>Size: 27'
+      - '<gray>Owner:'
+      - ''
+      - <gray>Right-click to open.
+  LARGE_CAPACITOR:
+    source-name: 巨型储能电容
+    name: <green>Large Energy Capacitor
+    source-lore:
+      - '范围: 6 格'
+      - ''
+      - 优秀 电容
+      - ⇨ ⚡ 8192 J 可储存
+    lore:
+      - '<gray>Range: 6 blocks'
+      - ''
+      - <gray>Advanced Capacitor
+      - <gray>⇨ ⚡ Stores 8192 J
+  LAVA_CRYSTAL:
+    source-name: 岩浆水晶
+    name: <dark_red>Lava Crystal
+  LAVA_GENERATOR:
+    source-name: 岩浆发电机
+    name: <dark_red>Lava Generator
+    source-lore:
+      - ''
+      - 普通 发电机
+      - ⇨ ⚡ 512 J 可储存
+      - ⇨ ⚡ 20 J/s
+    lore:
+      - ''
+      - <gray>Basic Generator
+      - <gray>⇨ ⚡ Stores 512 J
+      - <gray>⇨ ⚡ 20 J/s
+  LAVA_GENERATOR_2:
+    source-name: 岩浆发电机 (II)
+    name: <dark_red>Lava Generator <gray>(<yellow>II<gray>)
+    source-lore:
+      - ''
+      - 高级 发电机
+      - ⇨ ⚡ 1024 J 可储存
+      - ⇨ ⚡ 40 J/s
+    lore:
+      - ''
+      - <gray>Advanced Generator
+      - <gray>⇨ ⚡ Stores 1024 J
+      - <gray>⇨ ⚡ 40 J/s
+  LAVA_TALISMAN:
+    source-name: 岩浆行者护身符
+    name: <green>Talisman of the Lava Walker
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 获得火焰保护效果
+      - 仅在你行走在岩浆上时可用
+      - 然后就会被消耗
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Grants Fire Resistance when you step on lava, then is consumed.
+  LEAD_DUST:
+    source-name: 铅粉
+    name: <gold>Lead Dust
+  LEAD_INGOT:
+    source-name: 铅锭
+    name: <aqua>Lead Ingot
+  LUMBER_AXE:
+    source-name: 伐木斧
+    name: <gold>Lumber Axe
+    source-lore:
+      - 砍倒整棵树木...
+    lore:
+      - <gray>Fells an entire tree.
+  MAGICAL_BOOK_COVER:
+    source-name: 魔法书皮
+    name: <gold>Magical Book Cover
+    source-lore:
+      - ''
+      - 用于各种魔法书
+    lore:
+      - <gray>Used to make magic books.
+  MAGICAL_GLASS:
+    source-name: 魔法玻璃
+    name: <gold>Magical Glass
+    source-lore:
+      - ''
+      - 被多种魔法道具使用
+    lore:
+      - <gray>Used in magical devices.
+  MAGICAL_ZOMBIE_PILLS:
+    source-name: 还魂丹
+    name: <gold>Magical Zombie Pills
+    source-lore:
+      - ''
+      - 右键立即治愈 僵尸村民/猪灵
+    lore:
+      - <yellow>Right-click <gray>a zombie villager or zombified piglin to cure it.
+  MAGICIAN_TALISMAN:
+    source-name: 魔法师护身符
+    name: <green>Talisman of the Magician
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 在附魔时有 80% 的几率
+      - 得到一个额外的附魔
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Has an 80% chance to add an enchantment when you enchant.
+  MAGIC_EYE_OF_ENDER:
+    source-name: 魔法末影之眼
+    name: <gold><bold>Magic Eye of Ender
+    source-lore:
+      - 需要全套末影护甲
+      - ''
+      - 右键 以射出一颗末影珍珠
+    lore:
+      - <dark_red><bold>Requires a full set of Ender Armor.
+      - <yellow>Right-click <gray>to throw an ender pearl.
+  MAGIC_LUMP_1:
+    source-name: 魔法结晶 - I
+    name: <gold>Magical Lump <gray>- <yellow>I
+    source-lore:
+      - ''
+      - '等级: I'
+    lore:
+      - ''
+      - '<gray>Tier: I'
+  MAGIC_LUMP_2:
+    source-name: 魔法结晶 - II
+    name: <gold>Magical Lump <gray>- <yellow>II
+    source-lore:
+      - ''
+      - '等级: II'
+    lore:
+      - ''
+      - '<gray>Tier: II'
+  MAGIC_LUMP_3:
+    source-name: 魔法结晶 - III
+    name: <gold>Magical Lump <gray>- <yellow>III
+    source-lore:
+      - ''
+      - '等级: III'
+    lore:
+      - ''
+      - '<gray>Tier: III'
+  MAGIC_SUGAR:
+    source-name: 魔法糖
+    name: <gold>Magic Sugar
+    source-lore:
+      - ''
+      - 感受赫尔墨斯的力量!
+    lore:
+      - <green><italic>Feel the power of Hermes!
+  MAGIC_WORKBENCH:
+    source-name: 魔法工作台
+    name: <gold>Magic Workbench
+    source-lore:
+      - ''
+      - 给物品注入魔法能量
+    lore:
+      - <gray>Infuses items with magical energy.
+  MAGNESIUM_DUST:
+    source-name: 镁粉
+    name: <gold>Magnesium
+  MAGNESIUM_GENERATOR:
+    source-name: 镁发电机
+    name: <red>Magnesium-powered Generator
+    source-lore:
+      - ''
+      - 中型 发电机
+      - ⇨ ⚡ 128 J 可储存
+      - ⇨ ⚡ 36 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Generator
+      - <gray>⇨ ⚡ Stores 128 J
+      - <gray>⇨ ⚡ 36 J/s
+  MAGNESIUM_INGOT:
+    source-name: 镁锭
+    name: <aqua>Magnesium Ingot
+  MAGNESIUM_SALT:
+    source-name: 镁盐
+    name: <red>Magnesium Salt
+    source-lore:
+      - ''
+      - 是一种能在镁发电机中使用的特殊燃料
+    lore:
+      - <gray>Fuel for the Magnesium-powered Generator.
+  MAGNET:
+    source-name: 磁铁
+    name: <red>Magnet
+  MAKESHIFT_SMELTERY:
+    source-name: 简易冶炼炉
+    name: <yellow>Makeshift Smeltery
+    source-lore:
+      - ''
+      - 简易版的冶炼炉
+      - 只能将矿物粉末熔炼成锭
+    lore:
+      - <gray>A simple smeltery that melts ore dust into ingots.
+  MEDICINE:
+    source-name: 药物
+    name: <red>Medicine
+    source-lore:
+      - ''
+      - 3级医疗供给
+      - ''
+      - 恢复4点血量
+      - 可以熄灭身上的火
+      - 治愈中毒/凋零/辐射的负面效果
+      - ''
+      - 右键 饮用
+    lore:
+      - ''
+      - <gray>Level 3 medical supply
+      - ''
+      - <gray>Restores 4 health points.
+      - <gray>Extinguishes fire.
+      - <gray>Cures Poison, Wither and radiation.
+      - ''
+      - <gray>Right-click to drink.
+  MEDIUM_BACKPACK:
+    source-name: 普通背包
+    name: <yellow>Backpack
+    source-lore:
+      - ''
+      - '大小: 18'
+      - '所有者: '
+      - ''
+      - 右键 打开
+    lore:
+      - ''
+      - '<gray>Size: 18'
+      - '<gray>Owner:'
+      - ''
+      - <gray>Right-click to open.
+  MEDIUM_CAPACITOR:
+    source-name: 中型储能电容
+    name: <green>Medium Energy Capacitor
+    source-lore:
+      - '范围: 6 格'
+      - ''
+      - 普通 电容
+      - ⇨ ⚡ 512 J 可储存
+    lore:
+      - '<gray>Range: 6 blocks'
+      - ''
+      - <gray>Basic Capacitor
+      - <gray>⇨ ⚡ Stores 512 J
+  MELON_JUICE:
+    source-name: 西瓜汁
+    name: <red>Melon Juice
+    source-lore:
+      - ''
+      - 恢复 3.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 3.0 hunger points.
+  MINER_TALISMAN:
+    source-name: 矿工护身符
+    name: <green>Talisman of the Miner
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 将有 20% 的几率双倍掉落
+      - 你挖出的矿物
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Has a 20% chance to double the ore you mine.
+  MONSTER_JERKY:
+    source-name: 怪物肉干
+    name: <gold>Monster Jerky
+    source-lore:
+      - ''
+      - 提神抗饥饿
+    lore:
+      - <green><italic>Fights off hunger.
+  MULTIMETER:
+    source-name: 万用表
+    name: <yellow>Multimeter
+    source-lore:
+      - ''
+      - 查看机器中储存的能量
+    lore:
+      - <gray>Shows the energy stored in a machine.
+  MUTTON_JERKY:
+    source-name: 羊肉干
+    name: <gold>Mutton Jerky
+    source-lore:
+      - ''
+      - 横扫饥饿!
+    lore:
+      - ''
+      - <gray>Satisfies hunger.
+  NECROTIC_SKULL:
+    source-name: 坏死颅骨
+    name: <red>Necrotic Skull
+  NEPTUNIUM:
+    source-name: 镎
+    name: <green>Neptunium
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 高'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: High'
+      - <gray>⇨ Wear a Hazmat Suit!
+  NETHERSTAR_REACTOR:
+    source-name: 下界之星反应堆
+    name: <white>Nether Star Reactor
+    source-lore:
+      - ''
+      - 需要下界之星
+      - ⇨ 必须被水包围
+      - ⇨ 必须使用下界冰冷却剂工作
+      - ''
+      - 终极 发电机
+      - ⇨ ⚡ 32768 J 可储存
+      - ⇨ ⚡ 1024 J/s
+      - ⇨ 会导致附近的生物获得凋零效果
+    lore:
+      - ''
+      - <gray>Requires Nether Stars.
+      - <gray>⇨ Surround it with water.
+      - <gray>⇨ Supply it with Nether Ice Coolant Cells.
+      - ''
+      - <gray>End-game Generator
+      - <gray>⇨ ⚡ Stores 32768 J
+      - <gray>⇨ ⚡ 1024 J/s
+      - <gray>⇨ Inflicts Wither on nearby mobs.
+  NETHER_GOLD_PAN:
+    source-name: 下界淘金盘
+    name: <dark_red>Nether Gold Pan
+    source-lore:
+      - ''
+      - 右键 从灵魂沙中淘金
+    lore:
+      - <yellow>Right-click <gray>soul sand to pan it.
+  NETHER_ICE:
+    source-name: 下界冰
+    name: <yellow>Nether Ice
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 中'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: Medium'
+      - <gray>⇨ Wear a Hazmat Suit!
+  NETHER_ICE_COOLANT_CELL:
+    source-name: 下界冰冷却剂
+    name: <gold>Nether Ice Coolant Cell
+  NICKEL_INGOT:
+    source-name: 镍锭
+    name: <aqua>Nickel Ingot
+  NIGHT_VISION_GOGGLES:
+    source-name: 夜视眼镜
+    name: <green>Night Vision Goggles
+    source-lore:
+      - ''
+      - + 夜视效果
+    lore:
+      - <blue>+ Night Vision
+  NUCLEAR_REACTOR:
+    source-name: 核反应堆
+    name: <dark_green>Nuclear Reactor
+    source-lore:
+      - ''
+      - 需要冷却剂!
+      - ⇨ 必须被水包围
+      - ⇨ 必须使用反应堆冷却剂工作
+      - ''
+      - 终极 发电机
+      - ⇨ ⚡ 16384 J 可储存
+      - ⇨ ⚡ 500 J/s
+    lore:
+      - ''
+      - <gray>Requires coolant!
+      - <gray>⇨ Surround it with water.
+      - <gray>⇨ Supply it with Reactor Coolant Cells.
+      - ''
+      - <gray>End-game Generator
+      - <gray>⇨ ⚡ Stores 16384 J
+      - <gray>⇨ ⚡ 500 J/s
+  OIL_PUMP:
+    source-name: 原油泵
+    name: <dark_red>Oil Pump
+    source-lore:
+      - ''
+      - 泵出原油并把它装进桶里
+      - ''
+      - '! 请先对所在区块进行地形扫描'
+    lore:
+      - <gray>Pumps crude oil into buckets.
+      - <gray>Survey the chunk with a GEO Scanner first.
+  ORE_CRUSHER:
+    source-name: 矿石粉碎机
+    name: <aqua>Ore Crusher
+    source-lore:
+      - ''
+      - 粉碎矿石并且得到双倍的矿粉
+    lore:
+      - <gray>Crushes ore for twice the dust.
+  ORE_WASHER:
+    source-name: 洗矿机
+    name: <gold>Ore Washer
+    source-lore:
+      - ''
+      - 清洗筛矿变成过滤矿石
+      - 并且给你一些小石块
+    lore:
+      - <gray>Washes sifted ore into dust and stone chunks.
+  ORGANIC_FOOD:
+    source-name: 有机食物
+    name: <green>Organic Food
+  ORGANIC_FOOD_APPLE:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 苹果
+    lore:
+      - '<gray>Contents: Apple'
+  ORGANIC_FOOD_BEETROOT:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 甜菜
+    lore:
+      - '<gray>Contents: Beetroot'
+  ORGANIC_FOOD_CARROT:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 胡萝卜
+    lore:
+      - '<gray>Contents: Carrots'
+  ORGANIC_FOOD_COCOA:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 可可豆
+    lore:
+      - '<gray>Contents: Cocoa beans'
+  ORGANIC_FOOD_KELP:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 干海带
+    lore:
+      - '<gray>Contents: Dried kelp'
+  ORGANIC_FOOD_MELON:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 西瓜
+    lore:
+      - '<gray>Contents: Melon'
+  ORGANIC_FOOD_POTATO:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 土豆
+    lore:
+      - '<gray>Contents: Potatoes'
+  ORGANIC_FOOD_SEAGRASS:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - '内含: 海草'
+    lore:
+      - '<gray>Contents: Seagrass'
+  ORGANIC_FOOD_SEEDS:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 小麦种子
+    lore:
+      - '<gray>Contents: Wheat seeds'
+  ORGANIC_FOOD_SWEET_BERRIES:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 浆果
+    lore:
+      - '<gray>Contents: Sweet berries'
+  ORGANIC_FOOD_WHEAT:
+    source-name: 有机食物
+    name: <green>Organic Food
+    source-lore:
+      - 内含 小麦
+    lore:
+      - '<gray>Contents: Wheat'
+  OUTPUT_CHEST:
+    source-name: 物品输出箱
+    name: <dark_red>Output Chest
+    source-lore:
+      - ''
+      - 将它放在基础机械的发射器旁边
+      - 做出的物品会放入箱子里面
+    lore:
+      - <gray>Place it beside a basic machine's dispenser
+      - <gray>to collect the items it makes.
+  PARACHUTE:
+    source-name: 降落伞
+    name: <white><bold>Parachute
+    source-lore:
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - <yellow>Hold Sneak <gray>to use.
+  PICKAXE_OF_CONTAINMENT:
+    source-name: 刷怪笼之镐
+    name: <red>Pickaxe of Containment
+    source-lore:
+      - ''
+      - 可以获取刷怪笼
+    lore:
+      - <gray>Can harvest spawners.
+  PICKAXE_OF_THE_SEEKER:
+    source-name: 寻矿镐
+    name: <green>Pickaxe of the Seeker
+    source-lore:
+      - 使用时将会指出你附近的矿物
+      - 但可能它会受到损伤
+      - ''
+      - 右键 以寻找四周的矿物
+    lore:
+      - <gray>Points you toward nearby ores at the risk of losing durability.
+      - <yellow>Right-click <gray>to search.
+  PICKAXE_OF_VEIN_MINING:
+    source-name: 矿脉镐
+    name: <yellow>Pickaxe of Vein Mining
+    source-lore:
+      - ''
+      - 这个镐子将会挖出
+      - 整个矿脉的矿物...
+    lore:
+      - <gray>Mines an entire ore vein.
+  PLASTIC_SHEET:
+    source-name: 塑料纸
+    name: <white>Plastic Sheet
+  PLUTONIUM:
+    source-name: 钚
+    name: <gray>Plutonium
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 极高'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: Very high'
+      - <gray>⇨ Wear a Hazmat Suit!
+  PORK_JERKY:
+    source-name: 猪肉干
+    name: <gold>Pork Jerky
+    source-lore:
+      - ''
+      - 横扫饥饿!
+    lore:
+      - ''
+      - <gray>Satisfies hunger.
+  PORTABLE_CRAFTER:
+    source-name: 便携工作台
+    name: <gold>Portable Crafter
+    source-lore:
+      - 一个便携式的工作台
+      - ''
+      - 右键 打开
+    lore:
+      - <green><italic>A crafting table you can carry.
+      - <yellow>Right-click <gray>to open.
+  PORTABLE_DUSTBIN:
+    source-name: 便携垃圾箱
+    name: <gold>Portable Dustbin
+    source-lore:
+      - 轻松的消除多余的物品
+      - ''
+      - 右键 打开
+    lore:
+      - <gray>Disposes of unwanted items.
+      - <yellow>Right-click <gray>to open.
+  PORTABLE_GEO_SCANNER:
+    source-name: 便携式资源扫描器
+    name: <aqua>Portable Geo-Scanner
+    source-lore:
+      - ''
+      - 扫描出区块中的自然资源
+      - ''
+      - 右键 扫描
+    lore:
+      - <gray>Surveys a chunk for natural resources.
+      - <yellow>Right-click <gray>to scan.
+  PORTABLE_TELEPORTER:
+    source-name: 便携式传送器
+    name: <aqua>Portable Teleporter
+    source-lore:
+      - ''
+      - 可以让你随时随地传送到
+      - 要传送的传送点
+      - ''
+      - ⇨ ⚡ 0 / 50 J
+      - ''
+      - 右键 使用
+    lore:
+      - ''
+      - <gray>Teleports you to a saved waypoint
+      - <gray>from wherever you are.
+      - ''
+      - <gray>⇨ ⚡ 0 / 50 J
+      - ''
+      - <gray>Right-click to use.
+  POWER_CRYSTAL:
+    source-name: 能量水晶
+    name: <red><bold>Power Crystal
+  PRESSURE_CHAMBER:
+    source-name: 压力机
+    name: <aqua>Pressure Chamber
+    source-lore:
+      - ''
+      - 压缩更多的物品
+    lore:
+      - <gray>Compresses more materials.
+  PRODUCE_COLLECTOR:
+    source-name: 全自动收集机
+    name: <aqua>Produce Collector
+    source-lore:
+      - ''
+      - 此机器可以自动收取
+      - 附近动物生产的动物产品.
+      - ''
+      - 高级 机器
+      - ⇨ ⚡ 512 J 可储存
+      - ⇨ ⚡ 32 J/s
+    lore:
+      - ''
+      - <gray>Automatically collects products
+      - <gray>from nearby animals.
+      - ''
+      - <gray>Advanced Machine
+      - <gray>⇨ ⚡ Stores 512 J
+      - <gray>⇨ ⚡ 32 J/s
+  PROGRAMMABLE_ANDROID:
+    source-name: 可编程式机器人 (普通)
+    name: <red>Programmable Android <gray>(Normal)
+    source-lore:
+      - ''
+      - '⇨ 功能: 无'
+      - '⇨ 燃料效率: 1.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: None'
+      - '<gray>⇨ Fuel efficiency: 1.0x'
+  PROGRAMMABLE_ANDROID_2:
+    source-name: 高级可编程式机器人 (普通)
+    name: <red>Advanced Programmable Android <gray>(Normal)
+    source-lore:
+      - ''
+      - '⇨ 功能: 无'
+      - '⇨ 燃料效率: 1.5x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: None'
+      - '<gray>⇨ Fuel efficiency: 1.5x'
+  PROGRAMMABLE_ANDROID_2_BUTCHER:
+    source-name: 高级可编程式机器人 (屠夫)
+    name: <red>Advanced Programmable Android <gray>(Butcher)
+    source-lore:
+      - ''
+      - '⇨ 功能: 屠宰'
+      - '⇨ 伤害: 8'
+      - '⇨ 燃料效率: 1.5x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Butchering'
+      - '<gray>⇨ Damage: 8'
+      - '<gray>⇨ Fuel efficiency: 1.5x'
+  PROGRAMMABLE_ANDROID_2_FARMER:
+    source-name: 高级可编程式机器人 (农夫)
+    name: <red>Advanced Programmable Android <gray>(Farmer)
+    source-lore:
+      - ''
+      - '⇨ 功能: 耕作'
+      - '⇨ 燃料效率: 1.5x'
+      - ⇨ 可以收割异域花园内的植物
+    lore:
+      - ''
+      - '<gray>⇨ Function: Farming'
+      - '<gray>⇨ Fuel efficiency: 1.5x'
+      - <gray>⇨ Can harvest ExoticGarden plants.
+  PROGRAMMABLE_ANDROID_2_FISHERMAN:
+    source-name: 高级可编程式机器人 (渔夫)
+    name: <red>Advanced Programmable Android <gray>(Fisherman)
+    source-lore:
+      - ''
+      - '⇨ 功能: 钓鱼'
+      - '⇨ 成功几率: 20%'
+      - '⇨ 燃料效率: 1.5x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Fishing'
+      - '<gray>⇨ Success chance: 20%'
+      - '<gray>⇨ Fuel efficiency: 1.5x'
+  PROGRAMMABLE_ANDROID_3:
+    source-name: 可授权式可编程式机器人 (普通)
+    name: <yellow>Empowered Programmable Android <gray>(Normal)
+    source-lore:
+      - ''
+      - '⇨ 功能: 无'
+      - '⇨ 燃料效率: 3.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: None'
+      - '<gray>⇨ Fuel efficiency: 3.0x'
+  PROGRAMMABLE_ANDROID_3_BUTCHER:
+    source-name: 可授权式可编程式机器人 (屠夫)
+    name: <yellow>Empowered Programmable Android <gray>(Butcher)
+    source-lore:
+      - ''
+      - '⇨ 功能: 屠宰'
+      - '⇨ 伤害: 20'
+      - '⇨ 燃料效率: 8.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Butchering'
+      - '<gray>⇨ Damage: 20'
+      - '<gray>⇨ Fuel efficiency: 8.0x'
+  PROGRAMMABLE_ANDROID_3_FISHERMAN:
+    source-name: 可授权式可编程式机器人 (渔夫)
+    name: <yellow>Empowered Programmable Android <gray>(Fisherman)
+    source-lore:
+      - ''
+      - '⇨ 功能: 钓鱼'
+      - '⇨ 成功几率: 30%'
+      - '⇨ 燃料效率: 8.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Fishing'
+      - '<gray>⇨ Success chance: 30%'
+      - '<gray>⇨ Fuel efficiency: 8.0x'
+  PROGRAMMABLE_ANDROID_BUTCHER:
+    source-name: 可编程式机器人 (屠夫)
+    name: <red>Programmable Android <gray>(Butcher)
+    source-lore:
+      - ''
+      - '⇨ 功能: 屠宰'
+      - '⇨ 伤害: 4'
+      - '⇨ 燃料效率: 1.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Butchering'
+      - '<gray>⇨ Damage: 4'
+      - '<gray>⇨ Fuel efficiency: 1.0x'
+  PROGRAMMABLE_ANDROID_FARMER:
+    source-name: 可编程式机器人 (农夫)
+    name: <red>Programmable Android <gray>(Farmer)
+    source-lore:
+      - ''
+      - '⇨ 功能: 耕作'
+      - '⇨ 燃料效率: 1.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Farming'
+      - '<gray>⇨ Fuel efficiency: 1.0x'
+  PROGRAMMABLE_ANDROID_FISHERMAN:
+    source-name: 可编程式机器人 (渔夫)
+    name: <red>Programmable Android <gray>(Fisherman)
+    source-lore:
+      - ''
+      - '⇨ 功能: 钓鱼'
+      - '⇨ 成功几率: 10%'
+      - '⇨ 燃料效率: 1.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Fishing'
+      - '<gray>⇨ Success chance: 10%'
+      - '<gray>⇨ Fuel efficiency: 1.0x'
+  PROGRAMMABLE_ANDROID_MINER:
+    source-name: 可编程式机器人 (矿工)
+    name: <red>Programmable Android <gray>(Miner)
+    source-lore:
+      - ''
+      - '⇨ 功能: 挖矿'
+      - '⇨ 燃料效率: 1.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Mining'
+      - '<gray>⇨ Fuel efficiency: 1.0x'
+  PROGRAMMABLE_ANDROID_WOODCUTTER:
+    source-name: 可编程式机器人 (樵夫)
+    name: <red>Programmable Android <gray>(Woodcutter)
+    source-lore:
+      - ''
+      - '⇨ 功能: 伐木'
+      - '⇨ 燃料效率: 1.0x'
+    lore:
+      - ''
+      - '<gray>⇨ Function: Woodcutting'
+      - '<gray>⇨ Fuel efficiency: 1.0x'
+  PULVERIZED_ORE:
+    source-name: 粉末状的矿石
+    name: <gold>Pulverized Ore
+  PUMPKIN_JUICE:
+    source-name: 南瓜汁
+    name: <gold>Pumpkin Juice
+    source-lore:
+      - ''
+      - 恢复 3.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 3.0 hunger points.
+  PURE_ORE_CLUSTER:
+    source-name: 纯矿簇
+    name: <gold>Pure Ore Cluster
+  RABBIT_JERKY:
+    source-name: 兔肉干
+    name: <gold>Rabbit Jerky
+    source-lore:
+      - ''
+      - 横扫饥饿!
+    lore:
+      - ''
+      - <gray>Satisfies hunger.
+  RADIANT_BACKPACK:
+    source-name: 金光闪闪的背包
+    name: <yellow>Radiant Backpack
+    source-lore:
+      - ''
+      - '大小: 54 (大箱子)'
+      - '所有者: '
+      - ''
+      - 右键 打开
+    lore:
+      - ''
+      - '<gray>Size: 54 (double chest)'
+      - '<gray>Owner:'
+      - ''
+      - <gray>Right-click to open.
+  RAG:
+    source-name: 破布
+    name: <red>Rag
+    source-lore:
+      - ''
+      - 1级医疗供给
+      - ''
+      - 恢复2点血量
+      - 可以熄灭身上的火
+      - ''
+      - 右键 使用
+    lore:
+      - ''
+      - <gray>Level 1 medical supply
+      - ''
+      - <gray>Restores 2 health points.
+      - <gray>Extinguishes fire.
+      - ''
+      - <gray>Right-click to use.
+  RAINBOW_BOOTS:
+    source-name: 彩虹靴子
+    name: <light_purple><bold>Rainbow Boots
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_CHESTPLATE:
+    source-name: 彩虹胸甲
+    name: <light_purple><bold>Rainbow Chestplate
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_CLAY:
+    source-name: 彩虹粘土块
+    name: <dark_purple>Rainbow Clay
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_CLAY_HALLOWEEN:
+    source-name: 彩虹粘土块 (万圣节版)
+    name: <dark_purple>Rainbow Clay <gray>(Halloween)
+    source-lore:
+      - ''
+      - < 万圣节版 >
+    lore:
+      - ''
+      - <gray>[Halloween Edition]
+  RAINBOW_CLAY_VALENTINE:
+    source-name: 彩虹粘土块 (情人节版)
+    name: <dark_purple>Rainbow Clay <gray>(Valentine's Day)
+    source-lore:
+      - ''
+      - < 情人节版 >
+    lore:
+      - ''
+      - <gray>[Valentine Edition]
+  RAINBOW_CLAY_XMAS:
+    source-name: 彩虹粘土块 (圣诞节版)
+    name: <dark_purple>Rainbow Clay <gray>(Christmas)
+    source-lore:
+      - ''
+      - < 圣诞节版 >
+    lore:
+      - ''
+      - <gray>[Christmas Edition]
+  RAINBOW_CONCRETE:
+    source-name: 彩虹混凝土
+    name: <dark_purple>Rainbow Concrete
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_CONCRETE_HALLOWEEN:
+    source-name: 彩虹混凝土 (万圣节版)
+    name: <dark_purple>Rainbow Concrete <gray>(Halloween)
+    source-lore:
+      - ''
+      - < 万圣节版 >
+    lore:
+      - ''
+      - <gray>[Halloween Edition]
+  RAINBOW_CONCRETE_VALENTINE:
+    source-name: 彩虹混凝土 (情人节版)
+    name: <dark_purple>Rainbow Concrete <gray>(Valentine's Day)
+    source-lore:
+      - ''
+      - < 情人节版 >
+    lore:
+      - ''
+      - <gray>[Valentine Edition]
+  RAINBOW_CONCRETE_XMAS:
+    source-name: 彩虹混凝土 (圣诞节版)
+    name: <dark_purple>Rainbow Concrete <gray>(Christmas)
+    source-lore:
+      - ''
+      - < 圣诞节版 >
+    lore:
+      - ''
+      - <gray>[Christmas Edition]
+  RAINBOW_GLASS:
+    source-name: 彩虹玻璃
+    name: <dark_purple>Rainbow Glass
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_GLASS_HALLOWEEN:
+    source-name: 彩虹玻璃 (万圣节版)
+    name: <dark_purple>Rainbow Glass <gray>(Halloween)
+    source-lore:
+      - ''
+      - < 万圣节版 >
+    lore:
+      - ''
+      - <gray>[Halloween Edition]
+  RAINBOW_GLASS_PANE:
+    source-name: 彩虹玻璃板
+    name: <dark_purple>Rainbow Glass Pane
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_GLASS_PANE_HALLOWEEN:
+    source-name: 彩虹玻璃板 (万圣节版)
+    name: <dark_purple>Rainbow Glass Pane <gray>(Halloween)
+    source-lore:
+      - ''
+      - < 万圣节版 >
+    lore:
+      - ''
+      - <gray>[Halloween Edition]
+  RAINBOW_GLASS_PANE_VALENTINE:
+    source-name: 彩虹玻璃板 (情人节版)
+    name: <dark_purple>Rainbow Glass Pane <gray>(Valentine's Day)
+    source-lore:
+      - ''
+      - < 情人节版 >
+    lore:
+      - ''
+      - <gray>[Valentine Edition]
+  RAINBOW_GLASS_PANE_XMAS:
+    source-name: 彩虹玻璃板 (圣诞节版)
+    name: <dark_purple>Rainbow Glass Pane <gray>(Christmas)
+    source-lore:
+      - ''
+      - < 圣诞节版 >
+    lore:
+      - ''
+      - <gray>[Christmas Edition]
+  RAINBOW_GLASS_VALENTINE:
+    source-name: 彩虹玻璃 (情人节版)
+    name: <dark_purple>Rainbow Glass <gray>(Valentine's Day)
+    source-lore:
+      - ''
+      - < 情人节版 >
+    lore:
+      - ''
+      - <gray>[Valentine Edition]
+  RAINBOW_GLASS_XMAS:
+    source-name: 彩虹玻璃 (圣诞节版)
+    name: <dark_purple>Rainbow Glass <gray>(Christmas)
+    source-lore:
+      - ''
+      - < 圣诞节版 >
+    lore:
+      - ''
+      - <gray>[Christmas Edition]
+  RAINBOW_GLAZED_TERRACOTTA:
+    source-name: 彩虹带釉陶瓦
+    name: <dark_purple>Rainbow Glazed Terracotta
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_GLAZED_TERRACOTTA_HALLOWEEN:
+    source-name: 彩虹带釉陶瓦 (万圣节版)
+    name: <dark_purple>Rainbow Glazed Terracotta <gray>(Halloween)
+    source-lore:
+      - ''
+      - < 万圣节版 >
+    lore:
+      - ''
+      - <gray>[Halloween Edition]
+  RAINBOW_GLAZED_TERRACOTTA_VALENTINE:
+    source-name: 彩虹带釉陶瓦 (情人节版)
+    name: <dark_purple>Rainbow Glazed Terracotta <gray>(Valentine's Day)
+    source-lore:
+      - ''
+      - < 情人节版 >
+    lore:
+      - ''
+      - <gray>[Valentine Edition]
+  RAINBOW_GLAZED_TERRACOTTA_XMAS:
+    source-name: 彩虹带釉陶瓦 (圣诞节版)
+    name: <dark_purple>Rainbow Glazed Terracotta <gray>(Christmas)
+    source-lore:
+      - ''
+      - < 圣诞节版 >
+    lore:
+      - ''
+      - <gray>[Christmas Edition]
+  RAINBOW_HELMET:
+    source-name: 彩虹头盔
+    name: <light_purple><bold>Rainbow Helmet
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_LEATHER:
+    source-name: 彩虹皮革
+    name: <light_purple>Rainbow Leather
+    source-lore:
+      - ''
+      - 用于合成彩虹装备
+    lore:
+      - <gray>Used to craft rainbow equipment.
+  RAINBOW_LEGGINGS:
+    source-name: 彩虹护腿
+    name: <light_purple><bold>Rainbow Leggings
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_WOOL:
+    source-name: 彩虹羊毛
+    name: <dark_purple>Rainbow Wool
+    source-lore:
+      - ''
+      - 轮番展现彩虹的颜色!
+    lore:
+      - ''
+      - <gray>Cycles through the colors of the rainbow!
+  RAINBOW_WOOL_HALLOWEEN:
+    source-name: 彩虹羊毛 (万圣节版)
+    name: <dark_purple>Rainbow Wool <gray>(Halloween)
+    source-lore:
+      - ''
+      - < 万圣节版 >
+    lore:
+      - ''
+      - <gray>[Halloween Edition]
+  RAINBOW_WOOL_VALENTINE:
+    source-name: 彩虹羊毛 (情人节版)
+    name: <dark_purple>Rainbow Wool <gray>(Valentine's Day)
+    source-lore:
+      - ''
+      - < 情人节版 >
+    lore:
+      - ''
+      - <gray>[Valentine Edition]
+  RAINBOW_WOOL_XMAS:
+    source-name: 彩虹羊毛 (圣诞节版)
+    name: <dark_purple>Rainbow Wool <gray>(Christmas)
+    source-lore:
+      - ''
+      - < 圣诞节版 >
+    lore:
+      - ''
+      - <gray>[Christmas Edition]
+  RAW_CARBONADO:
+    source-name: 黑金刚石原矿
+    name: <aqua>Raw Carbonado
+  REACTOR_ACCESS_PORT:
+    source-name: 反应堆访问接口
+    name: <dark_green>Reactor Access Port
+    source-lore:
+      - ''
+      - 允许你通过货运节点来访问反应堆
+      - 也可以用于储存
+      - ''
+      - ⇨ 必须 放置在反应堆上方的第三格处
+    lore:
+      - <gray>Access the reactor through cargo nodes or use this port as storage.
+      - <gray>Place it 3 blocks above the reactor.
+  REACTOR_COLLANT_CELL:
+    source-name: 反应堆冷却剂
+    name: <aqua>Reactor Coolant Cell
+  REDSTONE_ALLOY:
+    source-name: 红石合金锭
+    name: <red>Redstone Alloy Ingot
+  REFINERY:
+    source-name: 炼油机
+    name: <red>Refinery
+    source-lore:
+      - ''
+      - 将原油提炼为燃油
+    lore:
+      - <gray>Refines crude oil into fuel.
+  REINFORCED_ALLOY_BOOTS:
+    source-name: 强化合金靴子
+    name: <aqua>Reinforced Boots
+  REINFORCED_ALLOY_CHESTPLATE:
+    source-name: 强化合金胸甲
+    name: <aqua>Reinforced Chestplate
+  REINFORCED_ALLOY_HELMET:
+    source-name: 强化合金头盔
+    name: <aqua>Reinforced Helmet
+  REINFORCED_ALLOY_INGOT:
+    source-name: 强化合金锭
+    name: <aqua><bold>Reinforced Alloy Ingot
+  REINFORCED_ALLOY_JETBOOTS:
+    source-name: 喷气靴 - VI
+    name: <blue>Jet Boots <gray>- <yellow>VI
+    source-lore:
+      - ''
+      - '⇨ 材料: 强化合金'
+      - ⇨ ⚡ 0 / 100 J
+      - '⇨ 速度: 0.6'
+      - '⇨ 准确度: 80%'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Reinforced Alloy'
+      - <gray>⇨ ⚡ 0 / 100 J
+      - '<gray>⇨ Speed: 0.6'
+      - '<gray>⇨ Accuracy: 80%'
+      - ''
+      - <gray>Hold Sneak to use.
+  REINFORCED_ALLOY_JETPACK:
+    source-name: 电力喷气背包 - VI
+    name: <blue>Electric Jetpack <gray>- <yellow>VI
+    source-lore:
+      - ''
+      - '⇨ 材料: 强化合金'
+      - ⇨ ⚡ 0 / 100 J
+      - '⇨ 推力: 0.6'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Reinforced Alloy'
+      - <gray>⇨ ⚡ 0 / 100 J
+      - '<gray>⇨ Thrust: 0.6'
+      - ''
+      - <gray>Hold Sneak to use.
+  REINFORCED_ALLOY_LEGGINGS:
+    source-name: 强化合金护腿
+    name: <aqua>Reinforced Leggings
+  REINFORCED_ALLOY_MULTI_TOOL:
+    source-name: 多功能工具 - VI
+    name: <blue>Multi Tool <gray>- <yellow>VI
+    source-lore:
+      - ''
+      - '⇨ 材料: 强化合金'
+      - ⇨ ⚡ 0 / 75 J
+      - ''
+      - 右键 使用
+      - 按住 Shift + 右键 以更改模式
+    lore:
+      - ''
+      - '<gray>⇨ Material: Reinforced Alloy'
+      - <gray>⇨ ⚡ 0 / 75 J
+      - ''
+      - <gray>Right-click to use.
+      - <gray>Sneak and right-click to change mode.
+  REINFORCED_CLOTH:
+    source-name: 强化布料
+    name: <aqua>Reinforced Cloth
+    source-lore:
+      - ''
+      - 这种布在被铅强化过后
+      - 可以防止放射物给你带来的负面影响
+    lore:
+      - <gray>Lead reinforcement protects the wearer from radiation.
+  REINFORCED_FURNACE:
+    source-name: 强化合金熔炉
+    name: <gray>Reinforced Furnace
+    source-lore:
+      - ''
+      - '燃烧速度: 10x'
+      - '燃料效率: 10x'
+      - '产物翻倍倍数: 3x'
+    lore:
+      - ''
+      - '<gray>Smelting speed: 10x'
+      - '<gray>Fuel efficiency: 10x'
+      - '<gray>Output multiplier: 3x'
+  REINFORCED_PLATE:
+    source-name: 钢筋板
+    name: <gray>Reinforced Plate
+  REINFORCED_SPAWNER:
+    source-name: 已修复的刷怪笼
+    name: <aqua>Reinforced Spawner
+    source-lore:
+      - '类型: <类型>'
+    lore:
+      - '<gray>Type: Unknown'
+  RESTORED_BACKPACK:
+    source-name: 背包恢复器
+    name: <yellow>Restored Backpack
+  RUBBER_BOOTS:
+    source-name: 防化靴
+    name: <red>Hazmat Boots
+    source-lore:
+      - ''
+      - '装备全套效果:'
+      - '- 免疫辐射伤害'
+      - '- 免疫蜜蜂蛰咬伤害'
+    lore:
+      - '<gray>Full set: immunity to radiation and bee stings.'
+  SALT:
+    source-name: 盐
+    name: <white>Salt
+  SCROLL_OF_DIMENSIONAL_TELEPOSITION:
+    source-name: 维度传送卷轴
+    name: <gold>Scroll of Dimensional Teleposition
+    source-lore:
+      - ''
+      - 这个卷轴可以便携地创建
+      - 一个临时的黑洞
+      - 将附近的实体都传送至
+      - 另一个维度上
+      - 所有东西都反转了
+      - ''
+      - '就是说: 让实体转180°'
+    lore:
+      - <gray>Creates a temporary black hole into a mirrored dimension.
+      - <gray>Nearby entities turn through 180 degrees.
+  SCUBA_HELMET:
+    source-name: 潜水头盔
+    name: <red>Scuba Helmet
+    source-lore:
+      - ''
+      - 让你能够在水下呼吸
+      - ''
+      - '装备全套效果:'
+      - '- 免疫辐射伤害'
+      - '- 免疫蜜蜂蛰咬伤害'
+    lore:
+      - <gray>Lets you breathe underwater.
+      - '<gray>Full set: immunity to radiation and bee stings.'
+  SEISMIC_AXE:
+    source-name: 地震斧
+    name: <green>Seismic Axe
+    source-lore:
+      - ''
+      - 制造一场地震...
+      - ''
+      - 右键 使用
+    lore:
+      - <gray>Creates an earthquake.
+      - <yellow>Right-click <gray>to use.
+  SIFTED_ORE:
+    source-name: 筛矿
+    name: <gold>Sifted Ore
+  SILICON:
+    source-name: 硅
+    name: <gold>Silicon
+  SILVER_DUST:
+    source-name: 银粉
+    name: <gold>Silver Dust
+  SILVER_INGOT:
+    source-name: 银锭
+    name: <aqua>Silver Ingot
+  SLIME_BOOTS:
+    source-name: 史莱姆靴子
+    name: <green><bold>Slime Boots
+    source-lore:
+      - ''
+      - 有弹性的感觉
+      - ''
+      - + 跳跃提升
+      - + 减免摔落伤害
+    lore:
+      - ''
+      - <gray>Bouncy feeling.
+      - ''
+      - <gray>+ Jump Boost
+      - <gray>+ Fall damage reduction
+  SLIME_CHESTPLATE:
+    source-name: 史莱姆胸甲
+    name: <green><bold>Slime Chestplate
+    source-lore:
+      - ''
+      - 有弹性的感觉
+    lore:
+      - ''
+      - <gray>Bouncy feeling.
+  SLIME_HELMET:
+    source-name: 史莱姆头盔
+    name: <green><bold>Slime Helmet
+    source-lore:
+      - ''
+      - 有弹性的感觉
+    lore:
+      - ''
+      - <gray>Bouncy feeling.
+  SLIME_LEGGINGS:
+    source-name: 史莱姆护腿
+    name: <green><bold>Slime Leggings
+    source-lore:
+      - ''
+      - 有弹性的感觉
+      - ''
+      - + 速度
+    lore:
+      - ''
+      - <gray>Bouncy feeling.
+      - ''
+      - <gray>+ Speed
+  SLIME_STEEL_BOOTS:
+    source-name: 史莱姆靴子
+    name: <green><bold>Slime Boots
+    source-lore:
+      - 已强化
+      - ''
+      - 有弹性的感觉
+      - ''
+      - + 跳跃提升
+      - + 减免摔落伤害
+    lore:
+      - <gray>Reinforced
+      - ''
+      - <gray>Bouncy feeling.
+      - ''
+      - <gray>+ Jump Boost
+      - <gray>+ Fall damage reduction
+  SLIME_STEEL_CHESTPLATE:
+    source-name: 史莱姆胸甲
+    name: <green><bold>Slime Chestplate
+    source-lore:
+      - 已强化
+      - ''
+      - 有弹性的感觉
+    lore:
+      - <gray>Reinforced
+      - ''
+      - <gray>Bouncy feeling.
+  SLIME_STEEL_HELMET:
+    source-name: 史莱姆头盔
+    name: <green><bold>Slime Helmet
+    source-lore:
+      - 已强化
+      - ''
+      - 有弹性的感觉
+    lore:
+      - <gray>Reinforced
+      - ''
+      - <gray>Bouncy feeling.
+  SLIME_STEEL_LEGGINGS:
+    source-name: 史莱姆护腿
+    name: <green><bold>Slime Leggings
+    source-lore:
+      - 已强化
+      - ''
+      - 有弹性的感觉
+      - ''
+      - + 速度
+    lore:
+      - <gray>Reinforced
+      - ''
+      - <gray>Bouncy feeling.
+      - ''
+      - <gray>+ Speed
+  SMALL_BACKPACK:
+    source-name: 小型背包
+    name: <yellow>Small Backpack
+    source-lore:
+      - ''
+      - '大小: 9'
+      - '所有者: '
+      - ''
+      - 右键 打开
+    lore:
+      - ''
+      - '<gray>Size: 9'
+      - '<gray>Owner:'
+      - ''
+      - <gray>Right-click to open.
+  SMALL_CAPACITOR:
+    source-name: 小型储能电容
+    name: <green>Small Energy Capacitor
+    source-lore:
+      - '范围: 6 格'
+      - ''
+      - 基础 电容
+      - ⇨ ⚡ 128 J 可储存
+    lore:
+      - '<gray>Range: 6 blocks'
+      - ''
+      - <gray>Basic Capacitor
+      - <gray>⇨ ⚡ Stores 128 J
+  SMALL_URANIUM:
+    source-name: 一小块铀
+    name: <red>Small Chunk of Uranium
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 中'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: Medium'
+      - <gray>⇨ Wear a Hazmat Suit!
+  SMELTERS_PICKAXE:
+    source-name: 熔炉镐
+    name: <gold>Smelter's Pickaxe
+    source-lore:
+      - 自动熔炼
+      - ''
+      - 在挖矿时有时运效果
+    lore:
+      - <gray>Smelts what you mine.
+      - <gray>Fortune applies to mined ores.
+  SMELTERY:
+    source-name: 冶炼炉
+    name: <gold>Smeltery
+    source-lore:
+      - ''
+      - 能够冶炼金属的高温炉
+    lore:
+      - <gray>A high-temperature furnace for smelting metal.
+  SOLAR_GENERATOR:
+    source-name: 太阳能发电机
+    name: <aqua>Solar Generator
+    source-lore:
+      - ''
+      - 基础 发电机
+      - ⇨ ⚡ 0 J 可储存
+      - ⇨ ⚡ 4 J/s
+    lore:
+      - ''
+      - <gray>Basic Generator
+      - <gray>⇨ ⚡ Stores 0 J
+      - <gray>⇨ ⚡ 4 J/s
+  SOLAR_GENERATOR_2:
+    source-name: 高级太阳能发电机
+    name: <red>Advanced Solar Generator
+    source-lore:
+      - ''
+      - 中型 发电机
+      - ⇨ ⚡ 0 J 可储存
+      - ⇨ ⚡ 16 J/s
+    lore:
+      - ''
+      - <gray>Intermediate Generator
+      - <gray>⇨ ⚡ Stores 0 J
+      - <gray>⇨ ⚡ 16 J/s
+  SOLAR_GENERATOR_3:
+    source-name: 黑金刚石太阳能发电机
+    name: <dark_red>Carbonado Solar Generator
+    source-lore:
+      - ''
+      - 终极 发电机
+      - ⇨ ⚡ 0 J 可储存
+      - ⇨ ⚡ 64 J/s
+    lore:
+      - ''
+      - <gray>End-game Generator
+      - <gray>⇨ ⚡ Stores 0 J
+      - <gray>⇨ ⚡ 64 J/s
+  SOLAR_GENERATOR_4:
+    source-name: 充能太阳能发电机
+    name: <yellow>Energized Solar Generator
+    source-lore:
+      - ''
+      - 可以在夜间工作
+      - ''
+      - 终极 发电机
+      - ⇨ ⚡ 0 J 可储存
+      - ⇨ ⚡ 256 J/s
+      - ' (日间)'
+      - ⇨ ⚡ 128 J/s
+      - ' (夜间)'
+    lore:
+      - ''
+      - <gray>Also works at night.
+      - ''
+      - <gray>End-game Generator
+      - <gray>⇨ ⚡ Stores 0 J
+      - <gray>⇨ ⚡ 256 J/s
+      - <gray>(day)
+      - <gray>⇨ ⚡ 128 J/s
+      - <gray>(night)
+  SOLAR_HELMET:
+    source-name: 太阳能头盔
+    name: <aqua>Solar Helmet
+    source-lore:
+      - ''
+      - 为你拿着的物品和装备充电
+    lore:
+      - <gray>Charges items you hold and armor you wear.
+  SOLAR_PANEL:
+    source-name: 光伏电池
+    name: <blue>Photovoltaic Cell
+    source-lore:
+      - ''
+      - 用于合成 太阳能发电机 的重要零件
+    lore:
+      - <gray>A component used in solar generators.
+  SOLDER_INGOT:
+    source-name: 焊锡锭
+    name: <aqua>Solder Ingot
+  SOLDER_JETBOOTS:
+    source-name: 喷气靴 - II
+    name: <blue>Jet Boots <gray>- <yellow>II
+    source-lore:
+      - ''
+      - '⇨ 材料: 焊锡'
+      - ⇨ ⚡ 0 / 30 J
+      - '⇨ 速度: 0.4'
+      - '⇨ 准确度: 60%'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Solder'
+      - <gray>⇨ ⚡ 0 / 30 J
+      - '<gray>⇨ Speed: 0.4'
+      - '<gray>⇨ Accuracy: 60%'
+      - ''
+      - <gray>Hold Sneak to use.
+  SOLDER_JETPACK:
+    source-name: 电力喷气背包 - II
+    name: <blue>Electric Jetpack <gray>- <yellow>II
+    source-lore:
+      - ''
+      - '⇨ 材料: 焊锡'
+      - ⇨ ⚡ 0 / 30 J
+      - '⇨ 推力: 0.4'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Solder'
+      - <gray>⇨ ⚡ 0 / 30 J
+      - '<gray>⇨ Thrust: 0.4'
+      - ''
+      - <gray>Hold Sneak to use.
+  SOLDER_MULTI_TOOL:
+    source-name: 多功能工具 - II
+    name: <blue>Multi Tool <gray>- <yellow>II
+    source-lore:
+      - ''
+      - '⇨ 材料: 焊锡'
+      - ⇨ ⚡ 0 / 30 J
+      - ''
+      - 右键 使用
+      - 按住 Shift + 右键 以更改模式
+    lore:
+      - ''
+      - '<gray>⇨ Material: Solder'
+      - <gray>⇨ ⚡ 0 / 30 J
+      - ''
+      - <gray>Right-click to use.
+      - <gray>Sneak and right-click to change mode.
+  SOULBOUND_AXE:
+    source-name: 灵魂绑定斧
+    name: <red>Soulbound Axe
+  SOULBOUND_BOOTS:
+    source-name: 灵魂绑定靴子
+    name: <red>Soulbound Boots
+  SOULBOUND_BOW:
+    source-name: 灵魂绑定弓
+    name: <red>Soulbound Bow
+  SOULBOUND_CHESTPLATE:
+    source-name: 灵魂绑定胸甲
+    name: <red>Soulbound Chestplate
+  SOULBOUND_ELYTRA:
+    source-name: 鞘翅 (灵魂绑定)
+    name: <red>Soulbound Elytra
+  SOULBOUND_HELMET:
+    source-name: 灵魂绑定头盔
+    name: <red>Soulbound Helmet
+  SOULBOUND_HOE:
+    source-name: 灵魂绑定锄
+    name: <red>Soulbound Hoe
+  SOULBOUND_LEGGINGS:
+    source-name: 灵魂绑定护腿
+    name: <red>Soulbound Leggings
+  SOULBOUND_PICKAXE:
+    source-name: 灵魂绑定镐
+    name: <red>Soulbound Pickaxe
+  SOULBOUND_SHOVEL:
+    source-name: 灵魂绑定铲
+    name: <red>Soulbound Shovel
+  SOULBOUND_SWORD:
+    source-name: 灵魂绑定剑
+    name: <red>Soulbound Sword
+  SOULBOUND_TRIDENT:
+    source-name: 灵魂绑定三叉戟
+    name: <red>Soulbound Trident
+  SPLINT:
+    source-name: 夹板
+    name: <red>Splint
+    source-lore:
+      - ''
+      - 1级医疗供给
+      - ''
+      - 恢复2点血量
+      - ''
+      - 右键 使用
+    lore:
+      - ''
+      - <gray>Level 1 medical supply
+      - ''
+      - <gray>Restores 2 health points.
+      - ''
+      - <gray>Right-click to use.
+  STAFF_ELEMENTAL:
+    source-name: 元素法杖
+    name: <gold>Elemental Staff
+  STAFF_ELEMENTAL_FIRE:
+    source-name: 元素法杖 - 火
+    name: <gold>Elemental Staff <gray>- <red><italic>Fire
+    source-lore:
+      - ''
+      - '元素: 火'
+      - ''
+      - 让火焰净化一切!
+    lore:
+      - '<gray>Element: Fire'
+      - <gray>Let the flames cleanse everything!
+  STAFF_ELEMENTAL_STORM:
+    source-name: 元素法杖 - 雷
+    name: <gold>Elemental Staff <gray>- <dark_gray><italic>Storm
+    source-lore:
+      - ''
+      - '元素: 雷'
+      - ''
+      - 右键 召唤一道闪电
+      - 还可以使用 8 次
+    lore:
+      - '<gray>Element: Lightning'
+      - <yellow>Right-click <gray>to summon lightning.
+      - <gray>8 uses remaining
+  STAFF_ELEMENTAL_WATER:
+    source-name: 元素法杖 - 水
+    name: <gold>Elemental Staff <gray>- <dark_blue><italic>Water
+    source-lore:
+      - ''
+      - '元素: 水'
+      - ''
+      - 右键 以灭掉你身上的火
+    lore:
+      - '<gray>Element: Water'
+      - <yellow>Right-click <gray>to put yourself out.
+  STAFF_ELEMENTAL_WIND:
+    source-name: 元素法杖 - 风
+    name: <gold>Elemental Staff <gray>- <aqua><italic>Wind
+    source-lore:
+      - ''
+      - '元素: 风'
+      - ''
+      - 右键 以将你吹飞
+    lore:
+      - '<gray>Element: Wind'
+      - <yellow>Right-click <gray>to launch yourself into the air.
+  STEEL_INGOT:
+    source-name: 钢锭
+    name: <aqua>Steel Ingot
+  STEEL_JETBOOTS:
+    source-name: 喷气靴 - IV
+    name: <blue>Jet Boots <gray>- <yellow>IV
+    source-lore:
+      - ''
+      - '⇨ 材料: 钢'
+      - ⇨ ⚡ 0 / 50 J
+      - '⇨ 速度: 0.5'
+      - '⇨ 准确度: 70%'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Steel'
+      - <gray>⇨ ⚡ 0 / 50 J
+      - '<gray>⇨ Speed: 0.5'
+      - '<gray>⇨ Accuracy: 70%'
+      - ''
+      - <gray>Hold Sneak to use.
+  STEEL_JETPACK:
+    source-name: 电力喷气背包 - IV
+    name: <blue>Electric Jetpack <gray>- <yellow>IV
+    source-lore:
+      - ''
+      - '⇨ 材料: 钢'
+      - ⇨ ⚡ 0 / 60 J
+      - '⇨ 推力: 0.5'
+      - ''
+      - 按住 蹲下 使用
+    lore:
+      - ''
+      - '<gray>⇨ Material: Steel'
+      - <gray>⇨ ⚡ 0 / 60 J
+      - '<gray>⇨ Thrust: 0.5'
+      - ''
+      - <gray>Hold Sneak to use.
+  STEEL_MULTI_TOOL:
+    source-name: 多功能工具 - IV
+    name: <blue>Multi Tool <gray>- <yellow>IV
+    source-lore:
+      - ''
+      - '⇨ 材料: 钢'
+      - ⇨ ⚡ 0 / 50 J
+      - ''
+      - 右键 使用
+      - 按住 Shift + 右键 以更改模式
+    lore:
+      - ''
+      - '<gray>⇨ Material: Steel'
+      - <gray>⇨ ⚡ 0 / 50 J
+      - ''
+      - <gray>Right-click to use.
+      - <gray>Sneak and right-click to change mode.
+  STEEL_PLATE:
+    source-name: 钢板
+    name: <gray><bold>Steel Plate
+  STEEL_THRUSTER:
+    source-name: 钢推进器
+    name: <gray><bold>Steel Thruster
+  STONE_CHUNK:
+    source-name: 石块
+    name: <gold>Stone Chunk
+  STRANGE_NETHER_GOO:
+    source-name: 奇怪的下界粘液
+    name: <dark_purple>Strange Nether Goo
+    source-lore:
+      - ''
+      - 一种奇怪的物质
+      - 可以和猪灵以物换物获得
+    lore:
+      - <gray>A strange substance obtained by bartering with piglins.
+  SULFATE:
+    source-name: 硫酸盐
+    name: <gold>Sulfate
+  SWEET_BERRY_JUICE:
+    source-name: 浆果汁
+    name: <red>Sweet Berry Juice
+    source-lore:
+      - ''
+      - 恢复 3.0 点饥饿值
+    lore:
+      - ''
+      - <gray>Restores 3.0 hunger points.
+  SWORD_OF_BEHEADING:
+    source-name: 处决之剑
+    name: <gold>Sword of Beheading
+    source-lore:
+      - 斩首处决 II
+      - ''
+      - 有几率砍下生物的头
+      - (提高掉落凋灵骷髅头的几率)
+    lore:
+      - <gray>Beheading II
+      - <gray>Has a chance to take a mob's head.
+      - <gray>Increases the chance of a wither skeleton skull drop.
+  SYNTHETIC_DIAMOND:
+    source-name: 人造钻石
+    name: <aqua>Synthetic Diamond
+    source-lore:
+      - ''
+      - 可以在工作台中作为钻石使用
+    lore:
+      - <gray>Can replace a diamond in crafting.
+  SYNTHETIC_EMERALD:
+    source-name: 人造绿宝石
+    name: <aqua>Synthetic Emerald
+    source-lore:
+      - ''
+      - 可以用来和村民交易
+    lore:
+      - <gray>Can be traded with villagers.
+  SYNTHETIC_SAPPHIRE:
+    source-name: 人造蓝宝石
+    name: <aqua>Synthetic Sapphire
+    source-lore:
+      - ''
+      - 可以在工作台中作为青金石使用
+    lore:
+      - <gray>Can replace lapis lazuli in crafting.
+  SYNTHETIC_SHULKER_SHELL:
+    source-name: 人造潜影壳
+    name: <light_purple>Synthetic Shulker Shell
+    source-lore:
+      - ''
+      - 可以用于工作台合成
+      - 就像普通的潜影壳一样
+    lore:
+      - <gray>Can replace a shulker shell in crafting.
+  TABLE_SAW:
+    source-name: 台锯
+    name: <gold>Table Saw
+    source-lore:
+      - ''
+      - 从1个木头里获得8个木板
+      - (支持所有的原木)
+    lore:
+      - <gray>Turns any log into 8 planks.
+  TAPE_MEASURE:
+    source-name: 卷尺
+    name: <gold>Tape Measure
+    source-lore:
+      - ''
+      - Shift + 右键 设置测量起点
+      - 右键 测量距离
+    lore:
+      - <yellow>Sneak + right-click <gray>to mark the starting point.
+      - <yellow>Right-click <gray>to measure the distance.
+  TINY_URANIUM:
+    source-name: 一小撮铀
+    name: <red>Tiny Pile of Uranium
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 低'
+    lore:
+      - ''
+      - '<gray>☢ Radiation: Low'
+  TIN_DUST:
+    source-name: 锡粉
+    name: <gold>Tin Dust
+  TIN_INGOT:
+    source-name: 锡锭
+    name: <aqua>Tin Ingot
+  TOME_OF_KNOWLEDGE_SHARING:
+    source-name: 学识巨著
+    name: <gold>Tome of Knowledge Sharing
+    source-lore:
+      - '主人: None'
+      - ''
+      - 右键 以绑定你的所有研究
+      - ''
+      - ''
+      - 右键 以获得前任主人的所有研究
+    lore:
+      - '<gray>Owner: None'
+      - <yellow>Right-click <gray>to bind a copy of all your research.
+      - <yellow>Right-click <gray>to learn the previous owner's research.
+  TRASH_CAN_BLOCK:
+    source-name: 垃圾箱
+    name: <dark_aqua>Trash Can
+    source-lore:
+      - ''
+      - 可以把不要的物品放进这里
+    lore:
+      - <gray>Destroys unwanted items placed inside.
+  TRAVELLER_TALISMAN:
+    source-name: 旅行者护身符
+    name: <green>Talisman of the Traveller
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 在你开始疾跑时有 60% 的几率
+      - 给予你速度效果
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Has a 60% chance to grant Speed when you start sprinting.
+  TREE_GROWTH_ACCELERATOR:
+    source-name: 树木生长加速器
+    name: <green>Tree Growth Accelerator
+    source-lore:
+      - ''
+      - 需要 有机肥料
+      - ''
+      - 终极 机器
+      - '⇨ 半径: 9x9'
+      - '⇨ 速度: 4/次'
+      - ⇨ ⚡ 1024 J 可储存
+      - ⇨ ⚡ 48 J/s
+    lore:
+      - ''
+      - <gray>Requires Organic Fertilizer
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Radius: 9x9'
+      - '<gray>⇨ Speed: 4 per cycle'
+      - <gray>⇨ ⚡ Stores 1024 J
+      - <gray>⇨ ⚡ 48 J/s
+  URANIUM:
+    source-name: 铀
+    name: <dark_red>Uranium
+    source-lore:
+      - ''
+      - '☢ 辐射等级: 高'
+      - ⇨ 需要防化服!
+    lore:
+      - ''
+      - '<gray>☢ Radiation: High'
+      - <gray>⇨ Wear a Hazmat Suit!
+  VANILLA_AUTO_CRAFTER:
+    source-name: 自动合成机 (原版)
+    name: <dark_green>Auto-Crafter <dark_gray>(Vanilla)
+    source-lore:
+      - ''
+      - 将机器放在任意能装物品的方块上
+      - 就能自动合成任何东西!
+      - 可以合成 普通工作台 能合成的物品
+      - ''
+      - 高级 机器
+      - ⇨ ⚡ 合成物品消耗 16 J
+    lore:
+      - ''
+      - <gray>Place it on top of a block with an inventory.
+      - <gray>Automatically crafts items.
+      - <gray>Uses vanilla crafting table recipes.
+      - ''
+      - <gray>Advanced Machine
+      - <gray>⇨ ⚡ 16 J per craft
+  VITAMINS:
+    source-name: 维他命
+    name: <red>Vitamins
+    source-lore:
+      - ''
+      - 3级医疗供给
+      - ''
+      - 恢复4点血量
+      - 可以熄灭身上的火
+      - 治愈中毒/凋零/辐射的负面效果
+      - ''
+      - 右键 使用
+    lore:
+      - ''
+      - <gray>Level 3 medical supply
+      - ''
+      - <gray>Restores 4 health points.
+      - <gray>Extinguishes fire.
+      - <gray>Cures Poison, Wither and radiation.
+      - ''
+      - <gray>Right-click to use.
+  WARRIOR_TALISMAN:
+    source-name: 战士护身符
+    name: <green>Talisman of the Warrior
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 你被攻击后将会获得力量3的效果
+      - 然后就会被消耗
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Grants Strength III when you are hit, then is consumed.
+  WATER_TALISMAN:
+    source-name: 潜水者护身符
+    name: <green>Talisman of the Water Breather
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 一旦你即将溺水而死
+      - 护身符将会给予你水下呼吸
+      - 然后就会被消耗
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Grants Water Breathing when you begin to drown, then is consumed.
+  WHEAT_FLOUR:
+    source-name: 小麦粉
+    name: <white>Wheat Flour
+  WHIRLWIND_TALISMAN:
+    source-name: 旋风护身符
+    name: <green>Talisman of the Whirlwind
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 将有 60% 的几率
+      - 反弹所有冲向你的弹射物
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Has a 60% chance to reflect incoming projectiles.
+  WISE_TALISMAN:
+    source-name: 智者的护身符
+    name: <green>Talisman of the Wise
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 获得的经验将有 20% 的几率变为双倍
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>Has a 20% chance to double experience gains.
+  WITHER_ASSEMBLER:
+    source-name: 凋灵装配机
+    name: <dark_purple>Wither Assembler
+    source-lore:
+      - ''
+      - 终极 机器
+      - '⇨ 冷却时间: 30 秒'
+      - ⇨ ⚡ 4096 J 可储存
+      - ⇨ ⚡ 4096 J/个凋灵
+    lore:
+      - ''
+      - <gray>End-game Machine
+      - '<gray>⇨ Cooldown: 30 seconds'
+      - <gray>⇨ ⚡ Stores 4096 J
+      - <gray>⇨ ⚡ 4096 J/wither
+  WITHER_PROOF_GLASS:
+    source-name: 防凋灵玻璃
+    name: <dark_purple>Wither-Proof Glass
+    source-lore:
+      - ''
+      - 可以抵抗爆炸和
+      - 凋灵的攻击
+    lore:
+      - <gray>Resists explosions and wither attacks.
+  WITHER_PROOF_OBSIDIAN:
+    source-name: 防凋灵黑曜石
+    name: <dark_purple>Wither-Proof Obsidian
+    source-lore:
+      - ''
+      - 可以抵抗爆炸和
+      - 凋灵的攻击
+    lore:
+      - <gray>Resists explosions and wither attacks.
+  WIZARD_TALISMAN:
+    source-name: 巫师护身符
+    name: <green>Talisman of the Wizard
+    source-lore:
+      - ''
+      - 当这个护身符在你的背包里时
+      - 在你附魔时可获得时运4/5
+      - 但它也可能降低该物品
+      - 其他附魔的等级
+    lore:
+      - <gray>Keep the talisman in your inventory.
+      - <gray>May grant Fortune IV or V when you enchant,
+      - <gray>but can lower the levels of other enchantments.
+  WOVEN_BACKPACK:
+    source-name: 编织背包
+    name: <yellow>Woven Backpack
+    source-lore:
+      - ''
+      - '大小: 36'
+      - '所有者: '
+      - ''
+      - 右键 打开
+    lore:
+      - ''
+      - '<gray>Size: 36'
+      - '<gray>Owner:'
+      - ''
+      - <gray>Right-click to open.
+  XP_COLLECTOR:
+    source-name: 经验收集器
+    name: <green>EXP Collector
+    source-lore:
+      - ''
+      - 收集附近的经验并储存它们
+      - ''
+      - 终极 机器
+      - ⇨ ⚡ 1024 J 可储存
+      - ⇨ ⚡ 20 J/s
+    lore:
+      - ''
+      - <gray>Collects and stores nearby experience.
+      - ''
+      - <gray>End-game Machine
+      - <gray>⇨ ⚡ Stores 1024 J
+      - <gray>⇨ ⚡ 20 J/s
+  ZINC_DUST:
+    source-name: 锌粉
+    name: <gold>Zinc Dust
+  ZINC_INGOT:
+    source-name: 锌锭
+    name: <aqua>Zinc Ingot

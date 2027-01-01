@@ -29,22 +29,17 @@ import java.util.function.Supplier;
 
 /** 可选的 KC 公共 API 桥接器。CER 不直接链接任何 KC 类。 */
 public final class KaleidoscopeRecipeSource implements RecipeSource {
-    public static final String PLUGIN_NAME = "KaleidoscopeCookeryPlugin";
+    public static final String PLUGIN_NAME = "KaleidoscopeLib";
+    static final String PLUGIN_MAIN = "net.kaleidoscope.lib.bukkit.KaleidoscopeLibPlugin";
     public static final String INFORMATION_PROVIDER = "cer";
     public static final String INFORMATION_ITEM_MODEL = "cer_kc_gui:note";
     public static final int INFORMATION_SLOT_LEFT = 33;
     public static final int INFORMATION_SLOT_RIGHT = 34;
-    private static final String API = "net.kaleidoscope.cookery.api.KaleidoscopeCookeryAPI";
-    private static final String APPLIANCE = "net.kaleidoscope.cookery.recipe.ApplianceType";
+    private static final String API = "com.dirges.kaleidoscope.cookery.kitchen.KaleidoscopeCookeryAPI";
+    private static final String APPLIANCE = "com.dirges.kaleidoscope.cookery.cooking.ApplianceType";
     private static final String PERMISSION = "kaleidoscopecookery.recipe.browse";
     private static final int MAX_CHOICES = 64;
-    private static final List<String> DEFAULT_LAYOUT = List.of(
-            "     AAAA",
-            "     AAAA",
-            "     AAAA",
-            "         ",
-            "     BBBB",
-            "     BBBB");
+    private static final List<String> DEFAULT_LAYOUT = KaleidoscopeChestLayout.exportPattern();
     private final Object registry;
     private final List<?> appliances;
     private final Object style;
@@ -71,10 +66,6 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
     public KaleidoscopeRecipeSource(Plugin source, SourceText text, Options options) {
         this(load(source), source::isEnabled, RecipeLayout.patterned(DEFAULT_LAYOUT, null), text,
                 options == null ? Options.defaults() : options);
-    }
-
-    private KaleidoscopeRecipeSource(Bindings bindings, BooleanSupplier enabled, RecipeLayout layout) {
-        this(bindings, enabled, layout, null, Options.defaults());
     }
 
     private KaleidoscopeRecipeSource(Bindings bindings, BooleanSupplier enabled, RecipeLayout layout,
@@ -121,6 +112,7 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         this.options = options == null ? Options.defaults() : options;
         requireMethod(registry, "readSnapshot", (Supplier<?>) List::of);
         requireMethod(registry, "generation");
+        requireMethod(registry, "cookbook");
         requireMethod(registry, "choppingRecipes");
         requireMethod(registry, "teapotRecipes");
         for (Object appliance : appliances) {
@@ -149,36 +141,104 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
     private List<DisplayRecipe> captureSnapshot() {
         List<DisplayRecipe> out = new ArrayList<>();
         CaptureContext context = new CaptureContext();
+        Object cookbook = call(registry, "cookbook");
         for (Object appliance : appliances) {
-            for (Object recipe : recipes("accurateRecipes", "menuAccurateRecipes", appliance)) {
+            for (InputRecipe recipe : recipes("accurateRecipes", "menuAccurateRecipes", appliance)) {
                 out.add(accurate(recipe, appliance));
             }
-            for (Object recipe : recipes("flexRecipes", "menuFlexRecipes", appliance)) {
-                out.add(flex(recipe, appliance, context));
-            }
+            appendCookbook(cookbook, appliance, context, out);
         }
-        for (Object recipe : recipes("choppingRecipes", "menuChoppingRecipes")) out.add(chopping(recipe));
-        for (Object recipe : recipes("teapotRecipes", "menuTeapotRecipes")) out.add(teapot(recipe));
+        for (InputRecipe recipe : recipes("choppingRecipes", "menuChoppingRecipes")) out.add(chopping(recipe));
+        for (InputRecipe recipe : recipes("teapotRecipes", "menuTeapotRecipes")) out.add(teapot(recipe.primary()));
         return List.copyOf(out);
     }
 
-    private Collection<?> recipes(String primary, String menu, Object... appliance) {
-        Map<String, Object> recipes = new LinkedHashMap<>();
-        for (Object recipe : collection(call(registry, primary, appliance))) {
-            recipes.putIfAbsent(key(call(recipe, "id")), recipe);
+    /** 与厨房浏览菜单使用同一个快照。每道菜可以有多个独立的批次和做法。 */
+    private void appendCookbook(Object cookbook, Object appliance, CaptureContext context, List<DisplayRecipe> out) {
+        if (!(call(cookbook, "dishes", appliance) instanceof Map<?, ?> dishes)) {
+            throw new IllegalStateException("KC cookbook dishes is not a map");
         }
-        if (this.options.includeMenuRecipes()) {
-            Object menuRecipes = optional(registry, menu, List.of(), appliance);
-            if (menuRecipes instanceof Collection<?> collection) {
-                for (Object recipe : collection) {
-                    recipes.putIfAbsent(key(call(recipe, "id")), recipe);
-                }
+        Set<String> menuExclusions = new HashSet<>();
+        Set<String> exported = new HashSet<>();
+        for (Object variants : dishes.values()) {
+            for (Object variant : collection(variants)) {
+                Object recipe = call(variant, "recipe");
+                menuExclusions.add(key(call(recipe, "id")));
+                DisplayRecipe entry = batch(variant, recipe, appliance);
+                if (exported.add(entry.id())) out.add(entry);
             }
         }
-        return List.copyOf(recipes.values());
+
+        for (Object recipe : collection(call(cookbook, "additional", appliance))) {
+            menuExclusions.add(key(call(recipe, "id")));
+            DisplayRecipe entry = flex(recipe, appliance, context);
+            if (exported.add(entry.id())) out.add(entry);
+        }
+        if (options.includeMenuRecipes()) {
+            // additional 已按原料、容器和汤底排除了被新版做法覆盖的旧配方。
+            // 编辑菜单也会列出这些旧条目，只补充真正的菜单专属配方。
+            for (Object recipe : collection(call(registry, "flexRecipes", appliance))) {
+                menuExclusions.add(key(call(recipe, "id")));
+            }
+            for (Object recipe : collection(call(registry, "menuFlexRecipes", appliance))) {
+                if (menuExclusions.add(key(call(recipe, "id")))) out.add(flex(recipe, appliance, context));
+            }
+        }
     }
 
-    private DisplayRecipe accurate(Object recipe, Object appliance) {
+    private DisplayRecipe batch(Object variant, Object recipe, Object appliance) {
+        boolean proportional = Boolean.TRUE.equals(call(variant, "proportional"));
+        List<RecipeIngredient> inputs = new ArrayList<>();
+        int slots = collection(call(recipe, "ingredients")).size();
+        for (int slot = 0; slot < slots; slot++) {
+            // 保留每个槽的首选项和独立候选集。相同的材料也可能需要投入多次。
+            List<RecipeItem> choices = collection(call(variant, "options", slot)).stream()
+                    .map(KaleidoscopeRecipeSource::item).toList();
+            inputs.add(new RecipeIngredient(choices, 1, -1, RecipeIngredient.Role.INGREDIENT));
+        }
+        var info = new ArrayList<>(proportional
+                ? List.of(t("cookbook.proportional.title", "森罗物语·比例烹饪"),
+                        t("cookbook.proportional.input", "每格选择一种不同的食材，最佳用量随世界种子变化。"))
+                : List.of(t("cookbook.exact.title", "森罗物语·定量烹饪"),
+                        t("cookbook.exact.input", "按所示数量投料，每格可选一种食材。")));
+        cookingConditions(recipe, appliance, inputs, info);
+        String note = proportional ? t("cookbook.proportional.yield", "基础份数，品质越高产量可能越高。") : "";
+        var result = new RecipeResult(item(call(recipe, "result")), number(call(recipe, "count")), -1, note);
+        // 保留 kc:flex/ 前缀，让已发布的 CER 核心继续显示锅具的汤底提示。
+        return display(proportional ? "flex/proportional" : "flex/exact", recipe, appliance,
+                inputs, List.of(result), info);
+    }
+
+    // also_accept 将精准加工和切配的替代食材注册为同 ID 的独立条目。
+    private record InputRecipe(Object primary, Set<RecipeItem> inputs) {
+        InputRecipe(Object primary) {
+            this(primary, new LinkedHashSet<>());
+            inputs.add(item(call(primary, "input")));
+        }
+
+        RecipeIngredient ingredient() {
+            return new RecipeIngredient(List.copyOf(inputs), 1, -1, RecipeIngredient.Role.INGREDIENT);
+        }
+    }
+
+    private Collection<InputRecipe> recipes(String primary, String menu, Object... appliance) {
+        Map<String, InputRecipe> recipes = new LinkedHashMap<>();
+        for (Object recipe : collection(call(registry, primary, appliance))) {
+            String id = key(call(recipe, "id"));
+            InputRecipe group = recipes.get(id);
+            if (group == null) recipes.put(id, new InputRecipe(recipe));
+            else group.inputs().add(item(call(recipe, "input")));
+        }
+        if (options.includeMenuRecipes()) {
+            for (Object recipe : collection(call(registry, menu, appliance))) {
+                recipes.computeIfAbsent(key(call(recipe, "id")), ignored -> new InputRecipe(recipe));
+            }
+        }
+        return recipes.values();
+    }
+
+    private DisplayRecipe accurate(InputRecipe group, Object appliance) {
+        Object recipe = group.primary();
         List<String> info = new ArrayList<>(List.of(
                 t("accurate.title", "森罗物语·精准加工"),
                 t("accurate.weight_note", "候选成品按相对权重随机选择一个；权重不是百分比。")));
@@ -202,7 +262,7 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
                             "weight", number(call(result, "weight")))));
         }
         return display("accurate", recipe, appliance,
-                List.of(ingredient(call(recipe, "input"), 1, RecipeIngredient.Role.INGREDIENT)), outputs, info);
+                List.of(group.ingredient()), outputs, info);
     }
 
     private DisplayRecipe flex(Object recipe, Object appliance, CaptureContext context) {
@@ -212,16 +272,12 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         boolean equivalent = Boolean.TRUE.equals(optional(recipe, "useEquivalentFoods", true));
         perfect.forEach((key, amount) -> inputs.add(flexIngredient(
                 key, number(amount), appliance, equivalent, context)));
-        Object carrier = call(recipe, "carrier");
-        if (carrier != null && !key(carrier).equals("minecraft:air")) {
-            inputs.add(ingredient(carrier, 1, RecipeIngredient.Role.CONTAINER));
-        }
         List<String> info = new ArrayList<>(List.of(
                 t("flex.title", "森罗物语·动态烹饪"),
-                t("flex.ratio_note", "原料数量表示理想配比；实际投料可改变成品份数及品质。"),
-                t("flex.output_note", "展示基础成品；品质名称、Lore、食物属性由实际烹饪决定。")));
-        if (carrier == null || key(carrier).equals("minecraft:air")) {
-            info.add(t("flex.no_container", "空手盛出，无需容器。"));
+                t("flex.seed_ratio", "所示数量用于匹配配方，最佳用量随世界种子变化。"),
+                t("cookbook.proportional.yield", "基础份数，品质越高产量可能越高。")));
+        if (Boolean.FALSE.equals(optional(recipe, "allowExtraIngredients", true))) {
+            info.add(t("flex.no_extras", "只能使用配方指定的食材。"));
         }
         if (equivalent) {
             info.add(t("flex.equivalent_foods", "允许等效食材替代，以森罗当前食材分组为准。"));
@@ -232,10 +288,22 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
                     "count", allowedCount));
         }
         if (Boolean.TRUE.equals(optional(recipe, "useSeasonings", true))) {
-            info.add(t("flex.seasonings", "允许调味品；调味品不参与理想配比的品质计算。"));
+            info.add(t("flex.seasonings", "允许加入调味品，调味品不参与品质计算。"));
         }
-        info.add(t("flex.quality_ratio", "投料越接近理想配比，品质越高。"));
-        info.add(t("flex.extra_penalty", "多放杂料会拉低品质。"));
+        cookingConditions(recipe, appliance, inputs, info);
+        return display("flex", recipe, appliance, inputs,
+                List.of(new RecipeResult(item(call(recipe, "result")), 1, -1,
+                        t("flex.result_note", "示例：1 份，实际份数随投料变化"))), info);
+    }
+
+    private void cookingConditions(Object recipe, Object appliance,
+                                   List<RecipeIngredient> inputs, List<String> info) {
+        Object carrier = call(recipe, "carrier");
+        if (carrier == null || key(carrier).equals("minecraft:air")) {
+            info.add(t("flex.no_container", "空手盛出，无需容器。"));
+        } else {
+            inputs.add(ingredient(carrier, 1, RecipeIngredient.Role.CONTAINER));
+        }
         Collection<?> liquids = collection(call(recipe, "liquids"));
         if (liquids.isEmpty() && applianceName(appliance).equals("stockpot")) {
             Collection<?> registered = this.options.includeSoupBases() ? registeredSoupBases() : List.of();
@@ -248,20 +316,19 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
                         "count", registered.size()));
             }
         }
-        for (Object liquid : liquids) {
-            inputs.add(liquid(liquid));
+        if (!liquids.isEmpty()) {
+            inputs.add(new RecipeIngredient(liquids.stream().map(this::liquidItem).toList(),
+                    1, -1, RecipeIngredient.Role.INFO));
         }
-        if (applianceName(appliance).equals("pot")) {
+        boolean pot = applianceName(appliance).equals("pot");
+        if (pot) {
             info.add(processing(t("label.stir_fry_count", "翻炒次数"),
                     number(optional(recipe, "stirFryCount", 0)), t("unit.times", " 次")));
             info.add(t("flex.heat_oil", "默认需要热源与上油；其他插件可动态修改烹饪条件。"));
-        } else {
-            info.add(processing(t("label.cooking_time", "烹饪时间"),
-                    number(optional(recipe, "cookingTime", 0)), t("unit.tick", " tick")));
         }
-        return display("flex", recipe, appliance, inputs,
-                List.of(new RecipeResult(item(call(recipe, "result")), 1, -1,
-                        t("flex.result_note", "示例：1 份，实际份数随投料变化"))), info);
+        int ticks = number(optional(recipe, "cookingTime", 0));
+        info.add(processing(t("label.cooking_time", "烹饪时间"),
+                pot && ticks == 0 ? 200 : ticks, t("unit.tick", " tick")));
     }
 
     private RecipeIngredient flexIngredient(Object material, int amount, Object appliance,
@@ -277,7 +344,7 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
                 addChoice(choices, item(id));
             }
         }
-        if (this.options.includeAllowedFoods()) {
+        if (expandEquivalent && this.options.includeAllowedFoods()) {
             for (String id : context.allowedFoods(appliance).getOrDefault(canonical, List.of())) {
                 addChoice(choices, item(id));
             }
@@ -300,10 +367,11 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         return normalizedItemId(canonical == null ? value : canonical);
     }
 
-    private DisplayRecipe chopping(Object recipe) {
+    private DisplayRecipe chopping(InputRecipe group) {
+        Object recipe = group.primary();
         Object appliance = appliance("chopping_board");
         String mode = key(call(recipe, "mode")).toUpperCase(Locale.ROOT);
-        List<RecipeIngredient> inputs = new ArrayList<>(List.of(ingredient(call(recipe, "input"), 1, RecipeIngredient.Role.INGREDIENT)));
+        List<RecipeIngredient> inputs = new ArrayList<>(List.of(group.ingredient()));
         List<RecipeItem> knifeChoices = knifeChoices();
         if (!knifeChoices.isEmpty()) inputs.add(new RecipeIngredient(knifeChoices, 1, -1, RecipeIngredient.Role.TOOL));
         List<String> info = new ArrayList<>(List.of(
@@ -362,7 +430,7 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         name = t("station.prefix", "森罗物语·") + name;
         RecipeWorkstation station = new RecipeWorkstation("kc:" + type, item(icon), name);
         return new DisplayRecipe("kc:" + family + "/" + type + "/" + key(call(recipe, "id")).replace(':', '/'),
-                station, this.layout, inputs, outputs, info, PERMISSION, player -> true);
+                station, this.layout, inputs, outputs, info, options.requireBrowsePermission() ? PERMISSION : null, null);
     }
 
     private List<RecipeIngredient> withInformationPanels(List<RecipeIngredient> inputs) {
@@ -461,19 +529,9 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         return slots;
     }
 
-    /** 为已提供 KC GUI 贴图的六种厨具返回背景字体图片 ID。 */
+    /** 返回工作站的配方界面图片 ID。 */
     public static String backgroundImage(String workstationId) {
-        if (workstationId == null) return null;
-        return switch (workstationId) {
-            case "kc:chopping_board" -> "cer_kc_gui:chopping_board_gui";
-            case "kc:millstone" -> "cer_kc_gui:millstone_gui";
-            case "kc:pot" -> "cer_kc_gui:pot_gui";
-            case "kc:shawarma" -> "cer_kc_gui:shawarma_spit_gui";
-            case "kc:stockpot" -> "cer_kc_gui:stockpot_gui";
-            case "kc:steamer" -> "cer_kc_gui:steamer_full_lid";
-            case "kc:teapot" -> "cer_kc_gui:teapot_gui";
-            default -> null;
-        };
+        return KaleidoscopeChestLayout.backgroundImage(workstationId);
     }
 
     private RecipeIngredient liquid(Object fluid) {
@@ -569,17 +627,17 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         return this.text.deferred(key, fallback, arguments);
     }
 
-    private static RecipeIngredient ingredient(Object key, int amount, RecipeIngredient.Role role) {
+    static RecipeIngredient ingredient(Object key, int amount, RecipeIngredient.Role role) {
         return new RecipeIngredient(List.of(item(key)), Math.max(1, amount), -1, role);
     }
 
-    private static RecipeItem item(Object value) {
+    static RecipeItem item(Object value) {
         String id = key(value);
         if (id.startsWith("craftengine:")) return RecipeItem.of("craftengine", id.substring("craftengine:".length()));
         return RecipeItem.of(id);
     }
 
-    private static String key(Object value) {
+    static String key(Object value) {
         if (value == null) throw new IllegalStateException("KC supplied a null identifier");
         return value instanceof String || value instanceof Enum<?> ? value.toString()
                 : String.valueOf(optional(value, "asString", value.toString()));
@@ -590,12 +648,12 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         return id.startsWith("craftengine:") ? id.substring("craftengine:".length()) : id;
     }
 
-    private static int number(Object value) {
+    static int number(Object value) {
         if (value instanceof Number number) return number.intValue();
         throw new IllegalStateException("KC supplied a non-numeric field: " + value);
     }
 
-    private static Collection<?> collection(Object value) {
+    static Collection<?> collection(Object value) {
         if (value instanceof Collection<?> collection) return collection;
         throw new IllegalStateException("KC supplied a non-collection field");
     }
@@ -603,7 +661,12 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
     private static List<String> strings(Object value) { return collection(value).stream().map(String::valueOf).toList(); }
 
     public record Options(boolean includeMenuRecipes, boolean expandEquivalentFoods,
-                          boolean includeAllowedFoods, boolean includeSoupBases) {
+                          boolean includeAllowedFoods, boolean includeSoupBases, boolean requireBrowsePermission) {
+        public Options(boolean includeMenuRecipes, boolean expandEquivalentFoods, boolean includeAllowedFoods,
+                       boolean includeSoupBases) {
+            this(includeMenuRecipes, expandEquivalentFoods, includeAllowedFoods, includeSoupBases, true);
+        }
+
         public static Options defaults() {
             return new Options(false, true, true, true);
         }
@@ -710,7 +773,7 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         return method == null ? fallback : invoke(target, method, args);
     }
 
-    private static Object call(Object target, String name, Object... args) {
+    static Object call(Object target, String name, Object... args) {
         return invoke(target, requireMethod(target, name, args), args);
     }
 
@@ -720,14 +783,27 @@ public final class KaleidoscopeRecipeSource implements RecipeSource {
         return method;
     }
 
+    // 一个快照会读取数千个物品。按类缓存公开方法，模块卸载后可随其类加载器一起回收。
+    private static final ClassValue<Map<String, List<Method>>> METHODS = new ClassValue<>() {
+        @Override protected Map<String, List<Method>> computeValue(Class<?> type) {
+            Map<String, List<Method>> byName = new LinkedHashMap<>();
+            for (Method method : type.getMethods()) {
+                byName.computeIfAbsent(method.getName(), ignored -> new ArrayList<>()).add(method);
+            }
+            return byName;
+        }
+    };
+
     private static Method method(Object target, String name, Object[] args) {
         if (target == null) return null;
         // KC 会通过不同实现暴露同名重载；按参数类型选择与传入值兼容的第一个方法。
-        for (Method method : target.getClass().getMethods()) {
-            if (!method.getName().equals(name) || method.getParameterCount() != args.length) continue;
+        for (Method method : METHODS.get(target.getClass()).getOrDefault(name, List.of())) {
+            if (method.getParameterCount() != args.length) continue;
             boolean matches = true;
             for (int index = 0; index < args.length; index++) {
-                if (args[index] != null && !method.getParameterTypes()[index].isInstance(args[index])) { matches = false; break; }
+                Class<?> parameter = method.getParameterTypes()[index];
+                if (parameter == int.class && args[index] instanceof Integer) continue;
+                if (args[index] != null && !parameter.isInstance(args[index])) { matches = false; break; }
             }
             if (matches) return method;
         }

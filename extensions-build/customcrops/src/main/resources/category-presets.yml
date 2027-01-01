@@ -1,6 +1,8 @@
 schema: 1
 presets:
   - id: customcrops
+    folder: customcrops
+    icons: [customcrops:tomato, minecraft:wheat]
     authors:
       - XiaoMoMi
     visibility: player

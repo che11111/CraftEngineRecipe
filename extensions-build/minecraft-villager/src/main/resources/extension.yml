@@ -1,0 +1,23 @@
+schema: 1
+id: minecraft_villager
+version: "1.2.0.5"
+requires-cer: ">=1.2.0-alpha11"
+names:
+  en_US: Minecraft Villager Trades
+  zh_CN: 原版·村民交易
+descriptions:
+  en_US: Browse vanilla villager trades by profession and level.
+  zh_CN: 查看原版村民职业和等级的交易、基础报价和生成条件。
+author: che1s
+supported-languages: [en_US, zh_CN]
+language-source: minecraft_villager
+resource-packs: [cer_trade_gui]
+dependencies:
+  plugins: []
+integration-defaults:
+  mode: enabled
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: false
+integration-button:
+  icons: [minecraft:emerald]

@@ -1,0 +1,76 @@
+station:
+  prefix: "索塔科技·"
+  crafting: "原版·工作台"
+  smelting: "原版·熔炉"
+  blasting: "原版·高炉"
+  smoking: "原版·烟熏炉"
+  campfire_cooking: "原版·营火"
+  stonecutting: "原版·切石机"
+  smithing: "原版·锻造台"
+  brewing: "原版·酿造台"
+  biorefinery: 生物精炼厂
+  collimator: 准直器
+  combustion_tower: 燃烧塔
+  condensation_separator: 冷凝分离器
+  fermenter: 发酵罐
+  hydraulic_fracture: 液压压裂
+  hydraulic_purification: 液压净化
+  oil: 原油抽取
+  crafting_shaped: 工作台（有序合成）
+  crafting_shapeless: 工作台（无序合成）
+  assembling: 装配台
+  casting: 铸造台
+  drilling_display: 钻探
+  forging_display: 锻造台
+  bloomery_display: 坩埚炉
+  grindstone: 砂轮
+  hammer: 锻造锤
+  shimmer_altar: 闪耀祭坛
+  melting: 熔化
+  mixing_pot: 混合锅
+  crucible: 坩埚
+  molding: 模具
+  pipe_bending: 弯管机
+  press: 压力机
+  smeltery: 冶炼炉
+  kiln: 窑炉
+  fluid_strainer: 流体过滤器
+  table_saw: 台锯
+  silo_converter: 筒仓转换器
+  hydraulic_purifier: 液压净化器
+  crude_alloy_furnace: 粗合金炉
+  forming: 成型机
+  boiler_display: 锅炉
+  gas_turbine: 燃气轮机
+  heat_exchanger: 热交换器
+note:
+  fluid-units: 流体数量以毫桶（mB）计。
+process:
+  chance: 随机产出概率 {value}%
+  fluid-batch: 流体按 {value} 倍配比展示，数量单位为 mB。
+  condensation: 需另供蒸汽和冷却剂，冷却剂种类影响分离速度。
+  steam: 基准蒸汽消耗量为 {value} mB/秒
+  coolant: 基准冷却剂消耗量为 {value} mB/秒
+  oil: 显示的是每秒最大产油量，实际产量随开采递减。
+  energy: 每消耗 1 mB 输入流体产生 {value} J 能量
+  duration: 加工耗时 {value} 秒
+  rotations: 砂轮需转动 {value} 圈
+  temperature: 所需温度为 {value} °C
+  strikes: 需要锤击 {value} 次
+  minimum-tier: 最低锤具等级为{tier}
+  molding: 需要 {value} 个成型周期
+  enriched-fire: 混合锅下方需要富集灵魂火。
+  experience: 获得 {value} 点经验
+  step: 第 {number} 步，使用{tool} {clicks} 次
+  tool:
+    hammer: 锤子
+    redstone_soldering_iron: 红石烙铁
+    screwdriver: 螺丝刀
+  tier:
+    any: 任意
+    wood: 木
+    gold: 金
+    stone: 石
+    iron: 铁
+    diamond: 钻石
+    netherite: 下界合金

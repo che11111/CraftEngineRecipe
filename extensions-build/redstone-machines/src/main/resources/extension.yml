@@ -1,0 +1,37 @@
+schema: 1
+id: redstone_machines
+version: "1.2.0.1"
+requires-cer: ">=1.2.0-alpha15"
+names:
+  en_US: "Redstone Machines"
+  zh_CN: "生电机器"
+  zh_TW: "生電機器"
+  ja_JP: "レッドストーン装置"
+  ko_KR: "레드스톤 장치"
+  de_DE: "Redstone-Maschinen"
+  fr_FR: "Machines à redstone"
+  es_ES: "Máquinas de redstone"
+  ru_RU: "Редстоуновые механизмы"
+descriptions:
+  en_US: "Shows the items each farm or machine can produce, as configured by the server owner."
+  zh_CN: "按服主配置展示各类生电机器能够生产的物品。"
+  zh_TW: "依照伺服器設定顯示各種生電機器能產出的物品。"
+  ja_JP: "各装置で入手できるアイテムを、サーバーの設定に従って表示します。"
+  ko_KR: "서버 설정에 따라 각 농장과 장치에서 얻을 수 있는 아이템을 표시합니다."
+  de_DE: "Zeigt anhand der Serverkonfiguration, welche Gegenstände die einzelnen Farmen und Maschinen erzeugen."
+  fr_FR: "Affiche les objets produits par chaque ferme ou machine selon la configuration du serveur."
+  es_ES: "Muestra los objetos que produce cada granja o máquina según la configuración del servidor."
+  ru_RU: "Показывает, какие предметы даёт каждая ферма или механизм согласно настройкам сервера."
+author: che1s
+supported-languages: [en_US, zh_CN, zh_TW, ja_JP, ko_KR, de_DE, fr_FR, es_ES, ru_RU]
+language-source: redstone_machines
+resource-packs: [cer_redstone_machines_gui]
+dependencies:
+  plugins: []
+integration-defaults:
+  mode: enabled
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: false
+integration-button:
+  icons: [minecraft:white_stained_glass]

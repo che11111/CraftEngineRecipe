@@ -1,4 +1,4 @@
-# Generated de_DE translation from en_US.yml.
+# 依据 en_US.yml 生成 de_DE 翻译。 / Generated de_DE translation from en_US.yml.
 station: Vanille·Anbau
 seed.lore: <#98C69A>Pflanzsubstrat:</#98C69A><white> siehe Substratsymbol</white>
 note.special_substrate: Spezielles Substrat oder Flüssigkeit
@@ -27,3 +27,6 @@ note.cocoa: Pflanzen Sie an der Seite eines Dschungelstamms
 note.nether_wart: Pflanze auf Seelensand
 note.chorus_flower: Auf Endstein pflanzen
 note.lily_pad: Auf die Wasseroberfläche legen
+tree.station: "Vanille·Bäume"
+tree.outputs: "Die Symbole zeigen die möglichen Blöcke eines ausgewachsenen Baums. Ihre Anzahl hängt von seiner Form ab."
+tree.ce_growth: "Bei Lichtstärke {min}–{max} über dem Setzling beträgt die Wachstumschance pro Zufallstick {tick}. Knochenmehl wirkt mit {meal} Wahrscheinlichkeit."

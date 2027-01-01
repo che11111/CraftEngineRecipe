@@ -1,4 +1,4 @@
-# Generated es_ES translation from en_US.yml.
+# 依据 en_US.yml 生成 es_ES 翻译。 / Generated es_ES translation from en_US.yml.
 station: Vainilla·Cultivo
 seed.lore: <#98C69A>Sustrato de plantación:</#98C69A><white> ver el icono del sustrato</white>
 note.special_substrate: Sustrato o líquido especial
@@ -27,3 +27,9 @@ note.cocoa: Planta al lado de un tronco de la selva.
 note.nether_wart: Planta en la arena del alma.
 note.chorus_flower: Planta en piedra final
 note.lily_pad: Colocar en la superficie del agua.
+tree.station: "Vainilla·Árboles"
+tree.outputs: "Los iconos indican los bloques que puede generar el árbol. La cantidad depende de su forma."
+tree.note.square: "Planta cuatro brotes del mismo tipo en un cuadrado de 2×2 a la misma altura."
+tree.note.azalea: "Aplica polvo de hueso a la azalea hasta que crezca un árbol. El bloque bajo el tronco se convierte en tierra enraizada."
+tree.note.propagule: "Planta el propágulo en el sustrato. También puede crecer bajo el agua. Las raíces que crecen en barro forman raíces de mangle embarradas."
+tree.note.poplar: "Cada álamo tiene hojas de un solo color. El rojo, el naranja y el amarillo son igual de probables."

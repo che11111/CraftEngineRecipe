@@ -1,0 +1,61 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 译文依据已安装版本的物品。 / Translated from the installed item definitions.
+items:
+  CRINGLE_CHAOS_BELL:
+    source-name: 幽魂钟
+    name: Spectral Bell
+  CRINGLE_CORRUPT_BELL:
+    source-name: 腐化铃
+    name: Corrupt Bell
+  CRINGLE_CRACKED_SOUL:
+    source-name: 破碎之魂
+    name: Cracked Soul
+  CRINGLE_FADED_SOUL:
+    source-name: 暗夜之魂
+    name: Soul of Night
+  CRINGLE_FADING_SOUL:
+    source-name: 隐匿之魂
+    name: Veiled Soul
+  CRINGLE_GLISTENING_SOUL:
+    source-name: ll闪亮之魂ll
+    name: <aqua>Glistening Soul</aqua>
+  CRINGLE_HARDENED_GEL:
+    source-name: 硬化凝胶
+    name: Hardened Gel
+  CRINGLE_HOLY_BELL:
+    source-name: 圣钟
+    name: Holy Bell
+  CRINGLE_OLD_BELL:
+    source-name: 古钟
+    name: Old Bell
+  CRINGLE_PRIMORDIAL_BELL:
+    source-name: 寒武钟
+    name: Cambrian Bell
+  CRINGLE_PURIFIED_SOUL:
+    source-name: ll净化之魂ll
+    name: <yellow>Purified Soul</yellow>
+  CRINGLE_ROGUE_BELL:
+    source-name: 罪恶之钟
+    name: Bell of Sin
+  CRINGLE_ROYAL_GEL:
+    source-name: 皇家凝胶
+    name: Royal Gel
+  CRINGLE_SOUL_OF_CHAOS:
+    source-name: ll狂妄之魂ll
+    name: <dark_red>Soul of Arrogance</dark_red>
+  CRINGLE_SPECTRE_OF_CHAOS:
+    source-name: 混沌幽灵丹
+    name: Chaos Specter Pill
+  CRINGLE_SUMMONING_ALTAR:
+    source-name: 召唤祭坛
+    name: Summoning Altar
+    source-lore:
+    - ''
+    - 一种多方块式的祭坛
+    - 用于召唤各种Boss
+    lore:
+    - ''
+    - A multiblock altar used to summon bosses.
+  CRINGLE_SUMMONING_PEDESTAL:
+    source-name: 召唤基座
+    name: Summoning Pedestal

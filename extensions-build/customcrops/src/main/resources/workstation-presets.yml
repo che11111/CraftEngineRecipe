@@ -1,7 +1,40 @@
-schema: 1
+schema: 2
+folder:
+  id: customcrops
+  icons:
+    - customcrops:watering_can
+    - minecraft:flower_pot
+  name:
+    en_US: "CustomCrops"
+    zh_CN: "星露谷种植"
+    zh_TW: "星露谷種植"
+    ja_JP: "CustomCrops"
+    ko_KR: "CustomCrops"
+    de_DE: "CustomCrops"
+    fr_FR: "CustomCrops"
+    es_ES: "CustomCrops"
+    ru_RU: "CustomCrops"
+  lore:
+    zh_CN:
+      - "浏览工作站"
+    en_US:
+      - "Browse workstations"
+    zh_TW:
+      - "瀏覽工作站"
+    ja_JP:
+      - "作業台を表示"
+    ko_KR:
+      - "작업대 둘러보기"
+    de_DE:
+      - "Arbeitsstationen anzeigen"
+    fr_FR:
+      - "Voir les ateliers"
+    es_ES:
+      - "Ver estaciones"
+    ru_RU:
+      - "Показать рабочие станции"
 navigation:
   - id: "customcrops:pot/default"
-  - id: "customcrops:pot/aquatic_crops"
   - id: "customcrops:pot/nether"
   - id: "customcrops:pot/end"
 presentation:

@@ -1,4 +1,4 @@
-# Generated de_DE translation from en_US.yml.
+# 依据 en_US.yml 生成 de_DE 翻译。 / Generated de_DE translation from en_US.yml.
 station: Vanille·Anbau
 seed.lore: <#98C69A>Pflanzsubstrat:</#98C69A><white> siehe Substratsymbol</white>
 note.special_substrate: Spezielles Substrat oder Flüssigkeit
@@ -27,3 +27,9 @@ note.cocoa: Pflanzen Sie an der Seite eines Dschungelstamms
 note.nether_wart: Pflanze auf Seelensand
 note.chorus_flower: Auf Endstein pflanzen
 note.lily_pad: Auf die Wasseroberfläche legen
+tree.station: "Vanille·Bäume"
+tree.outputs: "Die Symbole zeigen die möglichen Blöcke eines ausgewachsenen Baums. Ihre Anzahl hängt von seiner Form ab."
+tree.note.square: "Pflanze vier Setzlinge derselben Art auf gleicher Höhe in einem 2×2-Quadrat."
+tree.note.azalea: "Verwende Knochenmehl am Azaleenstrauch, bis er zu einem Baum wächst. Der Block unter dem Stamm wird zu Wurzelerde."
+tree.note.propagule: "Pflanze den Mangrovenkeimling auf den Untergrund. Er kann auch unter Wasser wachsen. Wo die Wurzeln in Schlamm wachsen, bilden sich schlammige Mangrovenwurzeln."
+tree.note.poplar: "Jede Pappel bildet nur eine Laubfarbe. Rot, Orange und Gelb sind gleich wahrscheinlich."

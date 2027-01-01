@@ -1,6 +1,8 @@
 package dev.che1s.craftenginerecipe.category;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
+import dev.che1s.craftenginerecipe.config.NavigationFolders;
+import dev.che1s.craftenginerecipe.config.NavigationTree;
 import dev.che1s.craftenginerecipe.config.NavigationPersistence;
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
 import net.momirealms.craftengine.core.util.Key;
@@ -22,13 +24,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Function;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
 /**
  * 管理分类命名空间的可见性、排序数据文件（categories.yml），以及菜单中的自定义按钮。
  *
- * <p>文件的 {@code entries} 是一个有序列表，每项既可以是命名空间（{@code id} + {@code visibility} + {@code permission}），
+ * <p>文件的 {@code tree} 是一棵有序目录树，每项既可以是命名空间（{@code id} + {@code visibility} + {@code permission}），
  * 也可以是自定义按钮（{@code display} + {@code actions}），它们可以自由混排，列表顺序即菜单显示顺序。</p>
  *
  * <p>自定义按钮支持以下 action（以字符串列表形式写在 actions 下，键为点击类型：all/left/right/shift_left/shift_right/middle）：</p>
@@ -117,7 +120,16 @@ public final class CategoryNamespaces {
     }
 
     public record ButtonEntry(ButtonDisplay display, Map<String, List<String>> actions, Visibility visibility,
-                              String permission, boolean hideInaccessible) implements Entry {
+                              String permission, boolean hideInaccessible, NavigationFolders.Placement placement) implements Entry {
+        public ButtonEntry(ButtonDisplay display, Map<String, List<String>> actions, Visibility visibility,
+                           String permission, boolean hideInaccessible) {
+            this(display, actions, visibility, permission, hideInaccessible, NavigationFolders.Placement.ROOT);
+        }
+
+        public ButtonEntry withPlacement(NavigationFolders.Placement folder) {
+            return new ButtonEntry(display, actions, visibility, permission, hideInaccessible, folder);
+        }
+
         public ButtonEntry {
             Map<String, List<String>> copied = new LinkedHashMap<>();
             actions.forEach((click, lines) -> copied.put(click, immutableList(lines)));
@@ -156,15 +168,20 @@ public final class CategoryNamespaces {
     private final LanguageManager language;
     private final Logger logger;
     private final NavigationPersistence persistence;
+    private final NavigationFolders folders;
     private CompletableFuture<Void> categoriesWrite = CompletableFuture.completedFuture(null);
     private CompletableFuture<Void> extraWrite = CompletableFuture.completedFuture(null);
     private final File file;
     private final File extraFile;
-    private final File targetFile;
-    private final File targetExtraFile;
     private final Map<String, NamespaceEntry> namespaceIndex = new LinkedHashMap<>();
     private final List<Entry> entries = new ArrayList<>();
     private final List<Entry> extra = new ArrayList<>();
+    private volatile long revision;
+
+    public long revision() {
+        return this.revision;
+    }
+
     private final Map<String, Set<String>> hiddenItems = new LinkedHashMap<>();
     private final Set<String> hiddenCategories = new LinkedHashSet<>();
     private final Map<String, Set<String>> workstationHiddenItems = new LinkedHashMap<>();
@@ -174,7 +191,7 @@ public final class CategoryNamespaces {
     private record CategoryReference(File source, String path, String id) {}
 
     public CategoryNamespaces(CraftEngineRecipePlugin plugin) {
-        this(plugin.getDataFolder(), plugin.lang(), plugin.getLogger(), plugin.navigationPersistence());
+        this(plugin.getDataFolder(), plugin.lang(), plugin.getLogger(), plugin.navigationPersistence(), plugin.folders());
     }
 
     CategoryNamespaces(File dataFolder, LanguageManager language, Logger logger) {
@@ -182,16 +199,18 @@ public final class CategoryNamespaces {
     }
 
     CategoryNamespaces(File dataFolder, LanguageManager language, Logger logger, NavigationPersistence persistence) {
+        this(dataFolder, language, logger, persistence,
+                new NavigationFolders(dataFolder.toPath(), persistence, null, logger));
+    }
+
+    private CategoryNamespaces(File dataFolder, LanguageManager language, Logger logger,
+                               NavigationPersistence persistence, NavigationFolders folders) {
         this.language = language;
         this.logger = logger;
         this.persistence = persistence;
-        this.targetFile = new File(dataFolder, "navigation/categories.yml");
-        File legacyFile = new File(dataFolder, "categories.yml");
-        this.file = this.targetFile.exists() || !legacyFile.exists() ? this.targetFile : legacyFile;
-        this.targetExtraFile = new File(dataFolder, "navigation/categories-unapplied.yml");
-        File legacyExtraFile = new File(dataFolder, "categories-unapplied.yml");
-        this.extraFile = this.targetExtraFile.exists() || !legacyExtraFile.exists()
-                ? this.targetExtraFile : legacyExtraFile;
+        this.folders = folders;
+        this.file = new File(dataFolder, "navigation/categories.yml");
+        this.extraFile = new File(dataFolder, "navigation/categories-unapplied.yml");
     }
 
     public void load() {
@@ -211,35 +230,26 @@ public final class CategoryNamespaces {
         }
         this.rebuildNamespaceIndex();
         this.rebuildFilters();
-        if (!this.extraFile.equals(this.targetExtraFile) && this.extraFile.exists()
-                && !this.targetExtraFile.exists()) {
-            this.saveExtra();
-        }
+
     }
 
     private void loadCategoriesFile() {
         YamlConfiguration yaml = readYaml(this.file);
-        List<?> list = yaml.getList("entries");
-        String listPath = "entries";
-        if (list == null) {
-            list = yaml.getList("namespaces");
-            listPath = "namespaces";
-        }
-        if (list != null) {
-            for (int index = 0; index < list.size(); index++) {
-                Object o = list.get(index);
-                if (!(o instanceof Map<?, ?> m)) continue;
-                this.diagnoseEntry(m, this.file, listPath + "[" + index + "]");
-                if (m.get("display") instanceof Map<?, ?>) {
-                    ButtonEntry button = CategoryNamespaceCodec.button(m);
-                    if (button != null) {
-                        this.entries.add(button);
-                    }
-                } else {
-                    NamespaceEntry ns = CategoryNamespaceCodec.namespace(m);
-                    if (ns != null) {
-                        this.entries.add(ns);
-                    }
+        var leaves = NavigationTree.read(yaml);
+        int moves = yaml.getMapList("folder-moves").size();
+        for (int index = 0; index < leaves.size(); index++) {
+            var leaf = leaves.get(index);
+            if (!(leaf.value() instanceof Map<?, ?> m)) continue;
+            this.diagnoseEntry(m, this.file, "tree[" + index + "]");
+            if (m.get("display") instanceof Map<?, ?>) {
+                ButtonEntry button = CategoryNamespaceCodec.button(m);
+                if (button != null) {
+                    this.entries.add(button.withPlacement(leaf.placement(moves)));
+                }
+            } else {
+                NamespaceEntry ns = CategoryNamespaceCodec.namespace(m);
+                if (ns != null) {
+                    this.entries.add(ns);
                 }
             }
         }
@@ -263,6 +273,7 @@ public final class CategoryNamespaces {
         }
         this.hiddenItems.replaceAll((category, items) -> Set.copyOf(items));
         this.workstationHiddenItems.replaceAll((category, items) -> Set.copyOf(items));
+        this.revision++;
     }
 
     private static void mergeHiddenItems(Map<String, Set<String>> target, Map<String, Set<String>> source) {
@@ -417,7 +428,7 @@ public final class CategoryNamespaces {
         if (extraChanged) {
             this.saveExtra();
         }
-        if (!this.targetFile.exists()) {
+        if (!this.file.exists()) {
             this.save();
         }
     }
@@ -766,6 +777,16 @@ public final class CategoryNamespaces {
         return matches(this.entries, index, expected) && this.unapplyEntry(index);
     }
 
+    /** 交换同一目录下的两个可见条目，保留其他目录的条目位置。 */
+    public synchronized boolean swapEntries(int first, Entry expectedFirst, int second, Entry expectedSecond) {
+        if (first < 0 || second < 0 || first >= this.entries.size() || second >= this.entries.size()
+                || this.entries.get(first) != expectedFirst || this.entries.get(second) != expectedSecond) return false;
+        java.util.Collections.swap(this.entries, first, second);
+        this.rebuildFilters();
+        this.save();
+        return true;
+    }
+
     public synchronized boolean moveEntry(int index, int offset, Entry expected) {
         return matches(this.entries, index, expected) && this.moveEntry(index, offset);
     }
@@ -884,10 +905,12 @@ public final class CategoryNamespaces {
 
     private void save() {
         List<Entry> snapshot = List.copyOf(this.entries);
-        this.categoriesWrite = this.persistence.write(this.targetFile.toPath(), () -> yaml(snapshot, null));
+        List<String> ids = snapshot.stream().filter(NamespaceEntry.class::isInstance)
+                .map(NamespaceEntry.class::cast).map(NamespaceEntry::id).toList();
+        this.categoriesWrite = this.folders.writeEntries(NavigationFolders.Kind.CATEGORY, ids, location -> yaml(snapshot, null, location));
     }
 
-    private static YamlConfiguration yaml(List<Entry> snapshot, String header) {
+    private static YamlConfiguration yaml(List<Entry> snapshot, String header, Function<NavigationFolders.Placement, String> location) {
         YamlConfiguration yaml = new YamlConfiguration();
         if (header != null) yaml.options().header(header);
         List<Map<String, Object>> list = new ArrayList<>();
@@ -895,10 +918,10 @@ public final class CategoryNamespaces {
             if (e instanceof NamespaceEntry n) {
                 list.add(CategoryNamespaceCodec.namespaceMap(n));
             } else if (e instanceof ButtonEntry b) {
-                list.add(buttonMap(b));
+                list.add(buttonMap(b, location));
             }
         }
-        yaml.set("entries", list);
+        yaml.set(header == null ? "tree" : "entries", list);
         return yaml;
     }
 
@@ -906,10 +929,14 @@ public final class CategoryNamespaces {
         return CategoryNamespaceCodec.buttonMap(button);
     }
 
+    public static Map<String, Object> buttonMap(ButtonEntry button, Function<NavigationFolders.Placement, String> location) {
+        return NavigationTree.branch(location.apply(button.placement()), buttonMap(button));
+    }
+
     private void saveExtra() {
         List<Entry> snapshot = List.copyOf(this.extra);
         String header = this.language.text("headers.unapplied");
-        this.extraWrite = this.persistence.write(this.targetExtraFile.toPath(), () -> yaml(snapshot, header));
+        this.extraWrite = this.persistence.write(this.extraFile.toPath(), () -> yaml(snapshot, header, ignored -> ""));
     }
 
 }

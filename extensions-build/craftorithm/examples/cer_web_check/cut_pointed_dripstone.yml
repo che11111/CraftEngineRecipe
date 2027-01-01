@@ -1,0 +1,4 @@
+type: vanilla_stonecutting
+recipe_id: cer_web_check/cut_pointed_dripstone
+ingredient: minecraft:dripstone_block
+result: minecraft:pointed_dripstone 4

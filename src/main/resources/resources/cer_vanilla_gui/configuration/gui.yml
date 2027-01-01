@@ -1,0 +1,61 @@
+images:
+  cer_vanilla_gui:recipe_anvil:
+    file: cer_vanilla_gui:gui/recipe_anvil.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_blast_furnace:
+    file: cer_vanilla_gui:gui/recipe_blast_furnace.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_brewing_stand:
+    file: cer_vanilla_gui:gui/recipe_brewing_stand.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_campfire:
+    file: cer_vanilla_gui:gui/recipe_campfire.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_crafting_table:
+    file: cer_vanilla_gui:gui/recipe_crafting_table.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_tree:
+    file: cer_vanilla_gui:gui/recipe_tree.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_cultivation:
+    file: cer_vanilla_gui:gui/recipe_cultivation.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_furnace:
+    file: cer_vanilla_gui:gui/recipe_furnace.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_smithing_table:
+    file: cer_vanilla_gui:gui/recipe_smithing_table.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_smoker:
+    file: cer_vanilla_gui:gui/recipe_smoker.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_stonecutter:
+    file: cer_vanilla_gui:gui/recipe_stonecutter.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_vanilla_gui:recipe_world:
+    file: cer_vanilla_gui:gui/recipe_world.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

@@ -67,7 +67,7 @@ class MenuPackConfigTest {
         YamlConfiguration gui = this.yaml("resources/cer_menu_cute/configuration/gui.yml");
         YamlConfiguration pack = this.yaml("resources/cer_menu_cute/pack.yml");
 
-        assertEquals("CraftEngineRecipe,HuiDu_OwO", pack.getString("author"));
+        assertEquals("CraftEngineRecipe,che1s", pack.getString("author"));
         assertEquals("cer_cute", pack.getString("namespace"));
         assertEquals("<#F48FB1>CER 可爱风格界面", menu.getString("display-name"));
         assertEquals("TBLHSGRIZ", menu.getStringList("browser.layout").getLast());

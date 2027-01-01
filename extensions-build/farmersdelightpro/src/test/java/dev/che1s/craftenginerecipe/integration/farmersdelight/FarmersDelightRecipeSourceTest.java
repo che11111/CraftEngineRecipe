@@ -1,5 +1,7 @@
 package dev.che1s.craftenginerecipe.integration.farmersdelight;
 
+import dev.che1s.craftenginerecipe.api.extension.FDReflection;
+
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;

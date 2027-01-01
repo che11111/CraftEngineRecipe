@@ -3,6 +3,7 @@ package dev.che1s.craftenginerecipe.gui;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.category.CategoryNamespaces;
 import dev.che1s.craftenginerecipe.config.CerConfig;
+import dev.che1s.craftenginerecipe.config.NavigationFolders;
 import dev.che1s.craftenginerecipe.config.MenuView;
 import dev.che1s.craftenginerecipe.data.CraftEngineData;
 import dev.che1s.craftenginerecipe.util.ButtonActions;
@@ -32,7 +33,7 @@ import java.util.Map;
 
 /** 分类栏条目及其物品渲染，与页面导航逻辑分离。 */
 final class BrowserCategoryView {
-    sealed interface BarEntry permits CategoryEntry, ButtonEntry, VanillaItemsEntry {
+    sealed interface BarEntry permits CategoryEntry, ButtonEntry, VanillaItemsEntry, FolderEntry, NamespaceEntry, UpEntry {
     }
 
     record CategoryEntry(Category category) implements BarEntry {
@@ -43,6 +44,10 @@ final class BrowserCategoryView {
 
     record VanillaItemsEntry(CategoryNamespaces.NamespaceEntry namespace) implements BarEntry {
     }
+
+    record FolderEntry(String path) implements BarEntry { }
+    record NamespaceEntry(CategoryNamespaces.NamespaceEntry namespace) implements BarEntry { }
+    record UpEntry(String folder, Key category) implements BarEntry { }
 
     private final CraftEngineRecipePlugin plugin;
     private final CraftEngineData data;
@@ -74,7 +79,7 @@ final class BrowserCategoryView {
         return categories;
     }
 
-    List<BarEntry> barEntries(Player player) {
+    List<BarEntry> leaves(Player player) {
         Map<String, List<Category>> byNamespace = new LinkedHashMap<>();
         for (Category category : this.allTopCategories()) {
             byNamespace.computeIfAbsent(category.id().namespace(), ignored -> new ArrayList<>()).add(category);
@@ -91,6 +96,8 @@ final class BrowserCategoryView {
                 List<Category> categories = byNamespace.get(namespace.id());
                 if ("minecraft".equals(namespace.id()) && (categories == null || categories.isEmpty())) {
                     entries.add(new VanillaItemsEntry(namespace));
+                } else if (categories == null && this.plugin.externalRecipes().itemNamespaces().contains(namespace.id())) {
+                    entries.add(new NamespaceEntry(namespace));
                 } else if (categories != null) {
                     categories.forEach(category -> entries.add(new CategoryEntry(category)));
                 }
@@ -103,9 +110,54 @@ final class BrowserCategoryView {
         return entries;
     }
 
+    List<BarEntry> children(Player player, String folder) {
+        List<BarEntry> leaves = this.leaves(player);
+        if (GuiSession.of(player).unapplied()) return leaves;
+        return NavigationFolders.children(folder, leaves, this::folderOf, FolderEntry::new);
+    }
+
+    String folderOf(BarEntry entry) {
+        if (entry instanceof ButtonEntry button) {
+            return this.plugin.folders().folder(NavigationFolders.Kind.CATEGORY, button.button().placement());
+        }
+        String id;
+        if (entry instanceof CategoryEntry category) id = category.category().id().toString();
+        else if (entry instanceof VanillaItemsEntry) id = "minecraft";
+        else if (entry instanceof NamespaceEntry namespace) id = namespace.namespace().id();
+        else return "";
+        return this.plugin.folders().folder(NavigationFolders.Kind.CATEGORY, id);
+    }
+
+    String directory(GuiSession session) {
+        if (session.unapplied()) return "";
+        if (session.categoryFolder() != null) return NavigationFolders.parent(session.categoryFolder());
+        String id = session.currentCategory() == null ? session.categoryNamespace() : session.currentCategory().toString();
+        return id == null ? "" : this.plugin.folders().folder(NavigationFolders.Kind.CATEGORY, id);
+    }
+
+    List<BarEntry> barEntries(Player player) {
+        GuiSession session = GuiSession.of(player);
+        if (session.parentCategory() != null) {
+            List<BarEntry> siblings = new ArrayList<>();
+            Key parent = session.parentCategory();
+            siblings.add(new UpEntry(null, parent));
+            for (var member : this.data.categoryGraph().members(parent)) {
+                if (member.category() && !this.data.namespaces().isCategoryHidden(member.key().toString())
+                        && this.data.namespaces().canView(player, member.key().namespace())) {
+                    this.data.category(member.key()).ifPresent(category -> siblings.add(new CategoryEntry(category)));
+                }
+            }
+            return siblings;
+        }
+        String directory = this.directory(session);
+        List<BarEntry> entries = this.children(player, directory);
+        if (!directory.isEmpty()) entries.addFirst(new UpEntry(directory, null));
+        return entries;
+    }
+
     List<Category> visibleCategories(Player player) {
         List<Category> categories = new ArrayList<>();
-        for (BarEntry entry : this.barEntries(player)) {
+        for (BarEntry entry : this.leaves(player)) {
             if (entry instanceof CategoryEntry current
                     && this.data.namespaces().canView(player, current.category().id().namespace())) {
                 categories.add(current.category());
@@ -135,25 +187,54 @@ final class BrowserCategoryView {
                 continue;
             }
             BarEntry entry = entries.get(entryIndex);
-            if (entry instanceof CategoryEntry current) {
-                Category category = current.category();
-                gui.setSlotElement(slot, new SlotElement.Item(this.categoryIcon(
-                        player, category, category.id().equals(activeCategory), ui)));
-            } else if (entry instanceof ButtonEntry current) {
-                if (!this.data.namespaces().canViewButton(player, current.button())) {
-                    gui.setSlotElement(slot, null);
-                    continue;
-                }
-                gui.setSlotElement(slot, new SlotElement.Item(
-                        this.buttonEntryItem(player, current.button(), ui.categoryBarNamePrefix())));
-            } else if (entry instanceof VanillaItemsEntry current) {
-                Item item = this.data.namespaces().canView(player, "minecraft")
-                        ? this.vanillaItemsIcon(player, current.namespace(), ui)
-                        : Item.simple(ItemBridge.button(Material.BARRIER,
-                        this.accessDeniedComponent(player, "minecraft", ui), List.of()));
-                gui.setSlotElement(slot, new SlotElement.Item(item));
-            }
+            gui.setSlotElement(slot, new SlotElement.Item(this.item(player, entry, activeCategory, ui)));
         }
+    }
+
+    Item item(Player player, BarEntry entry, Key activeCategory, CerConfig ui) {
+        if (entry instanceof CategoryEntry current) {
+            Category category = current.category();
+            return this.categoryIcon(player, category, category.id().equals(activeCategory), ui);
+        }
+        if (entry instanceof ButtonEntry current) {
+            return this.data.namespaces().canViewButton(player, current.button())
+                    ? this.buttonEntryItem(player, current.button(), ui.categoryBarNamePrefix()) : Item.EMPTY;
+        }
+        if (entry instanceof VanillaItemsEntry current) {
+            return this.data.namespaces().canView(player, "minecraft") ? this.vanillaItemsIcon(player, current.namespace(), ui)
+                    : Item.simple(ItemBridge.button(Material.BARRIER, this.accessDeniedComponent(player, "minecraft", ui), List.of()));
+        }
+        if (entry instanceof NamespaceEntry current) {
+            String id = current.namespace().id();
+            return this.data.namespaces().canView(player, id)
+                    ? FolderItems.button(this.browser, ui, this.namespaceName(player, current.namespace()), false, false,
+                        FolderItems.namespaceIcon(this.plugin, player, id, Material.BUNDLE),
+                        viewer -> this.browser.openNamespaceItems(viewer, id, 0))
+                    : Item.simple(ItemBridge.button(Material.BARRIER, this.accessDeniedComponent(player, id, ui), List.of()));
+        }
+        if (entry instanceof UpEntry up) {
+            return FolderItems.button(this.browser, ui, this.plugin.lang(player).text("ui.folders.up"), true, false,
+                    viewer -> {
+                        if (up.category() != null) this.browser.openCategory(viewer, up.category(), 0);
+                        else this.browser.openCategoryFolder(viewer, up.folder(), 0, 0);
+                    });
+        }
+        String path = ((FolderEntry) entry).path();
+        return FolderItems.button(this.browser, ui, FolderItems.name(this.plugin, player, path, false), false,
+                path.equals(GuiSession.of(player).categoryFolder()),
+                FolderItems.folderIcon(this.plugin, player, NavigationFolders.Kind.CATEGORY, path),
+                FolderItems.folderLore(this.plugin, player, NavigationFolders.Kind.CATEGORY, path, ui), viewer -> {
+                    GuiSession session = GuiSession.of(viewer);
+                    int offset = NavigationFolders.parent(path).equals(this.directory(session)) ? session.categoryPage() : 0;
+                    this.browser.openCategoryFolder(viewer, path, offset, 0);
+                });
+    }
+
+    String namespaceName(Player player, CategoryNamespaces.NamespaceEntry namespace) {
+        String configured = LocalizedConfigText.resolve(this.plugin.lang(player), namespace.iconName().resolve(this.plugin.lang(player)));
+        if (configured == null || configured.isBlank()) return namespace.id();
+        return PlainTextComponentSerializer.plainText().serialize(this.browser.currentUi(player)
+                .mm(configured.replace("<name>", namespace.id())));
     }
 
     Item categoryNavItem(boolean next, int perPage, Key activeCategory, MenuView view) {
@@ -196,7 +277,7 @@ final class BrowserCategoryView {
                 .addClickHandler(click -> this.browser.handleClick(click.player(), () -> {
                     Player viewer = click.player();
                     Sounds.play(viewer, ui.sounds().click());
-                    this.browser.openCategory(viewer, category.id(), GuiSession.of(viewer).categoryPage());
+                    this.browser.openCategory(viewer, category.id(), 0);
                 })).build();
     }
 
@@ -258,8 +339,10 @@ final class BrowserCategoryView {
                         return;
                     }
                     Sounds.play(viewer, ui.sounds().click());
-                    this.browser.openCategory(
-                            viewer, category.id(), GuiSession.of(viewer).categoryPage());
+                    GuiSession session = GuiSession.of(viewer);
+                    String folder = this.folderOf(new CategoryEntry(category));
+                    int offset = folder.equals(this.directory(session)) ? session.categoryPage() : 0;
+                    this.browser.openCategory(viewer, category.id(), offset);
                 })).build();
     }
 

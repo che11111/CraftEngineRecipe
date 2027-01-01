@@ -1,0 +1,151 @@
+{
+  "copyright": "일부 아이템 아이콘은 타사 플러그인에서 가져왔으며, 페이지에 쓰인 텍스처 중 일부는 CraftEngineRecipe(CER)에서 제공합니다. 저작권은 각 원작자에게 있습니다. CER-Web을 배포하려면 허가를 받아야 하며, CER 리소스는 해당 라이선스가 허용하는 범위 내에서 사용해야 합니다.",
+  "navigation": {
+    "browse": "조합법",
+    "exhibition": "레시피 전시관",
+    "settings": "설정",
+    "previous": "이전",
+    "next": "다음",
+    "back": "돌아가기",
+    "close": "닫기"
+  },
+  "browser": {
+    "exportImage": "레시피 이미지 저장",
+    "exportingImage": "저장 중…",
+    "exportImageFailed": "레시피 이미지를 저장할 수 없습니다. 다시 시도해 주세요.",
+    "search": "이름, 아이템 또는 조합법 검색",
+    "noMatches": "검색 결과 없음",
+    "recipeCount": "{count} 조합법",
+    "showRecipes": "제작법",
+    "showUses": "사용처",
+    "recipeInfo": "조합법 정보",
+    "preview": "레시피 미리보기"
+  },
+  "stations": {
+    "directories": "작업대 폴더",
+    "uncategorized": "미분류",
+    "heading": "작업대",
+    "all": "모든 작업대"
+  },
+  "settings": {
+    "stationLayout": "데스크톱 작업대 배치",
+    "stationLayoutHint": "왼쪽 배치에서는 작업대 폴더, 작업대, 아이템, 레시피를 네 열로 표시합니다. 좁은 화면에서는 상단 가로 배치를 사용합니다.",
+    "stationLayoutOptions": {
+      "top": "상단 가로 배치",
+      "sidebar": "왼쪽 네 열"
+    },
+    "theme": "테마",
+    "themeOptions": {
+      "system": "시스템 설정",
+      "light": "라이트 모드",
+      "dark": "다크 모드"
+    },
+    "language": "언어",
+    "sounds": "게임 효과음",
+    "fold": "플레이어 인벤토리 접기",
+    "foldHint": "256 × 256 상자 텍스처의 맨 위가 Y=0입니다. Y={from}~{to}행(양 끝 포함, 총 {height}px)을 접고 아래쪽 테두리는 유지합니다.",
+    "loadFailed": "선택한 언어를 불러올 수 없습니다."
+  },
+  "exhibition": {
+    "totals": {
+      "recipes": "전체 레시피",
+      "stations": "전체 작업대",
+      "items": "전체 아이템 수",
+      "ingredients": "재료 종류",
+      "products": "결과물 종류"
+    },
+    "highlights": {
+      "stations": "레시피가 가장 많은 작업대",
+      "ingredients": "가장 많이 쓰이는 재료",
+      "products": "제작법이 가장 많은 아이템"
+    },
+    "rankings": {
+      "source": "결과물 출처",
+      "allSources": "모든 출처",
+      "showTopTen": "상위 10개 보기",
+      "showTopThree": "상위 3개만 보기",
+      "emptySource": "이 출처에는 순위를 매길 결과물이 없습니다.",
+      "title": "제작 경로 순위",
+      "sortBy": {
+        "overall": "종합 순위",
+        "steps": "전체 제작 단계순",
+        "itemKinds": "아이템 종류순",
+        "itemQuantity": "전체 아이템 개수순",
+        "branches": "분기 수순"
+      },
+      "metrics": {
+        "overall": "종합 점수",
+        "steps": "전체 제작 단계",
+        "itemKinds": "아이템 종류",
+        "itemQuantity": "전체 아이템 수",
+        "branches": "분기 수",
+        "depth": "최장 경로 단계"
+      },
+      "product": "결과물",
+      "loading": "순위 계산 중…"
+    }
+  },
+  "chain": {
+    "heading": "제작 경로",
+    "view": "경로 보기",
+    "canvas": "제작 관계도 보기",
+    "materials": "기본 재료",
+    "craftOrder": "제작 순서",
+    "batches": "{count} 회",
+    "externalInput": "순환에 필요한 외부 재료",
+    "noInputs": "소모 재료 없음",
+    "expandAll": "모두 펼치기",
+    "collapseAll": "모두 접기",
+    "workstations": "작업대 제작법",
+    "stationNotFound": "이 작업대의 제작법이 포함되어 있지 않습니다."
+  },
+  "graph": {
+    "legend": {
+      "title": "그래프 범례",
+      "ingredient": "점선 테두리 · 재료",
+      "station": "원형 · 작업대",
+      "product": "실선 테두리 · 제작 단계 및 목표 아이템",
+      "stationRecipe": "점선 테두리 · 작업대 제작법",
+      "dependency": "점선 · 레시피에서 사용하는 작업대",
+      "flow": "실선 · 재료의 흐름 또는 제작 결과",
+      "selection": "선택한 노드와의 관계"
+    },
+    "heading": "제작 관계도",
+    "cut": "가지 자르기",
+    "restore": "캔버스 복원",
+    "restoreConfirm": "전체 캔버스를 복원하고 변경 사항을 초기화할까요?",
+    "emptyCanvas": "제작 경로를 잘라냈습니다. 전체 경로를 다시 표시하려면 ‘캔버스 복원’을 선택하세요.",
+    "zoomOut": "축소",
+    "zoomIn": "확대",
+    "fit": "전체 보기",
+    "target": "최종 결과",
+    "ingredient": "재료",
+    "step": "제작 단계",
+    "viewStep": "레시피 보기",
+    "focusTarget": "결과로 이동",
+    "fullscreen": "전체 화면",
+    "exitFullscreen": "전체 화면 종료",
+    "copyLink": "링크 복사",
+    "linkCopied": "링크를 복사했습니다",
+    "copyManually": "이 링크를 직접 복사하세요",
+    "download": "고해상도 이미지 저장",
+    "downloadFailed": "이미지를 저장하지 못했습니다.",
+    "station": "작업대",
+    "stationRecipe": "작업대 제작법",
+    "stationLink": "점선: 이 제작법에 사용되는 작업대"
+  },
+  "itemData": {
+    "heading": "아이템 데이터",
+    "id": "CER 아이템 ID",
+    "provider": "제공자",
+    "material": "기본 재료",
+    "model": "아이템 모델",
+    "durability": "남은 내구도",
+    "enchantments": "마법 부여",
+    "stored": "저장된 마법 부여",
+    "potion": "기본 물약",
+    "decodedData": "디코딩된 원시 아이템 데이터(Base64)",
+    "loadingData": "아이템 데이터를 불러오는 중…",
+    "unavailable": "아이템 데이터를 사용할 수 없습니다."
+  }
+}

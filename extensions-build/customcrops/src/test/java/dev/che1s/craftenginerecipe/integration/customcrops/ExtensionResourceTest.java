@@ -18,6 +18,9 @@ class ExtensionResourceTest {
     void packagesOwnLanguageAndSharedFontCanvas() throws Exception {
         assertNotNull(resource("lang/zh_CN.yml"));
         assertNotNull(resource("lang/en_US.yml"));
+        YamlConfiguration extension = yaml("extension.yml");
+        assertEquals("星露谷种植", extension.getString("names.zh_CN"));
+        assertEquals("星露谷種植", extension.getString("names.zh_TW"));
         YamlConfiguration metadata = yaml("resourcepack/cer_ccrops_gui/pack.yml");
         YamlConfiguration gui = yaml("resourcepack/cer_ccrops_gui/configuration/gui.yml");
         assertEquals("cer_ccrops_gui", metadata.getString("namespace"));
@@ -28,7 +31,7 @@ class ExtensionResourceTest {
             BufferedImage image = ImageIO.read(input);
             assertEquals(256, image.getWidth());
             assertEquals(256, image.getHeight());
-            assertEquals(new Rectangle(3, 13, 170, 114), alphaBounds(image));
+            assertEquals(new Rectangle(0, 0, 176, 138), alphaBounds(image));
         }
     }
 

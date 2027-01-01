@@ -1,19 +1,19 @@
-# CraftEngineRecipe - 基于 CraftEngine 的物品分类与配方浏览插件
+# CraftEngineRecipe - 基于 CraftEngine 的物品分类与配方浏览插件 / Item categories and recipe browsing for CraftEngine.
 
 # CER 自定义配方统一从 recipes 文件夹递归加载 .yml/.yaml；示例为 example/recipes/recipes-example.yml。
 # Custom displays load recursively from .yml/.yaml files under recipes; see example/recipes/recipes-example.yml.
 sources:
-  # 来源启用状态统一保存在 integrations.yml 的 integrations.<来源>.mode。
-  # Source modes live in integrations.yml; legacy sources.* switches migrate there automatically.
+  # 来源启用状态保存在 extdata/<来源>/integration.yml 的 mode。
+  # Source modes and options live in extdata/<source>/integration.yml.
   # 控制 CraftEngine 来源在 recipes/craftengine/ 不存在时导出一次。
   # Controls the one-time CraftEngine export when recipes/craftengine/ is absent.
-  # 可选适配插件由下方 integrations.<来源>.export-missing 独立控制。
-  # Optional integrations use integrations.<source>.export-missing.
+  # 可选适配插件由各来源的 export-missing 独立控制。
+  # Optional integrations use their own export-missing.
   export-missing: true
   # 控制 CraftEngine 来源是否在插件重载后删除并重新导出 recipes/craftengine/。
   # Controls whether recipes/craftengine/ is refreshed after a plugin reload.
-  # 可选适配插件由下方 integrations.<来源>.reexport-on-reload 独立控制。
-  # Optional integrations use integrations.<source>.reexport-on-reload.
+  # 可选适配插件由各来源的 reexport-on-reload 独立控制。
+  # Optional integrations use their own reexport-on-reload.
   # 来源插件缺失或读取失败时保留旧文件。默认 false。
   # Keep old files when a source plugin is missing or cannot be read. Defaults to false.
   reexport-on-reload: false
@@ -22,8 +22,8 @@ sources:
   reexport-craftengine-on-ce-reload: true
 
 # ---------- 适配插件与分类预设 / Integrations and category presets ----------
-# 适配插件开关和命名空间预设统一位于 integrations.yml。
-# Integration switches and namespace presets are stored together in integrations.yml.
+# 适配插件开关和预设状态位于 extdata/<扩展 ID>/integration.yml。
+# Integration switches and preset state are stored per extension in extdata/<extension-id>/integration.yml.
 
 # ---------- 索引构建提示 / Index build notifications ----------
 indexing:
@@ -38,6 +38,9 @@ indexing:
 
 # ---------- 配方文件 / Recipe files ----------
 recipes:
+  # 为之后的来源导出单独生成 data/、layouts/、lang/。两种格式均可随时读取。
+  # Write separate data, layout and language files on subsequent source exports.
+  split-export: false
   # 监听 recipes/ 下 YAML 的修改并自动重载，不再需要手动执行 /cer reload all。
   # Watch YAML changes under recipes/ and reload automatically without /cer reload all.
   auto-reload: true
@@ -70,8 +73,8 @@ name-prefixes:
 # Startup or /cer reload all adds missing settings and defaults while preserving existing values.
 
 # 支持 en_US、zh_CN、zh_TW、ja_JP、ko_KR、de_DE、fr_FR、es_ES、ru_RU；未知语言回退英文。
-# Players may override their own language from Personalization.
-# The default locale follows the server Locale; unsupported languages fall back to en_US.
+# Players may override their own language from Personalization. / 玩家可在个性化页面选择自己的语言。
+# The default locale follows the server Locale; unsupported languages fall back to en_US. / 默认使用服务器语言，不支持的语言回退到 en_US。
 
 # ---------- 主菜单材质包 / Main menu pack ----------
 menu-packs:

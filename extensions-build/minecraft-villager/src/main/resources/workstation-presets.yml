@@ -1,0 +1,7 @@
+schema: 2
+folder:
+  id: minecraft
+  icons:
+    - minecraft:crafting_table
+navigation:
+  - id: villager_trades:trading

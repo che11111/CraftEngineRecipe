@@ -1,11 +1,13 @@
 package dev.che1s.craftenginerecipe.integration.farmersdelight;
 
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.recipe.presentation.KaleidoscopePresentation;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
 import dev.che1s.craftenginerecipe.api.RecipeResult;
 import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
+import dev.che1s.craftenginerecipe.api.extension.FDReflection;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 import dev.che1s.craftenginerecipe.api.extension.SourceText;
@@ -56,6 +58,7 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
     private static final String KALEIDOSCOPE_SOURCE = "kaleidoscope";
     private static final String KC_STOCKPOT_ID = "kc:stockpot";
     private static final String KC_STOCKPOT_ICON = "kaleidoscopecookery:stockpot";
+    private static final String KC_STOCKPOT_TITLE_KEY = "title.kaleidoscope_stockpot";
     private static final String KC_STOCKPOT_TITLE = "森罗物语·高汤锅";
     private static final String KC_STOCKPOT_PERMISSION = "kaleidoscopecookery.recipe.browse";
     private static final List<String> KC_STOCKPOT_PATTERN = List.of(
@@ -386,7 +389,8 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
      */
     private List<DisplayRecipe> kaleidoscopeStockpotProjection(List<DisplayRecipe> recipes) {
         List<DisplayRecipe> projected = new ArrayList<>();
-        RecipeLayout layout = RecipeLayout.patterned(KC_STOCKPOT_PATTERN, KC_STOCKPOT_TITLE);
+        String stockpotTitle = this.text.deferred(KC_STOCKPOT_TITLE_KEY, KC_STOCKPOT_TITLE);
+        RecipeLayout layout = RecipeLayout.patterned(KC_STOCKPOT_PATTERN, stockpotTitle);
         List<Integer> ingredientSlots = contentSlots(KC_STOCKPOT_PATTERN, 'A');
         List<Integer> resultSlots = contentSlots(KC_STOCKPOT_PATTERN, 'B');
         for (DisplayRecipe recipe : recipes) {
@@ -404,15 +408,15 @@ public final class FarmersDelightRecipeSource implements RecipeSource {
                 results.add(new RecipeResult(result.item(), result.amount(),
                         takeSlot(resultSlots, usedResultSlots), result.note(), result.viewerLore()));
             }
-            projected.add(new DisplayRecipe(
+            projected.add(KaleidoscopePresentation.withStockpotInformation(new DisplayRecipe(
                     kaleidoscopeStockpotId(recipe.id()),
-                    new RecipeWorkstation(KC_STOCKPOT_ID, RecipeItem.of(KC_STOCKPOT_ICON), KC_STOCKPOT_TITLE),
+                    new RecipeWorkstation(KC_STOCKPOT_ID, RecipeItem.of(KC_STOCKPOT_ICON), stockpotTitle),
                     layout,
                     ingredients,
                     results,
                     recipe.description(),
                     KC_STOCKPOT_PERMISSION,
-                    player -> this.enabled.getAsBoolean()));
+                    player -> this.enabled.getAsBoolean())));
         }
         return List.copyOf(projected);
     }

@@ -1,0 +1,6 @@
+images:
+  cer_quickshop_gui:recipe_chest_shop:
+    file: cer_quickshop_gui:gui/recipe_chest_shop.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

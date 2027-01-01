@@ -1,0 +1,148 @@
+# 每个条目对应一个工作站。将 enabled 设为 false 即可停用该机器。
+# name 是工作站标题，icon 是代表物品，ui 是 CraftEngine 图片 ID。
+# outputs 按顺序填入右上角的四个产物槽，每个条目写一个物品 ID。
+machines:
+  # 投影种植橡树，树叶的树苗、木棍和苹果也进入收集系统。
+  tnt_tree_farm:
+    enabled: true
+    name: 生电机器·TNT刷木机
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_tnt_tree_farm
+    outputs:
+      - minecraft:oak_log
+      - minecraft:oak_sapling
+      - minecraft:stick
+      - minecraft:apple
+
+  tnt_cobblestone_generator:
+    enabled: true
+    name: 生电机器·TNT刷石机
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_tnt_cobblestone_generator
+    outputs:
+      - minecraft:cobblestone
+
+  iron_farm:
+    enabled: true
+    name: 生电机器·刷铁机
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_iron_farm
+    outputs:
+      - minecraft:iron_ingot
+      - minecraft:poppy
+
+  slime_farm:
+    enabled: true
+    name: 生电机器·史莱姆农场
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_slime_farm
+    outputs:
+      - minecraft:slime_ball
+
+  carpet_duplicator:
+    enabled: true
+    name: 生电机器·地毯机
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_carpet_duplicator
+    outputs:
+      - minecraft:white_carpet
+
+  guardian_farm:
+    enabled: true
+    name: 生电机器·守卫者塔
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_guardian_farm
+    outputs:
+      - minecraft:prismarine_shard
+      - minecraft:prismarine_crystals
+      - minecraft:cod
+
+  enderman_farm:
+    enabled: true
+    name: 生电机器·小黑塔
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_enderman_farm
+    outputs:
+      - minecraft:ender_pearl
+
+  sand_duplicator:
+    enabled: true
+    name: 生电机器·末地门刷沙机
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_sand_duplicator
+    outputs:
+      - minecraft:sand
+      - minecraft:white_concrete_powder
+
+  concrete_converter:
+    enabled: true
+    name: 生电机器·末地门固化机
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_concrete_converter
+    outputs:
+      - minecraft:white_concrete
+
+  # 投影也分拣箭。这里选四种主要产物，分别来自史莱姆、苦力怕、骷髅和女巫。
+  swamp_mob_farm:
+    enabled: true
+    name: 生电机器·沼泽刷怪塔
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_swamp_mob_farm
+    outputs:
+      - minecraft:slime_ball
+      - minecraft:gunpowder
+      - minecraft:bone
+      - minecraft:redstone
+
+  shulker_farm:
+    enabled: true
+    name: 生电机器·潜影贝农场
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_shulker_farm
+    outputs:
+      - minecraft:shulker_shell
+
+  gold_farm:
+    enabled: true
+    name: 生电机器·猪人塔
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_gold_farm
+    outputs:
+      - minecraft:gold_nugget
+      - minecraft:rotten_flesh
+      - minecraft:golden_sword
+      - minecraft:gold_ingot
+
+  moss_bonemeal_farm:
+    enabled: true
+    name: 生电机器·苔藓骨粉机
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_moss_bonemeal_farm
+    outputs:
+      - minecraft:bone_meal
+      - minecraft:moss_block
+      - minecraft:azalea
+      - minecraft:moss_carpet
+
+  # 绿宝石、不死图腾、红石粉和鞍代表袭击队伍的主要或特色掉落。
+  raid_farm:
+    enabled: true
+    name: 生电机器·袭击塔
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_raid_farm
+    outputs:
+      - minecraft:emerald
+      - minecraft:totem_of_undying
+      - minecraft:redstone
+      - minecraft:saddle
+
+  rail_duplicator:
+    enabled: true
+    name: 生电机器·铁轨复制机
+    icon: minecraft:white_stained_glass
+    ui: cer_redstone_machines_gui:recipe_rail_duplicator
+    outputs:
+      - minecraft:rail
+      - minecraft:powered_rail
+      - minecraft:detector_rail
+      - minecraft:activator_rail

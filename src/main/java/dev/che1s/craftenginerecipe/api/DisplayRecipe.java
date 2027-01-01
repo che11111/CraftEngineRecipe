@@ -33,6 +33,13 @@ public record DisplayRecipe(String id, RecipeWorkstation workstation, RecipeLayo
         if (slot >= 0 && !occupied.add(slot)) throw new IllegalArgumentException(label + " overlaps another item or layout control at " + slot);
     }
 
+    /** 酿造时原药水随反应转为产物，应作为制作步骤的原料计入。 */
+    public boolean consumes(RecipeIngredient ingredient) {
+        return ingredient.role() == RecipeIngredient.Role.INGREDIENT
+                || (ingredient.role() == RecipeIngredient.Role.CONTAINER
+                && ("brewing".equals(layout.page()) || workstation.id().equals("minecraft:brewing")));
+    }
+
     /** 在查看者所属的实体调度器上调用。来源插件提供的判断函数必须遵守该调度器的线程规则。 */
     public boolean canView(Player player) {
         return player != null && (this.permission == null || player.hasPermission(this.permission))

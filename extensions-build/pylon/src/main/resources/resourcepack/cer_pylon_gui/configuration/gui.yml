@@ -1,0 +1,41 @@
+images:
+  cer_pylon_gui:flow:
+    file: cer_pylon_gui:gui/flow.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_pylon_gui:exchange:
+    file: cer_pylon_gui:gui/exchange.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_pylon_gui:grid:
+    file: cer_pylon_gui:gui/grid.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_pylon_gui:crafting:
+    file: cer_pylon_gui:gui/crafting.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_pylon_gui:smeltery:
+    file: cer_pylon_gui:gui/smeltery.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_pylon_gui:assembly:
+    file: cer_pylon_gui:gui/assembly.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_pylon_gui:milling:
+    file: cer_pylon_gui:gui/milling.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_pylon_gui:altar:
+    file: cer_pylon_gui:gui/altar.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

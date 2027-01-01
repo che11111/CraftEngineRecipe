@@ -1,0 +1,8 @@
+schema: 1
+presets:
+  - id: customfishing
+    folder: customfishing
+    icons: [customfishing:rainbow_fish, minecraft:tropical_fish]
+    authors:
+      - XiaoMoMi
+    visibility: player

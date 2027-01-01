@@ -22,8 +22,7 @@ descriptions:
   fr_FR: Importe les recettes de marmite, planche à découper, poêle et modules complémentaires de Farmer's Delight.
   es_ES: Importa recetas de olla, tabla de cortar, sartén y complementos de Farmer's Delight.
   ru_RU: Импортирует рецепты котла, разделочной доски, сковороды и дополнений Farmer's Delight.
-authors:
-  - che1s
+author: che1s
 supported-languages:
   - en_US
   - zh_CN
@@ -52,6 +51,8 @@ integration-defaults:
   export-missing: true
   reexport-on-reload: true
   reexport-craftengine-on-ce-reload: true
+  # 同时启用森罗物语时，另外在高汤锅中展示农夫乐事烹饪锅的配方。
+  # Also show Farmer's Delight cooking pot recipes in the stockpot when Kaleidoscope Cookery is enabled.
   kaleidoscope-stockpot-projection: true
 integration-button:
   icons:

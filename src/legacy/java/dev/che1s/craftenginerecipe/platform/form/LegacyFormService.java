@@ -262,7 +262,12 @@ final class LegacyFormService implements Listener {
                 if (field instanceof TextDialogInput text) {
                     this.waiting = new Input(text, new ChatInputDraft(text.multiline() != null, text.maxLength()));
                     this.player.closeInventory();
-                    this.player.sendMessage(text.label());
+                    String initial = String.valueOf(this.values.value(field.key()));
+                    Component prompt = text.label();
+                    if (text.multiline() == null && !initial.isEmpty() && initial.length() <= 256) {
+                        prompt = prompt.clickEvent(net.kyori.adventure.text.event.ClickEvent.suggestCommand(initial));
+                    }
+                    this.player.sendMessage(prompt);
                     this.player.sendMessage(text(this.player, text.multiline() == null ? "enter-text" : "enter-lines",
                             text.multiline() == null
                                     ? "在聊天输入新值；/clear 清空，/cancel 取消。"

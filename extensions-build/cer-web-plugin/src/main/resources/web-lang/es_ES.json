@@ -1,0 +1,151 @@
+{
+  "copyright": "Algunos iconos de objetos provienen de plugins de terceros, y CraftEngineRecipe (CER) proporciona algunas texturas de las páginas. Los derechos de autor corresponden a sus respectivos creadores originales. Para desplegar CER-Web se requiere autorización. Los recursos de CER deben utilizarse dentro de los límites de la licencia correspondiente.",
+  "navigation": {
+    "browse": "Recetas",
+    "exhibition": "Galería de recetas",
+    "settings": "Ajustes",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "back": "Volver",
+    "close": "Cerrar"
+  },
+  "browser": {
+    "exportImage": "Exportar imagen de la receta",
+    "exportingImage": "Exportando…",
+    "exportImageFailed": "No se pudo exportar la imagen de la receta. Inténtalo de nuevo.",
+    "search": "Buscar nombre, objeto o receta",
+    "noMatches": "Sin resultados",
+    "recipeCount": "{count} recetas",
+    "showRecipes": "Fabricación",
+    "showUses": "Usos",
+    "recipeInfo": "Información",
+    "preview": "Vista de la receta"
+  },
+  "stations": {
+    "directories": "Carpetas de estaciones",
+    "uncategorized": "Sin categoría",
+    "heading": "Estaciones",
+    "all": "Todas las estaciones"
+  },
+  "settings": {
+    "stationLayout": "Distribución de estaciones en escritorio",
+    "stationLayoutHint": "La vista lateral muestra carpetas de estaciones, estaciones, objetos y recetas en cuatro columnas. En pantallas estrechas se usa la barra superior.",
+    "stationLayoutOptions": {
+      "top": "Barra superior",
+      "sidebar": "Cuatro columnas"
+    },
+    "theme": "Tema",
+    "themeOptions": {
+      "system": "Sistema",
+      "light": "Modo claro",
+      "dark": "Modo oscuro"
+    },
+    "language": "Idioma",
+    "sounds": "Sonidos del juego",
+    "fold": "Contraer el inventario del jugador",
+    "foldHint": "En la textura del cofre de 256 × 256 píxeles (Y=0 arriba), se ocultan las filas {from} a {to}, ambas incluidas ({height} px). Se conserva el borde inferior.",
+    "loadFailed": "No se pudo cargar el idioma seleccionado."
+  },
+  "exhibition": {
+    "totals": {
+      "recipes": "Recetas",
+      "stations": "Estaciones",
+      "items": "Objetos totales",
+      "ingredients": "Ingredientes distintos",
+      "products": "Productos distintos"
+    },
+    "highlights": {
+      "stations": "Estaciones con más recetas",
+      "ingredients": "Ingredientes más usados",
+      "products": "Productos con más recetas"
+    },
+    "rankings": {
+      "source": "Origen del producto",
+      "allSources": "Todos los orígenes",
+      "showTopTen": "Ver los 10 primeros",
+      "showTopThree": "Ver solo los 3 primeros",
+      "emptySource": "No hay productos que clasificar de este origen.",
+      "title": "Clasificación de cadenas",
+      "sortBy": {
+        "overall": "Clasificación general",
+        "steps": "Más pasos de fabricación",
+        "itemKinds": "Más objetos distintos",
+        "itemQuantity": "Más objetos en total",
+        "branches": "Más ramas"
+      },
+      "metrics": {
+        "overall": "Puntuación general",
+        "steps": "Pasos totales",
+        "itemKinds": "Objetos distintos",
+        "itemQuantity": "Total de objetos",
+        "branches": "Ramas",
+        "depth": "Rama más larga (pasos)"
+      },
+      "product": "Producto",
+      "loading": "Calculando la clasificación…"
+    }
+  },
+  "chain": {
+    "heading": "Cadena de fabricación",
+    "view": "Ver cadena",
+    "canvas": "Ver el grafo",
+    "materials": "Materiales básicos",
+    "craftOrder": "Orden de fabricación",
+    "batches": "{count} lotes",
+    "externalInput": "Aporte externo para el ciclo",
+    "noInputs": "Sin ingredientes",
+    "expandAll": "Expandir todo",
+    "collapseAll": "Contraer todo",
+    "workstations": "Recetas de estaciones",
+    "stationNotFound": "No se incluye una receta para fabricar esta estación."
+  },
+  "graph": {
+    "legend": {
+      "title": "Leyenda del gráfico",
+      "ingredient": "Borde discontinuo · Ingrediente",
+      "station": "Círculo · Estación de trabajo",
+      "product": "Borde continuo · Paso de receta y producto objetivo",
+      "stationRecipe": "Borde discontinuo · Receta de la estación",
+      "dependency": "Línea discontinua · Estación usada por una receta",
+      "flow": "Línea continua · Ingrediente o resultado de elaboración",
+      "selection": "Relación con la selección"
+    },
+    "heading": "Árbol de elaboración",
+    "cut": "Cortar rama",
+    "restore": "Restaurar lienzo",
+    "restoreConfirm": "¿Restaurar el lienzo completo y descartar los cambios?",
+    "emptyCanvas": "Se ha cortado la cadena. Selecciona «Restaurar lienzo» para volver a verla completa.",
+    "zoomOut": "Alejar",
+    "zoomIn": "Acercar",
+    "fit": "Ajustar",
+    "target": "Producto final",
+    "ingredient": "Ingrediente",
+    "step": "Paso",
+    "viewStep": "Ver receta",
+    "focusTarget": "Centrar producto",
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado",
+    "copyManually": "Copia este enlace manualmente",
+    "download": "Descargar imagen HD",
+    "downloadFailed": "No se pudo guardar la imagen.",
+    "station": "Estación",
+    "stationRecipe": "Receta de estación",
+    "stationLink": "Línea discontinua: estación usada por esta receta"
+  },
+  "itemData": {
+    "heading": "Datos del objeto",
+    "id": "ID de objeto de CER",
+    "provider": "Proveedor",
+    "material": "Material base",
+    "model": "Modelo del objeto",
+    "durability": "Durabilidad restante",
+    "enchantments": "Encantamientos",
+    "stored": "Encantamientos almacenados",
+    "potion": "Poción base",
+    "decodedData": "Datos sin procesar decodificados del objeto (Base64)",
+    "loadingData": "Cargando datos del objeto…",
+    "unavailable": "Los datos del objeto no están disponibles."
+  }
+}

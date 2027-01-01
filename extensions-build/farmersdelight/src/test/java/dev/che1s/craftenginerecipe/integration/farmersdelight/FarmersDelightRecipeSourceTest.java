@@ -1,5 +1,7 @@
 package dev.che1s.craftenginerecipe.integration.farmersdelight;
 
+import dev.che1s.craftenginerecipe.api.extension.FDReflection;
+
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
@@ -86,7 +88,7 @@ class FarmersDelightRecipeSourceTest {
         assertEquals(Map.of("kc:stockpot", "kaleidoscope-stockpot"), source.outputFileNames());
 
         List<RecipeIngredient> originalIngredients = realIngredients(original);
-        assertEquals(originalIngredients.size(), projection.ingredients().size());
+        assertEquals(originalIngredients.size() + 2, projection.ingredients().size());
         for (int index = 0; index < originalIngredients.size(); index++) {
             RecipeIngredient before = originalIngredients.get(index);
             RecipeIngredient after = projection.ingredients().get(index);
@@ -95,7 +97,9 @@ class FarmersDelightRecipeSourceTest {
             assertEquals(before.amount(), after.amount());
             assertEquals(before.role(), after.role());
         }
-        assertEquals(List.of(5, 6), projection.ingredients().stream()
+        assertTrue(projection.ingredients().stream().skip(originalIngredients.size()).allMatch(panel ->
+                "cer_kc_gui:note".equals(dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation.descriptionModel(projection, panel))));
+        assertEquals(List.of(5, 6, 33, 34), projection.ingredients().stream()
                 .map(RecipeIngredient::slot).toList());
         RecipeResult originalResult = original.results().getFirst();
         RecipeResult projectedResult = projection.results().getFirst();

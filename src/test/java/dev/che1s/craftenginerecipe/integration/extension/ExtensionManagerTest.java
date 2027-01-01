@@ -25,6 +25,29 @@ class ExtensionManagerTest {
     @TempDir Path temporary;
 
     @Test
+    void integrationDefaultsRetainYamlTypesAndComments() throws Exception {
+        var descriptor = new YamlConfiguration();
+        descriptor.loadFromString("""
+                integration-defaults:
+                  mode: ask
+                  cultivation: false
+                  export-missing: true
+                  label: 'true'
+                  gui:
+                    # 界面主题
+                    # Interface theme
+                    theme: standard
+                """);
+        var defaults = ExtensionManager.loadIntegrationDefaults(descriptor);
+        assertEquals(Map.of("cultivation", false, "export-missing", true, "label", "true", "gui.theme", "standard"), defaults.options());
+        assertEquals(List.of("界面主题", "Interface theme"), defaults.comments().get("gui.theme"));
+        assertFalse(defaults.option("cultivation", true));
+        assertTrue(defaults.option("export-missing", false));
+        assertEquals("standard", defaults.option("gui.theme", "legacy"));
+        assertEquals("custom", defaults.option("gui.unknown", "custom"));
+    }
+
+    @Test
     void normalizesBukkitSnapshotSuffixesBeforeExtensionChecks() {
         assertEquals("1.21.1", ExtensionManager.normalizeMinecraftVersion("1.21.1-R0.1-SNAPSHOT"));
         assertEquals("1.21.11", ExtensionManager.normalizeMinecraftVersion(" 1.21.11 "));
@@ -70,8 +93,8 @@ class ExtensionManagerTest {
                 ExtensionManager.canonicalJarName("cer-ext-craftengine_v1.2.0.0.jar"));
         assertEquals("cer-ext-farmersdelight.jar",
                 ExtensionManager.canonicalJarName("cer-ext-farmersdelight.jar"));
-        assertEquals("cer-ext-private-alchemy.jar",
-                ExtensionManager.canonicalJarName("cer-ext-private-alchemy_v26.3+build.4.jar"));
+        assertEquals("cer-ext-trailandtalesdelight.jar",
+                ExtensionManager.canonicalJarName("cer-ext-trailandtalesdelight_v26.3+build.4.jar"));
     }
 
     @Test
@@ -85,6 +108,46 @@ class ExtensionManagerTest {
 
         Files.delete(second);
         assertEquals(initial, ExtensionManager.fingerprint(List.of(first)));
+    }
+
+    @Test
+    void sharedResourcePackIsAcceptedOnlyWhenBundledContentsMatch() throws Exception {
+        Path first = resourcePackJar("worldgen-one.jar", "same texture");
+        Path identical = resourcePackJar("worldgen-two.jar", "same texture");
+        Path different = resourcePackJar("worldgen-three.jar", "different texture");
+
+        assertTrue(ExtensionManager.sameResourcePackContents(
+                first, identical, "cer_minecraft_worldgen_gui"));
+        assertFalse(ExtensionManager.sameResourcePackContents(
+                first, different, "cer_minecraft_worldgen_gui"));
+    }
+
+    @Test
+    void worldgenExtensionsDeclareAndBundleTheSameResourcePack() throws Exception {
+        String pack = "cer_minecraft_worldgen_gui";
+        Path craftEngine = Path.of("extensions-build", "craftengine-worldgen",
+                "src/main/resources/resourcepack", pack);
+        Path minecraft = Path.of("extensions-build", "minecraft-worldgen",
+                "src/main/resources/resourcepack", pack);
+        for (String module : List.of("craftengine-worldgen", "minecraft-worldgen")) {
+            YamlConfiguration extension = YamlConfiguration.loadConfiguration(Path.of(
+                    "extensions-build", module, "src/main/resources/extension.yml").toFile());
+            assertEquals(List.of(pack), extension.getStringList("resource-packs"), module);
+        }
+        assertEquals(resourceFiles(craftEngine), resourceFiles(minecraft));
+    }
+
+    private static Map<String, String> resourceFiles(Path directory) throws Exception {
+        try (var paths = Files.walk(directory)) {
+            return paths.filter(Files::isRegularFile).collect(java.util.stream.Collectors.toMap(
+                    path -> directory.relativize(path).toString(), path -> {
+                        try {
+                            return java.util.Base64.getEncoder().encodeToString(Files.readAllBytes(path));
+                        } catch (java.io.IOException error) {
+                            throw new java.io.UncheckedIOException(error);
+                        }
+                    }));
+        }
     }
 
     @Test
@@ -120,8 +183,7 @@ class ExtensionManagerTest {
                 "farmersdelightpro", "farmersdelightpro",
                 "trailandtalesdelight", "trailtalesdelight",
                 "kaleidoscope", "kaleidoscope",
-                "customcrops", "customcrops",
-                "private_alchemy", "private-alchemy");
+                "customcrops", "customcrops");
         DocumentBuilderFactory pomFactory = DocumentBuilderFactory.newInstance();
         pomFactory.setNamespaceAware(true);
 
@@ -137,14 +199,19 @@ class ExtensionManagerTest {
                     "/*[local-name()='project']/*[local-name()='version']", pom).trim();
             assertFalse(moduleVersion.isBlank(), entry.getKey() + " must declare its own version");
             assertEquals(moduleVersion, yaml.getString("version"), entry.getKey());
-            assertEquals(">=1.2.0-alpha5", yaml.getString("requires-cer"), entry.getKey());
+            String requiredCore = switch (entry.getKey()) {
+                case "minecraft_cultivation", "craftengine_cultivation" -> ">=1.2.0-alpha13";
+                case "kaleidoscope" -> ">=1.2.0-alpha11";
+                default -> ">=1.2.0-alpha5";
+            };
+            assertEquals(requiredCore, yaml.getString("requires-cer"), entry.getKey());
             for (String locale : dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales()) {
                 assertFalse(yaml.getString("names." + locale, "").isBlank(),
                         entry.getKey() + " names." + locale);
                 assertFalse(yaml.getString("descriptions." + locale, "").isBlank(),
                         entry.getKey() + " descriptions." + locale);
             }
-            assertFalse(yaml.getStringList("authors").isEmpty(), entry.getKey());
+            assertEquals("che1s", yaml.getString("author"), entry.getKey());
             assertEquals(dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales(),
                     yaml.getStringList("supported-languages"), entry.getKey());
             assertFalse(yaml.getStringList("integration-button.icons").isEmpty(), entry.getKey());
@@ -172,7 +239,10 @@ class ExtensionManagerTest {
             YamlConfiguration workstation = YamlConfiguration.loadConfiguration(
                     Path.of("extensions-build", entry.getValue(),
                             "src/main/resources/workstation-presets.yml").toFile());
-            assertEquals(1, workstation.getInt("schema"), entry.getKey());
+            assertEquals(2, workstation.getInt("schema"), entry.getKey());
+            assertFalse(workstation.getStringList("folder.icons").isEmpty(), entry.getKey());
+            assertFalse(workstation.getStringList("folder.icons").contains("minecraft:bundle"), entry.getKey());
+            assertFalse(workstation.getString("folder.id", "").isBlank(), entry.getKey());
             assertTrue(workstation.getBoolean("presentation.styles.en_US.remove-spaces"),
                     entry.getKey());
             assertFalse(workstation.getBoolean("presentation.styles.en_US.bold"), entry.getKey());
@@ -182,6 +252,11 @@ class ExtensionManagerTest {
                             "src/main/resources/category-presets.yml").toFile());
             assertEquals(1, categories.getInt("schema"), entry.getKey());
             assertTrue(categories.isList("presets"), entry.getKey());
+            for (var preset : categories.getMapList("presets")) {
+                assertTrue(preset.get("icons") instanceof List<?> icons && !icons.isEmpty()
+                        && icons.stream().anyMatch(icon -> icon.toString().startsWith("minecraft:"))
+                        && !icons.contains("minecraft:bundle"), entry.getKey() + " " + preset.get("id"));
+            }
         }
 
         YamlConfiguration farmersDelight = YamlConfiguration.loadConfiguration(Path.of(
@@ -201,6 +276,15 @@ class ExtensionManagerTest {
                 workstation.getMapList("navigation").stream()
                         .map(entry -> String.valueOf(entry.get("id"))).toList());
 
+        YamlConfiguration trailTales = YamlConfiguration.loadConfiguration(Path.of(
+                "extensions-build", "trailtalesdelight",
+                "src/main/resources/workstation-presets.yml").toFile());
+        assertEquals(workstation.getString("folder.id"), trailTales.getString("folder.id"));
+        for (String locale : dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales()) {
+            assertFalse(workstation.getString("folder.name." + locale, "").isBlank(), locale);
+            assertFalse(workstation.getStringList("folder.lore." + locale).isEmpty(), locale);
+        }
+
         Path cultivationLang = Path.of("extensions-build", "minecraft-cultivation",
                 "src/main/resources/lang");
         for (String locale : dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales()) {
@@ -218,6 +302,91 @@ class ExtensionManagerTest {
             output.closeEntry();
         }
         return jar;
+    }
+
+    private Path resourcePackJar(String fileName, String texture) throws Exception {
+        Path jar = this.temporary.resolve(fileName);
+        try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(jar))) {
+            output.putNextEntry(new JarEntry(
+                    "resourcepack/cer_minecraft_worldgen_gui/pack.yml"));
+            output.write("namespace: cer_minecraft_worldgen_gui\n"
+                    .getBytes(StandardCharsets.UTF_8));
+            output.closeEntry();
+            output.putNextEntry(new JarEntry(
+                    "resourcepack/cer_minecraft_worldgen_gui/recipe_world.png"));
+            output.write(texture.getBytes(StandardCharsets.UTF_8));
+            output.closeEntry();
+        }
+        return jar;
+    }
+
+    @Test
+    void rejectsObsoleteWorkstationPresets() throws Exception {
+        Path jar = this.temporary.resolve("obsolete-preset.jar");
+        try (var output = new JarOutputStream(Files.newOutputStream(jar))) {
+            output.putNextEntry(new JarEntry("workstation-presets.yml"));
+            output.write("schema: 1\nfolder: old\n".getBytes(StandardCharsets.UTF_8));
+            output.closeEntry();
+        }
+        try (var loader = new java.net.URLClassLoader(new java.net.URL[]{jar.toUri().toURL()}, null)) {
+            var error = assertThrows(IllegalArgumentException.class,
+                    () -> ExtensionManager.loadWorkstationPresets(loader, jar));
+            assertTrue(error.getMessage().contains("workstation-presets.yml schema 1"));
+        }
+    }
+
+    @Test
+    void loadsLocalizedWorkstationFolderPresentationFromSchemaTwo() throws Exception {
+        Path jar = this.temporary.resolve("folder-preset.jar");
+        try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(jar))) {
+            output.putNextEntry(new JarEntry("workstation-presets.yml"));
+            output.write("""
+                    schema: 2
+                    folder:
+                      id: shared_food
+                      icon: farmersdelight:cooking_pot
+                      icons: [minecraft:cauldron]
+                      name:
+                        zh_CN: 农夫乐事
+                        en_US: Farmer's Delight
+                      lore:
+                        zh_CN: [浏览工作站]
+                        en_US: [Browse workstations]
+                    navigation: []
+                    """.getBytes(StandardCharsets.UTF_8));
+            output.closeEntry();
+        }
+        try (var loader = new java.net.URLClassLoader(new java.net.URL[]{jar.toUri().toURL()}, null)) {
+            var preset = ExtensionManager.loadWorkstationPresets(loader, jar);
+            assertEquals("shared_food", preset.folder());
+            assertEquals(List.of("farmersdelight:cooking_pot", "minecraft:cauldron"), preset.folderIcons());
+            assertEquals(Map.of("zh_CN", "农夫乐事", "en_US", "Farmer's Delight"),
+                    preset.folderName().yamlValue());
+            assertEquals(Map.of("zh_CN", List.of("浏览工作站"), "en_US", List.of("Browse workstations")),
+                    preset.folderLore().yamlValue());
+        }
+    }
+
+    @Test
+    void everySharedWorkstationFolderHasLocalizedPresetPresentation() throws Exception {
+        Map<String, List<YamlConfiguration>> folders = new java.util.LinkedHashMap<>();
+        try (var modules = Files.list(Path.of("extensions-build"))) {
+            for (Path module : modules.toList()) {
+                Path file = module.resolve("src/main/resources/workstation-presets.yml");
+                if (!Files.isRegularFile(file)) continue;
+                YamlConfiguration yaml = YamlConfiguration.loadConfiguration(file.toFile());
+                folders.computeIfAbsent(yaml.getString("folder.id", ""), ignored -> new java.util.ArrayList<>())
+                        .add(yaml);
+            }
+        }
+        folders.remove("");
+        for (var group : folders.entrySet()) {
+            boolean hasLocalizedPresentation = group.getValue().stream().anyMatch(yaml ->
+                    dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales().stream()
+                            .allMatch(locale -> !yaml.getString("folder.name." + locale, "").isBlank()
+                                    && !yaml.getStringList("folder.lore." + locale).isEmpty()));
+            assertTrue(hasLocalizedPresentation, "folder.id=" + group.getKey());
+        }
     }
 
     @Test

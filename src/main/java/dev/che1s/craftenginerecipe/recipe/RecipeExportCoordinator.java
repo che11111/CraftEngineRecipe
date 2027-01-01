@@ -1,5 +1,6 @@
 package dev.che1s.craftenginerecipe.recipe;
 
+import dev.che1s.craftenginerecipe.gui.AdminProgress;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 import dev.che1s.craftenginerecipe.debug.Diagnostics;
@@ -41,6 +42,8 @@ final class RecipeExportCoordinator implements AutoCloseable {
         void global(Runnable action);
         void later(Runnable action);
         void warning(String message, Throwable error);
+        default AdminProgress.Job startProgress() { return null; }
+        default boolean splitFiles() { return false; }
         default void snapshotNanos(long nanos) {}
         default void writeNanos(long nanos) {}
     }
@@ -52,7 +55,7 @@ final class RecipeExportCoordinator implements AutoCloseable {
     private final ExecutorService writer;
     private final AtomicLong epoch = new AtomicLong();
     private volatile boolean stopped;
-    private Request active;
+    private volatile Request active;
 
     RecipeExportCoordinator(CraftEngineRecipePlugin plugin, Sources sources) {
         this(new Runtime() {
@@ -64,6 +67,10 @@ final class RecipeExportCoordinator implements AutoCloseable {
             @Override public void warning(String message, Throwable error) {
                 plugin.getLogger().warning(message + (error == null ? "" : ": " + error));
             }
+            @Override public AdminProgress.Job startProgress() {
+                return plugin.progress().begin("export", "sources");
+            }
+            @Override public boolean splitFiles() { return plugin.getConfig().getBoolean("recipes.split-export", false); }
             @Override public void snapshotNanos(long nanos) {
                 plugin.diagnostics().record(Diagnostics.Operation.EXPORT_SNAPSHOT, nanos);
             }
@@ -109,6 +116,9 @@ final class RecipeExportCoordinator implements AutoCloseable {
         this.queue.add(request);
         this.startNext();
     }
+
+    /** 文件监听器须等本批次的所有来源写入完成。 */
+    boolean inProgress() { return this.active != null; }
 
     private void startNext() {
         if (this.active != null || this.stopped) return;
@@ -190,6 +200,7 @@ final class RecipeExportCoordinator implements AutoCloseable {
         private final Map<String, String> failures = new LinkedHashMap<>();
         private final Map<String, ExternalRecipeService.SourceReport> reports = new LinkedHashMap<>();
         private int index;
+        private AdminProgress.Job progress;
         private int files;
         private int recipes;
         private String currentId = "sources";
@@ -250,6 +261,8 @@ final class RecipeExportCoordinator implements AutoCloseable {
 
         private void capture(String id, RecipeSource source, String output,
                              Map<String, String> outputFileNames) {
+            if (this.progress == null) this.progress = runtime.startProgress();
+            if (this.progress != null) this.progress.update("sources", this.index - 1, this.ids.size());
             long started = System.nanoTime();
             long generation;
             int workstations;
@@ -262,7 +275,7 @@ final class RecipeExportCoordinator implements AutoCloseable {
                 generation = runtime.generation();
                 var captured = List.copyOf(source.capture());
                 workstations = ExternalRecipeService.workstationCount(captured);
-                preparation = RecipeFileExporter.beginPrepare(id, captured, outputFileNames);
+                preparation = RecipeFileExporter.beginPrepare(id, captured, outputFileNames, source.itemAliases());
             } catch (RuntimeException | LinkageError error) {
                 this.failed(id, error);
                 return;
@@ -289,11 +302,12 @@ final class RecipeExportCoordinator implements AutoCloseable {
                     return;
                 }
                 var prepared = preparation.prepared();
+                boolean splitFiles = runtime.splitFiles();
                 writer.execute(() -> {
                     long writeStarted = System.nanoTime();
                     try {
                         RecipeFileExporter.Result result = RecipeFileExporter.exportPreparedReplacing(
-                                directory, output, prepared, () -> this.current(generation, output));
+                                directory, output, prepared, () -> this.current(generation, output), splitFiles);
                         global(this, () -> {
                             this.files += result.files();
                             this.recipes += result.recipes();
@@ -339,6 +353,7 @@ final class RecipeExportCoordinator implements AutoCloseable {
         private void complete() {
             if (this.completed) return;
             this.completed = true;
+            if (this.progress != null) this.progress.finish(this.failures.isEmpty());
             if (active == this) active = null;
             try {
                 this.completion.accept(new ExternalRecipeService.ExportReport(this.reports.size(),

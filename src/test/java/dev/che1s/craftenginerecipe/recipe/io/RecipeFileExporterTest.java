@@ -1,6 +1,7 @@
 package dev.che1s.craftenginerecipe.recipe.io;
 
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.CerItemId;
 import dev.che1s.craftenginerecipe.api.LocalizedText;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -27,6 +28,61 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class RecipeFileExporterTest {
     @TempDir
     Path directory;
+
+    @Test
+    void canonicalItemAliasesResolveSavedReferencesAcrossFilesInBothFormats() throws Exception {
+        String old = "cer-item:customfishing/customfishing:shiny_loot";
+        String canonical = "cer-item:minecraft/minecraft:diamond";
+        var item = new RecipeItem("customfishing", "customfishing:shiny_loot", null, "Rare catch", null);
+        var page = new DisplayRecipe("test:older_reference", new RecipeWorkstation("test:workstation",
+                RecipeItem.of("minecraft:crafting_table"), null), RecipeLayout.defaults(), List.of(),
+                List.of(new RecipeResult(item, 2, 16, null)), List.of(), null, null);
+        for (boolean split : List.of(false, true)) {
+            var root = this.directory.resolve(Boolean.toString(split));
+            var preparation = RecipeFileExporter.beginPrepare("thirdparty", List.of(page), Map.of(), Map.of(old, canonical));
+            while (!preparation.advance(32, Long.MAX_VALUE)) { }
+            RecipeFileExporter.exportPreparedReplacing(root.resolve("recipes"), "thirdparty",
+                    preparation.prepared(), () -> true, split);
+            var loader = new CustomRecipeLoader(root);
+            var cursor = loader.beginBuild(loader.readDocuments());
+            while (!cursor.complete()) cursor.advance(32, Long.MAX_VALUE);
+            var result = cursor.recipes().getFirst().results().getFirst();
+            Path output = root.resolve("recipes/thirdparty");
+            String document = Files.readString(output.resolve(split ? "data/workstation.yml" : "workstation.yml"));
+            assertTrue(document.contains("cer-recipe:thirdparty/test:older_reference"));
+            assertTrue(document.contains("cer-station:thirdparty/test:workstation"));
+            assertTrue(document.contains("cer-item:customfishing/customfishing:shiny_loot"));
+            assertEquals(2, result.amount());
+            assertEquals("minecraft:diamond", result.item().id());
+            assertEquals("Rare catch", result.item().localizedName("en_US"));
+            assertEquals(RecipeItem.of("minecraft:diamond"), cursor.itemAliases()
+                    .get(CerItemId.format(CerItemId.parse(old))));
+            if (split) {
+                try (var files = Files.walk(root.resolve("recipes/thirdparty/layouts"))) {
+                    String layoutDocument = Files.readString(files.filter(Files::isRegularFile).findFirst().orElseThrow());
+                    assertTrue(layoutDocument.contains("cer-layout:thirdparty/"));
+                }
+            }
+        }
+    }
+
+    @Test
+    void directionalQueriesSurviveAnExportAndReloadIndependentlyOfItemIdentity() throws Exception {
+        var item = RecipeItem.of("minecraft:crafting_table");
+        var recipeOnly = new dev.che1s.craftenginerecipe.api.QueryPolicy(true, false);
+        var usageOnly = new dev.che1s.craftenginerecipe.api.QueryPolicy(false, true);
+        var placement = new dev.che1s.craftenginerecipe.api.RecipeIngredient(List.of(item), 1, 11,
+                dev.che1s.craftenginerecipe.api.RecipeIngredient.Role.INFO, recipeOnly);
+        DisplayRecipe page = new DisplayRecipe("test:lookup",
+                new RecipeWorkstation("test:bench", item, "Bench").withQuery(usageOnly),
+                RecipeLayout.defaults(), List.of(placement),
+                List.of(new RecipeResult(item, 1, 16, null, null, usageOnly)), List.of(), null, null);
+        RecipeFileExporter.export(this.directory.resolve("recipes"), "test", List.of(page));
+        var loaded = new CustomRecipeLoader(this.directory).load().getFirst();
+        assertEquals(recipeOnly, loaded.ingredients().getFirst().query());
+        assertEquals(usageOnly, loaded.results().getFirst().query());
+        assertEquals(usageOnly, loaded.workstation().query());
+    }
 
     @Test
     void replacingAnExportSwapsTheCompleteDirectory() throws Exception {
@@ -152,6 +208,27 @@ class RecipeFileExporterTest {
     }
 
     @Test
+    void exportsASeparateRecipeDisplayIconForTheWorkstation() throws Exception {
+        RecipeItem displayIcon = RecipeItem.of("minecraft:furnace");
+        DisplayRecipe recipe = new DisplayRecipe("private:display-icon",
+                new RecipeWorkstation("private:station",
+                        RecipeItem.of("minecraft:crafting_table"), "Workbench",
+                        null, displayIcon),
+                RecipeLayout.defaults(), List.of(),
+                List.of(new RecipeResult(RecipeItem.of("minecraft:stone"), 1, 16, null)),
+                List.of(), null, null);
+
+        RecipeFileExporter.exportReplacing(
+                this.directory.resolve("display-icon"), "private", List.of(recipe));
+
+        String yaml = contents(this.directory.resolve("display-icon/private"))
+                .values().iterator().next();
+        assertTrue(yaml.contains("icon:"));
+        assertTrue(yaml.contains("display-icon:"));
+        assertTrue(yaml.contains("minecraft:furnace"));
+    }
+
+    @Test
     void preferredWorkstationFileNameKeepsTheProjectionInItsOwnDocument() throws Exception {
         DisplayRecipe original = recipe("farmersdelight:cooking_5fpot/default/stew",
                 "farmersdelight:cooking_pot");
@@ -170,7 +247,7 @@ class RecipeFileExporterTest {
         Path projectionFile = recipes.resolve("farmersdelight/kaleidoscope-stockpot.yml");
         assertTrue(Files.isRegularFile(projectionFile));
         String projectionYaml = Files.readString(projectionFile);
-        assertTrue(projectionYaml.contains("id: kc:stockpot"));
+        assertTrue(projectionYaml.contains("id: cer-station:kaleidoscope/kc:stockpot"));
         assertTrue(projectionYaml.contains("kc:fd-stockpot/farmersdelight/cooking_5fpot/default/stew"));
     }
 
@@ -250,5 +327,29 @@ class RecipeFileExporterTest {
                 RecipeLayout.defaults(), List.of(),
                 List.of(new RecipeResult(RecipeItem.of("minecraft:stone"), 1, 16, null)),
                 List.of(), null, null);
+    }
+
+    @Test
+    void localizedRecipeTitlesAreWrittenToTheWorkstationDocumentHeader() throws Exception {
+        var recipe = new DisplayRecipe("test:translated", new RecipeWorkstation(
+                "test:workstation", RecipeItem.of("minecraft:crafting_table"), "测试工作站"),
+                new RecipeLayout(6, "测试工作站", 4, 49, 45, 48, 53, List.of(), false, null,
+                        LocalizedText.of(Map.of("zh_CN", "测试工作站", "en_US", "Test Workstation"))),
+                List.of(), List.of(new RecipeResult(RecipeItem.of("minecraft:diamond"), 1, 16, null)),
+                List.of(), null, null);
+
+        RecipeFileExporter.export(this.directory.resolve("recipes"), "test", List.of(recipe));
+
+        Path file;
+        try (var paths = Files.walk(this.directory.resolve("recipes/test"))) {
+            file = paths.filter(Files::isRegularFile).findFirst().orElseThrow();
+        }
+        String contents = Files.readString(file);
+        assertTrue(contents.contains("Title:"));
+        assertTrue(contents.contains("en_us: Test Workstation"));
+        assertTrue(contents.contains("zh_cn: 测试工作站"));
+        var loaded = new CustomRecipeLoader(this.directory).load().getFirst();
+        assertEquals("Test Workstation", loaded.layout().localizedTitle("en_US"));
+        assertEquals("测试工作站", loaded.layout().localizedTitle("zh_CN"));
     }
 }

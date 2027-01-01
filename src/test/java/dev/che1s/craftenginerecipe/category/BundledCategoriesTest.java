@@ -72,7 +72,7 @@ class BundledCategoriesTest {
         Path navigation = this.directory.resolve("navigation");
         Files.createDirectories(navigation);
         Files.writeString(navigation.resolve("categories.yml"), """
-                entries:
+                tree:
                 - display:
                     material: minecraft:compass
                     name:
@@ -115,7 +115,7 @@ class BundledCategoriesTest {
         Path navigation = this.directory.resolve("navigation");
         Files.createDirectories(navigation);
         Files.writeString(navigation.resolve("categories.yml"), """
-                entries:
+                tree:
                 - id: example_namespace
                   visibility: admin
                   permission: ''
@@ -160,12 +160,17 @@ class BundledCategoriesTest {
                             "src/main/resources/category-presets.yml").toFile());
             entries.addAll(yaml.getMapList("presets"));
         }
-        assertEquals(12, entries.size());
+        assertEquals(18, entries.size());
         Map<String, CategoryNamespaces.NamespaceEntry> presets = new java.util.LinkedHashMap<>();
         for (Map<?, ?> value : entries) {
             CategoryNamespaces.NamespaceEntry preset = CategoryNamespaces.parseNamespace(value);
             assertNotNull(preset);
             presets.put(preset.id(), preset);
+        }
+        for (String id : List.of("kaleidoscopecookery", "kaleidoscope_chinesefood", "kaleidoscope_grilling",
+                "kaleidoscope_tavern", "kaleidoscope_world_liquor", "kaleidoscope_nether", "kaleidoscope_end")) {
+            assertNotNull(presets.get(id), id);
+            assertEquals(CategoryNamespaces.Visibility.PLAYER, presets.get(id).visibility(), id);
         }
         assertEquals(Set.of("farmersdelight:gui", "farmersdelight:item_display"),
                 presets.get("farmersdelight").hiddenCategories());
@@ -188,7 +193,7 @@ class BundledCategoriesTest {
         Path navigation = this.directory.resolve("navigation");
         Files.createDirectories(navigation);
         Files.writeString(navigation.resolve("categories.yml"), """
-                entries:
+                tree:
                 - id: active_namespace
                   cer-managed-by: cer-ext-active.jar
                 - id: inactive_namespace

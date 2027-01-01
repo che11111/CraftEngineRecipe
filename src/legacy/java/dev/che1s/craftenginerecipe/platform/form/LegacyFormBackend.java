@@ -14,6 +14,9 @@ public final class LegacyFormBackend implements FormBackend {
     }
 
     @Override
+    public boolean textInChat() { return true; }
+
+    @Override
     public void close(Player player) {
         LegacyFormService current = this.service;
         if (current != null && player != null) current.close(player);

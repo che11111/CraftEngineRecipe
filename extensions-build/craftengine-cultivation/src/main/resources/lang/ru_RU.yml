@@ -1,4 +1,4 @@
-# Generated ru_RU translation from en_US.yml.
+# 依据 en_US.yml 生成 ru_RU 翻译。 / Generated ru_RU translation from en_US.yml.
 station: Ваниль·Выращивание
 seed.lore: '<#98C69A>Субстрат для посадки: </#98C69A><white> см. значок субстрата </white>'
 note.special_substrate: Специальный субстрат или жидкость
@@ -27,3 +27,6 @@ note.cocoa: Посадите растение на краю бревна в дж
 note.nether_wart: Растение на песке души
 note.chorus_flower: Растение на торцевом камне
 note.lily_pad: Разместить на поверхности воды
+tree.station: "Ваниль·Деревья"
+tree.outputs: "Значки показывают блоки, которые могут появиться при росте дерева. Их количество зависит от формы дерева."
+tree.ce_growth: "При освещении {min}–{max} над саженцем шанс роста за случайный такт составляет {tick}. Костная мука срабатывает с вероятностью {meal}."

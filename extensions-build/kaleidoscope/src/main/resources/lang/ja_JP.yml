@@ -1,8 +1,14 @@
-# Generated ja_JP translation from en_US.yml.
+# 依据 en_US.yml 生成 ja_JP 翻译。 / Generated ja_JP translation from en_US.yml.
 accurate.title: 万華鏡調理・精密加工
 accurate.weight_note: 1 つの候補出力が相対的な重みによって選択されます。重みはパーセンテージではありません。
+cookbook.exact.title: 万華鏡料理・定量調理
+cookbook.exact.input: 各スロットで食材を1種類選び、表示された分量を入れます。
+cookbook.proportional.title: 万華鏡料理・配合調理
+cookbook.proportional.input: スロットごとに異なる食材を選びます。最適な分量はワールドのシード値によって変わります。
+cookbook.proportional.yield: 表示は基本の出来上がり数です。品質が高いと出来上がり数が増えることがあります。
 flex.title: 万華鏡クッキング・ダイナミッククッキング
 flex.ratio_note: 成分の量は理想的な比率を表しています。実際の量により、出力の量と品質が変化する可能性があります。
+flex.seed_ratio: 表示の分量はレシピの判定に使われます。最適な分量はワールドのシード値によって変わります。
 flex.output_note: 基本出力が表示されます。品質の名前、言い伝え、食べ物の効果は実際の調理によって決定されます。
 flex.no_container: 手で集めます。コンテナは必要ありません。
 flex.container: コンテナを持ち、ポットを右クリックして出力を収集します。
@@ -10,9 +16,10 @@ flex.liquid_item: '許可されるスープの種類: {liquid}'
 flex.equivalent_foods: Kaleidscope の現在の成分グループに従って、同等の成分が許可されます。
 flex.allowed_foods: Kaleidoscope の公開 API には、この作業台で使用できる互換アイテムがさらに {count} 種類登録されています。
 flex.registered_soup_bases: Kaleidoscope の公開 API には {count} 種類のスープベースが登録されています。
-flex.seasonings: 調味料の使用は許可されています。理想比率の品質計算には参加しません。
+flex.seasonings: 調味料を加えられます。調味料は品質の計算に含まれません。
 flex.quality_ratio: 理想的な比率に近づくほど、より高い品質が得られます。
 flex.extra_penalty: 無関係な材料を過剰に追加すると、品質が低下します。
+flex.no_extras: レシピで指定された食材のみ使えます。
 flex.any_liquid: どのスープでも許されます。
 flex.allowed_liquid: 使用可能な液体：{liquid}
 flex.heat_oil: 通常は熱と油が必要です。他のプラグインは調理条件を変更する可能性があります。
@@ -37,6 +44,14 @@ unit.tick: ' ダニ'
 unit.round: ' ラウンド'
 unit.times: ' 回'
 station.prefix: '万華鏡料理·'
+station.grill: 火をつけて油を塗り、串を4回裏返してから味付けします。
+station.oil_press: 金床で搾ると、油が近くの容器に流れ込みます。
+station.shaker: シェーカーを振り、{start}～{end}ティックの間にボタンを離します。
+station.threading: オフハンドに棒を持ち、メインハンドで食材を順番に刺します。
+station.pressing_tub: 材料を踏むと、1個につき {amount} mB の果汁が出ます。1000 mB たまったら空のバケツでくみ取ります。
+station.barrel: 液体を {amount} mB と材料を入れ、ふたを閉めて発酵させます。蛇口から取り出せるお酒の量は材料の数で変わります。
+station.freezer: "{fluid} を {amount} mB 入れ、{ticks} ティック冷凍します。"
+station.star_dust: インベントリでネザースターの粉末を持ち、強化したいアイテムを右クリックします。
 processing.value: '{label}: {value}{unit}'
 processing.inherited: '{label}: アプライアンスのデフォルトを継承します (0 は即時を意味しません)'
 appliance.pot: 中華鍋
@@ -46,3 +61,11 @@ appliance.shawarma: シャワルマ グリル
 appliance.millstone: 石臼
 appliance.chopping_board: まな板
 appliance.teapot: ティーポット
+appliance.grill: バーベキューグリル
+appliance.shaker: カクテルシェーカー
+appliance.oil_press: 搾油機
+appliance.threading: 串打ち
+appliance.pressing_tub: 搾汁槽
+appliance.barrel: 発酵樽
+appliance.freezer: 冷凍庫
+appliance.star_dust: ネザースターの粉末

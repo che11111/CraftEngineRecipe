@@ -3,6 +3,7 @@ package dev.che1s.craftenginerecipe.gui;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.category.CategoryNamespaces;
 import dev.che1s.craftenginerecipe.config.WorkstationConfig;
+import dev.che1s.craftenginerecipe.config.NavigationFolders;
 import dev.che1s.craftenginerecipe.config.MenuView;
 import dev.che1s.craftenginerecipe.debug.Diagnostics;
 import dev.che1s.craftenginerecipe.config.CerConfig;
@@ -14,7 +15,6 @@ import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
 import dev.che1s.craftenginerecipe.util.ItemBridge;
 import dev.che1s.craftenginerecipe.util.DisplayNames;
 import net.kyori.adventure.text.Component;
-import net.momirealms.craftengine.core.item.recipe.RecipeType;
 import net.momirealms.craftengine.core.util.Key;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -26,12 +26,10 @@ import dev.che1s.craftenginerecipe.platform.menu.gui.SlotElement;
 import dev.che1s.craftenginerecipe.platform.menu.item.BoundItem;
 import dev.che1s.craftenginerecipe.platform.menu.item.Item;
 import dev.che1s.craftenginerecipe.platform.menu.item.ItemWrapper;
-import dev.che1s.craftenginerecipe.platform.menu.item.ItemBuilder;
 import dev.che1s.craftenginerecipe.platform.menu.window.Window;
 
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -56,55 +54,57 @@ final class WorkstationBrowserService {
 
     void open(Player player) {
         GuiSession.of(player).workstationCategoryOffset(0);
-        this.open(player, RecipeIndex.stationId(RecipeType.CRAFTING), 0, null);
+        List<WorkstationBarEntry> root = this.children("", this.barEntries(player));
+        for (WorkstationBarEntry entry : root) {
+            if (entry instanceof FolderEntry folder) {
+                this.open(player, null, folder.path(), 0, null);
+                return;
+            }
+            if (entry instanceof StationBarEntry station) {
+                this.openById(player, station.station().id());
+                return;
+            }
+        }
+        this.open(player, null, "", 0, null);
     }
 
     void reopen(Player player) {
         GuiSession session = GuiSession.of(player);
-        this.open(player, session.workstationId() == null ? RecipeIndex.stationId(RecipeType.CRAFTING) : session.workstationId(),
-                session.workstationPage(), session.workstationKeyword());
+        if (!session.inWorkstations()) {
+            this.open(player);
+            return;
+        }
+        this.open(player, session.workstationId(), session.workstationFolder(), session.workstationPage(), session.workstationKeyword());
     }
 
     void openById(Player player, String type) {
-        this.open(player, type, 0, null);
+        this.open(player, plugin.externalRecipes().snapshot().stationKey(type), null, 0, null);
     }
 
-    private void open(Player player, String type, int page, String keyword) {
+    private void open(Player player, String type, String folder, int page, String keyword) {
         try (var timing = this.plugin.diagnostics().measure(Diagnostics.Operation.WORKSTATION_OPEN)) {
             if (!this.browser.claim(player)) return;
-            // 记录当前配方代数：点击产物时校验代数未变，避免重载后
-            // 用旧列表里的 Output 对象打开已失效的配方。
-            long generation = this.recipes.generation();
-            List<RecipeEntry.Output> outputs = this.recipes.outputs(type, player);
-            if (keyword != null && !keyword.isBlank()) {
-                // 仅搜索当前合成器的可见产物，避免其他合成器占用结果上限。
-                Map<Key, RecipeEntry.Output> byResult = new LinkedHashMap<>();
-                outputs.forEach(output -> byResult.put(output.result(), output));
-                outputs = this.browser.searchItems(keyword, this.config.searchMaxResults(), byResult::containsKey)
-                        .stream().map(byResult::get).toList();
+            GuiSession session = GuiSession.of(player);
+            List<WorkstationBarEntry> leaves = this.barEntries(player);
+            if (folder != null && !folder.isEmpty() && this.children(folder, leaves).isEmpty()) {
+                this.open(player);
+                return;
             }
-            List<Item> content = new LazyItems<>(outputs, output -> BrowserService.lazyItem(() -> {
-                ItemStack icon = ItemBridge.build(output.result(), player);
-                List<Component> lore = this.config.itemLore().stream().map(this.config::mm).toList();
-                return Item.builder().setItemProvider(ItemBridge.appendLore(icon, lore)).addClickHandler(click -> this.browser.handleClick(click.player(), () -> {
-                    Player viewer = click.player();
-                    boolean usage = click.clickType() == ClickType.RIGHT || click.clickType() == ClickType.SHIFT_RIGHT;
-                    boolean opened = usage
-                            ? this.data.isReady() && this.recipes.generation() == generation
-                                && this.browser.visibleItemIds(viewer).contains(output.result())
-                                && this.recipeGui.open(viewer, output.result(), true, 0)
-                            : this.recipeGui.openWorkstation(viewer, output, 0, generation);
-                    if (opened) Sounds.play(viewer, this.config.sounds().click());
-                    else this.recipeGui.showQueryFailure(viewer, usage);
-                })).build();
-            }));
+            String directory = folder == null ? this.folder(type) : NavigationFolders.parent(folder);
+            String previousDirectory = session.workstationFolder() != null ? NavigationFolders.parent(session.workstationFolder())
+                    : this.folder(session.workstationId());
+            if (session.inWorkstations() && !directory.equals(previousDirectory)) session.workstationCategoryOffset(0);
+            List<WorkstationBarEntry> bar = this.children(directory, leaves);
+            if (!directory.isEmpty()) bar.addFirst(new UpEntry(directory));
+            List<Item> content = folder == null ? this.outputs(player, type, keyword)
+                    : this.children(folder, leaves).stream().map(entry -> this.entryItem(player, entry, type, folder)).toList();
             if (content.isEmpty()) {
                 content = List.of(Item.simple(ItemBridge.button(this.config.empty().material(),
                         this.config.mm(this.config.empty().name()),
                         this.config.empty().lore().stream().map(this.config::mm).toList())));
             }
-            GuiSession session = GuiSession.of(player);
             session.workstation(type, page, keyword);
+            session.workstationFolder(folder);
             String[] structure = BrowserLayout.workstations(this.config);
             List<Integer> categorySlots = BrowserLayout.slotsOf(structure, this.config.categoryIconChar());
             PagedGui.Builder<Item> builder = this.browser.contentBuilder(content, structure,
@@ -112,16 +112,19 @@ final class WorkstationBrowserService {
                             viewer -> this.plugin.dialogs().search().open(viewer, this.browser)), MenuView.WORKSTATIONS);
             builder.addIngredient(this.config.categoryIconChar(), Item.EMPTY);
             this.browser.bind(builder, this.config, this.config.prevCategory(),
-                    this.categoryNavItem(false, type, categorySlots));
+                    this.categoryNavItem(false, type, folder, categorySlots, bar));
             this.browser.bind(builder, this.config, this.config.nextCategory(),
-                    this.categoryNavItem(true, type, categorySlots));
+                    this.categoryNavItem(true, type, folder, categorySlots, bar));
             builder.addPageChangeHandler((previous, current) -> session.workstationPage(current));
-            builder.addModifier(gui -> this.fillCategoryBar(gui, player, type, categorySlots));
+            builder.addModifier(gui -> this.fillCategoryBar(gui, player, type, folder, categorySlots, bar));
             PagedGui<Item> gui = builder.build();
-            gui.setPage(Math.max(0, Math.min(page, gui.getPageCount() - 1)));
+            gui.setPage(page);
+            session.workstationPage(gui.getPage());
             var presentation = this.plugin.extensions().workstationTitleStyle(
-                    type, this.plugin.lang(player).locale());
-            String workstationName = presentation.apply(this.name(type, player));
+                    type == null ? "" : type, this.plugin.lang(player).locale());
+            String workstationName = folder == null ? presentation.apply(this.name(type, player))
+                    : folder.isEmpty() ? this.plugin.lang(player).text("ui.management.workstations-name")
+                    : FolderItems.name(this.plugin, player, folder, true);
             this.browser.openWindow(Window.builder().setViewer(player)
                     .setTitle(this.config.titleWithName(this.config.workstationTitle(),
                             this.config.styledName(this.config.workstationTitleNamePrefix(),
@@ -146,30 +149,68 @@ final class WorkstationBrowserService {
         }
     }
 
-    private void fillCategoryBar(Gui gui, Player player, String type, List<Integer> slots) {
-        List<WorkstationBarEntry> entries = this.barEntries(player);
+    private List<Item> outputs(Player player, String type, String keyword) {
+        long generation = this.recipes.generation();
+        List<RecipeEntry.Output> outputs = this.recipes.outputs(type, player);
+        if (keyword != null && !keyword.isBlank()) {
+            // 仅搜索当前合成器的可见产物，避免其他合成器占用结果上限。
+            Map<Key, RecipeEntry.Output> byResult = new LinkedHashMap<>();
+            outputs.forEach(output -> byResult.put(output.result(), output));
+            outputs = this.browser.searchItems(keyword, this.config.searchMaxResults(), byResult::containsKey)
+                    .stream().map(byResult::get).toList();
+        }
+        return new LazyItems<>(outputs, output -> BrowserService.lazyItem(() -> {
+            ItemStack icon = ItemBridge.build(output.result(), player);
+            List<Component> lore = this.config.itemLore().stream().map(this.config::mm).toList();
+            return Item.builder().setItemProvider(ItemBridge.appendLore(icon, lore)).addClickHandler(click -> this.browser.handleClick(click.player(), () -> {
+                Player viewer = click.player();
+                if (this.browser.pickItem(viewer, click.clickType(), this.browser.catalogItem(output.result()))) return;
+                boolean usage = click.clickType() == ClickType.RIGHT || click.clickType() == ClickType.SHIFT_RIGHT;
+                boolean opened = usage
+                        ? this.data.isReady() && this.recipes.generation() == generation
+                            && this.browser.visibleItemIds(viewer).contains(output.result())
+                            && this.recipeGui.open(viewer, output.result(), true, 0)
+                        : this.recipeGui.openWorkstation(viewer, output, 0, generation);
+                if (opened) Sounds.play(viewer, this.config.sounds().click());
+                else this.recipeGui.showQueryFailure(viewer, usage);
+            })).build();
+        }));
+    }
+
+    private String folder(String station) {
+        return station == null ? "" : this.plugin.folders().folder(NavigationFolders.Kind.WORKSTATION, station);
+    }
+
+    private List<WorkstationBarEntry> children(String directory, List<WorkstationBarEntry> leaves) {
+        return NavigationFolders.children(directory, leaves, entry -> entry instanceof StationBarEntry station
+                ? this.folder(station.station().id()) : entry instanceof ButtonBarEntry button
+                ? this.plugin.folders().folder(NavigationFolders.Kind.WORKSTATION, button.button().placement()) : "", FolderEntry::new);
+    }
+
+    private Item entryItem(Player player, WorkstationBarEntry entry, String type, String activeFolder) {
+        if (entry instanceof StationBarEntry station) return this.stationItem(station.station(), type, player);
+        if (entry instanceof ButtonBarEntry button) {
+            return this.data.namespaces().canViewButton(player, button.button())
+                    ? this.browser.buttonEntryItem(player, button.button(), this.config.workstationBarNamePrefix()) : Item.EMPTY;
+        }
+        boolean up = entry instanceof UpEntry;
+        String target = up ? ((UpEntry) entry).path() : ((FolderEntry) entry).path();
+        String name = up ? this.plugin.lang(player).text("ui.folders.up") : FolderItems.name(this.plugin, player, target, true);
+        ItemStack icon = up ? new ItemStack(Material.ARROW) : FolderItems.folderIcon(this.plugin, player, NavigationFolders.Kind.WORKSTATION, target);
+        return FolderItems.button(this.browser, this.config, name, up, !up && target.equals(activeFolder), icon,
+                up ? List.of() : FolderItems.folderLore(this.plugin, player, NavigationFolders.Kind.WORKSTATION, target, this.config),
+                viewer -> this.open(viewer, null, target, 0, null));
+    }
+
+    private void fillCategoryBar(Gui gui, Player player, String type, String folder, List<Integer> slots,
+                                 List<WorkstationBarEntry> entries) {
         GuiSession session = GuiSession.of(player);
         int offset = BrowserLayout.categoryOffset(session.workstationCategoryOffset(), entries.size(), slots.size());
         session.workstationCategoryOffset(offset);
         for (int index = 0; index < slots.size(); index++) {
             int entryIndex = offset + index;
-            if (entryIndex >= entries.size()) {
-                gui.setSlotElement(slots.get(index), null);
-                continue;
-            }
-            WorkstationBarEntry entry = entries.get(entryIndex);
-            if (entry instanceof StationBarEntry station) {
-                gui.setSlotElement(slots.get(index), new SlotElement.Item(
-                        this.stationItem(station.station(), type, player)));
-            } else if (entry instanceof ButtonBarEntry button) {
-                if (!this.data.namespaces().canViewButton(player, button.button())) {
-                    gui.setSlotElement(slots.get(index), null);
-                    continue;
-                }
-                gui.setSlotElement(slots.get(index), new SlotElement.Item(
-                        this.browser.buttonEntryItem(player, button.button(),
-                                this.config.workstationBarNamePrefix())));
-            }
+            gui.setSlotElement(slots.get(index), entryIndex >= entries.size() ? null : new SlotElement.Item(
+                    this.entryItem(player, entries.get(entryIndex), type, folder)));
         }
     }
 
@@ -215,26 +256,22 @@ final class WorkstationBrowserService {
             icon.setItemMeta(meta);
         }
         return Item.builder().setItemProvider(icon).addClickHandler(click -> this.browser.handleClick(click.player(), () -> {
+            if (this.browser.pickItem(click.player(), click.clickType(), station.icon())) return;
             Sounds.play(click.player(), this.config.sounds().click());
-            this.open(click.player(), station.id(), 0, null);
+            this.openById(click.player(), station.id());
         })).build();
     }
 
     private String localizedStationName(RecipeWorkstation station, Player player) {
-        String id = station.id();
-        var language = this.plugin.lang(player);
-        String name = station.localizedName(language.locale());
-        return station.localizedText() == null
-                ? StationNames.resolve(id, language, name == null ? id : name) : name;
+        return StationNames.resolve(station, this.plugin.lang(player));
     }
 
-    private Item categoryNavItem(boolean next, String active, List<Integer> slots) {
+    private Item categoryNavItem(boolean next, String active, String folder, List<Integer> slots, List<WorkstationBarEntry> entries) {
         CerConfig.ButtonDef def = next ? this.config.nextCategory() : this.config.prevCategory();
         ItemStack icon = ItemBridge.icon(def.itemModel(), def.material(), this.config.mm(def.name()),
                 def.lore().stream().map(this.config::mm).toList());
         return BoundItem.pagedBuilder().setItemProvider(icon).addClickHandler((item, gui, click) -> this.browser.handleClick(click.player(), () -> {
             GuiSession session = GuiSession.of(click.player());
-            List<WorkstationBarEntry> entries = this.barEntries(click.player());
             int current = session.workstationCategoryOffset();
             int target = BrowserLayout.categoryOffset(current + (next ? 1 : -1), entries.size(), slots.size());
             if (target == current) {
@@ -242,7 +279,7 @@ final class WorkstationBrowserService {
                 return;
             }
             session.workstationCategoryOffset(target);
-            this.fillCategoryBar(gui, click.player(), active, slots);
+            this.fillCategoryBar(gui, click.player(), active, folder, slots, entries);
             Sounds.play(click.player(), this.config.sounds().changeCategory());
         })).build();
     }
@@ -269,8 +306,11 @@ final class WorkstationBrowserService {
                 .findFirst().orElse(id);
     }
 
-    private sealed interface WorkstationBarEntry permits StationBarEntry, ButtonBarEntry {
+    private sealed interface WorkstationBarEntry permits StationBarEntry, ButtonBarEntry, FolderEntry, UpEntry {
     }
+
+    private record FolderEntry(String path) implements WorkstationBarEntry {}
+    private record UpEntry(String path) implements WorkstationBarEntry {}
 
     private record StationBarEntry(RecipeWorkstation station) implements WorkstationBarEntry {
     }

@@ -26,7 +26,7 @@ public final class CultivationRecipeConverter {
         if (crops == null || crops.isEmpty()) return List.of();
         SourceText text = context.text("cultivation");
         String localizedName = context.coreText().apply("ui.workstations.categories.cultivation");
-        String stationName = text.text("station",
+        String stationName = text.deferred("station",
                 (context.chinese() ? "原版·" : "Vanilla·") + localizedName,
                 "name", localizedName);
         RecipeWorkstation station = new RecipeWorkstation(STATION_ID,
@@ -51,13 +51,13 @@ public final class CultivationRecipeConverter {
             List<RecipeIngredient> ingredients = new ArrayList<>();
             ingredients.add(new RecipeIngredient(seeds.stream()
                     .map(item -> named(item, context, seedLore))
-                    .toList(), 1, 19, RecipeIngredient.Role.INGREDIENT));
+                    .toList(), 1, 10, RecipeIngredient.Role.INGREDIENT));
             List<RecipeItem> substrates = items(crop.getAsJsonArray("substrates"), context).stream()
                     .map(CultivationRecipeConverter::displayableSubstrate)
                     .map(item -> named(item, context))
                     .toList();
             if (!substrates.isEmpty()) {
-                ingredients.add(new RecipeIngredient(substrates, 1, 21, RecipeIngredient.Role.INFO));
+                ingredients.add(new RecipeIngredient(substrates, 1, 12, RecipeIngredient.Role.INFO));
             }
             List<RecipeResult> results = new ArrayList<>();
             for (int index = 0; index < products.size(); index++) {
@@ -65,10 +65,10 @@ public final class CultivationRecipeConverter {
                 List<String> lore = note.isBlank() ? List.of() : List.of("<#B8C0CC>" + note + "</#B8C0CC>");
                 RecipeItem decorated = named(product, context, lore);
                 int slot = switch (index) {
-                    case 0 -> 23;
-                    case 1 -> 24;
-                    case 2 -> 32;
-                    case 3 -> 33;
+                    case 0 -> 14;
+                    case 1 -> 15;
+                    case 2 -> 23;
+                    case 3 -> 24;
                     default -> -1;
                 };
                 results.add(new RecipeResult(decorated, 1, slot, null));
@@ -76,7 +76,7 @@ public final class CultivationRecipeConverter {
             String prefix = source.equals("minecraft")
                     ? "minecraft_cultivation" : "cultivation_" + sanitize(source);
             recipes.add(new DisplayRecipe(prefix + ":" + sanitize(path), station,
-                    new RecipeLayout(6, stationName, -1, 49, 45, 48, 53),
+                    new RecipeLayout(6, stationName, -1, -1, -1, -1, -1),
                     ingredients, results, List.of(), null, player -> true));
         }
         return List.copyOf(recipes);

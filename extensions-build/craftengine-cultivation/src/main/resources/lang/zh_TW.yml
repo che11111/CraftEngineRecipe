@@ -1,4 +1,4 @@
-# Generated zh_TW translation from zh_CN.yml.
+# 依据 zh_CN.yml 生成 zh_TW 翻译。 / Generated zh_TW translation from zh_CN.yml.
 station: 原版·耕地
 seed.lore: <#98C69A>種植基質：</#98C69A><white>見旁邊的基質圖示</white>
 note.special_substrate: 特殊基質或液體
@@ -27,3 +27,6 @@ note.cocoa: 種在叢林原木側面
 note.nether_wart: 種在靈魂沙上
 note.chorus_flower: 種在末地石上
 note.lily_pad: 放置在水面
+tree.station: "原版·樹木"
+tree.outputs: "圖示表示樹木長成後生成的方塊種類，數量隨樹形而變。"
+tree.ce_growth: "樹苗上方亮度為 {min}–{max} 時，每次隨機刻有 {tick} 的機率推進生長。使用骨粉的成功率為 {meal}。"

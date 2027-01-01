@@ -3,10 +3,11 @@ package dev.che1s.craftenginerecipe.gui;
 import dev.che1s.craftenginerecipe.api.ApiItem;
 import dev.che1s.craftenginerecipe.api.ApiNote;
 import dev.che1s.craftenginerecipe.api.ApiRecipe;
+import dev.che1s.craftenginerecipe.api.DefaultRecipePage;
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.RecipeLayout;
 import dev.che1s.craftenginerecipe.api.LocalizedText;
 import dev.che1s.craftenginerecipe.api.internal.ApiRecipeCompiler;
-import dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -33,12 +34,14 @@ class ApiRecipeLayoutTest {
 
         DisplayRecipe chinese = ApiRecipeCompiler.compile("test_plugin", recipe, "zh_CN").display();
         assertEquals("cer_api:test_plugin/tomato_soup", chinese.id());
+        assertTrue(chinese.layout().automatic());
         assertEquals(4, chinese.layout().workstationSlot());
         assertEquals(31, chinese.ingredients().getLast().slot());
-        assertEquals(45, chinese.layout().previousSlot());
-        assertEquals(48, chinese.layout().backSlot());
-        assertEquals(53, chinese.layout().nextSlot());
-        assertEquals(ApiRecipeCompiler.PATTERN, chinese.layout().pattern());
+        assertEquals(-1, chinese.layout().informationSlot());
+        assertEquals(-1, chinese.layout().previousSlot());
+        assertEquals(-1, chinese.layout().backSlot());
+        assertEquals(-1, chinese.layout().nextSlot());
+        assertEquals(DefaultRecipePage.GRID_2X2_2X2, DefaultRecipePage.fromLayout(chinese.layout()));
         assertEquals("炖锅", chinese.workstation().name());
         assertEquals("工作站说明", chinese.workstation().icon().lore().getFirst());
         assertEquals("番茄", chinese.ingredients().getFirst().choices().getFirst().name());
@@ -56,8 +59,8 @@ class ApiRecipeLayoutTest {
         assertEquals("Pot", english.workstation().name());
         assertEquals("Tomato", english.ingredients().getFirst().choices().getFirst().name());
         assertEquals("Simmer gently", english.ingredients().getLast().choices().getFirst().lore().getFirst());
-        assertEquals("cer_api_gui:default_recipe_gui",
-                RecipePresentation.backgroundImage(english.id(), english.workstation().id()));
+        assertEquals("cer_api_gui:recipe_default_2x2_2x2",
+                DefaultRecipePage.fromLayout(english.layout()).background());
     }
 
     @Test
@@ -77,14 +80,57 @@ class ApiRecipeLayoutTest {
         assertEquals(2, plan.pages().size());
         var first = plan.pages().getFirst();
         var second = plan.pages().getLast();
-        assertEquals(9, placement(first, false, 0).slot());
-        assertEquals(39, placement(first, false, 15).slot());
-        assertEquals(14, placement(first, true, 0).slot());
-        assertEquals(44, placement(first, true, 15).slot());
+        assertEquals(DefaultRecipePage.GRID_3X3_3X3, DefaultRecipePage.fromLayout(display.layout()));
+        assertEquals(19, placement(first, false, 0).slot());
+        assertEquals(39, placement(first, false, 8).slot());
+        assertEquals(23, placement(first, true, 0).slot());
+        assertEquals(43, placement(first, true, 8).slot());
         assertEquals(31, placement(first, false, 17).slot());
-        assertEquals(9, placement(second, false, 16).slot());
-        assertEquals(14, placement(second, true, 16).slot());
+        assertEquals(19, placement(second, false, 9).slot());
+        assertEquals(23, placement(second, true, 9).slot());
         assertEquals(31, placement(second, false, 17).slot());
+        assertEquals(19, first.placements().size());
+        assertEquals(17, second.placements().size());
+    }
+
+    @Test
+    void explicitAndAutomaticLayoutsReserveTheActualArtworkSlots() {
+        ApiItem item = new ApiItem("minecraft:stone");
+        var example = new ApiRecipe("example", item, List.of(item), List.of(item),
+                new ApiNote(LocalizedText.plain("Note"), List.of()));
+        for (var page : DefaultRecipePage.values()) {
+            var informationLayout = page.layout(null, null, true);
+            assertEquals(page.noteSlot(), informationLayout.informationSlot());
+            assertEquals('I', informationLayout.symbolAt(page.noteSlot()));
+
+            var full = new ApiRecipe("full", item, java.util.Collections.nCopies(page.inputCapacity(), item),
+                    java.util.Collections.nCopies(page.resultCapacity(), item), example.note()).withTemplate(page);
+            var display = ApiRecipeCompiler.compile("test", full, "en_US").display();
+            assertFalse(display.layout().automatic());
+            assertEquals(page, DefaultRecipePage.fromLayout(display.layout()));
+            assertEquals(page, DefaultRecipePage.select(display));
+            var plan = ChestRecipeRenderer.plan(display);
+            assertEquals(1, plan.pages().size());
+            var placements = plan.pages().getFirst().placements();
+            for (var placement : placements) {
+                char expected = placement.output() ? RecipeLayout.RESULT_MARKER : RecipeLayout.INGREDIENT_MARKER;
+                if (!placement.output() && placement.index() == page.inputCapacity()) {
+                    assertEquals(page.noteSlot(), placement.slot());
+                    assertEquals('#', display.layout().symbolAt(placement.slot()));
+                } else assertEquals(expected, display.layout().symbolAt(placement.slot()));
+            }
+            assertEquals(page.inputCapacity() + page.resultCapacity() + 1,
+                    placements.stream().map(ChestRecipeRenderer.Placement::slot).distinct().count());
+        }
+
+        RecipeLayout custom = RecipeLayout.patterned(List.of("TI#◀#▶###"), "Hand drawn");
+        var display = ApiRecipeCompiler.compile("test", example.withLayout(custom), "en_US").display();
+        var placements = ChestRecipeRenderer.plan(display).pages().getFirst();
+        assertNull(DefaultRecipePage.fromLayout(display.layout()));
+        assertEquals("Hand drawn", display.layout().title());
+        assertEquals(1, placement(placements, false, 1).slot());
+        assertEquals(3, placement(placements, false, 0).slot());
+        assertEquals(5, placement(placements, true, 0).slot());
     }
 
     private static ChestRecipeRenderer.Placement placement(

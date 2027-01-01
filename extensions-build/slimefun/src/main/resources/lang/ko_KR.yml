@@ -1,0 +1,8 @@
+source-label: "{ko_KR}"
+station.name: "Slimefun · {station}"
+recipe.title: "<white>Slimefun·{station}</white>"
+recipe.station-title: "<white>Slimefun·{station}</white>"
+note.type: "<gray>레시피 유형: {type}</gray>"
+note.group: "<gray>아이템 분류: {group}</gray>"
+note.research: "<gray>연구: {research}</gray>"
+note.amount: "<gray>총 필요 수량: {amount}</gray>"

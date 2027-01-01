@@ -1,7 +1,7 @@
 # CraftEngineRecipe 配方分类菜单条目（按顺序显示） / Recipe menu entries (display order)
 # 命名空间：id + visibility(admin/player/permission) + permission
 # Namespace: id + visibility(admin/player/permission) + permission
-# 可选：icon-name / item-lore / icon-lore / sub-icon-lore
+# 可选：icon-name / item-lore / icon-lore / sub-icon-lore / Optional fields: icon-name / item-lore / icon-lore / sub-icon-lore.
 # 文案字段可直接写字符串，也可写 zh_CN / en_US 分支，或使用 lang:<key> 引用语言文件
 # Text fields accept a string, per-locale zh_CN / en_US branches, or lang:<key> references
 # 自定义按钮：display + actions，可与命名空间条目混排；按钮不使用 id 字段
@@ -11,7 +11,11 @@
 # hidden-categories 隐藏分类入口与路径；hidden-items 只隐藏物品 / hidden-categories hides category entries and paths; hidden-items hides only items
 # 完整示例见 categories-example.yml / See categories-example.yml for examples
 
-entries:
+# 在 tree 中按显示顺序排列条目；目录用 folder 命名，子项写在 children 下。
+# 目录可配置 icon（物品 ID）、name 和 lore；name/lore 支持多语言映射。
+# List entries in display order under tree. Folders support icon (item ID), name and lore.
+# name and lore accept per-locale maps.
+tree:
 - id: minecraft
   visibility: player
   permission: ''

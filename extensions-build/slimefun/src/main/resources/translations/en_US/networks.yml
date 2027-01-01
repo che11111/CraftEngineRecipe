@@ -1,0 +1,211 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/Sefiraat/Networks
+items:
+  NTW_ADVANCED_NANOBOTS:
+    source-name: 高级纳米机器人
+    name: Advanced Nanobots
+  NTW_AI_CORE:
+    source-name: 人工智能核心
+    name: A.I. Core
+  NTW_AUTO_CRAFTER:
+    source-name: 网络自动合成机
+    name: Network Auto Crafter
+  NTW_AUTO_CRAFTER_WITHHOLDING:
+    source-name: 网络自动合成机 (预留版)
+    name: Network Auto Crafter (Withholding)
+  NTW_BRIDGE:
+    source-name: 网桥
+    name: Network Bridge
+  NTW_CAPACITOR_1:
+    source-name: 网络电容 (1)
+    name: Network Capacitor (1)
+  NTW_CAPACITOR_2:
+    source-name: 网络电容 (2)
+    name: Network Capacitor (2)
+  NTW_CAPACITOR_3:
+    source-name: 网络电容 (3)
+    name: Network Capacitor (3)
+  NTW_CAPACITOR_4:
+    source-name: 网络电容 (4)
+    name: Network Capacitor (4)
+  NTW_CELL:
+    source-name: 网络单元
+    name: Network Cell
+  NTW_CONFIGURATOR:
+    source-name: 网络配置器
+    name: Network Configurator
+  NTW_CONTROLLER:
+    source-name: 网络控制器
+    name: Network Controller
+  NTW_CONTROL_V:
+    source-name: 网络粘贴器
+    name: 'Network Control: V'
+  NTW_CONTROL_X:
+    source-name: 网络剪切器
+    name: 'Network Control: X'
+  NTW_CRAFTING_BLUEPRINT:
+    source-name: 合成蓝图
+    name: Crafting Blueprint
+  NTW_CRAFTING_GRID:
+    source-name: 网格(带合成)
+    name: Network Crafting Grid
+  NTW_CRAYON:
+    source-name: 网络绘制器
+    name: Network Crayon
+  NTW_EMPOWERED_AI_CORE:
+    source-name: 充能人工智能核心
+    name: Empowered A.I. Core
+  NTW_EXPORT:
+    source-name: 网络出口
+    name: Network Exporter
+  NTW_GRABBER:
+    source-name: 网络抓取器
+    name: Network Grabber
+  NTW_GREEDY_BLOCK:
+    source-name: 网络阻断器
+    name: Network Greedy Block
+  NTW_GRID:
+    source-name: 网格
+    name: Network Grid
+  NTW_IMPORT:
+    source-name: 网络入口
+    name: Network Importer
+  NTW_INTERDIMENSIONAL_PRESENCE:
+    source-name: 跨跃维度的存在
+    name: Interdimensional Presence
+  NTW_MONITOR:
+    source-name: 网络监视器
+    name: Network Monitor
+  NTW_NETWORK_WIRELESS_RECEIVER:
+    source-name: 网络无线接收器
+    name: Network Wireless Receiver
+  NTW_NETWORK_WIRELESS_TRANSMITTER:
+    source-name: 网络无线发射器
+    name: Network Wireless Transmitter
+  NTW_OPTIC_CABLE:
+    source-name: 光缆
+    name: Optic Cable
+  NTW_OPTIC_GLASS:
+    source-name: 光学玻璃
+    name: Optic Glass
+  NTW_OPTIC_STAR:
+    source-name: 光学之星
+    name: Optic Star
+  NTW_POWER_DISPLAY:
+    source-name: 网络电表
+    name: Network Power Display
+  NTW_POWER_OUTLET_1:
+    source-name: 网络插口 (1)
+    name: Network Power Outlet (1)
+  NTW_POWER_OUTLET_2:
+    source-name: 网络插口 (2)
+    name: Network Power Outlet (2)
+  NTW_PRISTINE_AI_CORE:
+    source-name: 古代人工智能核心
+    name: Pristine A.I. Core
+  NTW_PROBE:
+    source-name: 网络探测器
+    name: Network Probe
+  NTW_PUSHER:
+    source-name: 网络推送器
+    name: Network Pusher
+  NTW_QUANTUM_STORAGE_1:
+    source-name: 网络量子存储 (4K)
+    name: Network Quantum Storage (4K)
+  NTW_QUANTUM_STORAGE_2:
+    source-name: 网络量子存储 (32K)
+    name: Network Quantum Storage (32K)
+  NTW_QUANTUM_STORAGE_3:
+    source-name: 网络量子存储 (262K)
+    name: Network Quantum Storage (262K)
+  NTW_QUANTUM_STORAGE_4:
+    source-name: 网络量子存储 (2M)
+    name: Network Quantum Storage (2M)
+  NTW_QUANTUM_STORAGE_5:
+    source-name: 网络量子存储 (16M)
+    name: Network Quantum Storage (16M)
+  NTW_QUANTUM_STORAGE_6:
+    source-name: 网络量子存储 (134M)
+    name: Network Quantum Storage (134M)
+  NTW_QUANTUM_STORAGE_7:
+    source-name: 网络量子存储 (1B)
+    name: Network Quantum Storage (1B)
+  NTW_QUANTUM_STORAGE_8:
+    source-name: 网络量子存储 (∞)
+    name: Network Quantum Storage (∞)
+  NTW_QUANTUM_WORKBENCH:
+    source-name: 网络量子工作台
+    name: Network Quantum Workbench
+    source-lore:
+    - ''
+    - 可以合成量子存储
+    - ''
+    - 机器
+    lore:
+    - ''
+    - Allows the crafting of Quantum Storages.
+    - ''
+    - Machine
+  NTW_RADIOACTIVE_OPTIC_STAR:
+    source-name: 放射性光学之星
+    name: Radioactive Optic Star
+  NTW_RAKE_1:
+    source-name: 网络扳手 (1)
+    name: Network Rake (1)
+  NTW_RAKE_2:
+    source-name: 网络扳手 (2)
+    name: Network Rake (2)
+  NTW_RAKE_3:
+    source-name: 网络扳手 (3)
+    name: Network Rake (3)
+  NTW_RECIPE_ENCODER:
+    source-name: 网络配方编码器
+    name: Network Recipe Encoder
+  NTW_REMOTE:
+    source-name: 网络远程访问器
+    name: Network Remote
+  NTW_REMOTE_EMPOWERED:
+    source-name: 充能网络远程访问器
+    name: Network Remote Empowered
+  NTW_REMOTE_PRISTINE:
+    source-name: 古代网络远程访问器
+    name: Network Remote Pristine
+  NTW_REMOTE_ULTIMATE:
+    source-name: 终极网络远程访问器
+    name: Network Remote Ultimate
+  NTW_SHRINKING_BASE:
+    source-name: 缩小底座
+    name: Shrinking Base
+  NTW_SIMPLE_NANOBOTS:
+    source-name: 简易纳米机器人
+    name: Simple Nanobots
+  NTW_SYNTHETIC_EMERALD_SHARD:
+    source-name: 人造绿宝石碎片
+    name: Synthetic Emerald Shard
+    source-lore:
+    - ''
+    - 一块人造绿宝石的碎片
+    - 是信息传输的支柱
+    - ''
+    - 合成材料
+    lore:
+    - ''
+    - A shard of synthetic emerald that
+    - is the backbone for information transfer.
+    - ''
+    - Crafting Material
+  NTW_TRASH:
+    source-name: 网络清除器
+    name: Network Purger
+  NTW_VACUUM:
+    source-name: 网络吸尘器
+    name: Network Vacuum
+  NTW_VANILLA_GRABBER:
+    source-name: 网络原版容器抓取器
+    name: Network Vanilla Grabber
+  NTW_VANILLA_PUSHER:
+    source-name: 网络原版容器推送器
+    name: Network Vanilla Pusher
+  NTW_WIRELESS_CONFIGURATOR:
+    source-name: 网络无线配置器
+    name: Network Wireless Configurator

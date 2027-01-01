@@ -1,0 +1,151 @@
+{
+  "copyright": "部分物品图标来自第三方插件，部分页面贴图由 CraftEngineRecipe（CER）提供，版权归各自原作者所有。部署 CER-Web 需取得许可，并在相应许可范围内使用 CER 资源。",
+  "navigation": {
+    "browse": "配方浏览器",
+    "exhibition": "配方展览",
+    "settings": "设置",
+    "previous": "上一页",
+    "next": "下一页",
+    "back": "返回",
+    "close": "关闭"
+  },
+  "browser": {
+    "exportImage": "导出配方图片",
+    "exportingImage": "正在导出…",
+    "exportImageFailed": "配方图片导出失败，请重试。",
+    "search": "搜索名称、物品 ID 或配方",
+    "noMatches": "没有匹配的配方",
+    "recipeCount": "{count} 个配方",
+    "showRecipes": "查询合成配方",
+    "showUses": "查询物品用途",
+    "recipeInfo": "配方说明",
+    "preview": "配方页面"
+  },
+  "stations": {
+    "directories": "工作站目录",
+    "uncategorized": "未分类",
+    "heading": "工作站",
+    "all": "全部工作站"
+  },
+  "settings": {
+    "stationLayout": "桌面端工作站布局",
+    "stationLayoutHint": "左侧布局依次显示工作站目录、工作站、物品和配方四栏。窄屏自动使用顶部横排。",
+    "stationLayoutOptions": {
+      "top": "顶部横排",
+      "sidebar": "左侧四栏"
+    },
+    "theme": "外观",
+    "themeOptions": {
+      "system": "跟随系统",
+      "light": "浅色模式",
+      "dark": "深色模式"
+    },
+    "language": "语言",
+    "sounds": "游戏音效",
+    "fold": "折叠物品栏",
+    "foldHint": "256 × 256 箱子原图从顶部 Y=0 起，折叠 Y={from}–{to} px（含首尾，共 {height} px），保留底边。",
+    "loadFailed": "无法加载所选语言。"
+  },
+  "exhibition": {
+    "totals": {
+      "recipes": "配方总量",
+      "stations": "工作站总量",
+      "items": "物品总数量",
+      "ingredients": "原料种类",
+      "products": "产物种类"
+    },
+    "highlights": {
+      "stations": "收录配方最多的工作站",
+      "ingredients": "用途最广的合成原料",
+      "products": "合成方式最多的产物"
+    },
+    "rankings": {
+      "source": "产物来源",
+      "allSources": "全部来源",
+      "showTopTen": "显示前10名",
+      "showTopThree": "收起至前3名",
+      "emptySource": "此来源暂无可排行的产物。",
+      "title": "合成链排行",
+      "sortBy": {
+        "overall": "综合排名",
+        "steps": "整棵树的制作步骤最多",
+        "itemKinds": "涉及物品种类最多",
+        "itemQuantity": "涉及物品数量最多",
+        "branches": "分支数量最多"
+      },
+      "metrics": {
+        "overall": "综合得分",
+        "steps": "整棵树的制作步骤",
+        "itemKinds": "涉及物品种类",
+        "itemQuantity": "物品总数",
+        "branches": "分支数量",
+        "depth": "最长分支（步）"
+      },
+      "product": "产物",
+      "loading": "正在统计配方…"
+    }
+  },
+  "chain": {
+    "heading": "配方合成链",
+    "view": "查看合成链",
+    "canvas": "查看合成链画布",
+    "materials": "基础原料",
+    "craftOrder": "合成顺序",
+    "batches": "{count} 次",
+    "externalInput": "循环配方需外部提供",
+    "noInputs": "无需消耗原料",
+    "expandAll": "一键展开",
+    "collapseAll": "全部收起",
+    "workstations": "工作站配方",
+    "stationNotFound": "未收录该工作站的制作配方。"
+  },
+  "graph": {
+    "legend": {
+      "title": "画布图例",
+      "ingredient": "虚线框 · 原料",
+      "station": "圆框 · 工作站",
+      "product": "实线框 · 配方步骤与目标产物",
+      "stationRecipe": "虚线框 · 工作站制作配方",
+      "dependency": "虚线 · 配方使用的工作站",
+      "flow": "实线 · 原料流向或制作产出",
+      "selection": "选中时的关联"
+    },
+    "heading": "合成关系图",
+    "cut": "剪刀",
+    "restore": "恢复",
+    "restoreConfirm": "恢复完整画布并重置本次操作？",
+    "emptyCanvas": "合成链已剪除。点击“恢复”可重新显示完整画布。",
+    "zoomOut": "缩小",
+    "zoomIn": "放大",
+    "fit": "全图",
+    "target": "目标产物",
+    "ingredient": "原料",
+    "step": "制作步骤",
+    "viewStep": "查看这一步的配方",
+    "focusTarget": "定位产物",
+    "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
+    "copyLink": "复制链接",
+    "linkCopied": "链接已复制",
+    "copyManually": "请手动复制此链接",
+    "download": "下载高清图片",
+    "downloadFailed": "无法保存关系图。",
+    "station": "工作站",
+    "stationRecipe": "工作站制作配方",
+    "stationLink": "虚线表示此配方使用的工作站"
+  },
+  "itemData": {
+    "heading": "物品数据",
+    "id": "CER 物品 ID",
+    "provider": "物品来源",
+    "material": "基础材质",
+    "model": "物品模型",
+    "durability": "剩余耐久",
+    "enchantments": "附魔",
+    "stored": "存储的附魔",
+    "potion": "基础药水",
+    "decodedData": "原始物品数据（Base64 解码）",
+    "loadingData": "正在读取物品数据…",
+    "unavailable": "物品数据不可用。"
+  }
+}

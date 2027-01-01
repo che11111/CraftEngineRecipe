@@ -1,6 +1,8 @@
 package dev.che1s.craftenginerecipe.i18n;
 
 import dev.che1s.craftenginerecipe.data.CraftEngineData;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
@@ -38,8 +40,7 @@ class LanguageBundleCoverageTest {
         }
         for (String module : List.of("craftengine", "craftengine-cultivation",
                 "minecraft-cultivation", "farmersdelight", "farmersdelightpro",
-                "trailtalesdelight", "kaleidoscope", "customcrops",
-                "private-alchemy")) {
+                "trailtalesdelight", "kaleidoscope", "customcrops", "customfishing", "minecraft-fishing")) {
             directories.add(Path.of("extensions-build", module, "src/main/resources/lang"));
         }
 
@@ -62,8 +63,7 @@ class LanguageBundleCoverageTest {
     void workstationTitlesDoNotUseSpacesAroundMiddleDots() throws Exception {
         List<String> modules = List.of("craftengine", "craftengine-cultivation",
                 "minecraft-cultivation", "farmersdelight", "farmersdelightpro",
-                "trailtalesdelight", "kaleidoscope", "customcrops",
-                "private-alchemy");
+                "trailtalesdelight", "kaleidoscope", "customcrops", "customfishing", "minecraft-fishing");
         for (String module : modules) {
             Path directory = Path.of("extensions-build", module, "src/main/resources/lang");
             for (String locale : LanguageManager.supportedLocales()) {
@@ -101,8 +101,7 @@ class LanguageBundleCoverageTest {
     void everyExtensionDeclaresAndShipsAllNineLanguages() throws Exception {
         for (String module : List.of("craftengine", "craftengine-cultivation",
                 "minecraft-cultivation", "farmersdelight", "farmersdelightpro",
-                "trailtalesdelight", "kaleidoscope", "customcrops",
-                "private-alchemy")) {
+                "trailtalesdelight", "kaleidoscope", "customcrops", "customfishing", "minecraft-fishing")) {
             Path manifest = Path.of("extensions-build", module, "src/main/resources/extension.yml");
             YamlConfiguration yaml = YamlConfiguration.loadConfiguration(manifest.toFile());
             assertEquals(LanguageManager.supportedLocales(), yaml.getStringList("supported-languages"),
@@ -201,12 +200,33 @@ class LanguageBundleCoverageTest {
     }
 
     @Test
+    void commandUsageRendersLiteralArgumentBrackets() throws Exception {
+        Path directory = Path.of("src/main/resources/lang");
+        for (String locale : LanguageManager.supportedLocales()) {
+            Map<String, String> values = read(directory.resolve(locale + ".yml"));
+            for (String key : List.of("reload-usage", "recipe-export-usage",
+                    "recipe-book-give-usage")) {
+                String template = values.get("messages." + key);
+                assertNotNull(template, locale + " " + key);
+                assertFalse(template.contains("&lt;"), locale + " " + key);
+                assertFalse(template.contains("&gt;"), locale + " " + key);
+                String rendered = PlainTextComponentSerializer.plainText().serialize(
+                        MiniMessage.miniMessage().deserialize(template));
+                assertFalse(rendered.contains("&lt;"), locale + " " + key);
+                assertFalse(rendered.contains("&gt;"), locale + " " + key);
+                assertTrue(rendered.contains("<"), locale + " " + key);
+                assertTrue(rendered.contains(">"), locale + " " + key);
+            }
+        }
+    }
+
+    @Test
     void friendlyManagementEntriesKeepRealFilesAndUsabilityMessagesInEveryLanguage() throws Exception {
         Map<String, String> entries = Map.of(
                 "categories", "categories.yml",
                 "unapplied", "categories-unapplied.yml",
                 "workstations", "workstations.yml",
-                "integrations", "integrations.yml",
+                "integrations", "extdata/{id}/integration.yml",
                 "config", "config.yml",
                 "menu-packs", "config.yml");
         for (String locale : LanguageManager.supportedLocales()) {

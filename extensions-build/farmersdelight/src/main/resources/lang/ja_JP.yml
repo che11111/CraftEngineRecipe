@@ -1,4 +1,4 @@
-# Generated ja_JP translation from en_US.yml.
+# 依据 en_US.yml 生成 ja_JP 翻译。 / Generated ja_JP translation from en_US.yml.
 title.cooking_pot: ファーマーズディライト・クッキングポット
 title.cooking_pot_group: Farmer's Delight·クッキングポット·{group}
 title.cutting_board: ファーマーズディライト・まな板
@@ -6,6 +6,7 @@ title.special: ファーマーズ デライト·特別レシピ
 title.skillet: ファーマーズディライト・スキレット
 title.unknown_addon: Farmer's Delight·追加レシピ
 title.addon_prefix: '農家の喜び·'
+title.kaleidoscope_stockpot: "万華鏡料理·ストックポット"
 addon.keg: 発酵樽
 addon.grill: グリル
 addon.skewer: スキュワーベイスン

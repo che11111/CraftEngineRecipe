@@ -1,0 +1,812 @@
+# 仅在物品原始说明逐行匹配时应用英文，保留服主的定制信息。
+# Apply English only to the matching original lore, preserving server customizations.
+items:
+  ADVANCED_ANVIL:
+    source-lore:
+      - 将相同附魔合并升级
+      - 可使用粘液科技物品
+      - ''
+      - ⇨ ⚡ 100,000 J 每次使用
+    lore:
+      - <gray>Combines matching enchantments into a higher level.
+      - <aqua>Works with Slimefun items.
+      - ''
+      - <dark_gray>⇨ ⚡ 100,000 J per use
+  ADVANCED_CHARGER:
+    source-lore:
+      - 更快地为物品充电
+      - ''
+      - '⇨ ⚡ 速度: 30x'
+      - ⇨ ⚡ 360 J/s
+    lore:
+      - <gray>Charges items faster.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 30x'
+      - <dark_gray>⇨ ⚡ 360 J/s
+  ADVANCED_COBBLE_GEN:
+    source-lore:
+      - ''
+      - '⇨ ⚡ 速度: 4x'
+      - ⇨ ⚡ 240 J/s
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 4x'
+      - <dark_gray>⇨ ⚡ 240 J/s
+  ADVANCED_DISENCHANTER:
+    source-lore:
+      - ''
+      - '⇨ ⚡ 速度: 5x'
+      - ⇨ ⚡ 360 J/s
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 5x'
+      - <dark_gray>⇨ ⚡ 360 J/s
+  ADVANCED_ENCHANTER:
+    source-lore:
+      - ''
+      - '⇨ ⚡ 速度: 5x'
+      - ⇨ ⚡ 360 J/s
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 5x'
+      - <dark_gray>⇨ ⚡ 360 J/s
+  ADVANCED_GEO_MINER:
+    source-lore:
+      - 一个更快的GEO矿机
+      - ''
+      - '⇨ ⚡ 速度: 4x'
+      - ⇨ ⚡ 240 J/s
+    lore:
+      - <gray>A faster GEO Miner.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 4x'
+      - <dark_gray>⇨ ⚡ 240 J/s
+  ADVANCED_NETHER_STAR_REACTOR:
+    source-lore:
+      - 使用下界之星工作
+      - 必须被水包围
+      - 必须使用下界冰冷却
+      - 使周围实体凋零
+      - ''
+      - ⇨ ⚡ 90,000 J 可储存
+      - ⇨ ⚡ 3,600 J/s
+    lore:
+      - <white>Runs on Nether Stars.
+      - <aqua>Must be surrounded by water.
+      - <aqua>Requires Nether Ice Coolant Cells.
+      - <dark_red>Inflicts Wither on nearby entities.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 90,000 J'
+      - <dark_gray>⇨ ⚡ 3,600 J/s
+  ADVANCED_PANEL:
+    source-lore:
+      - 利用太阳能发电
+      - ''
+      - ⇨ ⚡ 15,000 J 可储存
+      - ⇨ ⚡ 300 J/s
+    lore:
+      - <gray>Generates power from sunlight.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 15,000 J'
+      - <dark_gray>⇨ ⚡ 300 J/s
+  ADVANCED_QUARRY:
+    source-lore:
+      - 自动挖主世界和下界矿物
+      - ''
+      - '⇨ ⚡ 速度: 2x'
+      - ⇨ ⚡ 1,800 J/s
+    lore:
+      - <gray>Automatically mines Overworld and Nether ores.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 2x'
+      - <dark_gray>⇨ ⚡ 1,800 J/s
+  ADVANCED_SMELTERY:
+    source-lore:
+      - 一个更快的冶炼炉
+      - ''
+      - '⇨ ⚡ 速度: 24x'
+      - ⇨ ⚡ 480 J/s
+    lore:
+      - <gray>A faster Smeltery.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 24x'
+      - <dark_gray>⇨ ⚡ 480 J/s
+  ADVANCED_STORAGE:
+    source-lore:
+      - '容量: 25,600 个物品'
+    lore:
+      - '<gold>Capacity: 25,600 items'
+  ADVANCED_STRAINER:
+    source-lore:
+      - 从水流中收集材料
+      - ''
+      - '⇨ ⚡ 速度: 4.0x'
+    lore:
+      - <gray>Collects materials from flowing water.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 4.0x'
+  ADVANCED_TREE_GROWER:
+    source-lore:
+      - 自动种植、收获和再种植树木
+      - ''
+      - '⇨ ⚡ 速度: 5x'
+      - ⇨ ⚡ 360 J/s
+    lore:
+      - <gray>Automatically plants, harvests and replants trees.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 5x'
+      - <dark_gray>⇨ ⚡ 360 J/s
+  ADVANCED_VIRTUAL_FARM:
+    source-lore:
+      - 自动种植、收获和再种植作物
+      - ''
+      - '⇨ ⚡ 速度: 5x'
+      - ⇨ ⚡ 180 J/s
+    lore:
+      - <gray>Automatically plants, harvests and replants crops.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 5x'
+      - <dark_gray>⇨ ⚡ 180 J/s
+  BASIC_COBBLE_GEN:
+    source-lore:
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 48 J/s
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 48 J/s
+  BASIC_OBSIDIAN_GEN:
+    source-lore:
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 480 J/s
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 480 J/s
+  BASIC_PANEL:
+    source-lore:
+      - 利用太阳能发电
+      - ''
+      - ⇨ ⚡ 900 J 可储存
+      - ⇨ ⚡ 18 J/s
+    lore:
+      - <gray>Generates power from sunlight.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 900 J'
+      - <dark_gray>⇨ ⚡ 18 J/s
+  BASIC_QUARRY:
+    source-lore:
+      - 自动挖主世界矿物
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 600 J/s
+    lore:
+      - <gray>Automatically mines Overworld ores.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 600 J/s
+  BASIC_STORAGE:
+    source-lore:
+      - '容量: 6,400 个物品'
+    lore:
+      - '<gold>Capacity: 6,400 items'
+  BASIC_STRAINER:
+    source-lore:
+      - 从水流中收集材料
+      - ''
+      - '⇨ ⚡ 速度: 1.0x'
+    lore:
+      - <gray>Collects materials from flowing water.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1.0x'
+  BASIC_TREE_GROWER:
+    source-lore:
+      - 自动种植、收获和再种植树木
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 72 J/s
+    lore:
+      - <gray>Automatically plants, harvests and replants trees.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 72 J/s
+  BASIC_VIRTUAL_FARM:
+    source-lore:
+      - 自动种植、收获和再种植作物
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 36 J/s
+    lore:
+      - <gray>Automatically plants, harvests and replants crops.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 36 J/s
+  CELESTIAL_PANEL:
+    source-lore:
+      - 利用太阳能发电
+      - ''
+      - ⇨ ⚡ 75,000 J 可储存
+      - ⇨ ⚡ 1,500 J/s
+    lore:
+      - <gray>Generates power from sunlight.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 75,000 J'
+      - <dark_gray>⇨ ⚡ 1,500 J/s
+  COBBLE_PRESS:
+    source-lore:
+      - 高效压缩圆石
+      - ''
+      - ⇨ ⚡ 240 J/s
+    lore:
+      - <gray>Efficiently compresses cobblestone.
+      - ''
+      - <dark_gray>⇨ ⚡ 240 J/s
+  COMPRESSED_COBBLESTONE_1:
+    source-lore:
+      - 9个圆石压缩而来
+    lore:
+      - <dark_gray>Compressed from 9 cobblestone.
+  COMPRESSED_COBBLESTONE_2:
+    source-lore:
+      - 81个圆石压缩而来
+    lore:
+      - <dark_gray>Compressed from 81 cobblestone.
+  COMPRESSED_COBBLESTONE_3:
+    source-lore:
+      - 729个圆石压缩而来
+    lore:
+      - <dark_gray>Compressed from 729 cobblestone.
+  COMPRESSED_COBBLESTONE_4:
+    source-lore:
+      - 6561个圆石压缩而来
+    lore:
+      - <dark_gray>Compressed from 6561 cobblestone.
+  COMPRESSED_COBBLESTONE_5:
+    source-lore:
+      - 59049个圆石压缩而来
+    lore:
+      - <dark_gray>Compressed from 59049 cobblestone.
+  CONCRETE_MOLDING_MACHINE:
+    source-lore:
+      - 全自动浇筑混凝土
+      - ''
+      - '⇨ ⚡ 速度: 8x'
+      - ⇨ ⚡ 160 J/s
+    lore:
+      - <gray>Automatically molds concrete.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 8x'
+      - <dark_gray>⇨ ⚡ 160 J/s
+  DATA_INFUSER:
+    source-lore:
+      - 将生物掉落物注入生物芯片
+      - ''
+      - ⇨ ⚡ 20,000 J 每次使用
+    lore:
+      - <gray>Infuses a data card with mob drops.
+      - ''
+      - <dark_gray>⇨ ⚡ 20,000 J per use
+  DECOMPRESSOR:
+    source-lore:
+      - 将方块还原成基础材料
+      - ''
+      - ⇨ ⚡ 120 J/s
+    lore:
+      - <gray>Breaks blocks down into their base materials.
+      - ''
+      - <dark_gray>⇨ ⚡ 120 J/s
+  DUST_EXTRACTOR:
+    source-lore:
+      - 将圆石变为矿粉
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 480 J/s
+    lore:
+      - <gray>Turns cobblestone into ore dust.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 480 J/s
+  EMPTY_DATA_CARD:
+    source-lore:
+      - 需要注入生物掉落物
+    lore:
+      - <gray>Infuse it with mob drops.
+  END_ESSENCE:
+    source-lore:
+      - 来源于末地深处...
+    lore:
+      - <dark_gray><italic>From the depths of the End...
+  EXTREME_FREEZER:
+    source-lore:
+      - 将冰转化为冷却剂
+      - 将岩浆块转化为下界冰冷却剂
+      - ''
+      - ⇨ ⚡ 180 J/s
+    lore:
+      - <gray>Turns ice into coolant cells.
+      - <gray>Turns magma blocks into Nether Ice Coolant Cells.
+      - ''
+      - <dark_gray>⇨ ⚡ 180 J/s
+  GEAR_TRANSFORMER:
+    source-lore:
+      - 改变原版工具或装备的材质
+      - ''
+      - ⇨ ⚡ 12,000 J 每次使用
+    lore:
+      - <gray>Changes the material of vanilla tools or equipment.
+      - ''
+      - <dark_gray>⇨ ⚡ 12,000 J per use
+  GEOTHERMAL_GENERATOR:
+    source-lore:
+      - 利用地热发电
+      - ''
+      - ⇨ ⚡ 3,500 J 可储存
+      - ⇨ ⚡ 70 J/s
+    lore:
+      - <gray>Generates geothermal power.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 3,500 J'
+      - <dark_gray>⇨ ⚡ 70 J/s
+  GEO_QUARRY:
+    source-lore:
+      - 利用电力缓慢获取地理资源
+      - 无需地形扫描
+      - 不受剩余地理资源数量影响
+      - ''
+      - ⇨ ⚡ 900 J/s
+    lore:
+      - <gray>Uses power to slowly extract GEO resources.
+      - <gray>No GEO scan is required.
+      - <gray>Works regardless of the amount of resources left.
+      - ''
+      - <dark_gray>⇨ ⚡ 900 J/s
+  HYDRO_GENERATOR:
+    source-lore:
+      - 利用水流发电
+      - '使用方法: 使发电机成为含水方块'
+      - ''
+      - ⇨ ⚡ 500 J 可储存
+      - ⇨ ⚡ 10 J/s
+    lore:
+      - <gray>Generates power from flowing water.
+      - <gray>Waterlog the generator to use it.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 500 J'
+      - <dark_gray>⇨ ⚡ 10 J/s
+  INFINITE_INGOT:
+    source-lore:
+      - 宇宙的力量掌握在你手中
+    lore:
+      - <gray><italic>The power of the universe is in your hands.
+  INFINITE_PANEL:
+    source-lore:
+      - 利用宇宙能量发电
+      - ''
+      - ⇨ ⚡ 6,000,000 J 可储存
+      - ⇨ ⚡ 120,000 J/s
+    lore:
+      - <gray>Generates power from cosmic energy.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 6,000,000 J'
+      - <dark_gray>⇨ ⚡ 120,000 J/s
+  INFINITE_VOID_HARVESTER:
+    source-lore:
+      - 从虚无中收集虚空粒
+      - ''
+      - '⇨ ⚡ 速度: 64x'
+      - ⇨ ⚡ 24,000 J/s
+    lore:
+      - <gray>Collects Void Bits from the void.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 64x'
+      - <dark_gray>⇨ ⚡ 24,000 J/s
+  INFINITY_AXE:
+    source-lore:
+      - 灵魂绑定
+    lore:
+      - <aqua>Soulbound
+  INFINITY_BLADE:
+    source-lore:
+      - 灵魂绑定
+    lore:
+      - <aqua>Soulbound
+  INFINITY_BOOTS:
+    source-lore:
+      - 速度 III
+      - 海豚的恩惠 I
+      - 灵魂绑定
+    lore:
+      - <gray>Speed III
+      - <gray>Dolphin's Grace I
+      - <aqua>Soulbound
+  INFINITY_BOW:
+    source-lore:
+      - 灵魂绑定
+    lore:
+      - <aqua>Soulbound
+  INFINITY_CAPACITOR:
+    source-lore:
+      - 每个能源网络不要
+      - 使用超过一个
+      - ''
+      - ⇨ ⚡ 2,000,000,000 J 可储存
+    lore:
+      - <red><italic>Use at most one of these
+      - <red><italic>per energy network.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 2,000,000,000 J'
+  INFINITY_CHARGER:
+    source-lore:
+      - 快速为物品充电
+      - ''
+      - '⇨ ⚡ 速度: 6000x'
+      - ⇨ ⚡ 60,000 J 每次使用
+    lore:
+      - <gray>Rapidly charges items.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 6000x'
+      - <dark_gray>⇨ ⚡ 60,000 J per use
+  INFINITY_CHESTPLATE:
+    source-lore:
+      - 力量 II
+      - 生命提升 I
+      - 火焰抗性 I
+      - 蜜蜂毒针保护
+      - 灵魂绑定
+    lore:
+      - <gray>Strength II
+      - <gray>Health Boost I
+      - <gray>Fire Resistance I
+      - <gray>Protection from bee stings
+      - <aqua>Soulbound
+  INFINITY_COBBLE_GEN:
+    source-lore:
+      - ''
+      - '⇨ ⚡ 速度: 64x'
+      - ⇨ ⚡ 1,600 J/s
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 64x'
+      - <dark_gray>⇨ ⚡ 1,600 J/s
+  INFINITY_CONSTRUCTOR:
+    source-lore:
+      - 快速凝聚大量资源
+      - ''
+      - '⇨ ⚡ 速度: 64x'
+      - ⇨ ⚡ 2,400 J/s
+    lore:
+      - <gray>Quickly condenses large quantities of resources.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 64x'
+      - <dark_gray>⇨ ⚡ 2,400 J/s
+  INFINITY_CROWN:
+    source-lore:
+      - 夜视 I
+      - 潮涌能量 I
+      - 鞘翅动能免疫
+      - 灵魂绑定
+    lore:
+      - <gray>Night Vision I
+      - <gray>Conduit Power I
+      - <gray>Immunity to elytra collision damage
+      - <aqua>Soulbound
+  INFINITY_DISENCHANTER:
+    source-lore:
+      - ''
+      - '⇨ ⚡ 速度: 90x'
+      - ⇨ ⚡ 12,000 J 每次使用
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 90x'
+      - <dark_gray>⇨ ⚡ 12,000 J per use
+  INFINITY_DUST_EXTRACTOR:
+    source-lore:
+      - 将圆石变为矿粉
+      - ''
+      - '⇨ ⚡ 速度: 16x'
+      - ⇨ ⚡ 14,400 J/s
+    lore:
+      - <gray>Turns cobblestone into ore dust.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 16x'
+      - <dark_gray>⇨ ⚡ 14,400 J/s
+  INFINITY_ENCHANTER:
+    source-lore:
+      - ''
+      - '⇨ ⚡ 速度: 75x'
+      - ⇨ ⚡ 12,000 J 每次使用
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 75x'
+      - <dark_gray>⇨ ⚡ 12,000 J per use
+  INFINITY_FORGE:
+    source-lore:
+      - 用于制造无尽物品
+      - ''
+      - ⇨ ⚡ 10,000,000 J 每个物品
+    lore:
+      - <gray>Used to craft Infinity items.
+      - ''
+      - <dark_gray>⇨ ⚡ 10,000,000 J per item
+  INFINITY_INGOT_FORMER:
+    source-lore:
+      - 将矿粉变为锭
+      - ''
+      - '⇨ ⚡ 速度: 16x'
+      - ⇨ ⚡ 14,400 J/s
+    lore:
+      - <gray>Turns ore dust into ingots.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 16x'
+      - <dark_gray>⇨ ⚡ 14,400 J/s
+  INFINITY_LEGGINGS:
+    source-lore:
+      - 急迫 III
+      - 生命恢复 I
+      - 饱和 I
+      - 抗辐射
+      - 灵魂绑定
+    lore:
+      - <gray>Haste III
+      - <gray>Regeneration I
+      - <gray>Saturation I
+      - <gray>Radiation protection
+      - <aqua>Soulbound
+  INFINITY_MATRIX:
+    source-lore:
+      - 给予你像创造模式一样的飞行能力
+      - 右键 启用/关闭飞行并且绑定自己
+      - 蹲下右键移除自己的绑定
+      - 灵魂绑定
+    lore:
+      - <gold>Grants creative-style flight.
+      - <gray>Right-click to toggle flight and bind it to yourself.
+      - <gray>Sneak and right-click to remove the binding.
+      - <aqua>Soulbound
+  INFINITY_PICKAXE:
+    source-lore:
+      - 灵魂绑定
+    lore:
+      - <aqua>Soulbound
+  INFINITY_QUARRY:
+    source-lore:
+      - 自动挖主世界和下界矿物
+      - ''
+      - '⇨ ⚡ 速度: 64x'
+      - ⇨ ⚡ 72,000 J/s
+    lore:
+      - <gray>Automatically mines Overworld and Nether ores.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 64x'
+      - <dark_gray>⇨ ⚡ 72,000 J/s
+  INFINITY_REACTOR:
+    source-lore:
+      - 利用无尽锭和虚空锭组合发电
+      - ''
+      - ⇨ ⚡ 120,000,000 J 可储存
+      - ⇨ ⚡ 240,000 J/s
+    lore:
+      - <gray>Generates energy from Infinity Ingots combined with Void Ingots.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 120,000,000 J'
+      - <dark_gray>⇨ ⚡ 240,000 J/s
+  INFINITY_SHIELD:
+    source-lore:
+      - 灵魂绑定
+    lore:
+      - <aqua>Soulbound
+  INFINITY_SHOVEL:
+    source-lore:
+      - 灵魂绑定
+    lore:
+      - <aqua>Soulbound
+  INFINITY_STORAGE:
+    source-lore:
+      - '容量: 1,600,000,000 个物品'
+    lore:
+      - '<gold>Capacity: 1,600,000,000 items'
+  INFINITY_TREE_GROWER:
+    source-lore:
+      - 自动种植、收获和再种植树木
+      - ''
+      - '⇨ ⚡ 速度: 25x'
+      - ⇨ ⚡ 3,600 J/s
+    lore:
+      - <gray>Automatically plants, harvests and replants trees.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 25x'
+      - <dark_gray>⇨ ⚡ 3,600 J/s
+  INFINITY_VIRTUAL_FARM:
+    source-lore:
+      - 自动种植、收获和再种植作物
+      - ''
+      - '⇨ ⚡ 速度: 25x'
+      - ⇨ ⚡ 1,800 J/s
+    lore:
+      - <gray>Automatically plants, harvests and replants crops.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 25x'
+      - <dark_gray>⇨ ⚡ 1,800 J/s
+  INGOT_FORMER:
+    source-lore:
+      - 将矿粉变为锭
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 480 J/s
+    lore:
+      - <gray>Turns ore dust into ingots.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 480 J/s
+  MOB_SIMULATION_CHAMBER:
+    source-lore:
+      - 使用生物芯片激活
+      - ''
+      - ⇨ ⚡ 15,000 J 可储存
+      - ⇨ ⚡ 300 J/s
+    lore:
+      - <gray>Insert a Mob Data Card to activate.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 15,000 J'
+      - <dark_gray>⇨ ⚡ 300 J/s
+  POWERED_BEDROCK:
+    source-lore:
+      - 通电后变成基岩
+      - 失去充能后可被破坏
+      - ''
+      - ⇨ ⚡ 20,000 J/s
+    lore:
+      - <gray>Becomes bedrock when powered.
+      - <gray>Can be broken when it loses power.
+      - ''
+      - <dark_gray>⇨ ⚡ 20,000 J/s
+  REINFORCED_GEOTHERMAL_GENERATOR:
+    source-lore:
+      - 利用地热发电
+      - ''
+      - ⇨ ⚡ 21,000 J 可储存
+      - ⇨ ⚡ 420 J/s
+    lore:
+      - <gray>Generates geothermal power.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 21,000 J'
+      - <dark_gray>⇨ ⚡ 420 J/s
+  REINFORCED_HYDRO_GENERATOR:
+    source-lore:
+      - 利用水流发电
+      - '使用方法: 使发电机成为含水方块'
+      - ''
+      - ⇨ ⚡ 4,500 J 可储存
+      - ⇨ ⚡ 90 J/s
+    lore:
+      - <gray>Generates power from flowing water.
+      - <gray>Waterlog the generator to use it.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 4,500 J'
+      - <dark_gray>⇨ ⚡ 90 J/s
+  REINFORCED_STORAGE:
+    source-lore:
+      - '容量: 102,400 个物品'
+    lore:
+      - '<gold>Capacity: 102,400 items'
+  REINFORCED_STRAINER:
+    source-lore:
+      - 从水流中收集材料
+      - ''
+      - '⇨ ⚡ 速度: 20.0x'
+    lore:
+      - <gray>Collects materials from flowing water.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 20.0x'
+  RESOURCE_SYNTHESIZER:
+    source-lore:
+      - 通过两种材料合成资源
+      - ''
+      - ⇨ ⚡ 1,000,000 J 每次使用
+    lore:
+      - <gray>Synthesizes resources from two ingredients.
+      - ''
+      - <dark_gray>⇨ ⚡ 1,000,000 J per use
+  SINGULARITY_CONSTRUCTOR:
+    source-lore:
+      - 凝聚大量资源
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 240 J/s
+    lore:
+      - <gray>Condenses large quantities of resources.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 240 J/s
+  STONEWORKS_FACTORY:
+    source-lore:
+      - 生成圆石并将其加工成各种材料
+      - ''
+      - ⇨ ⚡ 480 J/s
+    lore:
+      - <gray>Generates cobblestone and processes it into various materials.
+      - ''
+      - <dark_gray>⇨ ⚡ 480 J/s
+  STORAGE_FORGE:
+    source-lore:
+      - 制造或升级存储单元
+    lore:
+      - <gray>Creates or upgrades storage units.
+  URANIUM_EXTRACTOR:
+    source-lore:
+      - 将圆石变为铀
+      - ''
+      - ⇨ ⚡ 480 J/s
+    lore:
+      - <gray>Turns cobblestone into uranium.
+      - ''
+      - <dark_gray>⇨ ⚡ 480 J/s
+  VEIN_MINER_RUNE:
+    source-lore:
+      - 升级工具以开采某些材料
+      - 将此符文与工具融合
+    lore:
+      - <gray>Upgrades tools to vein-mine certain materials.
+      - <gray>Fuse this rune with a tool.
+  VOID_BIT:
+    source-lore:
+      - 它非常... 渺小
+    lore:
+      - <gray><italic>It is incredibly... tiny.
+  VOID_CAPACITOR:
+    source-lore:
+      - ''
+      - ⇨ ⚡ 16,000,000 J 可储存
+    lore:
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 16,000,000 J'
+  VOID_DUST:
+    source-lore:
+      - 它有点重量...
+    lore:
+      - <gray><italic>It feels rather heavy...
+  VOID_HARVESTER:
+    source-lore:
+      - 从虚无中缓慢收集虚空粒
+      - ''
+      - '⇨ ⚡ 速度: 1x'
+      - ⇨ ⚡ 240 J/s
+    lore:
+      - <gray>Slowly collects Void Bits from the void.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 1x'
+      - <dark_gray>⇨ ⚡ 240 J/s
+  VOID_INGOT:
+    source-lore:
+      - 虚空的力量掌握在你手中
+    lore:
+      - <gray><italic>The power of the void is in your hands.
+  VOID_PANEL:
+    source-lore:
+      - 利用暗能量发电
+      - ''
+      - ⇨ ⚡ 300,000 J 可储存
+      - ⇨ ⚡ 6,000 J/s
+    lore:
+      - <gray>Generates power from dark energy.
+      - ''
+      - '<dark_gray>⇨ ⚡ Capacity: 300,000 J'
+      - <dark_gray>⇨ ⚡ 6,000 J/s
+  VOID_QUARRY:
+    source-lore:
+      - 自动挖主世界和下界矿物
+      - ''
+      - '⇨ ⚡ 速度: 6x'
+      - ⇨ ⚡ 7,200 J/s
+    lore:
+      - <gray>Automatically mines Overworld and Nether ores.
+      - ''
+      - '<dark_gray>⇨ ⚡ Speed: 6x'
+      - <dark_gray>⇨ ⚡ 7,200 J/s
+  VOID_STORAGE:
+    source-lore:
+      - '容量: 409,600 个物品'
+    lore:
+      - '<gold>Capacity: 409,600 items'

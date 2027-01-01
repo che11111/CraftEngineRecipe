@@ -5,7 +5,9 @@ import com.google.gson.JsonObject;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.config.IntegrationSettings;
 import dev.che1s.craftenginerecipe.integration.extension.ExtensionManager;
+import dev.che1s.craftenginerecipe.recipe.ExternalRecipeSnapshot;
 import dev.che1s.craftenginerecipe.recipe.RecipeEntry;
+import net.momirealms.craftengine.core.util.Key;
 import dev.che1s.craftenginerecipe.scheduler.TaskDispatcher;
 import net.momirealms.craftengine.core.item.recipe.Recipe;
 import net.momirealms.craftengine.core.item.recipe.RecipeType;
@@ -306,7 +308,7 @@ public final class DebugService {
             source.addProperty("installed", extension != null
                     && this.plugin.extensions().isInstalled(extension.provider()));
             source.addProperty("recipeFiles", extension == null ? 0
-                    : this.recipeFileCount(extension.provider().outputDirectory()));
+                    : this.recipeFileCount(id, extension.provider().outputDirectory()));
             String problem = extension == null ? "extension not loaded"
                     : this.plugin.extensions().installationProblem(extension.provider());
             if (problem == null) problem = failures.get(id);
@@ -333,6 +335,18 @@ public final class DebugService {
         return this.plugin.extensions().effectiveMode(id);
     }
 
+    private int recipeFileCount(String sourceId, String declaredDirectory) {
+        var directories = new LinkedHashSet<>(this.plugin.externalRecipes().sourceDirectories(sourceId));
+        directories.add(declaredDirectory);
+        int total = 0;
+        for (var directory : directories) {
+            int files = this.recipeFileCount(directory);
+            if (files < 0) return -1;
+            total += files;
+        }
+        return total;
+    }
+
     private int recipeFileCount(String outputDirectory) {
         Path directory = this.plugin.getDataFolder().toPath().resolve("recipes")
                 .resolve(outputDirectory);
@@ -346,6 +360,11 @@ public final class DebugService {
         } catch (IOException | RuntimeException ignored) {
             return -1;
         }
+    }
+
+    static long missingCatalogKeys(ExternalRecipeSnapshot snapshot, Set<Key> keys) {
+        // The indexes retain aliases for lookups, while the catalog stores each item only once.
+        return keys.stream().filter(key -> !snapshot.items().containsKey(snapshot.canonicalItemKey(key))).count();
     }
 
     private JsonObject integrityData() {
@@ -367,10 +386,8 @@ public final class DebugService {
         integrity.addProperty("entriesWithoutIngredients", noIngredients);
         integrity.addProperty("resultKeys", snapshot.results().size());
         integrity.addProperty("usageKeys", snapshot.usages().size());
-        integrity.addProperty("missingResultCatalogKeys", snapshot.results().keySet().stream()
-                .filter(key -> !snapshot.items().containsKey(key)).count());
-        integrity.addProperty("missingUsageCatalogKeys", snapshot.usages().keySet().stream()
-                .filter(key -> !snapshot.items().containsKey(key)).count());
+        integrity.addProperty("missingResultCatalogKeys", missingCatalogKeys(snapshot, snapshot.results().keySet()));
+        integrity.addProperty("missingUsageCatalogKeys", missingCatalogKeys(snapshot, snapshot.usages().keySet()));
         integrity.addProperty("stations", snapshot.stations().size());
         integrity.addProperty("workstations", snapshot.workstations().size());
         integrity.addProperty("sourceFailures", this.plugin.externalRecipes().failures().size());

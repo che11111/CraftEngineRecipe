@@ -199,6 +199,8 @@ public final class CerConfig {
         this.recipeTitles.put("STONECUTTING", lang.uiText(c, "recipe.title-stonecutting"));
         this.recipeTitles.put("SMITHING", lang.uiText(c, "recipe.title-smithing"));
         this.recipeTitles.put("BREWING", lang.uiText(c, "recipe.title-brewing"));
+        this.recipeTitles.put("ANVIL", lang.uiText(c, "recipe.title-anvil"));
+        this.recipeTitles.put("TREE", lang.uiText(c, "recipe.title-tree"));
         this.recipeTitles.put("NONE", lang.uiText(c, "recipe.title-none"));
         this.categoryBarNamePrefix = c.getString("name-prefixes.category-bar", "<white>");
         this.categoryTitleNamePrefix = c.getString("name-prefixes.category-title", "<black>");

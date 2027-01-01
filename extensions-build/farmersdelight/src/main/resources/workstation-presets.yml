@@ -1,4 +1,38 @@
-schema: 1
+schema: 2
+folder:
+  id: farmersdelight
+  icons:
+    - farmersdelight:cooking_pot
+    - minecraft:cauldron
+  name:
+    zh_CN: "农夫乐事"
+    en_US: "Farmer's Delight"
+    zh_TW: "農夫樂事"
+    ja_JP: "ファーマーズ・ディライト"
+    ko_KR: "파머스 딜라이트"
+    de_DE: "Farmer’s Delight"
+    fr_FR: "Farmer’s Delight"
+    es_ES: "Farmer’s Delight"
+    ru_RU: "Радость фермера"
+  lore:
+    zh_CN:
+      - "浏览农夫乐事系列工作站"
+    en_US:
+      - "Browse Farmer's Delight workstations"
+    zh_TW:
+      - "瀏覽農夫樂事系列工作站"
+    ja_JP:
+      - "ファーマーズ・ディライトの作業台を表示"
+    ko_KR:
+      - "파머스 딜라이트 작업대 둘러보기"
+    de_DE:
+      - "Farmer’s-Delight-Arbeitsstationen anzeigen"
+    fr_FR:
+      - "Voir les ateliers de Farmer’s Delight"
+    es_ES:
+      - "Ver estaciones de Farmer’s Delight"
+    ru_RU:
+      - "Показать рабочие станции Farmer’s Delight"
 navigation:
   - id: "farmersdelight:cooking_pot"
   - id: "farmersdelight:cutting_board"

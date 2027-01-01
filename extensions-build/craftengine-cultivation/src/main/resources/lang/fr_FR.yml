@@ -1,4 +1,4 @@
-# Generated fr_FR translation from en_US.yml.
+# 依据 en_US.yml 生成 fr_FR 翻译。 / Generated fr_FR translation from en_US.yml.
 station: Vanille·Culture
 seed.lore: <#98C69A>Substrat de plantation :</#98C69A><white> voir l'icône substrat</white>
 note.special_substrate: Substrat ou liquide spécial
@@ -27,3 +27,6 @@ note.cocoa: Planter sur le côté d'une bûche de jungle
 note.nether_wart: Planter sur le sable de l'âme
 note.chorus_flower: Plante sur pierre d'extrémité
 note.lily_pad: Placer à la surface de l'eau
+tree.station: "Vanille·Arbres"
+tree.outputs: "Les icônes indiquent les blocs que peut former un arbre. Leur nombre dépend de sa forme."
+tree.ce_growth: "Avec une luminosité de {min} à {max} au-dessus de la pousse, la croissance progresse avec une probabilité de {tick} par tick aléatoire. La poudre d’os réussit dans {meal} des cas."

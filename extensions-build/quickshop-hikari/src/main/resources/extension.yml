@@ -1,0 +1,46 @@
+schema: 1
+id: quickshop_hikari
+version: "1.2.0.4"
+requires-cer: ">=1.2.0-alpha11"
+names:
+  en_US: Chest Shops
+  zh_CN: 箱子商店
+descriptions:
+  en_US: Browse shop listings with prices, trade quantities and coordinates.
+  zh_CN: 查看商店出售和收购的物品、每笔价格、数量及商店坐标。
+author: che1s
+supported-languages: [en_US, zh_CN]
+language-source: quickshop_hikari
+resource-packs: [cer_quickshop_gui]
+dependencies:
+  plugins:
+    - name: QuickShop-Hikari
+      main-classes: [com.ghostchu.quickshop.QuickShopBukkit]
+      version: ">=6.3.0.4"
+      primary: true
+integration-defaults:
+  mode: enabled
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: false
+  # 收录商店向玩家出售的物品。
+  collect-selling: true
+  # 收录商店从玩家收购的物品。
+  collect-buying: false
+  # 收录 QuickShop 标记为无限的官方商店。
+  collect-official-shops: true
+  # 收录其余玩家商店。
+  collect-player-shops: false
+  icons:
+    # 金币图标，可填写原版或 CraftEngine 物品 ID。
+    currency: minecraft:sunflower
+    # 位置图标，悬停可查看商店坐标。
+    location: minecraft:map
+  # 每类挂单的工作站名称或 CER 工作站 ID。相同目标会合并。
+  workstations:
+    official-selling: 箱子商店·出售
+    official-buying: 箱子商店·收购
+    player-selling: 箱子商店·出售
+    player-buying: 箱子商店·收购
+integration-button:
+  icons: [minecraft:chest]

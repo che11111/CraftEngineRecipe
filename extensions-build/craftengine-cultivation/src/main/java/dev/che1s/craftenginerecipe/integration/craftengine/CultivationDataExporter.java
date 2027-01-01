@@ -2,9 +2,7 @@ package dev.che1s.craftenginerecipe.integration.craftengine;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 import dev.che1s.craftenginerecipe.api.extension.SourceText;
 import dev.che1s.craftenginerecipe.api.extension.YamlTree;
@@ -12,7 +10,6 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 
 import java.io.IOException;
-import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -85,18 +82,13 @@ public final class CultivationDataExporter {
         for (var entry : packs.entrySet()) {
             if (!enabled(context, entry.getKey())) continue;
             Path target = target(context, entry.getKey());
-            boolean missing = Files.notExists(target, LinkOption.NOFOLLOW_LINKS);
+            if (!Files.notExists(target, LinkOption.NOFOLLOW_LINKS)) continue;
             try {
-                if (!missing && !needsSeedFallbackRepair(target)) continue;
                 List<JsonObject> crops = namespaceCrops(entry.getValue(), entry.getKey(),
                         context.text("cultivation"));
                 if (crops.isEmpty() && !KNOWN_NAMESPACES.contains(entry.getKey())) continue;
                 if (entry.getKey().equals("customcrops") && crops.isEmpty()) continue;
-                if (missing) {
-                    write(target, entry.getKey(), "craftengine", crops);
-                } else {
-                    repairSeedFallbacks(target, crops);
-                }
+                write(target, entry.getKey(), "craftengine", crops);
             } catch (IOException | RuntimeException error) {
                 context.logger().warning("栽培数据导出失败 " + entry.getKey() + ": " + error.getMessage());
             }
@@ -584,69 +576,6 @@ public final class CultivationDataExporter {
         crops.forEach(array::add);
         root.add("crops", array);
         return root;
-    }
-
-    /**
-     * 旧版导出可能将作物方块 ID 用作种子，只修复这一明确的回退值，
-     * 保留用户维护的 JSON 中其他无关的手动修改。
-     */
-    static void repairSeedFallbacks(Path target, List<JsonObject> generated) throws IOException {
-        JsonObject root;
-        try (Reader reader = Files.newBufferedReader(target, StandardCharsets.UTF_8)) {
-            root = JsonParser.parseReader(reader).getAsJsonObject();
-        }
-        JsonArray existingCrops = root.getAsJsonArray("crops");
-        if (existingCrops == null) return;
-        Map<String, JsonObject> generatedById = new LinkedHashMap<>();
-        generated.forEach(crop -> generatedById.put(crop.get("id").getAsString(), crop));
-        boolean changed = false;
-        for (JsonElement element : existingCrops) {
-            if (!element.isJsonObject()) continue;
-            JsonObject existing = element.getAsJsonObject();
-            String id = string(existing, "id");
-            JsonObject expected = generatedById.get(id);
-            if (expected == null) continue;
-            JsonArray seeds = existing.getAsJsonArray("seeds");
-            if (seeds == null || seeds.asList().stream().noneMatch(value -> id.equals(value.getAsString()))) {
-                continue;
-            }
-            LinkedHashSet<String> repaired = new LinkedHashSet<>();
-            seeds.forEach(value -> repaired.add(value.getAsString()));
-            repaired.remove(id);
-            JsonArray expectedSeeds = expected.getAsJsonArray("seeds");
-            if (expectedSeeds == null || expectedSeeds.asList().isEmpty()) continue;
-            expectedSeeds.forEach(value -> repaired.add(value.getAsString()));
-            if (repaired.contains(id)) continue;
-            existing.add("seeds", array(List.copyOf(repaired)));
-            changed = true;
-        }
-        if (changed) writeJson(target, root);
-    }
-
-    private static boolean needsSeedFallbackRepair(Path target) throws IOException {
-        JsonElement parsed;
-        try (Reader reader = Files.newBufferedReader(target, StandardCharsets.UTF_8)) {
-            parsed = JsonParser.parseReader(reader);
-        }
-        if (!parsed.isJsonObject()) return false;
-        JsonArray crops = parsed.getAsJsonObject().getAsJsonArray("crops");
-        if (crops == null) return false;
-        for (JsonElement element : crops) {
-            if (!element.isJsonObject()) continue;
-            JsonObject crop = element.getAsJsonObject();
-            String id = string(crop, "id");
-            JsonArray seeds = crop.getAsJsonArray("seeds");
-            if (seeds != null && seeds.asList().stream()
-                    .anyMatch(value -> id.equals(value.getAsString()))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    private static String string(JsonObject object, String key) {
-        JsonElement value = object.get(key);
-        return value == null || value.isJsonNull() ? "" : value.getAsString();
     }
 
     private static void writeJson(Path target, JsonObject root) throws IOException {

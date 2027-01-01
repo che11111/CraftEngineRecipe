@@ -1,0 +1,42 @@
+schema: 1
+id: craftengine_worldgen
+version: "1.2.0.5"
+requires-cer: ">=1.2.0-alpha14"
+names:
+  en_US: CraftEngine World Generation
+  zh_CN: CraftEngine 自然生成
+  zh_TW: CraftEngine 自然生成
+  ja_JP: CraftEngine 自然生成
+  ko_KR: CraftEngine 자연 생성
+  de_DE: CraftEngine-Weltgenerierung
+  fr_FR: Génération du monde CraftEngine
+  es_ES: Generación de mundo de CraftEngine
+  ru_RU: Генерация мира CraftEngine
+descriptions:
+  en_US: Shows where CraftEngine ores and wild plants generate, which tools harvest them, and what they drop.
+  zh_CN: 展示 CraftEngine 矿石和野生植物的生成位置、采集工具及掉落物。
+  zh_TW: 顯示 CraftEngine 礦石和野生植物的生成位置、採集工具與掉落物。
+  ja_JP: CraftEngine の鉱石と野生植物の生成場所、採取に使う道具、ドロップを表示します。
+  ko_KR: CraftEngine 광석과 야생 식물의 생성 위치, 채집 도구 및 드롭 아이템을 표시합니다.
+  de_DE: Zeigt Fundorte, Werkzeuge und Beute für Erze und Wildpflanzen aus CraftEngine.
+  fr_FR: Affiche les lieux de génération des minerais et des plantes sauvages de CraftEngine, les outils requis et les objets obtenus.
+  es_ES: Muestra dónde se generan los minerales y las plantas silvestres de CraftEngine, qué herramientas usar y qué objetos se obtienen.
+  ru_RU: Показывает места генерации руд и дикорастущих растений CraftEngine, инструменты и выпадающие предметы.
+author: che1s
+supported-languages: [en_US, zh_CN, zh_TW, ja_JP, ko_KR, de_DE, fr_FR, es_ES, ru_RU]
+language-source: craftengine_worldgen
+resource-packs:
+  - cer_minecraft_worldgen_gui
+dependencies:
+  plugins:
+    - name: CraftEngine
+      version: ">=26.9.2"
+      primary: true
+integration-defaults:
+  mode: ask
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: true
+integration-button:
+  icons:
+    - minecraft:grass_block

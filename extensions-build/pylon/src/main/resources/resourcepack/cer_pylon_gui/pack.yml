@@ -1,0 +1,5 @@
+author: CraftEngineRecipe,che1s
+version: 1.0.0
+description: CraftEngineRecipe Pylon GUI
+namespace: cer_pylon_gui
+enable: true

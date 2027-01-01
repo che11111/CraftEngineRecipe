@@ -414,5 +414,23 @@
         "minecraft:lily_pad"
       ]
     }
+  ],
+  "trees": [
+    {"id": "oak", "sapling": "minecraft:oak_sapling", "count": 1, "products": ["minecraft:oak_log", "minecraft:oak_leaves"]},
+    {"id": "spruce", "sapling": "minecraft:spruce_sapling", "count": 1, "products": ["minecraft:spruce_log", "minecraft:spruce_leaves"]},
+    {"id": "spruce_2x2", "sapling": "minecraft:spruce_sapling", "count": 4, "products": ["minecraft:spruce_log", "minecraft:spruce_leaves"], "note": "square"},
+    {"id": "birch", "sapling": "minecraft:birch_sapling", "count": 1, "products": ["minecraft:birch_log", "minecraft:birch_leaves"]},
+    {"id": "jungle", "sapling": "minecraft:jungle_sapling", "count": 1, "products": ["minecraft:jungle_log", "minecraft:jungle_leaves"]},
+    {"id": "jungle_2x2", "sapling": "minecraft:jungle_sapling", "count": 4, "products": ["minecraft:jungle_log", "minecraft:jungle_leaves"], "note": "square"},
+    {"id": "acacia", "sapling": "minecraft:acacia_sapling", "count": 1, "products": ["minecraft:acacia_log", "minecraft:acacia_leaves"]},
+    {"id": "dark_oak_2x2", "sapling": "minecraft:dark_oak_sapling", "count": 4, "products": ["minecraft:dark_oak_log", "minecraft:dark_oak_leaves"], "note": "square"},
+    {"id": "cherry", "sapling": "minecraft:cherry_sapling", "count": 1, "products": ["minecraft:cherry_log", "minecraft:cherry_leaves"]},
+    {"id": "pale_oak_2x2", "sapling": "minecraft:pale_oak_sapling", "count": 4, "products": ["minecraft:pale_oak_log", "minecraft:pale_oak_leaves"], "note": "square"},
+    {"id": "mangrove", "sapling": "minecraft:mangrove_propagule", "count": 1, "products": ["minecraft:mangrove_log", "minecraft:mangrove_leaves", "minecraft:mangrove_roots", "minecraft:muddy_mangrove_roots"], "soil": "supports_mangrove_propagule", "note": "propagule"},
+    {"id": "azalea", "sapling": "minecraft:azalea", "count": 1, "products": ["minecraft:oak_log", "minecraft:azalea_leaves", "minecraft:flowering_azalea_leaves", "minecraft:rooted_dirt"], "soil": "supports_azalea", "note": "azalea"},
+    {"id": "flowering_azalea", "sapling": "minecraft:flowering_azalea", "count": 1, "products": ["minecraft:oak_log", "minecraft:azalea_leaves", "minecraft:flowering_azalea_leaves", "minecraft:rooted_dirt"], "soil": "supports_azalea", "note": "azalea"},
+    {"id": "red_poplar", "sapling": "minecraft:poplar_sapling", "count": 1, "products": ["minecraft:poplar_log", "minecraft:red_poplar_leaves"], "note": "poplar"},
+    {"id": "orange_poplar", "sapling": "minecraft:poplar_sapling", "count": 1, "products": ["minecraft:poplar_log", "minecraft:orange_poplar_leaves"], "note": "poplar"},
+    {"id": "yellow_poplar", "sapling": "minecraft:poplar_sapling", "count": 1, "products": ["minecraft:poplar_log", "minecraft:yellow_poplar_leaves"], "note": "poplar"}
   ]
 }

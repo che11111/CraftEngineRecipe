@@ -1,4 +1,4 @@
-# Generated fr_FR translation from en_US.yml.
+# 依据 en_US.yml 生成 fr_FR 翻译。 / Generated fr_FR translation from en_US.yml.
 title.cooking_pot: Délice du fermier·Marmite
 title.cooking_pot_group: Délice du fermier·Marmite·{group}
 title.cutting_board: Délice du fermier·Planche à découper
@@ -6,6 +6,7 @@ title.special: Délice du fermier·Recettes spéciales
 title.skillet: Délice du fermier·Poêle
 title.unknown_addon: Délice du fermier·Recettes supplémentaires
 title.addon_prefix: 'Délice du fermier·'
+title.kaleidoscope_stockpot: "Cuisine Kaléidoscope·Marmite"
 addon.keg: Baril de fermentation
 addon.grill: Griller
 addon.skewer: Bassin à brochettes

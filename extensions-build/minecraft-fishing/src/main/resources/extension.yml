@@ -1,0 +1,37 @@
+schema: 1
+id: minecraft_fishing
+version: "1.2.0.2"
+requires-cer: ">=1.2.0-alpha14"
+names:
+  en_US: "Minecraft Fishing"
+  zh_CN: "原版钓鱼"
+  zh_TW: "原版釣魚"
+  ja_JP: "バニラの釣り"
+  ko_KR: "바닐라 낚시"
+  de_DE: "Minecraft-Angeln"
+  fr_FR: "Pêche Minecraft"
+  es_ES: "Pesca de Minecraft"
+  ru_RU: "Рыбалка Minecraft"
+descriptions:
+  en_US: "Shows catches and conditions from the server’s vanilla fishing loot tables."
+  zh_CN: "展示服务端原版钓鱼战利品表中的鱼获和获取条件。"
+  zh_TW: "顯示伺服器原版釣魚戰利品表中的漁獲與取得條件。"
+  ja_JP: "サーバーのバニラ釣りルートテーブルから釣果と条件を表示します。"
+  ko_KR: "서버의 바닐라 낚시 전리품 표에 등록된 어획물과 조건을 표시합니다."
+  de_DE: "Zeigt Fänge und Bedingungen aus den Vanilla-Angelbeutetabellen des Servers."
+  fr_FR: "Affiche les prises et les conditions des tables de butin de pêche vanilla du serveur."
+  es_ES: "Muestra las capturas y las condiciones de las tablas de botín de pesca vanilla del servidor."
+  ru_RU: "Показывает улов и условия из ванильных таблиц рыбалки на сервере."
+author: che1s
+supported-languages: [en_US, zh_CN, zh_TW, ja_JP, ko_KR, de_DE, fr_FR, es_ES, ru_RU]
+language-source: minecraft_fishing
+resource-packs: [cer_cf_gui]
+dependencies:
+  plugins: []
+integration-defaults:
+  mode: enabled
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: false
+integration-button:
+  icons: [minecraft:fishing_rod]

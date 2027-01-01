@@ -1,0 +1,699 @@
+# 按逻辑工艺 1.0.3 的实际注册名称翻译。
+# English translations of the names registered by LogiTech 1.0.3.
+items:
+  LOGITECH_ABSTRACT_INGOT:
+    source-name: "抽象锭"
+    name: "<#eb33eb>Abstract Ingot"
+  LOGITECH_ADJ_CHARGER:
+    source-name: "邻接充能塔"
+    name: "<#eb33eb>Adjacent Charging Tower"
+  LOGITECH_ADJ_CHARGER_PLUS:
+    source-name: "高级邻接充能塔"
+    name: "<#eb33eb>Advanced Adjacent Charging Tower"
+  LOGITECH_ADJ_COLLECTOR:
+    source-name: "邻接发电机激发塔"
+    name: "<#eb33eb>Adjacent Generator Activation Tower"
+  LOGITECH_ADJ_COLLECTOR_PLUS:
+    source-name: "高级邻接发电机激发塔"
+    name: "<#eb33eb>Advanced Adjacent Generator Activation Tower"
+  LOGITECH_ADVANCED_CHIP_MAKER:
+    source-name: "高效芯片光刻机"
+    name: "<#eb33eb>High-Efficiency Chip Lithography Machine"
+  LOGITECH_ADV_ADJACENT_CARGO:
+    source-name: "智能邻接传输器"
+    name: "<#eb33eb>Smart Adjacent Item Transfer Node"
+  LOGITECH_ADV_LINE_CARGO:
+    source-name: "智能链式传输器"
+    name: "<#eb33eb>Smart Chain Transfer Node"
+  LOGITECH_ADV_MANUAL:
+    source-name: "高级快捷合成台"
+    name: "<#eb33eb>Advanced Quick Crafting Table"
+  LOGITECH_ADV_REMOTE_CARGO:
+    source-name: "智能远程传输器"
+    name: "<#eb33eb>Smart Remote Transfer Node"
+  LOGITECH_ADV_TRASH:
+    source-name: "高级垃圾焚化炉"
+    name: "<#eb33eb>Advanced Waste Incinerator"
+  LOGITECH_AMPLIFY_BASE:
+    source-name: "基础增幅组件"
+    name: "<#eb33eb>Basic Amplifier Module"
+  LOGITECH_ANCIENT_ALTAR_MANUAL:
+    source-name: "快捷远古祭坛"
+    name: "<#eb33eb>Quick Ancient Altar"
+  LOGITECH_ANTIGRAVITY:
+    source-name: "反重力装置"
+    name: "<#eb33eb>Antigravity Device"
+  LOGITECH_ANTIMASS:
+    source-name: "反概念物质"
+    name: "<#eb33eb>Anti-Concept Matter"
+  LOGITECH_ANTIMONY_INGOT:
+    source-name: "锑 (sb)"
+    name: "<#eb33eb>Antimony (Sb)"
+  LOGITECH_ARC_REACTOR:
+    source-name: "方舟反应堆"
+    name: "<#eb33eb>Arc Reactor"
+  LOGITECH_ARMOR_FORGE_MANUAL:
+    source-name: "快捷盔甲锻造台"
+    name: "<#eb33eb>Quick Armor Forge"
+  LOGITECH_ATOM_INGOT:
+    source-name: "充能原子合金"
+    name: "<#eb33eb>Energized Atomic Alloy"
+  LOGITECH_ATTR_OP:
+    source-name: "锻铸工坊接口 - 属性操作仪"
+    name: "<#eb33eb>Forging Workshop Interface - Attribute Editor"
+  LOGITECH_BEDROCK_BREAKER:
+    source-name: "便捷式破基岩装置"
+    name: "<#eb33eb>Portable Bedrock Breaker"
+  LOGITECH_BIFILTER:
+    source-name: "物品分拣机-2分机"
+    name: "<#eb33eb>Two-Way Item Sorter"
+  LOGITECH_BISILVER:
+    source-name: "铋银"
+    name: "<#eb33eb>Bismuth Silver"
+  LOGITECH_BISMUTH_INGOT:
+    source-name: "铋 (bi)"
+    name: "<#eb33eb>Bismuth (Bi)"
+  LOGITECH_BISORTER:
+    source-name: "可调控式物流合并机-2合机"
+    name: "<#eb33eb>Configurable Two-Way Item Merger"
+  LOGITECH_BNOISE_MAKER:
+    source-name: "B动静生成器"
+    name: "<#eb33eb>B-Noise Generator"
+  LOGITECH_BOOL_GENERATOR:
+    source-name: "布尔生成器"
+    name: "<#eb33eb>Boolean Generator"
+  LOGITECH_BOOL_MG:
+    source-name: "布尔组件复刻机"
+    name: "<#eb33eb>Boolean Component Replicator"
+  LOGITECH_BORON:
+    source-name: "硼 (B)"
+    name: "<#eb33eb>Boron (B)"
+  LOGITECH_BUG:
+    source-name: "BUG"
+    name: "<#eb33eb>BUG"
+  LOGITECH_BUG_CRAFTER:
+    source-name: "BUG工作台"
+    name: "<#eb33eb>BUG Crafting Table"
+  LOGITECH_CADMIUM_INGOT:
+    source-name: "镉 (cd)"
+    name: "<#eb33eb>Cadmium (Cd)"
+  LOGITECH_CARD_MAKER:
+    source-name: "快捷卡片制造机"
+    name: "<#eb33eb>Quick Card Maker"
+  LOGITECH_CARGO_CONFIG:
+    source-name: "通用货运机器配置卡"
+    name: "<#eb33eb>Universal Cargo Configuration Card"
+  LOGITECH_CARGO_CONFIGURATOR:
+    source-name: "通用货运配置台"
+    name: "<#eb33eb>Universal Cargo Configuration Table"
+  LOGITECH_CARGO_PART:
+    source-name: "逻辑货运零件"
+    name: "<#eb33eb>Logic Cargo Part"
+  LOGITECH_CARGO_PIP:
+    source-name: "货运管道"
+    name: "<#eb33eb>Cargo Pipe"
+  LOGITECH_CERIUM:
+    source-name: "铈 (ce)"
+    name: "<#eb33eb>Cerium (Ce)"
+  LOGITECH_CHIP:
+    source-name: "CHIP"
+    name: "<#eb33eb>CHIP"
+  LOGITECH_CHIP_ADJ_CARGO:
+    source-name: "可调控式邻接传输器 - 芯片"
+    name: "<#eb33eb>Chip-Controlled Adjacent Transfer Node"
+  LOGITECH_CHIP_BICONSUMER:
+    source-name: "双目位运算执行单元"
+    name: "<#eb33eb>Binary Bitwise Execution Unit"
+  LOGITECH_CHIP_CONSUMER:
+    source-name: "单目位运算执行单元"
+    name: "<#eb33eb>Unary Bitwise Execution Unit"
+  LOGITECH_CHIP_CORE:
+    source-name: "智能控制核心"
+    name: "<#eb33eb>Smart Control Core"
+  LOGITECH_CHIP_INGOT:
+    source-name: "薯片合金"
+    name: "<#eb33eb>Potato Chip Alloy"
+  LOGITECH_CHIP_MAKER:
+    source-name: "简易光刻机"
+    name: "<#eb33eb>Basic Lithography Machine"
+  LOGITECH_CHIP_REACTOR:
+    source-name: "芯片反应堆"
+    name: "<#eb33eb>Chip Reactor"
+  LOGITECH_CHUNK_CHARGER:
+    source-name: "区块充能塔"
+    name: "<#eb33eb>Chunk Charging Tower"
+  LOGITECH_COMPOSTER:
+    source-name: "快捷搅拌机"
+    name: "<#eb33eb>Quick Mixer"
+  LOGITECH_COMPRESSOR_MANUAL:
+    source-name: "快捷压缩机"
+    name: "<#eb33eb>Quick Compressor"
+  LOGITECH_CONFIGURE:
+    source-name: "逻辑通用配置器"
+    name: "<#eb33eb>Universal Logic Configurator"
+  LOGITECH_CONVERTOR:
+    source-name: "逻辑转换工厂"
+    name: "<#eb33eb>Logic Conversion Factory"
+  LOGITECH_CRAFTER:
+    source-name: "逻辑合成工厂"
+    name: "<#eb33eb>Logic Crafting Factory"
+  LOGITECH_CRAFT_MANUAL:
+    source-name: "快捷工作台"
+    name: "<#eb33eb>Quick Crafting Table"
+  LOGITECH_CRUCIBLE_MANUAL:
+    source-name: "快捷坩锅"
+    name: "<#eb33eb>Quick Crucible"
+  LOGITECH_CUSTOM_CHARGER:
+    source-name: "锻铸工坊接口 - 万用充电桩"
+    name: "<#eb33eb>Forging Workshop Interface - Universal Charger"
+  LOGITECH_DIMENSIONAL_SHARD:
+    source-name: "维度碎片"
+    name: "<#eb33eb>Dimensional Shard"
+  LOGITECH_DIMENSIONAL_SINGULARITY:
+    source-name: "维度结晶"
+    name: "<#eb33eb>Dimensional Crystal"
+  LOGITECH_DIMENSION_MINER:
+    source-name: "维度矿机"
+    name: "<#eb33eb>Dimensional Miner"
+  LOGITECH_DISPLAY_FU_USE:
+    source-name: "功能单元 安装说明"
+    name: "Functional Unit Installation Instructions"
+  LOGITECH_DISPLAY_REMOVE_FU:
+    source-name: "功能单元 卸载说明"
+    name: "Functional Unit Removal Instructions"
+  LOGITECH_DUPE_MG:
+    source-name: "特性复制机"
+    name: "<#eb33eb>Duplication Machine"
+  LOGITECH_DUST_EXTRACTOR:
+    source-name: "磨粉工厂"
+    name: "<#eb33eb>Pulverizing Factory"
+  LOGITECH_DYSPROSIUM:
+    source-name: "镝 (dy)"
+    name: "<#eb33eb>Dysprosium (Dy)"
+  LOGITECH_ENDDUPE_MG:
+    source-name: "末地门特性复制机"
+    name: "<#eb33eb>End Portal Duplicator"
+  LOGITECH_ENDFRAME_MACHINE:
+    source-name: "空间框架构建机"
+    name: "<#eb33eb>Spatial Frame Constructor"
+  LOGITECH_END_FEAT:
+    source-name: "世界特征 - 末地"
+    name: "<#eb33eb>World Feature - The End"
+  LOGITECH_END_MINER:
+    source-name: "末地魔法刷石机"
+    name: "<#eb33eb>End Magic Cobblestone Generator"
+  LOGITECH_END_PLANT:
+    source-name: "虚空种植机"
+    name: "<#eb33eb>Void Planter"
+  LOGITECH_ENERGY_PIPE:
+    source-name: "铜质电线"
+    name: "<#eb33eb>Copper Wire"
+  LOGITECH_ENERGY_PIPE_PLUS:
+    source-name: "超导电线"
+    name: "<#eb33eb>Superconducting Wire"
+  LOGITECH_ENERGY_STORAGE_IN:
+    source-name: "储电塔 - IN"
+    name: "<#eb33eb>Energy Storage Tower - Input"
+  LOGITECH_ENERGY_STORAGE_IO:
+    source-name: "储电塔 - IO"
+    name: "<#eb33eb>Energy Storage Tower - Input/Output"
+  LOGITECH_ENERGY_STORAGE_NONE:
+    source-name: "储电塔 - None"
+    name: "<#eb33eb>Energy Storage Tower - No Ports"
+  LOGITECH_ENERGY_TRASH:
+    source-name: "能源垃圾桶"
+    name: "<#eb33eb>Energy Disposal Unit"
+  LOGITECH_ENHANCED_CRAFT_MANUAL:
+    source-name: "快捷强化工作台"
+    name: "<#eb33eb>Quick Enhanced Crafting Table"
+  LOGITECH_EXISTE:
+    source-name: "存在性"
+    name: "<#eb33eb>Existence"
+  LOGITECH_FAKE_UI:
+    source-name: "槽位伪装板"
+    name: "<#eb33eb>Slot Camouflage Panel"
+  LOGITECH_FALSE:
+    source-name: "False "
+    name: "<#eb33eb>False"
+  LOGITECH_FINAL_ALTAR:
+    source-name: "终极祭坛"
+    name: "<#eb33eb>Ultimate Altar"
+  LOGITECH_FINAL_BASE:
+    source-name: "终极祭坛基石"
+    name: "<#eb33eb>Ultimate Altar Foundation"
+  LOGITECH_FINAL_CONVERTOR:
+    source-name: "物质量化重塑器"
+    name: "<#eb33eb>Quantized Matter Reshaper"
+  LOGITECH_FINAL_CRAFT:
+    source-name: "终极合成工厂"
+    name: "<#eb33eb>Ultimate Crafting Factory"
+  LOGITECH_FINAL_FRAME:
+    source-name: "终极逻辑框架"
+    name: "<#eb33eb>Ultimate Logic Frame"
+  LOGITECH_FINAL_LASER:
+    source-name: "宏激光发射器"
+    name: "<#eb33eb>Macro Laser Emitter"
+  LOGITECH_FINAL_MANUAL:
+    source-name: "终极快捷机器"
+    name: "<#eb33eb>Ultimate Quick Machine"
+  LOGITECH_FINAL_SEQUENTIAL:
+    source-name: "终极概念凝聚者"
+    name: "<#eb33eb>Ultimate Concept Condenser"
+  LOGITECH_FINAL_STONE_MG:
+    source-name: "真·无尽圆石工厂"
+    name: "<#eb33eb>True Infinity Cobblestone Factory"
+  LOGITECH_FURNACE_FACTORY:
+    source-name: "熔炼工厂"
+    name: "<#eb33eb>Smelting Factory"
+  LOGITECH_FURNACE_MANUAL:
+    source-name: "快捷熔炉"
+    name: "<#eb33eb>Quick Furnace"
+  LOGITECH_FU_BASE:
+    source-name: "基础功能单元"
+    name: "<#eb33eb>Basic Functional Unit"
+  LOGITECH_GOLD_PAN_MANUAL:
+    source-name: "快捷淘金机"
+    name: "<#eb33eb>Quick Gold Pan"
+  LOGITECH_GRIND_FACTORY:
+    source-name: "碎矿工厂"
+    name: "<#eb33eb>Ore Crushing Factory"
+  LOGITECH_GRIND_MANUAL:
+    source-name: "快捷磨石"
+    name: "<#eb33eb>Quick Grind Stone"
+  LOGITECH_HEAD_ANALYZER:
+    source-name: "头颅解析仪"
+    name: "<#eb33eb>Head Analyzer"
+  LOGITECH_HGTLPBBI:
+    source-name: "汞铊铅铋合金"
+    name: "<#eb33eb>Mercury-Thallium-Lead-Bismuth Alloy"
+  LOGITECH_HOLOGRAM_REMOVER:
+    source-name: "全息投影清除器"
+    name: "<#eb33eb>Hologram Remover"
+  LOGITECH_HYDRAGYRUM:
+    source-name: "汞 (Hg)"
+    name: "<#eb33eb>Mercury (Hg)"
+  LOGITECH_HYPER_LINK:
+    source-name: "超链接"
+    name: "<#eb33eb>Hyperlink"
+  LOGITECH_INFINITY_AUTOCRAFT:
+    source-name: "无尽自动合成台"
+    name: "<#eb33eb>Infinity Auto-Crafting Table"
+  LOGITECH_INFINITY_MANUAL:
+    source-name: "快捷无尽工作台"
+    name: "<#eb33eb>Quick Infinity Workbench"
+  LOGITECH_INF_GEOQUARRY:
+    source-name: "无尽地理资源矿机"
+    name: "<#eb33eb>Infinity Geo Quarry"
+  LOGITECH_INF_MOBSIMULATION:
+    source-name: "无尽生物模拟室"
+    name: "<#eb33eb>Infinity Mob Simulation Chamber"
+  LOGITECH_INGOT_CONVERTOR:
+    source-name: "矿锭转换工厂"
+    name: "<#eb33eb>Ingot Conversion Factory"
+  LOGITECH_INGOT_FACTORY:
+    source-name: "铸锭工厂"
+    name: "<#eb33eb>Ingot Casting Factory"
+  LOGITECH_INPORT:
+    source-name: "奇点交互接口-输入"
+    name: "<#eb33eb>Singularity Interface - Input"
+  LOGITECH_IOPORT:
+    source-name: "奇点交互接口-均衡"
+    name: "<#eb33eb>Singularity Interface - Balanced"
+  LOGITECH_ITEM_OP:
+    source-name: "物品操作台"
+    name: "<#eb33eb>Item Operations Table"
+  LOGITECH_LASER:
+    source-name: "纳米级激光发生器"
+    name: "<#eb33eb>Nanoscale Laser Generator"
+  LOGITECH_LASER_GUN:
+    source-name: "便捷式宏激光发射器"
+    name: "Portable Macro Laser Emitter"
+  LOGITECH_LBOOLIZER:
+    source-name: "布尔化核心"
+    name: "<#eb33eb>Boolean Conversion Core"
+  LOGITECH_LCRAFT:
+    source-name: "逻辑合成单元"
+    name: "<#eb33eb>Logic Crafting Unit"
+  LOGITECH_LDIGITIZER:
+    source-name: "数字化核心"
+    name: "<#eb33eb>Digitization Core"
+  LOGITECH_LENGINE:
+    source-name: "逻辑引擎"
+    name: "<#eb33eb>Logic Engine"
+  LOGITECH_LFIELD:
+    source-name: "逻辑引擎力场"
+    name: "<#eb33eb>Logic Engine Force Field"
+  LOGITECH_LINE_CARGO:
+    source-name: "链式传输器"
+    name: "<#eb33eb>Chain Transfer Node"
+  LOGITECH_LINE_CHARGER:
+    source-name: "射电充能塔"
+    name: "<#eb33eb>Radio Charging Tower"
+  LOGITECH_LINE_CHARGER_PLUS:
+    source-name: "高级射电充能塔"
+    name: "<#eb33eb>Advanced Radio Charging Tower"
+  LOGITECH_LINE_COLLECTOR:
+    source-name: "射电发电机激发塔"
+    name: "<#eb33eb>Radio Generator Activation Tower"
+  LOGITECH_LINE_COLLECTOR_PLUS:
+    source-name: "高级射电发电机激发塔"
+    name: "<#eb33eb>Advanced Radio Generator Activation Tower"
+  LOGITECH_LIOPORT:
+    source-name: "IO组件"
+    name: "<#eb33eb>I/O Module"
+  LOGITECH_LMOTOR:
+    source-name: "逻辑动力马达"
+    name: "<#eb33eb>Logic Drive Motor"
+  LOGITECH_LOGIC:
+    source-name: "逻辑"
+    name: "<#eb33eb>Logic"
+  LOGITECH_LOGIC_CORE:
+    source-name: "逻辑核心"
+    name: "<#eb33eb>Logic Core"
+  LOGITECH_LOGIC_REACTOR:
+    source-name: "逻辑反应堆"
+    name: "<#eb33eb>Logic Reactor"
+  LOGITECH_LOGIGATE:
+    source-name: "逻辑门"
+    name: "<#eb33eb>Logic Gate"
+  LOGITECH_LPLATE:
+    source-name: "薯片合金板"
+    name: "<#eb33eb>Potato Chip Alloy Plate"
+  LOGITECH_LSCHEDULER:
+    source-name: "逻辑调度器"
+    name: "<#eb33eb>Logic Scheduler"
+  LOGITECH_LSINGULARITY:
+    source-name: "逻辑奇点"
+    name: "<#eb33eb>Logic Singularity"
+  LOGITECH_LVOID_GENERATOR:
+    source-name: "虚空量子发电机"
+    name: "<#eb33eb>Void Quantum Generator"
+  LOGITECH_MAGIC_PLANT:
+    source-name: "魔法种植机"
+    name: "<#eb33eb>Magic Planter"
+  LOGITECH_MAGIC_STONE:
+    source-name: "魔法刷石机"
+    name: "<#eb33eb>Magic Cobblestone Generator"
+  LOGITECH_MAGIC_WORKBENCH_MANUAL:
+    source-name: "快捷魔法工作台"
+    name: "<#eb33eb>Quick Magic Workbench"
+  LOGITECH_MANUAL_CORE:
+    source-name: "乱序核心"
+    name: "<#eb33eb>Disorder Core"
+  LOGITECH_MASS_CORE:
+    source-name: "物质核心"
+    name: "<#eb33eb>Matter Core"
+  LOGITECH_MATL114:
+    source-name: "MATL114"
+    name: "<#eb33eb>MATL114"
+  LOGITECH_MENDELEVIUM:
+    source-name: "钔 (md)"
+    name: "<#eb33eb>Mendelevium (Md)"
+  LOGITECH_METAL_CORE:
+    source-name: "重金核心"
+    name: "<#eb33eb>Heavy Metal Core"
+  LOGITECH_MOBDATA_MANUAL:
+    source-name: "快捷生物芯片注入器"
+    name: "<#eb33eb>Quick Mob Data Infuser"
+  LOGITECH_MOLYBDENUM:
+    source-name: "钼 (mo)"
+    name: "<#eb33eb>Molybdenum (Mo)"
+  LOGITECH_MULTIBLOCK_MANUAL:
+    source-name: "快捷多方块结构模拟器"
+    name: "<#eb33eb>Quick Multiblock Simulator"
+  LOGITECH_MULTICRAFTTABLE_MANUAL:
+    source-name: "快捷综合工作台"
+    name: "<#eb33eb>Quick Integrated Workbench"
+  LOGITECH_MULTIMACHINE_MANUAL:
+    source-name: "快捷综合机器"
+    name: "<#eb33eb>Quick Integrated Machine"
+  LOGITECH_NETHER_FEAT:
+    source-name: "世界特征 - 下界"
+    name: "<#eb33eb>World Feature - The Nether"
+  LOGITECH_NETHER_MINER:
+    source-name: "下界魔法刷石机"
+    name: "<#eb33eb>Nether Magic Cobblestone Generator"
+  LOGITECH_NETHER_PLANT:
+    source-name: "下界种植机"
+    name: "<#eb33eb>Nether Planter"
+  LOGITECH_NOLOGIC:
+    source-name: "反逻辑"
+    name: "<#eb33eb>Anti-Logic"
+  LOGITECH_NTWWORKBENCH_MANUAL:
+    source-name: "快捷网络工作台"
+    name: "<#eb33eb>Quick Network Workbench"
+  LOGITECH_OCTAFILTER:
+    source-name: "物品分拣机-8分机"
+    name: "<#eb33eb>Eight-Way Item Sorter"
+  LOGITECH_OCTASORTER:
+    source-name: "可调控式物流合并机-8合机"
+    name: "<#eb33eb>Configurable Eight-Way Item Merger"
+  LOGITECH_OPPO_GEN:
+    source-name: "正反发电机"
+    name: "<#eb33eb>Polarity Generator"
+  LOGITECH_ORE_CRUSHER_MANUAL:
+    source-name: "快捷矿石粉碎机"
+    name: "<#eb33eb>Quick Ore Crusher"
+  LOGITECH_ORE_WASHER_MANUAL:
+    source-name: "快捷洗矿机"
+    name: "<#eb33eb>Quick Ore Washer"
+  LOGITECH_OUTPORT:
+    source-name: "奇点交互接口-输出"
+    name: "<#eb33eb>Singularity Interface - Output"
+  LOGITECH_OVERWORLD_MINER:
+    source-name: "进阶魔法刷石机"
+    name: "<#eb33eb>Advanced Magic Cobblestone Generator"
+  LOGITECH_OVERWORLD_PLANT:
+    source-name: "进阶种植机"
+    name: "<#eb33eb>Advanced Planter"
+  LOGITECH_PAGOLD:
+    source-name: "钯金"
+    name: "<#eb33eb>Palladium Gold"
+  LOGITECH_PALLADIUM_INGOT:
+    source-name: "钯 (pd)"
+    name: "<#eb33eb>Palladium (Pd)"
+  LOGITECH_PARADOX:
+    source-name: "悖论"
+    name: "<#eb33eb>Paradox"
+  LOGITECH_PDCECDMD:
+    source-name: "钚铈镉钔合金"
+    name: "<#eb33eb>Plutonium-Cerium-Cadmium-Mendelevium Alloy"
+  LOGITECH_PLATINUM_INGOT:
+    source-name: "铂 (pt)"
+    name: "<#eb33eb>Platinum (Pt)"
+  LOGITECH_PLAYER_IDCARD:
+    source-name: "玩家ID信息卡"
+    name: "<#eb33eb>Player ID Card"
+  LOGITECH_PORTABLE_MANUAL:
+    source-name: "便捷式高级快捷合成台"
+    name: "<#eb33eb>Portable Advanced Quick Crafting Table"
+  LOGITECH_PORTAL_CORE:
+    source-name: "维度传送门核心"
+    name: "<#eb33eb>Dimensional Portal Core"
+  LOGITECH_PRESSOR_FACTORY:
+    source-name: "压缩工厂"
+    name: "<#eb33eb>Compression Factory"
+  LOGITECH_PRESSURE_MANUAL:
+    source-name: "快捷压力机"
+    name: "<#eb33eb>Quick Pressure Chamber"
+  LOGITECH_PULVERIZER_MANUAL:
+    source-name: "快捷打粉机"
+    name: "<#eb33eb>Quick Pulverizer"
+  LOGITECH_QUANTUM_LINK:
+    source-name: "量子纠缠奇点"
+    name: "<#eb33eb>Quantum Entanglement Singularity"
+  LOGITECH_QUANTUM_TRASH:
+    source-name: "量子垃圾焚烧炉"
+    name: "<#eb33eb>Quantum Waste Incinerator"
+  LOGITECH_QUARFILTER:
+    source-name: "物品分拣机-4分机"
+    name: "<#eb33eb>Four-Way Item Sorter"
+  LOGITECH_QUARSORTER:
+    source-name: "可调控式物流合并机-4合机"
+    name: "<#eb33eb>Configurable Four-Way Item Merger"
+  LOGITECH_RAND_EDITOR:
+    source-name: "属性量化增幅器"
+    name: "<#eb33eb>Quantized Attribute Amplifier"
+  LOGITECH_RECIPE_LOGGER:
+    source-name: "注册代码生成器"
+    name: "<#eb33eb>Registration Code Generator"
+  LOGITECH_REDSTONE_ADJACENT_CARGO:
+    source-name: "可调控式邻接传输器 - 红石"
+    name: "<#eb33eb>Redstone-Controlled Adjacent Transfer Node"
+  LOGITECH_REDSTONE_ENGINE:
+    source-name: "赤石源力引擎"
+    name: "<#eb33eb>Redstone Power Engine"
+  LOGITECH_REDSTONE_MG:
+    source-name: "红石组件生成器"
+    name: "<#eb33eb>Redstone Component Generator"
+  LOGITECH_REINFORCED_CHIP_INGOT:
+    source-name: "强化薯片合金"
+    name: "<#eb33eb>Reinforced Potato Chip Alloy"
+  LOGITECH_REMOTE_CARGO:
+    source-name: "远程传输器"
+    name: "<#eb33eb>Remote Transfer Node"
+  LOGITECH_RESETTER:
+    source-name: "数据重置仪"
+    name: "<#eb33eb>Data Resetter"
+  LOGITECH_REVERSE_GENERATOR:
+    source-name: "逆生成器"
+    name: "<#eb33eb>Reverse Generator"
+  LOGITECH_RTP_RUNE:
+    source-name: "古代符文 [随机传送]"
+    name: "Ancient Rune [Random Teleportation]"
+  LOGITECH_SEQ_CONSTRUCTOR:
+    source-name: "概念化序列构造器"
+    name: "<#eb33eb>Conceptual Sequence Constructor"
+  LOGITECH_SIMPLE_CARGO:
+    source-name: "邻接传输器"
+    name: "<#eb33eb>Adjacent Transfer Node"
+  LOGITECH_SIMU_LVOID:
+    source-name: "虚拟量子发电机"
+    name: "<#eb33eb>Virtual Quantum Generator"
+  LOGITECH_SMELERY_CORE:
+    source-name: "精炼核心"
+    name: "<#eb33eb>Refining Core"
+  LOGITECH_SMELTERY_MANUAL:
+    source-name: "快捷冶炼炉"
+    name: "<#eb33eb>Quick Smeltery"
+  LOGITECH_SMELTRY:
+    source-name: "高级精炼工厂"
+    name: "<#eb33eb>Advanced Refining Factory"
+  LOGITECH_SMITH_INTERFACE_CRAFT:
+    source-name: "锻铸工坊接口 - 锻造合成端口"
+    name: "<#eb33eb>Forging Workshop Interface - Crafting Port"
+  LOGITECH_SMITH_INTERFACE_NONE:
+    source-name: "锻铸工坊接口 - None"
+    name: "<#eb33eb>Forging Workshop Interface - No Port"
+  LOGITECH_SMITH_WORKSHOP:
+    source-name: "锻铸工坊核心"
+    name: "<#eb33eb>Forging Workshop Core"
+  LOGITECH_SOLAR_INPUT:
+    source-name: "超新星模拟器货运接口-输入"
+    name: "<#eb33eb>Supernova Simulator Cargo Interface - Input"
+  LOGITECH_SOLAR_OUTPUT:
+    source-name: "超新星模拟器货运接口-输出"
+    name: "<#eb33eb>Supernova Simulator Cargo Interface - Output"
+  LOGITECH_SOLAR_REACTOR:
+    source-name: "超新星模拟器"
+    name: "<#eb33eb>Supernova Simulator"
+  LOGITECH_SPACETOWER:
+    source-name: "空间塔"
+    name: "<#eb33eb>Space Tower"
+  LOGITECH_SPACETOWER_FRAME:
+    source-name: "空间塔框架"
+    name: "<#eb33eb>Space Tower Frame"
+  LOGITECH_SPACE_CARD:
+    source-name: "空间磁盘"
+    name: "<#eb33eb>Spatial Disk"
+  LOGITECH_SPACE_PLATE:
+    source-name: "空间强化板"
+    name: "<#eb33eb>Space-Reinforced Plate"
+  LOGITECH_SPECIAL_CRAFTER:
+    source-name: "逻辑模拟合成站"
+    name: "<#eb33eb>Logic Crafting Simulator"
+  LOGITECH_STACKFRAME:
+    source-name: "堆叠空间"
+    name: "<#eb33eb>Stacked Space"
+  LOGITECH_STAR_GOLD:
+    source-name: "星辰金砂"
+    name: "<#eb33eb>Stardust Gold"
+  LOGITECH_STAR_GOLD_INGOT:
+    source-name: "星辰金"
+    name: "<#eb33eb>Star Gold"
+  LOGITECH_STAR_SMELTERY:
+    source-name: "星辰金锻铸炉"
+    name: "<#eb33eb>Star Gold Forge"
+  LOGITECH_STONE_FACTORY:
+    source-name: "圆石工厂"
+    name: "<#eb33eb>Cobblestone Factory"
+  LOGITECH_STORAGE:
+    source-name: "普通的存储单元"
+    name: "<#eb33eb>Basic Storage Unit"
+  LOGITECH_STORAGE_INPUT:
+    source-name: "存储单元 - 纯输入"
+    name: "<#eb33eb>Storage Unit - Input Only"
+  LOGITECH_STORAGE_OPERATOR:
+    source-name: "存储物品操作台"
+    name: "<#eb33eb>Stored Item Operations Table"
+  LOGITECH_STORAGE_OUTPUT:
+    source-name: "存储单元 - 纯输出"
+    name: "<#eb33eb>Storage Unit - Output Only"
+  LOGITECH_STORAGE_SINGULARITY:
+    source-name: "概念奇点"
+    name: "<#eb33eb>Concept Singularity"
+  LOGITECH_SUPERSPONGE:
+    source-name: "海曼牌海绵"
+    name: "<#eb33eb>Haiman's Sponge"
+  LOGITECH_SWAMP_RANGE:
+    source-name: "工坊增幅组件 - 范围"
+    name: "<#eb33eb>Workshop Amplifier - Range"
+  LOGITECH_SWAMP_SPEED:
+    source-name: "工坊增幅组件 - 速度"
+    name: "<#eb33eb>Workshop Amplifier - Speed"
+  LOGITECH_TABLESAW_MANUAL:
+    source-name: "快捷台锯"
+    name: "<#eb33eb>Quick Table Saw"
+  LOGITECH_TECH_CORE:
+    source-name: "科技核心"
+    name: "<#eb33eb>Technology Core"
+  LOGITECH_THALLIUM:
+    source-name: "铊 (Tl)"
+    name: "<#eb33eb>Thallium (Tl)"
+  LOGITECH_TIMER_BLOCKENTITY:
+    source-name: "加速火把 - 机器型"
+    name: "<#eb33eb>Acceleration Torch - Machines"
+  LOGITECH_TIMER_RD:
+    source-name: "加速火把 - 自然型"
+    name: "<#eb33eb>Acceleration Torch - Natural Growth"
+  LOGITECH_TNT_GEN:
+    source-name: "便携式TNT复制机"
+    name: "<#eb33eb>Portable TNT Duplicator"
+  LOGITECH_TNT_MG:
+    source-name: "TNT生成器"
+    name: "<#eb33eb>TNT Generator"
+  LOGITECH_TRACE_ARROW:
+    source-name: "暴雪桃花针"
+    name: "<#eb33eb>Blizzard Peach Blossom Needle"
+  LOGITECH_TRANSMUTATOR:
+    source-name: "元素嬗变机"
+    name: "<#eb33eb>Element Transmuter"
+  LOGITECH_TRANSMUTATOR_ROD:
+    source-name: "原子合金核燃料棒"
+    name: "<#eb33eb>Atomic Alloy Nuclear Fuel Rod"
+  LOGITECH_TRUE:
+    source-name: "True "
+    name: "<#eb33eb>True"
+  LOGITECH_UNBREAKING_SHIELD:
+    source-name: "防暴盾牌"
+    name: "Riot Shield"
+  LOGITECH_UNIQUE:
+    source-name: "唯一性"
+    name: "<#eb33eb>Uniqueness"
+  LOGITECH_VIRTUALWORLD:
+    source-name: "虚拟世界"
+    name: "<#eb33eb>Virtual World"
+  LOGITECH_VIRTUAL_EXPLORER:
+    source-name: "虚拟跑图机"
+    name: "<#eb33eb>Virtual World Explorer"
+  LOGITECH_VIRTUAL_KILLER:
+    source-name: "屠宰工厂"
+    name: "<#eb33eb>Slaughter Factory"
+  LOGITECH_VIRTUAL_MINER:
+    source-name: "Minecraft矿机"
+    name: "<#eb33eb>Minecraft Miner"
+  LOGITECH_VIRTUAL_PLANT:
+    source-name: "Minecraft种植机"
+    name: "<#eb33eb>Minecraft Planter"
+  LOGITECH_VIRTUAL_SPACE:
+    source-name: "虚拟空间"
+    name: "<#eb33eb>Virtual Space"
+  LOGITECH_WITHERPROOF_REDS:
+    source-name: "防凋零红石"
+    name: "<#eb33eb>Witherproof Redstone"
+  LOGITECH_WITHERPROOF_REDSTONE:
+    source-name: "防凋零红石块"
+    name: "<#eb33eb>Witherproof Redstone Block"
+  LOGITECH_WORLD_FEAT:
+    source-name: "世界特征 - 主世界"
+    name: "<#eb33eb>World Feature - Overworld"

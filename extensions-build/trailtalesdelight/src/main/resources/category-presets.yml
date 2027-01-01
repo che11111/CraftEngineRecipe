@@ -1,4 +1,6 @@
 schema: 1
 presets:
   - id: trailandtales_delight
+    folder: farmersdelight
+    icons: [trailandtales_delight:cooked_sniffer_egg_block, minecraft:sniffer_egg]
     visibility: player

@@ -1,4 +1,4 @@
-# Generated fr_FR translation.
+# 自动生成的 fr_FR 翻译。 / Generated fr_FR translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
   debug-usage: '<#E4D397>Utilisation : /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
@@ -34,9 +34,10 @@ messages:
   player-only: <#E58B8B>Cette commande ne peut être utilisée que par un joueur.</#E58B8B>
   recipe-book-disabled: <#E58B8B>La fonction livre de recettes CER est désactivée.</#E58B8B>
   recipe-book-not-ready: <#E4D397>L’objet livre de recettes n’est pas prêt ; réessayez après le chargement de CraftEngine.</#E4D397>
+  recipes-loading: <#E4D397>L’index des recettes est en cours de création initiale. Veuillez patienter avant de l’ouvrir ; utilisez /cer debug status pour suivre la progression.</#E4D397>
   recipe-book-given: <#98C69A>Vous avez reçu le livre de recettes CER.</#98C69A>
   recipe-book-given-other: <#98C69A>Le livre de recettes CER a été donné à {player}.</#98C69A>
-  recipe-book-give-usage: '<#E4D397>Utilisation : /cer givebook &lt;joueur&gt;</#E4D397>'
+  recipe-book-give-usage: '<#E4D397>Utilisation : /cer givebook \<joueur></#E4D397>'
   recipe-book-player-not-found: '<#E58B8B>Joueur introuvable ou hors ligne : {player}</#E58B8B>'
   offhand-empty: <#E58B8B>Votre main secondaire est vide.</#E58B8B>
   offhand-item-unavailable: <#E58B8B>L’objet en main secondaire n’est pas disponible dans l’index des recettes.</#E58B8B>
@@ -104,14 +105,14 @@ messages:
   api-integration-ready: <#98C69A>Ajout de recettes {recipes} ; l'index est prêt.</#98C69A>
   api-integration-updated: 'Source de recette <#79CFC9>API {plugin} ({namespace}) mise à jour : {previous} -> Recettes {current} ; l''index a été actualisé.</#79CFC9>'
   api-integration-unregistered: Source de recette <#E58B8B>API {plugin} ({namespace}) non enregistrée ; Les recettes {recipes} ont été supprimées et l'index a été actualisé.</#E58B8B>
-  recipe-export-usage: '<#E4D397>Utilisation : /cer export &lt ; ID source d''extension | tous></#E4D397>'
+  recipe-export-usage: '<#E4D397>Utilisation : /cer export \<ID source d''extension | tous></#E4D397>'
   recipe-export-started: <#E4D397>Lecture des plugins sources et régénération des fichiers de recettes, veuillez patienter.</#E4D397>
   recipe-export-complete: '<#98C69A>Recipe export terminé : sources {sources}, fichiers {files} et recettes {recipes}. Échecs : {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>Aucune source de recette n''a été exportée avec succès : {failures}</#E58B8B>'
   reload-start: <#E4D397>Rechargement démarré. Vous serez averti lorsqu'il sera terminé.</#E4D397>
   reload-success: <#98C69A>Rechargement terminé.</#98C69A>
   reload-failed: <#E58B8B>Rebuild a échoué ou un rechargement plus récent a remplacé cette demande. Vérifiez la console.</#E58B8B>
-  reload-usage: '<#E4D397>Utilisation : /cer reload &lt;all|config|recipe></#E4D397>'
+  reload-usage: '<#E4D397>Utilisation : /cer reload \<all|config|recipe></#E4D397>'
   manage-usage: '<#E4D397>Utilisation : /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>Les données ne sont pas prêtes : {reason}</#E4D397>'
   not-ready-reason: Les données sont en cours d'initialisation, de reconstruction ou la dernière reconstruction a échoué. S'il vous plaît, attendez; si nécessaire, exécutez /cer reload all et vérifiez la console.
@@ -127,6 +128,24 @@ messages:
 command:
   description: Ouvrez le menu de catégorie d'élément CraftEngineRecipe
 ui:
+  folders:
+    browse: "Clic gauche · Ouvrir le dossier"
+    move-tree: "Changer de main · Déplacer ce dossier et son contenu"
+    confirm: "Déplacer ici"
+    create: "Nouveau sous-dossier"
+    name: "Nom du sous-dossier"
+    collision: "Un dossier de ce nom existe déjà ici"
+    invalid: "Saisissez un nom de sous-dossier valide"
+    back: "Retour"
+    manage-tooltip: "Retour à /cer manage"
+    subtree: "Déplacez ce dossier et son contenu. Saisissez le dossier parent ou laissez le champ vide pour la racine."
+    vanilla: "Vanilla"
+    stations: "Ateliers de {name}"
+    up: "Dossier parent"
+    move: "Touche de changement de main · Déplacer {path}"
+    edit: "Déplacer vers un dossier"
+    help: "Séparez les niveaux avec /. Un champ vide déplace l’entrée à la racine."
+    path: "Dossier cible"
   legacy-form:
     edit-hint: 'Cliquez pour modifier ; clic droit pour revenir au choix précédent.'
     enter-text: 'Saisissez la valeur dans le chat ; /clear efface, /cancel annule.'
@@ -294,7 +313,7 @@ ui:
     integrations-name: '<#D8B278>Sources de recettes</#D8B278>'
     integrations-unsupported-name: <#D8B278>Extensions non prises en charge</#D8B278>
     integrations-lore: '<#B8C0CC>Activer les sources de recettes et les catégories des packs</#B8C0CC>'
-    integrations-file: '<#8793A5>Configuration : integrations.yml</#8793A5>'
+    integrations-file: '<#8793A5>Configuration : extdata/{id}/integration.yml</#8793A5>'
     integrations-summary: Plugins pris en charge par <#8793A5>{plugins} et préréglages du pack de ressources {presets} détectés</#8793A5>
     menu-packs-name: '<#D8B278>Styles du menu</#D8B278>'
     menu-packs-lore: '<#B8C0CC>Activer, désactiver et prévisualiser les styles du menu</#B8C0CC>'
@@ -351,8 +370,17 @@ ui:
     item-id: <#8793A5>{id}</#8793A5>
     item-toggle: <#79CFC9>Cliquez pour activer/désactiver la visibilité</#79CFC9>
     workstation-id: <#8793A5>{id}</#8793A5>
-    workstation-use: '<#79CFC9>Clic gauche : ouvrir cette page de poste de travail</#79CFC9>'
     workstation-order: '<#E4D397>Maj+Gauche : monter / Maj+Droite : descendre</#E4D397>'
+  extension-editor:
+    chat-help: "Cliquez sur le numéro de page dans le chat pour insérer le texte. Gardez les guillemets et utilisez \\n pour un saut de ligne. Enregistrer applique tout le fichier. Gardez les marqueurs protégés."
+    title: "Configuration des extensions"
+    page: "Page {page} sur {total}"
+    empty: "Cette extension ne contient aucun fichier de configuration modifiable."
+    help: "Modifiez le YAML et les commentaires. Le brouillon est conservé entre les pages. Enregistrer applique le fichier entier. Gardez les marqueurs des champs sensibles."
+    conflict: "Le fichier a changé. Revenez en arrière et rouvrez-le avant d’enregistrer."
+    protected: "Conservez les champs sensibles et leurs marqueurs à leur place. Modifiez les identifiants sur le serveur."
+    invalid: "YAML invalide. Vérifiez le retrait, les guillemets et les clés en double."
+    failed: "Impossible de lire ou d’écrire ce fichier de configuration."
   config-editor:
     home-title: <bold><#D8B278>config.yml · Accueil des réglages</#D8B278></bold>
     home-description: <#B8C0CC>Choisissez une catégorie de réglages.</#B8C0CC>
@@ -367,6 +395,7 @@ ui:
     cancel: <#E58B8B>Annuler</#E58B8B>
     cancel-tooltip: <#B8C0CC>Annuler ces modifications et revenir à la direction</#B8C0CC>
     open-data: <#79CFC9>Paramètres liés aux recettes</#79CFC9>
+    open-extension: "<#79CFC9>Configuration des extensions</#79CFC9>"
     open-general: <#79CFC9>Paramètres du plugin</#79CFC9>
     open-page-tooltip: <#B8C0CC>Passez à l'autre page de paramètres sans enregistrer cette boîte de dialogue</#B8C0CC>
     open-recipe-book: <#79CFC9>Réglages du livre de recettes</#79CFC9>
@@ -480,6 +509,7 @@ ui:
       stonecutting: Vanille·Tailleur de pierre
       smithing: Vanille·Table de forge
       brewing: Vanille·Stand de brassage
+      anvil: Vanille·Enclume
       cultivation: Culture
     category-lore:
     - <#B8C0CC>Cliquez pour afficher les résultats des recettes pour ce poste de travail</#B8C0CC>
@@ -496,6 +526,8 @@ ui:
     title-stonecutting: <#292D35>Vanille·Tailleur de pierre</#292D35>
     title-smithing: <#292D35>Vanille·Table de forge</#292D35>
     title-brewing: <#292D35>Vanille·Support de brassage</#292D35>
+    title-anvil: <#292D35>Vanille·Enclume</#292D35>
+    title-tree: <#292D35>Vanille·Arbres</#292D35>
     title-none: <#292D35>Aucune recette</#292D35>
   search:
     dialog-title: <bold><#D8B278>Rechercher des articles</#D8B278></bold>
@@ -518,6 +550,8 @@ ui:
   vanilla-items:
     name: Articles à la vanille
 logs:
+  recipe-layout-overflow: 'La recette {recipe} dépasse la capacité de la disposition ({inputs} entrées, {outputs} résultats). La disposition par défaut {layout} est utilisée pour cet affichage.'
+  recipe-source-export-skipped: "Export de {source} ignoré. Les fichiers de recettes existants seront lus. {reason}"
   debug-export-failed: Échec de l'exportation du fichier de diagnostic de recette
   debug-report-failed: Échec de l'écriture du rapport de diagnostic CER
   recipe-source-ready: 'Source de recette {source} mise à jour : {count} affiche les recettes ; fichiers : {files}'
@@ -580,3 +614,46 @@ headers:
     已应用的条目在重载后移除，其他条目保留原有属性
 
     Les entrées appliquées sont supprimées lors du rechargement ; les autres entrées conservent leurs propriétés'
+
+progress:
+  web-reload: "Rechargement de CERWeb"
+  web-export: "Actualisation du site CERWeb"
+  web-ftp: "Publication FTP de CERWeb"
+  web-wait: "En attente de l’index des recettes"
+  web-collect: "Collecte des recettes"
+  web-icons: "Rendu des icônes"
+  web-pages: "Génération des pages de recettes"
+  web-write: "Écriture des données du site"
+  web-queued: "En attente de transfert"
+  web-compare: "Comparaison des fichiers distants"
+  web-upload: "Envoi des fichiers"
+  web-activate: "Publication de la page d’accueil"
+  web-retry: "En attente d’un nouvel essai"
+  config: "Configuration"
+  recipes: "Recettes"
+  catalog: "Catalogue"
+  prepare: "Préparation"
+  resources: "Ressources"
+  menus: "Menus"
+  read: "Lecture des fichiers"
+  names: "Collecte des noms"
+  index: "Indexation des recettes"
+  compile: "Compilation de la recherche"
+  done: "Terminé"
+  failed: "Échec"
+  export: "Export"
+  sources: "Export des sources"
+item-command:
+  id: "<#E4D397>{id}</#E4D397>"
+  copy-id: "<#79CFC9><bold>[</bold>Copier l’identifiant CER<bold>]</bold></#79CFC9>"
+  copy-open: "<#79CFC9><bold>[</bold>Copier la commande<bold>]</bold></#79CFC9>"
+  open: "<#98C69A><bold>[</bold>Ouvrir la recette<bold>]</bold></#98C69A>"
+  opened: "Recette {id} ouverte pour {player}"
+  failed: "Impossible d’ouvrir {id} pour {player}"
+  copy-id-hover: "Cliquer pour copier l’identifiant CER"
+  copy-open-hover: "Cliquer pour copier {command}"
+  open-hover: "Cliquer pour afficher les recettes de cet objet"
+item-pick:
+  success: "Un objet ajouté à votre inventaire"
+  full: "Votre inventaire est plein"
+  unavailable: "Aucun objet à récupérer pour cette entrée"

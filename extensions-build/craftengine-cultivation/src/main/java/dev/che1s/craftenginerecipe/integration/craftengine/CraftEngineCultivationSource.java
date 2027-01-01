@@ -43,6 +43,7 @@ public final class CraftEngineCultivationSource implements RecipeSource {
         CultivationDataExporter.captureCraftEngineNamespaces(this.context)
                 .forEach((namespace, root) -> recipes.addAll(
                         CultivationRecipeConverter.convert(root, namespace, this.context)));
+        recipes.addAll(CraftEngineTrees.capture(this.context));
         return List.copyOf(recipes);
     }
 }

@@ -1,0 +1,76 @@
+station:
+  prefix: "Pylon · "
+  crafting: "Vanilla·Crafting Table"
+  smelting: "Vanilla·Furnace"
+  blasting: "Vanilla·Blast Furnace"
+  smoking: "Vanilla·Smoker"
+  campfire_cooking: "Vanilla·Campfire"
+  stonecutting: "Vanilla·Stonecutter"
+  smithing: "Vanilla·Smithing Table"
+  brewing: "Vanilla·Brewing Stand"
+  biorefinery: Biorefinery
+  collimator: Collimator
+  combustion_tower: Combustion Tower
+  condensation_separator: Condensation Separator
+  fermenter: Fermenter
+  hydraulic_fracture: Hydraulic Fracturing
+  hydraulic_purification: Hydraulic Purification
+  oil: Oil Extraction
+  crafting_shaped: Shaped crafting
+  crafting_shapeless: Shapeless crafting
+  assembling: Assembly Table
+  casting: Casting Table
+  drilling_display: Drilling
+  forging_display: Forging Table
+  bloomery_display: Bloomery
+  grindstone: Grindstone
+  hammer: Hammer
+  shimmer_altar: Shimmer Altar
+  melting: Melting
+  mixing_pot: Mixing Pot
+  crucible: Crucible
+  molding: Molding
+  pipe_bending: Pipe Bender
+  press: Press
+  smeltery: Smeltery
+  kiln: Kiln
+  fluid_strainer: Fluid Strainer
+  table_saw: Table Saw
+  silo_converter: Silo Converter
+  hydraulic_purifier: Hydraulic Purifier
+  crude_alloy_furnace: Crude Alloy Furnace
+  forming: Forming
+  boiler_display: Boiler
+  gas_turbine: Gas Turbine
+  heat_exchanger: Heat Exchanger
+note:
+  fluid-units: Fluid quantities are shown in millibuckets (mB).
+process:
+  chance: 'Output chance: {value}%'
+  fluid-batch: 'Fluid quantities are scaled by {value} and shown in mB.'
+  condensation: Supply steam and coolant separately. The coolant affects separation speed.
+  steam: 'Base steam consumption: {value} mB/s'
+  coolant: 'Base coolant consumption: {value} mB/s'
+  oil: The oil output shown is the maximum per second. Yield falls as oil is extracted.
+  energy: 'Energy produced per mB of input: {value} J'
+  duration: 'Processing time: {value} s'
+  rotations: 'Grindstone rotations: {value}'
+  temperature: 'Required temperature: {value} °C'
+  strikes: 'Hammer uses: {value}'
+  minimum-tier: 'Minimum hammer tier: {tier}'
+  molding: 'Molding cycles: {value}'
+  enriched-fire: Requires enriched soul fire beneath the mixing pot.
+  experience: 'Experience: {value}'
+  step: 'Step {number}: {tool} × {clicks}'
+  tool:
+    hammer: Hammer
+    redstone_soldering_iron: Redstone soldering iron
+    screwdriver: Screwdriver
+  tier:
+    any: Any
+    wood: Wood
+    gold: Gold
+    stone: Stone
+    iron: Iron
+    diamond: Diamond
+    netherite: Netherite

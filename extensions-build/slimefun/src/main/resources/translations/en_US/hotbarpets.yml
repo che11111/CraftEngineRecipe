@@ -1,0 +1,106 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/TheBusyBiscuit/HotbarPets
+items:
+  HOTBAR_PET_BED:
+    source-name: 床 宠物
+    name: Bed Pet
+  HOTBAR_PET_BLAZE:
+    source-name: 烈焰人 宠物
+    name: Blaze Pet
+  HOTBAR_PET_CHICKEN:
+    source-name: 鸡 宠物
+    name: Chicken Pet
+  HOTBAR_PET_COW:
+    source-name: 牛 宠物
+    name: Cow Pet
+  HOTBAR_PET_CREEPER:
+    source-name: 苦力怕 宠物
+    name: Creeper Pet
+  HOTBAR_PET_DOLPHIN:
+    source-name: 海豚 宠物
+    name: Dolphin Pet
+  HOTBAR_PET_DRAGON:
+    source-name: 末影龙 宠物
+    name: Ender Dragon Pet
+  HOTBAR_PET_ENDER_CHEST:
+    source-name: 末影箱 宠物
+    name: Ender Chest Pet
+  HOTBAR_PET_ENDER_MAN:
+    source-name: 末影人 宠物
+    name: Enderman Pet
+  HOTBAR_PET_EYAMAZ:
+    source-name: 灵魂 宠物
+    name: Eyamaz Pet
+  HOTBAR_PET_FISH:
+    source-name: 鱼 宠物
+    name: Fish Pet
+  HOTBAR_PET_GHAST:
+    source-name: 恶魂 宠物
+    name: Ghast Pet
+  HOTBAR_PET_GOLDEN_COW:
+    source-name: 金牛 宠物
+    name: Golden Cow Pet
+  HOTBAR_PET_IRON_GOLEM:
+    source-name: 铁傀儡 宠物
+    name: Iron Golem Pet
+  HOTBAR_PET_MAGMA_CUBE:
+    source-name: 岩浆怪 宠物
+    name: Magma Cube Pet
+  HOTBAR_PET_MOOSHROOM:
+    source-name: 哞菇 宠物
+    name: Mooshroom Pet
+  HOTBAR_PET_MRCOOKIESLIME:
+    source-name: 饼干 宠物
+    name: mrCookieSlime Pet
+  HOTBAR_PET_PANDA:
+    source-name: 熊猫 宠物
+    name: Panda Pet
+  HOTBAR_PET_PATRIOT:
+    source-name: 爱国者 宠物
+    name: Patriot Pet
+  HOTBAR_PET_PHANTOM:
+    source-name: 幻翼 宠物
+    name: Phantom Pet
+  HOTBAR_PET_PIG:
+    source-name: 猪 宠物
+    name: Pig Pet
+  HOTBAR_PET_PURPLICIOUS_COW:
+    source-name: 紫斑牛 宠物
+    name: Purplicious Cow Pet
+  HOTBAR_PET_RABBIT:
+    source-name: 兔子 宠物
+    name: Rabbit Pet
+  HOTBAR_PET_SHULKER:
+    source-name: 潜影贝 宠物
+    name: Shulker Pet
+  HOTBAR_PET_SLIME:
+    source-name: 史莱姆 宠物
+    name: Slime Pet
+    source-lore:
+    - 怪物 (被动)
+    - '喜欢的食物: 萤石粉'
+    - ''
+    - 免疫掉落伤害
+    lore:
+    - Hostile Mobs (Passive)
+    - 'Favourite Food: Glowstone Dust'
+    - ''
+    - Immune to Fall Damage
+  HOTBAR_PET_SPIDER:
+    source-name: 蜘蛛 宠物
+    name: Spider Pet
+  HOTBAR_PET_SQUID:
+    source-name: 鱿鱼 宠物
+    name: Squid Pet
+  HOTBAR_PET_WALSHRUS:
+    source-name: 海象 宠物
+    name: Walshrus Pet
+  HOTBAR_PET_WITHER:
+    source-name: 凋零 宠物
+    name: Wither Pet
+  HOTBAR_PET_WORKBENCH:
+    source-name: 工作台 宠物
+    name: Workbench Pet
+  HOTBAR_PET_ZOMBIE:
+    source-name: 僵尸 宠物
+    name: Zombie Pet

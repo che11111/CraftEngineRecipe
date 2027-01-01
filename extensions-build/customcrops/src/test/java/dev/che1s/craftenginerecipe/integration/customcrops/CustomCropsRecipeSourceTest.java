@@ -35,9 +35,9 @@ class CustomCropsRecipeSourceTest {
                 "customcrops:pot/default/cabbage",
                 "customcrops:pot/end/virelia"), recipes.stream().map(DisplayRecipe::id).toList());
         DisplayRecipe aquatic = recipes.getFirst();
-        assertEquals("elitefantasy:aquatic_pot", aquatic.workstation().icon().id());
-        assertEquals("<white>星露谷·水生盆栽</white>", aquatic.workstation().name());
-        assertEquals("<#292D35><bold>星露谷·水生盆栽</bold></#292D35>", aquatic.layout().title());
+        assertEquals("elitefantasy:aquatic_pot_empty", aquatic.workstation().icon().id());
+        assertEquals("<white>星露谷·自定义空盆</white>", aquatic.workstation().name());
+        assertEquals("<#292D35><bold>星露谷·自定义空盆</bold></#292D35>", aquatic.layout().title());
 
         DisplayRecipe cabbage = recipes.get(1);
         assertEquals("customcrops:pot/default", cabbage.workstation().id());
@@ -55,13 +55,13 @@ class CustomCropsRecipeSourceTest {
 
         RecipeIngredient seed = cabbage.ingredients().stream()
                 .filter(value -> value.role() == RecipeIngredient.Role.INGREDIENT).findFirst().orElseThrow();
-        assertEquals(10, seed.slot());
+        assertEquals(13, seed.slot());
         assertEquals(List.of("customcrops:cabbage_seeds", "customcrops:cabbage_seed_bag"),
                 seed.choices().stream().map(item -> item.id()).toList());
         assertTrue(seed.choices().getFirst().lore().stream().anyMatch(line -> line.contains("春、夏、秋")));
         assertTrue(seed.choices().getFirst().lore().stream().anyMatch(line -> line.contains("作物顶部")));
 
-        RecipeIngredient plantBlock = ingredientAt(cabbage, 12);
+        RecipeIngredient plantBlock = ingredientAt(cabbage, 22);
         assertEquals(RecipeIngredient.Role.INFO, plantBlock.role());
         assertEquals("customcrops:dry_pot_1", plantBlock.choices().getFirst().id());
         assertTrue(plantBlock.choices().getFirst().lore().stream()
@@ -89,12 +89,12 @@ class CustomCropsRecipeSourceTest {
         RecipeResult result = cabbage.results().getFirst();
         assertEquals("customcrops:cabbage", result.item().id());
         assertEquals(1, result.amount());
-        assertEquals(14, result.slot());
+        assertEquals(15, result.slot());
         assertTrue(result.note().contains("数量 1～2"));
         assertTrue(result.note().contains("品质"));
         assertTrue(result.item().lore().stream().anyMatch(line -> line.contains("春、夏、秋")));
         assertEquals("minecraft:stick", cabbage.results().get(1).item().id());
-        assertEquals(15, cabbage.results().get(1).slot());
+        assertEquals(16, cabbage.results().get(1).slot());
         assertTrue(ingredientAt(cabbage, 44).choices().getFirst().lore().stream()
                 .anyMatch(line -> line.contains("乌鸦")));
 
@@ -138,7 +138,7 @@ class CustomCropsRecipeSourceTest {
         assertTrue(recipes.stream().anyMatch(recipe ->
                 recipe.workstation().name().equals("<white>CustomCrops·Pot</white>")));
         assertTrue(recipes.stream().anyMatch(recipe ->
-                recipe.workstation().name().equals("<white>CustomCrops·Hydroponic Pot</white>")));
+                recipe.workstation().name().equals("<white>CustomCrops·aquatic pot empty</white>")));
         assertTrue(recipes.stream().anyMatch(recipe ->
                 recipe.layout().title().equals("<#292D35><bold>CustomCrops·Pot</bold></#292D35>")));
     }
@@ -158,7 +158,7 @@ class CustomCropsRecipeSourceTest {
         assertTrue(Files.isRegularFile(recipes.resolve("customcrops/pot_aquatic_crops.yml")));
         assertTrue(Files.isRegularFile(recipes.resolve("customcrops/pot_end.yml")));
         String yaml = Files.readString(recipes.resolve("customcrops/pot_default.yml"));
-        assertTrue(yaml.contains("id: customcrops:pot/default"));
+        assertTrue(yaml.contains("id: cer-station:customcrops/customcrops:pot/default"));
         assertTrue(yaml.contains("星露谷·种植盆"));
         assertFalse(yaml.contains("星露谷·卷心菜种植盆"));
         assertTrue(yaml.contains("Usage: ingredient"));
@@ -195,7 +195,7 @@ class CustomCropsRecipeSourceTest {
         assertEquals("<#292D35><bold>星露谷·种植盆</bold></#292D35>",
                 cabbage.layout().title());
         assertFalse(cabbage.layout().title().contains("cabbage"));
-        assertTrue(recipes.stream().anyMatch(recipe -> recipe.workstation().name().contains("水生盆栽")));
+        assertTrue(recipes.stream().anyMatch(recipe -> recipe.workstation().icon().id().equals("elitefantasy:aquatic_pot_empty")));
         assertTrue(recipes.stream().allMatch(recipe -> recipe.workstation().name().startsWith("<white>星露谷·")));
         assertTrue(cabbage.workstation().icon().lore().stream().anyMatch(line -> line.contains("10 分钟")));
         assertTrue(cabbage.workstation().icon().lore().stream().anyMatch(line -> line.contains("50 分钟")));
@@ -229,13 +229,14 @@ class CustomCropsRecipeSourceTest {
     }
 
     private boolean seedLoreContains(DisplayRecipe recipe, String text) {
-        return ingredientAt(recipe, 10).choices().stream()
+        return ingredientAt(recipe, 13).choices().stream()
                 .flatMap(item -> item.lore().stream()).anyMatch(line -> line.contains(text));
     }
 
     private CustomCropsRecipeSource source(boolean enabled) {
         Map<String, String> translations = Map.ofEntries(
                 Map.entry("item.customcrops.dry_pot_1", "种植盆"),
+                Map.entry("item.elitefantasy.aquatic_pot_empty", "自定义空盆"),
                 Map.entry("item.customcrops.cabbage", "卷心菜"),
                 Map.entry("item.customcrops.cabbage_seeds", "卷心菜种子"),
                 Map.entry("item.customcrops.cabbage_seed_bag", "卷心菜种子袋"),

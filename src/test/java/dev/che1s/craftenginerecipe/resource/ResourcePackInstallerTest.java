@@ -136,7 +136,7 @@ class ResourcePackInstallerTest {
                     bundle.resolve("subpacks").resolve(pack).resolve("configuration/test.yml")), pack);
         }
         String metadata = Files.readString(bundle.resolve("pack.yml"));
-        assertTrue(metadata.contains("author: CraftEngineRecipe"));
+        assertTrue(metadata.lines().anyMatch("author: CraftEngineRecipe,che1s"::equals));
         assertTrue(metadata.contains("version: 1"));
         for (String pack : packs) {
             assertTrue(metadata.contains(pack + ": true"), pack);
@@ -188,6 +188,7 @@ class ResourcePackInstallerTest {
                 List.of("cer_fd_gui", "cer_kc_gui", "cer_fd_gui", "../invalid"));
         java.util.ArrayList<String> expected = new java.util.ArrayList<>(List.of(
                         "cer_cultivation_gui",
+                        "cer_vanilla_gui",
                         "cer_api_gui",
                         "cer_manage_gui",
                         "cer_recipe_book"));
@@ -209,22 +210,6 @@ class ResourcePackInstallerTest {
         }
         assertTrue(Files.readString(target.resolve(ResourcePackInstaller.BUNDLE_DIRECTORY)
                 .resolve("pack.yml")).contains("version: test-version"));
-    }
-
-    @Test
-    void removesLegacyMenuLayoutFilesFromManagedMenuPacks() throws IOException {
-        Path pack = this.temporary.resolve("cer_menu_cute");
-        Files.createDirectories(pack.resolve("pages"));
-        Files.createDirectories(pack.resolve("menu"));
-        Files.writeString(pack.resolve("menu.yml"), "browser: {}\n");
-        Files.writeString(pack.resolve("pages/namespaces.yml"), "browser: {}\n");
-        Files.writeString(pack.resolve("menu/browse.yml"), "pages: [namespaces]\n");
-
-        ResourcePackInstaller.removeLegacyMenuLayouts(pack);
-
-        assertFalse(Files.exists(pack.resolve("menu.yml")));
-        assertFalse(Files.exists(pack.resolve("pages")));
-        assertTrue(Files.isRegularFile(pack.resolve("menu/browse.yml")));
     }
 
     private Path packJar() throws IOException {

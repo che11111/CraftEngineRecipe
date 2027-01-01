@@ -1,0 +1,16 @@
+station.crafting: Vanille·Table de fabrication
+station.smelting: Vanille·Four
+station.blasting: Vanille·Haut Fourneau
+station.smoking: Vanille·Fumeur
+station.campfire_cooking: Vanille·Feu de camp
+station.stonecutting: Vanille·Tailleur de pierre
+station.smithing: Vanille·Table de forge
+station.brewing: Vanille·Stand de brassage
+station.anvil: "Enclume"
+lore.shapeless: "Les ingrédients peuvent être placés dans un ordre quelconque."
+lore.cooking_time: "Temps de cuisson : {ticks} ticks"
+lore.experience: "Expérience : {experience}"
+lore.anvil_cost: "Coût : {levels} niveaux"
+lore.trim: "Applique une ornementation avec le matériau choisi sur la pièce d’armure fournie."
+lore.trim_pattern: "Motif : {pattern}"
+item.trim_result: "Armure ornée"

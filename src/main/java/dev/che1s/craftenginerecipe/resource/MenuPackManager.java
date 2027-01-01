@@ -161,7 +161,6 @@ public final class MenuPackManager {
             }
         }
         List<String> selected = selectedPacks(ResourcePackInstaller.REQUIRED_CORE_PACKS, menus, plan.extensionPacks());
-        for (String id : menus) ResourcePackInstaller.removeLegacyMenuLayouts(plan.localRoot().resolve(id));
         // 仅修改发布副本，保留可编辑的本地文件及无关配方。
         ModelResources modelResources = Platform.current().items().resources();
         java.util.concurrent.atomic.AtomicReference<ModelResources.Prepared> preparedModels =

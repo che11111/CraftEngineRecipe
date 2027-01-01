@@ -1,4 +1,4 @@
-# Generated de_DE translation.
+# 自动生成的 de_DE 翻译。 / Generated de_DE translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
   debug-usage: '<#E4D397>Verwendung: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
@@ -34,9 +34,10 @@ messages:
   player-only: <#E58B8B>Dieser Befehl kann nur von einem Spieler verwendet werden.</#E58B8B>
   recipe-book-disabled: <#E58B8B>Die CER-Rezeptbuchfunktion ist deaktiviert.</#E58B8B>
   recipe-book-not-ready: <#E4D397>Das Rezeptbuch ist noch nicht bereit; versuchen Sie es nach dem Laden von CraftEngine erneut.</#E4D397>
+  recipes-loading: <#E4D397>Der Rezeptindex wird erstmals erstellt. Bitte warten Sie, bevor Sie ihn öffnen; /cer debug status zeigt den Fortschritt.</#E4D397>
   recipe-book-given: <#98C69A>Sie haben das CER-Rezeptbuch erhalten.</#98C69A>
   recipe-book-given-other: <#98C69A>Das CER-Rezeptbuch wurde an {player} gegeben.</#98C69A>
-  recipe-book-give-usage: '<#E4D397>Verwendung: /cer givebook &lt;Spieler&gt;</#E4D397>'
+  recipe-book-give-usage: '<#E4D397>Verwendung: /cer givebook \<Spieler></#E4D397>'
   recipe-book-player-not-found: '<#E58B8B>Spieler nicht gefunden oder nicht online: {player}</#E58B8B>'
   offhand-empty: <#E58B8B>Ihre Zweithand ist leer.</#E58B8B>
   offhand-item-unavailable: <#E58B8B>Der Gegenstand in der Zweithand ist im Rezeptindex nicht verfügbar.</#E58B8B>
@@ -104,14 +105,14 @@ messages:
   api-integration-ready: <#98C69A>Zx{recipes} Rezepte hinzugefügt; Der Index ist bereit.</#98C69A>
   api-integration-updated: '<#79CFC9>API-Rezeptquelle {plugin} ({namespace}) aktualisiert: {previous} -> {current} Rezepte; Der Index wurde aktualisiert.</#79CFC9>'
   api-integration-unregistered: <#E58B8B>API-Rezeptquelle {plugin} ({namespace}) nicht registriert; {recipes} Rezepte wurden entfernt und der Index wurde aktualisiert.</#E58B8B>
-  recipe-export-usage: '<#E4D397>Verwendung: /cer export &lt;Erweiterungsquellen-ID|all></#E4D397>'
+  recipe-export-usage: '<#E4D397>Verwendung: /cer export \<Erweiterungsquellen-ID|all></#E4D397>'
   recipe-export-started: <#E4D397>Quell-Plugins werden gelesen und Rezeptdateien neu generiert, bitte warten.</#E4D397>
   recipe-export-complete: '<#98C69A>Recipe-Export abgeschlossen: {sources}-Quellen, {files}-Dateien und {recipes}-Rezepte. Fehler: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>Keine Rezeptquelle wurde erfolgreich exportiert: {failures}</#E58B8B>'
   reload-start: <#E4D397>Neuladen gestartet. Sie werden nach Abschluss benachrichtigt.</#E4D397>
   reload-success: <#98C69A>Neuladen abgeschlossen.</#98C69A>
   reload-failed: <#E58B8B>Rebuild ist fehlgeschlagen oder ein neueres Neuladen hat diese Anforderung ersetzt. Überprüfen Sie die Konsole.</#E58B8B>
-  reload-usage: '<#E4D397>Verwendung: /cer reload &lt;all|config|recipe></#E4D397>'
+  reload-usage: '<#E4D397>Verwendung: /cer reload \<all|config|recipe></#E4D397>'
   manage-usage: '<#E4D397>Verwendung: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>Daten sind nicht bereit: {reason}</#E4D397>'
   not-ready-reason: Die Daten werden initialisiert, neu erstellt oder die letzte Neuerstellung ist fehlgeschlagen. Bitte warten; Führen Sie bei Bedarf /cer reload all aus und überprüfen Sie die Konsole.
@@ -127,6 +128,24 @@ messages:
 command:
   description: Öffnen Sie das Artikelkategoriemenü von CraftEngineRecipe
 ui:
+  folders:
+    browse: "Linksklick · Ordner öffnen"
+    move-tree: "Handwechsel · Ordner mit Inhalt verschieben"
+    confirm: "Hierher verschieben"
+    create: "Neuer Unterordner"
+    name: "Name des Unterordners"
+    collision: "Hier existiert bereits ein gleichnamiger Ordner"
+    invalid: "Gib einen gültigen Unterordnernamen ein"
+    back: "Zurück"
+    manage-tooltip: "Zurück zu /cer manage"
+    subtree: "Ordner mit allen Untereinträgen verschieben. Den Zielordner eingeben oder für die oberste Ebene leer lassen."
+    vanilla: "Vanilla"
+    stations: "{name} – Werkstationen"
+    up: "Übergeordneter Ordner"
+    move: "Handwechsel-Taste · {path} verschieben"
+    edit: "In Ordner verschieben"
+    help: "Ebenen mit / trennen. Ein leeres Feld verschiebt den Eintrag auf die oberste Ebene."
+    path: "Zielordner"
   legacy-form:
     edit-hint: 'Zum Bearbeiten klicken; Rechtsklick wechselt rückwärts.'
     enter-text: 'Neuen Wert im Chat eingeben; /clear leert, /cancel bricht ab.'
@@ -294,7 +313,7 @@ ui:
     integrations-name: '<#D8B278>Rezeptquellen</#D8B278>'
     integrations-unsupported-name: <#D8B278>Nicht unterstützte Erweiterungen</#D8B278>
     integrations-lore: '<#B8C0CC>Rezeptquellen und Kategorievorlagen von Ressourcenpaketen aktivieren</#B8C0CC>'
-    integrations-file: '<#8793A5>Konfiguration: integrations.yml</#8793A5>'
+    integrations-file: '<#8793A5>Konfiguration: extdata/{id}/integration.yml</#8793A5>'
     integrations-summary: <#8793A5>{plugins} unterstützte Plugins und {presets} Ressourcenpaket-Voreinstellungen erkannt</#8793A5>
     menu-packs-name: '<#D8B278>Menüstile</#D8B278>'
     menu-packs-lore: '<#B8C0CC>Menüstile für Spieler aktivieren, deaktivieren und ansehen</#B8C0CC>'
@@ -351,8 +370,17 @@ ui:
     item-id: <#8793A5>{id}</#8793A5>
     item-toggle: <#79CFC9>Klicken Sie, um die Sichtbarkeit umzuschalten</#79CFC9>
     workstation-id: <#8793A5>{id}</#8793A5>
-    workstation-use: '<#79CFC9>Linksklick: Diese Workstation-Seite öffnen</#79CFC9>'
     workstation-order: '<#E4D397>Umschalt+Links: nach oben bewegen / Umschalt+Rechts: nach unten bewegen</#E4D397>'
+  extension-editor:
+    chat-help: "Die Seitenzahl im Chat fügt den Text ein. Äußere Anführungszeichen beibehalten und \\n für Zeilenumbrüche verwenden. Speichern übernimmt die ganze Datei. Geschützte Platzhalter beibehalten."
+    title: "Erweiterungseinstellungen"
+    page: "Seite {page} von {total}"
+    empty: "Diese Erweiterung hat keine bearbeitbaren Konfigurationsdateien."
+    help: "YAML und Kommentare direkt bearbeiten. Beim Blättern bleibt der Entwurf erhalten. Speichern übernimmt die ganze Datei. Platzhalter für sensible Felder beibehalten."
+    conflict: "Die Datei wurde geändert. Zurückgehen und vor dem Speichern die aktuelle Version erneut öffnen."
+    protected: "Sensible Felder und Platzhalter an ihrer Position belassen. Zugangsdaten in der Datei auf dem Server ändern."
+    invalid: "Ungültiges YAML. Einrückung, Anführungszeichen und doppelte Schlüssel prüfen."
+    failed: "Die Konfigurationsdatei konnte nicht gelesen oder geschrieben werden."
   config-editor:
     home-title: <bold><#D8B278>config.yml · Einstellungsstart</#D8B278></bold>
     home-description: <#B8C0CC>Wählen Sie eine Einstellungskategorie aus.</#B8C0CC>
@@ -367,6 +395,7 @@ ui:
     cancel: <#E58B8B>Abbrechen</#E58B8B>
     cancel-tooltip: <#B8C0CC>Verwerfen Sie diese Änderungen und kehren Sie zur Verwaltung zurück</#B8C0CC>
     open-data: <#79CFC9>Rezeptbezogene Einstellungen</#79CFC9>
+    open-extension: "<#79CFC9>Erweiterungseinstellungen</#79CFC9>"
     open-general: <#79CFC9>Plugin-Einstellungen</#79CFC9>
     open-page-tooltip: <#B8C0CC>Wechseln Sie zur anderen Einstellungsseite, ohne diesen Dialog zu speichern</#B8C0CC>
     open-recipe-book: <#79CFC9>Rezeptbucheinstellungen</#79CFC9>
@@ -480,6 +509,7 @@ ui:
       stonecutting: Vanille·Steinmetz
       smithing: Vanille·Schmiedetisch
       brewing: Vanille·Brühständer
+      anvil: Vanille·Amboss
       cultivation: Anbau
     category-lore:
     - <#B8C0CC>Klicken Sie hier, um Rezeptausgaben für diese Workstation</#B8C0CC> anzuzeigen
@@ -496,6 +526,8 @@ ui:
     title-stonecutting: <#292D35>Vanilla·Stonecutter</#292D35>
     title-smithing: <#292D35>Vanilla·Schmiedetisch</#292D35>
     title-brewing: <#292D35>Vanille·Brühständer</#292D35>
+    title-anvil: <#292D35>Vanille·Amboss</#292D35>
+    title-tree: <#292D35>Vanille·Bäume</#292D35>
     title-none: <#292D35>Kein Rezept</#292D35>
   search:
     dialog-title: <bold><#D8B278>Suchelemente</#D8B278></bold>
@@ -518,6 +550,8 @@ ui:
   vanilla-items:
     name: Vanilleartikel
 logs:
+  recipe-layout-overflow: 'Rezept {recipe} überschreitet die Layoutkapazität ({inputs} Eingaben, {outputs} Ergebnisse). Für die Anzeige wird das Standardlayout {layout} verwendet.'
+  recipe-source-export-skipped: "Export von {source} übersprungen. Vorhandene Rezeptdateien werden gelesen. {reason}"
   debug-export-failed: Fehler beim Exportieren der Rezeptdiagnosedatei
   debug-report-failed: Fehler beim Schreiben des CER-Diagnoseberichts
   recipe-source-ready: 'Rezeptquelle {source} aktualisiert: {count} Rezepte anzeigen; Dateien: {files}'
@@ -580,3 +614,46 @@ headers:
     已应用的条目在重载后移除,其他条目保留原有属性
 
     Angewandte Einträge werden beim Neuladen entfernt; andere Einträge behalten ihre Eigenschaften'
+
+progress:
+  web-reload: "CERWeb-Konfiguration neu laden"
+  web-export: "CERWeb-Webseite aktualisieren"
+  web-ftp: "CERWeb-FTP-Veröffentlichung"
+  web-wait: "Warten auf den Rezeptindex"
+  web-collect: "Rezepte sammeln"
+  web-icons: "Gegenstandssymbole rendern"
+  web-pages: "Rezeptseiten erstellen"
+  web-write: "Webseitendaten schreiben"
+  web-queued: "Warten auf den Upload"
+  web-compare: "Dateien auf dem Server vergleichen"
+  web-upload: "Dateien hochladen"
+  web-activate: "Startseite veröffentlichen"
+  web-retry: "Warten auf neuen Versuch"
+  config: "Konfiguration"
+  recipes: "Rezepte"
+  catalog: "Katalog"
+  prepare: "Vorbereitung"
+  resources: "Ressourcen"
+  menus: "Menüs"
+  read: "Dateien lesen"
+  names: "Namen erfassen"
+  index: "Rezepte indizieren"
+  compile: "Suchindex erstellen"
+  done: "Fertig"
+  failed: "Fehlgeschlagen"
+  export: "Export"
+  sources: "Quellen exportieren"
+item-command:
+  id: "<#E4D397>{id}</#E4D397>"
+  copy-id: "<#79CFC9><bold>[</bold>CER-Gegenstands-ID kopieren<bold>]</bold></#79CFC9>"
+  copy-open: "<#79CFC9><bold>[</bold>Rezeptbefehl kopieren<bold>]</bold></#79CFC9>"
+  open: "<#98C69A><bold>[</bold>Rezept öffnen<bold>]</bold></#98C69A>"
+  opened: "{id} für {player} geöffnet"
+  failed: "{id} konnte für {player} nicht geöffnet werden"
+  copy-id-hover: "Klicken, um die CER-ID zu kopieren"
+  copy-open-hover: "Klicken, um {command} zu kopieren"
+  open-hover: "Klicken, um die Rezepte zu öffnen"
+item-pick:
+  success: "Ein Gegenstand wurde ins Inventar gelegt"
+  full: "Dein Inventar ist voll"
+  unavailable: "Für diesen Eintrag ist kein Gegenstand verfügbar"

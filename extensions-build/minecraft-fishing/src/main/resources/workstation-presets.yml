@@ -1,0 +1,18 @@
+schema: 2
+folder:
+  id: minecraft
+  icons:
+    - minecraft:crafting_table
+navigation:
+  - id: minecraft_fishing:fishing
+presentation:
+  station-prefixes:
+    - "minecraft_fishing:fishing"
+  styles:
+    default:
+      remove-spaces: false
+      bold: false
+    zh_CN:
+      bold: true
+    zh_TW:
+      bold: true

@@ -1,13 +1,11 @@
-# Generated ko_KR translation from en_US.yml.
+# 依据 en_US.yml 生成 ko_KR 翻译。 / Generated ko_KR translation from en_US.yml.
 separator: ', '
 title.station: CustomCrops·{pot}
 title.recipe: CustomCrops·{suffix}
 title.suffix.default: 화분
-title.suffix.aquatic_crops: 수경 재배 화분
 title.suffix.nether: 네더 화분
 title.suffix.end: 엔드 화분
 pot.default: 냄비
-pot.aquatic_crops: 수경재배 화분
 pot.nether: 황천 냄비
 pot.end: 엔드팟
 season.spring: 봄

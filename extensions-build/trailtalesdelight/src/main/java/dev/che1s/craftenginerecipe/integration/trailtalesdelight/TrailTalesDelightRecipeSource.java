@@ -10,6 +10,7 @@ import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 import dev.che1s.craftenginerecipe.api.extension.SourceContext;
 import dev.che1s.craftenginerecipe.api.extension.SourceText;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TranslatableComponent;
 import net.momirealms.craftengine.bukkit.api.CraftEngineItems;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -143,10 +144,9 @@ public final class TrailTalesDelightRecipeSource implements RecipeSource {
 
         Object detail = call(type, "detailLayout");
         Component title = detail == null ? null : component(call(detail, "title"));
-        String layoutTitle = title == null ? null : RecipeLayout.jsonTitle(title);
-        RecipeLayout layout = nativeUiLayout(layoutTitle);
-
-        String stationTitle = this.text.deferred("station.title", "Trail & Tales Delight·陶锅");
+        String stationTitle = this.text.deferred("station.title", "樱途旅事·陶锅");
+        RecipeLayout layout = nativeUiLayout(title == null ? stationTitle
+                : RecipeLayout.jsonTitle(withStationTitle(title, stationTitle)));
         RecipeWorkstation station = new RecipeWorkstation(STATION_ID,
                 usable(stack(call(type, "icon"))) ? item(stack(call(type, "icon")))
                         : RecipeItem.of("trailandtales_delight:pottery_cooking_pot"),
@@ -160,6 +160,16 @@ public final class TrailTalesDelightRecipeSource implements RecipeSource {
 
     static String displayId(String sourceId) {
         return "trailandtalesdelight:" + normalizedId(sourceId);
+    }
+
+    // 来源标题由字体背景、偏移和详情翻译键组成，仅替换可见的标题文字。
+    static Component withStationTitle(Component content, String title) {
+        if (content instanceof TranslatableComponent translated
+                && translated.key().equals("trailandtales_delight.recipe.detail_title")) {
+            content = Component.text(title).style(content.style()).children(content.children());
+        }
+        if (content.children().isEmpty()) return content;
+        return content.children(content.children().stream().map(child -> withStationTitle(child, title)).toList());
     }
 
     static RecipeLayout nativeUiLayout(String title) {

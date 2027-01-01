@@ -1,4 +1,30 @@
 schema: 1
 presets:
   - id: kaleidoscopecookery
+    folder: kaleidoscope
+    icons: [kaleidoscopecookery:rice, minecraft:wheat]
+    visibility: player
+  - id: kaleidoscope_chinesefood
+    folder: kaleidoscope
+    icons: [kaleidoscope_chinesefood:sichuan_wonton, minecraft:bowl]
+    visibility: player
+  - id: kaleidoscope_grilling
+    folder: kaleidoscope
+    icons: [kaleidoscope_grilling:grill, minecraft:campfire]
+    visibility: player
+  - id: kaleidoscope_tavern
+    folder: kaleidoscope
+    icons: [kaleidoscope_tavern:barrel, minecraft:barrel]
+    visibility: player
+  - id: kaleidoscope_world_liquor
+    folder: kaleidoscope
+    icons: [kaleidoscope_world_liquor:maotai, minecraft:glass_bottle]
+    visibility: player
+  - id: kaleidoscope_nether
+    folder: kaleidoscope
+    icons: [kaleidoscope_nether:star_dust, minecraft:nether_star]
+    visibility: player
+  - id: kaleidoscope_end
+    folder: kaleidoscope
+    icons: [kaleidoscope_end:dragon_breath_bucket, minecraft:chorus_fruit]
     visibility: player

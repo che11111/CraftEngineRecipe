@@ -1,0 +1,91 @@
+# 设为 true 时，从 Mojang 下载匹配的 Minecraft Java 版客户端及所需音效。
+# Set true to download the matching Minecraft Java client and referenced sound assets from Mojang.
+# 发布生成的网站时，请遵守 Minecraft 最终用户许可协议和使用准则。
+# Minecraft EULA and Usage Guidelines apply when publishing the generated site.
+accept-download: false
+# 可选的本地客户端 JAR 路径，相对路径以 extdata/cer_web_plugin/ 为起点。
+# Optional local client JAR. Relative paths start at extdata/cer_web_plugin/.
+minecraft-client: ''
+# 可选的 Minecraft 启动器目录，应包含 versions/ 和 assets/，用于离线读取游戏音效。
+# Optional Minecraft launcher directory containing versions/ and assets/ for offline game sounds.
+# 留空时使用当前系统的启动器默认位置。
+# An empty path uses the standard launcher location for the operating system.
+minecraft-launcher: ''
+# 网页使用已启用的 CraftEngine 源资源包，即使发给玩家的 ZIP 已加密也能读取。
+# Enabled CraftEngine source packs are used even when the served ZIP is encrypted.
+# 可另外指定未加密的资源包目录或 ZIP，排在后面的优先级较高。
+# Additional plaintext resource-pack directories or ZIPs, highest priority last.
+resource-packs: []
+# 可从 textures.minecraft.net 缓存已公开配方所引用的玩家头颅贴图。
+# Optional: cache player-head textures referenced by published recipes from textures.minecraft.net.
+# 离线部署时可将 PNG 放在 skins/<贴图哈希>.png。
+# Offline installations can put the PNG at skins/<texture hash>.png.
+download-head-skins: false
+# 服务器启动和当前配方目录更新时自动导出网页。
+# Automatically export on startup and when the active catalog changes.
+auto-export: true
+# 每轮全局线程目录采样最多占用的毫秒数。物品、模型和本地化数据必须在此阶段读取；
+# 其余站点写入、资源扫描和 FTP 清单生成均在后台线程执行。
+# Maximum milliseconds per global-thread catalog slice. Item/model/localization data is
+# sampled there; all remaining site writing, asset scanning and FTP planning run off-thread.
+export-work-budget-millis: 3
+# CER 的 all、config 或 recipe 重载成功后，重读本文件、应用 HTTP 设置并导出网页。
+# Reread this file, apply the HTTP settings and export after a successful CER all/config/recipe reload.
+# 即使 auto-export 已关闭，该选项仍可单独使用。两项都关闭时，仅通过 /cerweb export 手动导出。
+# This works with auto-export disabled. Set both options to false for manual /cerweb export only.
+reload-on-cer-reload: true
+# 允许公开需要以下游戏权限的配方。
+# Permit publication of recipes with these explicit game permissions.
+# 默认普通玩家继承的权限会自动计入。
+# Nodes inherited by a default non-operator player are included automatically.
+public-permissions: []
+# 在静态目录中公开指定的已启用命名空间，也可包含限管理员或要求权限的命名空间。
+# Publish specific applied namespaces in this static catalog, including admin/permission namespaces.
+# 分类或物品的屏蔽规则以及单个配方的权限仍然生效。
+# Hidden category/item rules and individual recipe permissions still apply.
+public-namespaces: []
+
+# 导出网页的外观。修改后运行 /cerweb export。
+# Website appearance. Run /cerweb export to apply changes.
+website:
+  # 在页首和浏览器标签页显示。留空使用当前页面标题。
+  # Shown in the header and browser tab. Leave empty for the page title alone.
+  server-name: ''
+  # 图片路径相对于本文件。留空则分别使用 CER 自带的图片。
+  # Image paths are relative to this file. Empty values use the bundled CER artwork.
+  # PNG, JPEG, WebP；例如 / e.g. branding/logo.png
+  logo: ''
+  # PNG, JPEG, WebP, ICO；例如 / e.g. branding/favicon.ico
+  favicon: ''
+  # 页脚版权声明。留空使用随网页语言切换的默认声明，多行文字可用 YAML 的 | 格式。
+  # Footer copyright notice. Leave empty for the localized default. Use | for multiple lines.
+  footer-copyright: ''
+
+# 每次成功导出后，将网站发布至 FTP 账号的网站目录。
+# Publish each successful export to the FTP account's website directory.
+ftp:
+  enabled: false
+  host: ''
+  port: 21
+  directory: '/'
+  username: ''
+  password: ''
+  # 可指定保存密码的环境变量，优先于 password 字段。
+  # Optional environment variable containing the password, takes precedence over password.
+  password-env: ''
+  # 使用显式 FTPS（AUTH TLS），并校验服务器证书与主机名。
+  # Explicit FTPS (AUTH TLS), with certificate and hostname verification.
+  tls: false
+  # 私有服务器或自签名证书可选填叶证书的完整 SHA-256 指纹。
+  # Optional exact SHA-256 leaf certificate fingerprint for private/self-signed servers.
+  certificate-sha256: ''
+  # 资源文件使用被动模式上传，并发连接数为 1 至 8。
+  # Concurrent passive upload sessions for asset files, 1–8.
+  parallelism: 4
+
+# 使用 Paper 内置服务提供导出的网页。绑定 127.0.0.1 时仅允许本机访问。
+# Serve the exported site directly from Paper. Use 127.0.0.1 for local access only.
+web-server:
+  enabled: true
+  bind: '0.0.0.0'
+  port: 2370

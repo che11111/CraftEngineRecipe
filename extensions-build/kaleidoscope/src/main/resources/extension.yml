@@ -1,7 +1,7 @@
 schema: 1
 id: kaleidoscope
-version: "1.2.0.1"
-requires-cer: ">=1.2.0-alpha5"
+version: "1.2.0.6"
+requires-cer: ">=1.2.0-alpha11"
 names:
   en_US: Kaleidoscope Cookery
   zh_CN: 森罗物语
@@ -13,17 +13,16 @@ names:
   es_ES: Kaleidoscope Cookery
   ru_RU: Kaleidoscope Cookery
 descriptions:
-  en_US: Imports Kaleidoscope recipes and public API contributions, including equivalent foods, station-allowed items and soup bases.
-  zh_CN: 导入森罗物语配方及公共 API 内容，包括等效食材、合成站允许物品和汤底。
-  zh_TW: 匯入森羅物語配方及公共 API 內容，包括等效食材、合成站允許物品和湯底。
-  ja_JP: Kaleidoscope Cookery のレシピと公開 API の内容を、代替食材、作業台で使用可能なアイテム、スープベースを含めてインポートします。
-  ko_KR: Kaleidoscope Cookery 레시피와 공개 API 콘텐츠를 동등 식재료, 작업대 허용 아이템, 수프 베이스까지 가져옵니다.
-  de_DE: Importiert Kaleidoscope-Rezepte und öffentliche API-Inhalte einschließlich Ersatzzutaten, erlaubter Stationsgegenstände und Suppenbasen.
-  fr_FR: Importe les recettes et contenus d’API publique de Kaleidoscope, notamment les ingrédients équivalents, les objets autorisés et les bases de soupe.
-  es_ES: Importa recetas y contenido de la API pública de Kaleidoscope, incluidos ingredientes equivalentes, objetos permitidos y bases de sopa.
-  ru_RU: Импортирует рецепты и данные публичного API Kaleidoscope, включая эквивалентные ингредиенты, допустимые предметы станции и основы супа.
-authors:
-  - che1s
+  en_US: Imports fixed and proportional recipes from the KaleidoscopeLib Cookery module and workstation recipes from installed add-ons.
+  zh_CN: 导入 KaleidoscopeLib 厨房模块的定量、比例等配方，以及已安装附属模块的工作站配方。
+  zh_TW: 匯入 KaleidoscopeLib 廚房模組的定量、比例等配方，以及已安裝附屬模組的工作站配方。
+  ja_JP: KaleidoscopeLib の調理モジュールの定量・比例レシピと、導入済みの追加モジュールの作業台レシピを取り込みます。
+  ko_KR: KaleidoscopeLib 요리 모듈의 정량 및 비율 레시피와 설치된 추가 모듈의 작업대 레시피를 가져옵니다.
+  de_DE: Importiert Rezepte mit festen Mengen oder Mengenverhältnissen aus dem Kochmodul von KaleidoscopeLib sowie Rezepte der Arbeitsstationen installierter Zusatzmodule.
+  fr_FR: Importe les recettes à quantités fixes ou proportionnelles du module de cuisine de KaleidoscopeLib et celles des postes des modules complémentaires installés.
+  es_ES: Importa recetas de cantidades fijas y proporcionales del módulo de cocina de KaleidoscopeLib y recetas de las estaciones de los módulos adicionales instalados.
+  ru_RU: Импортирует рецепты с фиксированными количествами и пропорциями из кулинарного модуля KaleidoscopeLib, а также рецепты рабочих станций установленных дополнений.
+author: che1s
 supported-languages:
   - en_US
   - zh_CN
@@ -39,10 +38,10 @@ resource-packs:
   - cer_kc_gui
 dependencies:
   plugins:
-    - name: KaleidoscopeCookeryPlugin
+    - name: KaleidoscopeLib
       main-classes:
-        - net.kaleidoscope.cookery.plugin.KaleidoscopeCookeryPlugin
-      version: ">=1.3.1"
+        - net.kaleidoscope.lib.bukkit.KaleidoscopeLibPlugin
+      version: ">=1.7.6"
       primary: true
 integration-defaults:
   mode: ask
@@ -50,9 +49,20 @@ integration-defaults:
   export-missing: true
   reexport-on-reload: true
   reexport-craftengine-on-ce-reload: true
+  # 导出来源菜单中的配方。
+  # Export recipes from the source menu.
   include-menu-recipes: false
+  # 开启后，查看 CER 森罗物语配方需要对应模块的 /ksrecipes 浏览权限。
+  # Require the module’s /ksrecipes browse permission for CER recipe pages.
+  require-browse-permission: true
+  # 展开可互换食材，显示可选的原料物品。
+  # Expand equivalent foods into alternative ingredient choices.
   expand-equivalent-foods: true
+  # 将器具允许使用的食材纳入配方展示。
+  # Include foods accepted by each appliance in its recipe display.
   include-allowed-foods: true
+  # 在配方中显示已注册的汤底。
+  # Show registered soup bases in recipe displays.
   include-soup-bases: true
 integration-button:
   icons:

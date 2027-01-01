@@ -1,13 +1,11 @@
-# Generated ru_RU translation from en_US.yml.
+# 依据 en_US.yml 生成 ru_RU 翻译。 / Generated ru_RU translation from en_US.yml.
 separator: ', '
 title.station: CustomCrops·{pot}
 title.recipe: CustomCrops·{suffix}
 title.suffix.default: Горшок
-title.suffix.aquatic_crops: Гидропонный горшок
 title.suffix.nether: Горшок Нижнего мира
 title.suffix.end: Горшок Края
 pot.default: горшок
-pot.aquatic_crops: Гидропонный горшок
 pot.nether: Горшок Пустоты
 pot.end: Конечный горшок
 season.spring: Весна

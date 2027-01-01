@@ -1,0 +1,105 @@
+#recipe-chain > summary { display:flow-root list-item; min-height:36px; line-height:36px }
+
+/* 画布节点的角色颜色只在选中时使用。未选中节点统一使用界面边框色，
+   这样实线和虚线的明度一致，形状仍然保留语义。 */
+:root {
+  --graph-ingredient: #607f9d;
+  --graph-station: #a1723b;
+  --graph-product: #4d8366;
+}
+:root[data-theme="dark"], :root[data-system-dark]:not([data-theme="light"]) {
+  --graph-ingredient: #9dbde0;
+  --graph-station: #e1b173;
+  --graph-product: #8dcea8;
+}
+#expand-previews, .graph-toolbar button, .graph-facts button {
+  border:1px solid var(--line); border-radius:5px; background:var(--paper); color:var(--ink);
+  padding:4px 9px; line-height:1.5; font-size:13px;
+}
+#expand-previews { flex:none; margin-inline-start:auto; font-weight:500 }
+.chain-graph { margin:12px 0 20px; border:1px solid var(--line); border-radius:9px; overflow:hidden }
+.graph-toolbar { padding:8px 10px; display:flex; gap:4px; align-items:center; flex-wrap:wrap }
+#chain-content .graph-toolbar h3 { margin:0 auto 0 0; font-size:14px }
+.graph-toolbar button { display:inline-grid; place-items:center; width:32px; height:32px; padding:0 }
+.graph-toolbar button svg { width:18px; height:18px; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+.graph-toolbar button:enabled:hover { background:var(--canvas) }
+.graph-toolbar button:disabled { opacity:.4; cursor:default }
+.graph-viewport { position:relative; height:clamp(230px,45vh,420px); overflow:clip; touch-action:none;
+  background:radial-gradient(var(--dots) 1px, transparent 1px) var(--canvas); background-size:10px 10px;
+  border-block:1px solid var(--line); cursor:grab; user-select:none; isolation:isolate }
+.graph-viewport:active { cursor:grabbing }
+.graph-stage { position:absolute; top:0; left:0; transform-origin:0 0; width:1px; height:1px }
+.graph-lines { position:absolute; width:1px; height:1px; overflow:visible; pointer-events:none }
+.graph-lines path { fill:none; stroke:var(--muted); opacity:.46; stroke-width:1.5 }
+.graph-lines path.station-link { stroke-dasharray:5 4 }
+.chain-graph [data-relation=ingredient] { --relation-color:var(--graph-ingredient) }
+.chain-graph [data-relation=station] { --relation-color:var(--graph-station) }
+.chain-graph [data-relation=product] { --relation-color:var(--graph-product) }
+.graph-lines path[data-relation] { stroke:var(--relation-color); opacity:.94; stroke-width:2.5 }
+.graph-node { box-sizing:border-box; position:absolute; top:0; left:0; display:flex; align-items:center; gap:8px;
+  padding:6px 10px; border:1px solid var(--line); border-radius:7px; color:var(--ink); background:var(--paper);
+  box-shadow:0 1px 3px #0002; text-align:start; cursor:grab }
+.graph-node[data-overview] { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; box-shadow:none }
+.graph-node[data-kind=raw], .graph-node[data-kind=station-step] { border-style:dashed }
+.graph-node[data-kind=station] { border-radius:999px; background:var(--field) }
+.graph-node[data-relation] { border-color:var(--relation-color); border-width:2px }
+.graph-node[aria-pressed=true] {
+  outline:2px solid var(--relation-color);
+  outline-offset:1px;
+  box-shadow:0 1px 4px #0003;
+}
+.graph-node:focus-visible { outline:3px double var(--ink); outline-offset:2px }
+.graph-node img, .graph-node .placeholder { flex:none; width:30px; height:30px; object-fit:contain; image-rendering:pixelated; -webkit-user-drag:none }
+.graph-label { min-width:0; display:grid; line-height:1.4 }
+.graph-label strong, .graph-label small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.graph-label strong { font:500 14px "CER Game",system-ui,sans-serif }
+.graph-label small { color:var(--muted); font-size:11px }
+.graph-node[data-kind=station] .graph-label small,
+.graph-node[data-kind=station-step] .graph-label small { color:var(--emphasis) }
+.graph-toolbar button[aria-expanded="true"] { border-color:var(--emphasis); background:var(--field) }
+.graph-legend { position:absolute; z-index:3; inset-block-start:4px; inset-inline-end:4px; box-sizing:border-box;
+  width:max-content; max-width:min(34rem,calc(100% - 8px)); max-height:calc(100% - 8px); overflow:auto;
+  overscroll-behavior:contain; padding:10px 12px; border:1px solid var(--line); border-radius:6px;
+  background:var(--paper); color:var(--ink); box-shadow:0 2px 8px #0002;
+  display:flex; flex-wrap:wrap; gap:5px 12px; font-size:12px }
+.graph-legend-item { display:inline-flex; align-items:center; gap:4px }
+.graph-legend-marker, .graph-legend-swatch { flex:none }
+.graph-legend-marker { display:inline-block; width:14px; height:11px; border:1px solid currentColor; border-radius:3px }
+.graph-legend-marker:is([data-kind=ingredient],[data-kind=station-recipe]) { border-style:dashed }
+.graph-legend-marker[data-kind=station] { border-radius:999px }
+.graph-legend-marker:is([data-kind=flow],[data-kind=dependency]) { width:16px; height:0; border:0; border-top:2px solid currentColor; border-radius:0 }
+.graph-legend-marker[data-kind=dependency] { border-top-style:dashed }
+.graph-legend-colors { display:flex; gap:5px 10px; align-items:center; flex-wrap:wrap }
+.graph-legend-swatch { width:9px; height:9px; background:var(--relation-color); border-radius:50% }
+.graph-info { padding:10px 12px; display:grid; gap:8px; font-size:13px }
+.graph-info-title { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; overflow-wrap:anywhere }
+.graph-info-title code { color:var(--muted); font-size:11px }
+.graph-info .item-actions { margin:0 }
+.graph-facts { display:flex; align-items:center; gap:5px; flex-wrap:wrap; color:var(--muted) }
+.graph-facts button { max-width:100%; overflow-wrap:anywhere; color:var(--muted); background:var(--field); font-size:12px }
+
+.graph-plot { position:relative; min-height:0 }
+.chain-graph:fullscreen, .graph-full-dialog .chain-graph {
+  display:flex; flex-direction:column; width:100%; height:100%; margin:0; border:0; border-radius:0;
+  color:var(--ink); background:var(--paper)
+}
+.graph-full-dialog { inset:0; width:100%; height:100%; max-width:none; max-height:none; border:0; padding:0; margin:0 }
+body:has(.graph-full-dialog[open]) { overflow:hidden }
+:is(.chain-graph:fullscreen,.graph-full-dialog .chain-graph) .graph-plot { flex:1 }
+:is(.chain-graph:fullscreen,.graph-full-dialog .chain-graph) .graph-viewport { height:100% }
+:is(.chain-graph:fullscreen,.graph-full-dialog .chain-graph) .graph-info { max-height:25dvh; overflow:auto }
+:is(.chain-graph:fullscreen,.graph-full-dialog .chain-graph) .graph-info > :not(.graph-info-title) { display:none }
+.graph-recipe-preview {
+  position:absolute; z-index:2; width:min(260px,calc(100% - 10px)); max-height:calc(100% - 10px);
+  overflow:auto; overscroll-behavior:contain; padding:8px; border:1px solid var(--emphasis); border-radius:8px;
+  color:var(--ink); background:var(--paper); box-shadow:0 5px 18px #0003; scrollbar-width:thin;
+}
+.graph-preview-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px }
+.graph-preview-head strong { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px }
+.graph-preview-head button { padding:0 6px; border:0; border-radius:3px; color:var(--ink); background:var(--field); font-size:18px }
+.graph-preview-station { display:block; max-width:100%; margin:0 0 6px; padding:4px 8px; border:1px solid var(--line);
+  border-radius:5px; background:var(--field); color:var(--ink); text-align:start; overflow-wrap:anywhere; font-size:12px }
+.graph-preview-station:hover { border-color:var(--graph-station) }
+.graph-preview-body .gui { margin-inline:auto; width:100% }
+.graph-preview-body .pager { padding:4px 0 0 }

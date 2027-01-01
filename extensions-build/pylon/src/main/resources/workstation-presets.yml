@@ -1,0 +1,63 @@
+schema: 2
+folder:
+  id: pylon
+  icons:
+    # 索塔科技装配台的 CER 物品键 / CER item key for the Pylon assembly table
+    - cer_external:pylon/70796c6f6e3a617373656d626c795f7461626c65
+    - minecraft:anvil
+  name:
+    en_US: Pylon Workstations
+    zh_CN: 索塔科技工作站
+    zh_TW: 索塔科技工作站
+    ja_JP: Pylon の作業台
+    ko_KR: Pylon 작업대
+    de_DE: Pylon-Arbeitsstationen
+    fr_FR: Ateliers Pylon
+    es_ES: Estaciones de Pylon
+    ru_RU: Рабочие станции Pylon
+  lore:
+    en_US: [Browse Pylon workstations]
+    zh_CN: [浏览索塔科技工作站]
+    zh_TW: [瀏覽索塔科技工作站]
+    ja_JP: [Pylon の作業台を表示]
+    ko_KR: [Pylon 작업대 둘러보기]
+    de_DE: [Pylon-Arbeitsstationen anzeigen]
+    fr_FR: [Voir les ateliers Pylon]
+    es_ES: [Ver las estaciones de Pylon]
+    ru_RU: [Показать рабочие станции Pylon]
+navigation:
+  - id: pylon:assembling
+  - id: pylon:biorefinery
+  - id: pylon:bloomery_display
+  - id: pylon:boiler_display
+  - id: pylon:casting
+  - id: pylon:collimator
+  - id: pylon:combustion_tower
+  - id: pylon:condensation_separator
+  - id: pylon:crucible
+  - id: pylon:crude_alloy_furnace
+  - id: pylon:drilling_display
+  - id: pylon:fermenter
+  - id: pylon:fluid_strainer
+  - id: pylon:forging_display
+  - id: pylon:forming
+  - id: pylon:gas_turbine
+  - id: pylon:grindstone
+  - id: pylon:hammer
+  - id: pylon:heat_exchanger
+  - id: pylon:hydraulic_fracture
+  - id: pylon:hydraulic_purification
+  - id: pylon:kiln
+  - id: pylon:melting
+  - id: pylon:mixing_pot
+  - id: pylon:molding
+  - id: pylon:oil
+  - id: pylon:pipe_bending
+  - id: pylon:press
+  - id: pylon:shimmer_altar
+  - id: pylon:silo_converter
+  - id: pylon:smeltery
+  - id: pylon:table_saw
+presentation:
+  station-prefixes:
+    - "pylon:"

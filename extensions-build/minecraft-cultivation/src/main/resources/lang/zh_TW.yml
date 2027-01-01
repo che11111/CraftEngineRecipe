@@ -1,4 +1,4 @@
-# Generated zh_TW translation from zh_CN.yml.
+# 依据 zh_CN.yml 生成 zh_TW 翻译。 / Generated zh_TW translation from zh_CN.yml.
 station: 原版·耕地
 seed.lore: <#98C69A>種植基質：</#98C69A><white>見旁邊的基質圖示</white>
 note.special_substrate: 特殊基質或液體
@@ -27,3 +27,9 @@ note.cocoa: 種在叢林原木側面
 note.nether_wart: 種在靈魂沙上
 note.chorus_flower: 種在末地石上
 note.lily_pad: 放置在水面
+tree.station: "原版·樹木"
+tree.outputs: "圖示表示樹木長成後生成的方塊種類，數量隨樹形而變。"
+tree.note.square: "將 4 株同種樹苗在相同高度緊鄰種成 2×2。"
+tree.note.azalea: "對杜鵑叢使用骨粉，直到它長成樹。樹幹下方的方塊會變成扎根土。"
+tree.note.propagule: "將紅樹林木胎生苗種在基質上，它也可以在水下生長。紅樹林木的根長進泥巴時，該處會形成淤泥紅樹林木根。"
+tree.note.poplar: "每棵楊樹只長一種顏色的樹葉，紅、橙、黃三種顏色出現的機率相同。"

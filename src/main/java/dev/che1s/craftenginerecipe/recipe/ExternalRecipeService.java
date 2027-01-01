@@ -1,13 +1,18 @@
 package dev.che1s.craftenginerecipe.recipe;
 
+import dev.che1s.craftenginerecipe.gui.AdminProgress;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.platform.Platform;
+import dev.che1s.craftenginerecipe.api.CerItemId;
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import net.momirealms.craftengine.core.util.Key;
 import dev.che1s.craftenginerecipe.api.internal.ApiRecipeCompiler;
 import dev.che1s.craftenginerecipe.config.IntegrationSettings;
 import dev.che1s.craftenginerecipe.recipe.io.CustomRecipeLoader;
+import dev.che1s.craftenginerecipe.recipe.io.ItemAliasMappings;
 import dev.che1s.craftenginerecipe.recipe.io.RecipeFileExporter;
 import dev.che1s.craftenginerecipe.recipe.io.RecipeFiles;
+import dev.che1s.craftenginerecipe.util.ItemBridge;
 import dev.che1s.craftenginerecipe.debug.Diagnostics;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSource;
 import dev.che1s.craftenginerecipe.api.extension.RecipeSourceProvider;
@@ -56,9 +61,12 @@ import java.util.function.Consumer;
 public final class ExternalRecipeService implements Listener {
     private final CraftEngineRecipePlugin plugin;
     private final RecipeExportCoordinator exports;
+    private final Path sourceDirectoryRegistry;
     private final Map<String, Adapter> adapters = new ConcurrentHashMap<>();
     private final Map<String, String> failures = new ConcurrentHashMap<>();
     private volatile ExternalRecipeSnapshot snapshot = ExternalRecipeSnapshot.EMPTY;
+    private volatile ItemAliasMappings itemAliasMappings = ItemAliasMappings.empty();
+    private volatile Set<String> itemNamespaces = Set.of();
     private volatile long generation;
     private volatile boolean stopped;
     private volatile Map<String, String> lastFileState = Map.of();
@@ -67,7 +75,6 @@ public final class ExternalRecipeService implements Listener {
     private volatile Map<String, String> sourceDirectories = Map.of();
     private volatile Set<String> enabledSourceDirectories = Set.of();
     private Map<String, String> pendingFileState;
-    private boolean pendingChanged;
     private ScheduledTask pollTask;
     private volatile boolean automaticReload;
     private final AtomicBoolean sourceCheckScheduled = new AtomicBoolean();
@@ -81,6 +88,7 @@ public final class ExternalRecipeService implements Listener {
 
     public ExternalRecipeService(CraftEngineRecipePlugin plugin) {
         this.plugin = plugin;
+        this.sourceDirectoryRegistry = plugin.getDataFolder().toPath().resolve("extdata/common/source-directories.yml");
         this.sourceDirectories = this.readSourceDirectories();
         this.exports = new RecipeExportCoordinator(plugin, new RecipeExportCoordinator.Sources() {
             @Override public boolean enabled(String id) {
@@ -108,7 +116,8 @@ public final class ExternalRecipeService implements Listener {
     public void start() {
         Bukkit.getPluginManager().registerEvents(this, this.plugin);
         this.discover();
-        this.exportMissingSources(() -> this.reloadFiles(true));
+        // 来源插件和 CraftEngine 可能晚于 CER 启用。下方首次就绪的
+        // 来源检查会完成首次发布，即使已关闭文件监听也是如此。
         this.startPolling();
     }
 
@@ -146,16 +155,20 @@ public final class ExternalRecipeService implements Listener {
     }
 
     public boolean reexportOnReload() {
-        return !this.reexportSources(true).isEmpty();
+        // 首份快照应读取磁盘上已有的文件。在首次构建期间导出
+        // 在线来源会改写这些文件，进而导致
+        // 索引反复重建，使浏览器长时间显示零条配方。
+        return !this.snapshot.entries().isEmpty() && !this.reexportSources(true).isEmpty();
     }
 
     public void reexportConfigured(Consumer<ExportReport> completion) {
-        this.reexport(this.reexportSources(true), completion);
+        this.reexport(this.availableForReexport(this.reexportSources(true)), completion);
     }
 
     /** CraftEngine 重载完成后，仅刷新配置允许自动重建的来源。 */
     public void reexportAfterCraftEngineReload() {
-        List<String> requested = this.reexportSources(false);
+        if (this.snapshot.entries().isEmpty()) return;
+        List<String> requested = this.availableForReexport(this.reexportSources(false));
         if (!requested.isEmpty()) this.reexport(requested, ignored -> {});
     }
 
@@ -168,12 +181,35 @@ public final class ExternalRecipeService implements Listener {
         });
     }
 
+    /**
+     * 扩展类加载器已经整体替换后，丢弃所有旧 Provider/Source 句柄并重新绑定。
+     * 调用方应在全局区域线程执行，并在返回后重建配方索引。
+     */
+    public void extensionsReloaded() {
+        if (this.stopped) return;
+        this.exports.invalidate();
+        this.adapters.clear();
+        this.failures.clear();
+        this.sourcesSettled.set(false);
+        this.sourceCheckTicks.set(0);
+        this.discover();
+    }
+
     /** 指令入口：先采集数据，再仅替换调用方请求的来源目录。 */
     public void reexport(Collection<String> requested, Consumer<ExportReport> completion) {
         this.plugin.tasks().global(() -> {
             this.discover();
             this.exports.export(requested, false, report ->
-                    this.reloadFiles(false, List.of(), ignored -> completion.accept(report)));
+                    this.reloadFiles(false, List.of(), published -> {
+                        if (published) {
+                            completion.accept(report);
+                        } else {
+                            Map<String, String> errors = new LinkedHashMap<>(report.failures());
+                            errors.put("recipes", "Recipe index was not published");
+                            completion.accept(new ExportReport(report.sources(), report.files(), report.recipes(),
+                                    report.bySource(), Map.copyOf(errors)));
+                        }
+                    }));
         });
     }
 
@@ -187,6 +223,18 @@ public final class ExternalRecipeService implements Listener {
             if (enabled) requested.add(source);
         }
         return List.copyOf(requested);
+    }
+
+    /** 即使对应插件未加载，已配置的适配仍可提供先前保存的配方。 */
+    private List<String> availableForReexport(List<String> configured) {
+        List<String> available = new ArrayList<>();
+        for (String id : configured) {
+            String problem = this.plugin.extensions().installationProblem(id);
+            if (problem == null) available.add(id);
+            else this.plugin.getLogger().info(this.plugin.lang().text(
+                    "logs.recipe-source-export-skipped", "source", id, "reason", problem));
+        }
+        return available;
     }
 
     static int workstationCount(Collection<DisplayRecipe> recipes) {
@@ -236,41 +284,41 @@ public final class ExternalRecipeService implements Listener {
         this.startPolling();
     }
 
+    private boolean readyToPoll() {
+        return !this.stopped && this.plugin.isEnabled() && this.plugin.data().isReady()
+                && !this.exports.inProgress() && !this.loadInProgress.get();
+    }
+
     private void pollAsync() {
-        if (this.stopped || !this.plugin.isEnabled()) return;
-        // 来源插件可能晚于 CER 启用；等待 CE 数据就绪后低频重试导出，直到来源集合稳定。
-        if (!this.sourcesSettled.get() && this.plugin.data().isReady()
+        if (!this.readyToPoll()) return;
+        long revision = this.loadRevision.get();
+        if (!this.sourcesSettled.get()
                 && Math.floorMod(this.sourceCheckTicks.getAndIncrement(), 20) == 0
                 && this.sourceCheckScheduled.compareAndSet(false, true)) {
             this.plugin.tasks().global(() -> {
-                this.exportMissingSources(() -> this.sourceCheckScheduled.set(false), true);
+                if (this.readyToPoll() && !this.sourcesSettled.get() && this.loadRevision.get() == revision)
+                    this.exportMissingSources(() -> this.sourceCheckScheduled.set(false), true);
+                else this.sourceCheckScheduled.set(false);
+            });
+            return;
+        }
+        if (!this.automaticReload || this.sourceCheckScheduled.get() || this.generation == 0 && !this.sourcesSettled.get()) return;
+        Map<String, String> next = this.fileState();
+        if (next.equals(this.lastFileState)) {
+            this.pendingFileState = null;
+            return;
+        }
+        // 合并编辑器连续写入产生的事件。在全局线程重新检查修订号，
+        // 因为计算文件指纹期间可能已有导出或加载任务开始。
+        if (next.equals(this.pendingFileState) && this.reloadScheduled.compareAndSet(false, true)) {
+            this.plugin.tasks().global(() -> {
+                if (this.readyToPoll() && !this.sourceCheckScheduled.get() && this.loadRevision.get() == revision
+                        && !next.equals(this.lastFileState)) {
+                    this.reloadFiles(false, changedFiles(this.lastFileState, next), ignored -> this.reloadScheduled.set(false));
+                } else this.reloadScheduled.set(false);
             });
         }
-        if (!this.loadInProgress.get() && this.automaticReload) {
-            Map<String, String> next = this.fileState();
-            if (!next.equals(this.lastFileState)) {
-                // 等待连续两次状态一致，避免编辑器一次保存产生多次重载。
-                if (this.pendingChanged && next.equals(this.pendingFileState)) {
-                    if (this.reloadScheduled.compareAndSet(false, true)) {
-                        List<String> changed = changedFiles(this.lastFileState, next);
-                        this.plugin.tasks().global(() -> {
-                            this.reloadFiles(false, changed, ignored -> this.reloadScheduled.set(false));
-                        });
-                    }
-                    this.pendingChanged = false;
-                } else {
-                    this.pendingChanged = true;
-                    this.pendingFileState = next;
-                }
-            } else {
-                this.pendingChanged = false;
-                this.pendingFileState = null;
-            }
-        }
-    }
-
-    private void exportMissingSources() {
-        this.exportMissingSources(() -> this.reloadFiles(false));
+        this.pendingFileState = next;
     }
 
     private void exportMissingSources(Runnable completion) {
@@ -286,8 +334,8 @@ public final class ExternalRecipeService implements Listener {
                 .filter(this::sourceEnabled).filter(this::exportMissing).toList();
         this.exports.export(missingCandidates, true, report -> {
             this.sourcesSettled.set(report.failures().isEmpty() && this.plugin.data().isReady());
-            if (reloadExportedFiles && report.sources() > 0) {
-                this.reloadFiles(false, List.of(), ignored -> completion.run());
+            if (reloadExportedFiles && (report.sources() > 0 || this.generation == 0)) {
+                this.reloadFiles(this.generation == 0, List.of(), ignored -> completion.run());
             } else completion.run();
         });
     }
@@ -319,13 +367,16 @@ public final class ExternalRecipeService implements Listener {
         }
         Set<String> enabledDirectories = this.enabledSourceDirectories;
         CustomRecipeLoader loader = new CustomRecipeLoader(this.plugin.getDataFolder().toPath(),
-                this.managedSourceDirectories(), enabledDirectories::contains);
+                this.sourceDirectories, enabledDirectories::contains);
         long revision = this.loadRevision.incrementAndGet();
+        var progress = this.plugin.progress().begin("recipes", "read");
         this.loadInProgress.set(true);
         AtomicBoolean completed = new AtomicBoolean();
         Runnable[] handle = new Runnable[1];
-        Consumer<Boolean> finish = success -> this.completeLoad(revision, completed, handle,
-                completion, success);
+        Consumer<Boolean> finish = success -> this.completeLoad(revision, completed, handle, ok -> {
+            progress.finish(ok);
+            if (completion != null) completion.accept(ok);
+        }, success);
         handle[0] = () -> finish.accept(false);
         this.pendingLoads.add(handle[0]);
         String locale = this.plugin.lang().locale();
@@ -364,8 +415,12 @@ public final class ExternalRecipeService implements Listener {
                             finish.accept(false);
                             return;
                         }
-                        new Publication(revision, initial, List.copyOf(actualChanges), nextFileState,
-                                loader.beginBuild(nextDocuments), nextDocuments, apiRecipes, finish).run();
+                        try {
+                            new Publication(revision, initial, List.copyOf(actualChanges), nextFileState,
+                                    loader.beginBuild(nextDocuments), nextDocuments, apiRecipes, finish, progress).run();
+                        } catch (RuntimeException | LinkageError error) {
+                            finishFailedLoad(revision, nextFileState, error, finish);
+                        }
                     });
                 } catch (IllegalPluginAccessException ignored) {
                     finish.accept(false);
@@ -429,15 +484,21 @@ public final class ExternalRecipeService implements Listener {
         private final CustomRecipeLoader.PreparedDocuments parsed;
         private final Iterator<ApiRecipeCompiler.CompiledRecipe> api;
         private final Consumer<Boolean> finish;
-        private final ExternalRecipeSnapshot.Builder indexes = new ExternalRecipeSnapshot.Builder();
+        private final ExternalRecipeSnapshot.Builder indexes = new ExternalRecipeSnapshot.Builder(ItemBridge::sourceStack);
         private final long started = System.nanoTime();
         private long captureNanos;
         private int fileRecipes;
+        private final AdminProgress.Job progress;
+        private final int apiCount;
+        private int processedApi;
 
         private Publication(long revision, boolean initial, List<String> changedFiles,
                             Map<String, String> fileState, CustomRecipeLoader.BuildCursor files,
                             CustomRecipeLoader.PreparedDocuments parsed,
-                            List<ApiRecipeCompiler.CompiledRecipe> api, Consumer<Boolean> finish) {
+                            List<ApiRecipeCompiler.CompiledRecipe> api, Consumer<Boolean> finish,
+                            AdminProgress.Job progress) {
+            this.progress = progress;
+            this.apiCount = api.size();
             this.revision = revision;
             this.initial = initial;
             this.changedFiles = changedFiles;
@@ -459,15 +520,16 @@ public final class ExternalRecipeService implements Listener {
                 int remaining = 32;
                 do {
                     if (!this.files.complete()) {
-                        for (DisplayRecipe recipe : this.files.advance(1, 2_000_000L)) {
-                            this.indexes.add(new RecipeEntry(recipe.id().startsWith("minecraft_data:")
-                                    ? "minecraft" : "recipes", null, recipe, () -> !stopped));
+                        for (var loaded : this.files.advanceEntries(1, 2_000_000L)) {
+                            this.indexes.add(new RecipeEntry(loaded.owner(), null, loaded.display(), () -> !stopped,
+                                    loaded.stationOwner()));
                             ++this.fileRecipes;
                         }
                     } else if (this.api.hasNext()) {
                         ApiRecipeCompiler.CompiledRecipe recipe = this.api.next();
+                        ++this.processedApi;
                         this.indexes.add(new RecipeEntry("api:" + recipe.source(), null,
-                                recipe.display(), () -> !stopped));
+                                this.files.itemAliasMappings().resolveRecipe(recipe.display()), () -> !stopped));
                     } else {
                         this.captureNanos += System.nanoTime() - batchStarted;
                         this.compile();
@@ -475,6 +537,7 @@ public final class ExternalRecipeService implements Listener {
                     }
                 } while (--remaining > 0 && System.nanoTime() - batchStarted < 2_000_000L);
                 this.captureNanos += System.nanoTime() - batchStarted;
+                this.progress.update("index", this.files.processed() + this.processedApi, this.files.total() + this.apiCount);
                 plugin.tasks().globalLater(this, 1);
             } catch (IOException | RuntimeException | LinkageError error) {
                 finishFailedLoad(this.revision, this.fileState, error, this.finish);
@@ -482,6 +545,7 @@ public final class ExternalRecipeService implements Listener {
         }
 
         private void compile() {
+            this.progress.update("compile", 0, 0);
             plugin.tasks().async(() -> {
                 if (!isCurrentLoad(this.revision)) {
                     this.finish.accept(false);
@@ -489,17 +553,31 @@ public final class ExternalRecipeService implements Listener {
                 }
                 long indexStarted = System.nanoTime();
                 try {
-                    ExternalRecipeSnapshot next = this.indexes.prepare().compile();
+                    ExternalRecipeSnapshot.Prepared prepared = this.indexes.prepare(plugin.data()::localizedItemNames);
+                    ExternalRecipeSnapshot next = prepared.compile();
+                    try {
+                        ItemDataRegistry.persist(plugin.getDataFolder().toPath().resolve("item"), prepared.itemDataRecords(),
+                                () -> isCurrentLoad(this.revision));
+                    } catch (IOException error) {
+                        plugin.getLogger().warning("Could not save item data registry: " + error.getMessage());
+                    }
+                    Set<String> namespaces = new LinkedHashSet<>();
+                    next.items().values().forEach(item -> namespaces.add(itemNamespace(item)));
+                    Set<String> nextNamespaces = Set.copyOf(namespaces);
                     long indexNanos = System.nanoTime() - indexStarted;
                     plugin.tasks().global(() -> {
                         boolean published = false;
                         try {
                             if (!isCurrentLoad(this.revision)) return;
+                            boolean namespacesChanged = !itemNamespaces.equals(nextNamespaces);
+                            itemAliasMappings = this.files.itemAliasMappings();
                             snapshot = next;
+                            itemNamespaces = nextNamespaces;
                             lastFileState = this.fileState;
                             parsedDocuments = this.parsed;
                             ++generation;
                             if (plugin.recipeIndex() != null) plugin.recipeIndex().syncWorkstations();
+                            if (namespacesChanged && plugin.categoryPrompts() != null) plugin.categoryPrompts().requestPrompt();
                             failures.remove("recipes");
                             plugin.diagnostics().record(Diagnostics.Operation.RECIPE_INDEX_PUBLISH,
                                     this.captureNanos + indexNanos);
@@ -625,7 +703,8 @@ public final class ExternalRecipeService implements Listener {
     }
 
     private void registerSourceDirectories() {
-        Map<String, String> discovered = sourceDirectoryIndex(this.plugin.extensions().providers());
+        List<RecipeSourceProvider> providers = this.plugin.extensions().providers();
+        Map<String, String> discovered = sourceDirectoryIndex(providers);
         LinkedHashMap<String, String> merged = new LinkedHashMap<>(this.sourceDirectories);
         for (var entry : discovered.entrySet()) {
             String previous = merged.putIfAbsent(entry.getKey(), entry.getValue());
@@ -685,7 +764,7 @@ public final class ExternalRecipeService implements Listener {
     }
 
     private Map<String, String> readSourceDirectories() {
-        Path file = this.sourceDirectoryRegistry();
+        Path file = this.sourceDirectoryRegistry;
         if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) return Map.of();
         try {
             YamlConfiguration yaml = new YamlConfiguration();
@@ -710,7 +789,7 @@ public final class ExternalRecipeService implements Listener {
     }
 
     private void persistSourceDirectories(Map<String, String> directories) {
-        Path file = this.sourceDirectoryRegistry();
+        Path file = this.sourceDirectoryRegistry;
         try {
             Files.createDirectories(file.getParent());
             YamlConfiguration yaml = new YamlConfiguration();
@@ -732,15 +811,6 @@ public final class ExternalRecipeService implements Listener {
         } catch (IOException error) {
             this.warn("source-directories", error);
         }
-    }
-
-    private Path sourceDirectoryRegistry() {
-        return this.plugin.getDataFolder().toPath()
-                .resolve("extensions-data").resolve("source-directories.yml");
-    }
-
-    private Set<String> managedSourceDirectories() {
-        return this.sourceDirectories.keySet();
     }
 
     private boolean sourceDirectoryEnabled(String directory) {
@@ -768,7 +838,6 @@ public final class ExternalRecipeService implements Listener {
             this.attachProviders();
             this.sourcesSettled.set(false);
             this.sourceCheckTicks.set(0);
-            this.exportMissingSources();
         });
     }
 
@@ -779,6 +848,26 @@ public final class ExternalRecipeService implements Listener {
         if (this.plugin.recipeApi() != null) this.plugin.recipeApi().removeOwner(event.getPlugin());
     }
 
+    /** 用于确定目录位置的命名空间。第三方来源仍使用各自的标识域。 */
+    public static String itemNamespace(dev.che1s.craftenginerecipe.api.RecipeItem item) {
+        if (!item.provider().equals("minecraft") && !item.provider().equals("craftengine")) return item.provider();
+        int split = item.id().indexOf(':');
+        return split < 0 ? item.provider() : item.id().substring(0, split);
+    }
+
+    public Set<String> itemNamespaces() {
+        return this.itemNamespaces;
+    }
+
+    public Key resolveItemAddress(String address) {
+        var item = this.itemAliasMappings.resolve(CerItemId.parse(address));
+        return this.snapshot.canonicalItemKey(ExternalRecipeSnapshot.key(item));
+    }
+
+    public Key resolveItemKey(Key key) {
+        return this.snapshot.canonicalItemKey(this.itemAliasMappings.resolveKey(key));
+    }
+
     public ExternalRecipeSnapshot snapshot() {
         return this.snapshot;
     }
@@ -787,12 +876,24 @@ public final class ExternalRecipeService implements Listener {
         return this.loadInProgress.get();
     }
 
+    public boolean initialLoadPending() {
+        return this.snapshot.entries().isEmpty() && this.loadInProgress.get();
+    }
+
     public boolean sourcesSettled() {
-        return this.sourcesSettled.get();
+        return this.sourcesSettled.get() && !this.exports.inProgress();
     }
 
     public Map<String, String> failures() {
         return Map.copyOf(this.failures);
+    }
+
+    /** Both a provider's declared directory and a live adapter's export path can belong to one source. */
+    public Set<String> sourceDirectories(String sourceId) {
+        return this.sourceDirectories.entrySet().stream()
+                .filter(entry -> entry.getValue().equals(sourceId))
+                .map(Map.Entry::getKey)
+                .collect(java.util.stream.Collectors.toUnmodifiableSet());
     }
 
     public Set<String> enabledSourceDirectories() {
@@ -815,6 +916,8 @@ public final class ExternalRecipeService implements Listener {
         this.adapters.clear();
         this.parsedDocuments = CustomRecipeLoader.PreparedDocuments.EMPTY;
         this.snapshot = ExternalRecipeSnapshot.EMPTY;
+        this.itemAliasMappings = ItemAliasMappings.empty();
+        this.itemNamespaces = Set.of();
         ++this.generation;
     }
 

@@ -1,0 +1,11734 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/Sefiraat/Cultivation
+items:
+  CLT_APRICOT:
+    source-name: 杏子
+    name: Apricot
+  CLT_ARTICHOKE:
+    source-name: 洋蓟
+    name: Artichoke
+  CLT_ASPARAGUS:
+    source-name: 芦笋
+    name: Asparagus
+  CLT_AUBERGINE:
+    source-name: 茄冰蕉
+    name: Aubergine
+  CLT_AVOCADO:
+    source-name: 鳄梨
+    name: Avocado
+  CLT_BACON_SANDWICH:
+    source-name: 培根三明治
+    name: Bacon Sandwich
+  CLT_BAGEL:
+    source-name: 贝果
+    name: Bagel
+  CLT_BAGEL_BITE:
+    source-name: 贝果零食
+    name: Bagel Bite
+  CLT_BAGEL_CREAM_CHEESE:
+    source-name: 奶油芝士贝果
+    name: Bagel (Cream Cheese)
+  CLT_BANANA:
+    source-name: 香蕉
+    name: Banana
+  CLT_BASIL:
+    source-name: 罗勒
+    name: Basil
+  CLT_BAY_LEAF:
+    source-name: 香叶
+    name: Bay Leaf
+  CLT_BELL_PEPPER:
+    source-name: 甜椒
+    name: Bell Pepper
+  CLT_BISCUIT:
+    source-name: 饼干
+    name: Biscuit
+  CLT_BISCUIT_BASE:
+    source-name: 定型的饼干
+    name: Biscuit Base
+  CLT_BISCUIT_DOUGH:
+    source-name: 饼干面团
+    name: Biscuit Dough
+  CLT_BLACK_BEANS:
+    source-name: 黑豆
+    name: Black Beans
+  CLT_BLENDED_APPLE:
+    source-name: 搅拌的苹果
+    name: Blended apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_APRICOT:
+    source-name: 搅拌的杏子
+    name: Blended Apricot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_ARTICHOKE:
+    source-name: 搅拌的洋蓟
+    name: Blended Artichoke
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_ASPARAGUS:
+    source-name: 搅拌的芦笋
+    name: Blended Asparagus
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_AUBERGINE:
+    source-name: 搅拌的茄冰蕉
+    name: Blended Aubergine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_AVOCADO:
+    source-name: 搅拌的鳄梨
+    name: Blended Avocado
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BANANA:
+    source-name: 搅拌的香蕉
+    name: Blended Banana
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BASIL:
+    source-name: 搅拌的罗勒
+    name: Blended Basil
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BAY_LEAF:
+    source-name: 搅拌的香叶
+    name: Blended Bay Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BEEF:
+    source-name: 搅拌的生牛肉
+    name: Blended beef
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BEETROOT:
+    source-name: 搅拌的甜菜根
+    name: Blended beetroot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BELL_PEPPER:
+    source-name: 搅拌的甜椒
+    name: Blended Bell Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BLACK_BEANS:
+    source-name: 搅拌的黑豆
+    name: Blended Black Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BREAD:
+    source-name: 搅拌的面包
+    name: Blended bread
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BROCCOLI:
+    source-name: 搅拌的西兰花
+    name: Blended Broccoli
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BROWN_MUSHROOM:
+    source-name: 搅拌的棕色蘑菇
+    name: Blended brown mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_BRUSSELS_SPROUTS:
+    source-name: 搅拌的球芽甘蓝
+    name: Blended Brussels Sprouts
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CABBAGE:
+    source-name: 搅拌的卷心菜
+    name: Blended Cabbage
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CARROT:
+    source-name: 搅拌的胡萝卜
+    name: Blended carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CAULIFLOWER:
+    source-name: 搅拌的花椰菜
+    name: Blended Cauliflower
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CAYENNE_PEPPER:
+    source-name: 搅拌的卡宴辣椒
+    name: Blended Cayenne Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CELERIAC:
+    source-name: 搅拌的块根芹
+    name: Blended Celeriac
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CELERY:
+    source-name: 搅拌的芹菜
+    name: Blended Celery
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CHERRY:
+    source-name: 搅拌的樱桃
+    name: Blended Cherry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CHESTNUT:
+    source-name: 搅拌的板栗
+    name: Blended Chestnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CHICKEN:
+    source-name: 搅拌的生鸡肉
+    name: Blended chicken
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CHICKPEAS:
+    source-name: 搅拌的鹰嘴豆
+    name: Blended Chickpeas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CHICORY:
+    source-name: 搅拌的菊苣
+    name: Blended Chicory
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CHILLY_PEPPER:
+    source-name: 搅拌的辣椒
+    name: Blended Chilly Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CHIVES:
+    source-name: 搅拌的韭菜
+    name: Blended Chives
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CHORUS_FRUIT:
+    source-name: 搅拌的紫颂果
+    name: Blended chorus fruit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CILANTRO:
+    source-name: 搅拌的香菜
+    name: Blended Cilantro
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CINNAMON:
+    source-name: 搅拌的肉桂
+    name: Blended Cinnamon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CLOVE:
+    source-name: 搅拌的丁香
+    name: Blended Clove
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_COCOA_BEANS:
+    source-name: 搅拌的可可豆
+    name: Blended cocoa beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_COD:
+    source-name: 搅拌的生鳕鱼
+    name: Blended cod
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_COURGETTE:
+    source-name: 搅拌的西葫芦
+    name: Blended Courgette
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CUCUMBER:
+    source-name: 搅拌的黄瓜
+    name: Blended Cucumber
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CUMIN:
+    source-name: 搅拌的孜然
+    name: Blended Cumin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_CURRY_LEAF:
+    source-name: 搅拌的咖喱叶
+    name: Blended Curry Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_DILL:
+    source-name: 搅拌的莳萝
+    name: Blended Dill
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_EGG:
+    source-name: 搅拌的鸡蛋
+    name: Blended egg
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_ENCHANTED_GOLDEN_APPLE:
+    source-name: 搅拌的附魔金苹果
+    name: Blended enchanted golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_FENNEL:
+    source-name: 搅拌的茴香
+    name: Blended Fennel
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GARLIC:
+    source-name: 搅拌的大蒜
+    name: Blended Garlic
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GINGER:
+    source-name: 搅拌的姜
+    name: Blended Ginger
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GLOW_BERRIES:
+    source-name: 搅拌的发光浆果
+    name: Blended glow berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GOLDEN_APPLE:
+    source-name: 搅拌的金苹果
+    name: Blended golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GOLDEN_CARROT:
+    source-name: 搅拌的金胡萝卜
+    name: Blended golden carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GRAPE:
+    source-name: 搅拌的葡萄
+    name: Blended Grape
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GREEN_APPLE:
+    source-name: 搅拌的青苹果
+    name: Blended Green Apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GREEN_BEANS:
+    source-name: 搅拌的四季豆
+    name: Blended Green Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_GREEN_ONION:
+    source-name: 搅拌的嫩葱
+    name: Blended Green Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_HAZELNUT:
+    source-name: 搅拌的榛子
+    name: Blended Hazelnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_HORSERADISH:
+    source-name: 搅拌的辣根
+    name: Blended Horseradish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_JALAPENO:
+    source-name: 搅拌的墨西哥胡椒
+    name: Blended Jalapeno
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_JASMINE:
+    source-name: 搅拌的茉莉
+    name: Blended Jasmine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_JUNIPER_BERRY:
+    source-name: 搅拌的杜松子
+    name: Blended Juniper Berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_KAFFIR_LIME:
+    source-name: 搅拌的泰国青柠叶
+    name: Blended Kaffir Lime Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_KALE:
+    source-name: 搅拌的羽衣甘蓝
+    name: Blended Kale
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_KELP:
+    source-name: 搅拌的海带
+    name: Blended kelp
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_KIWI:
+    source-name: 搅拌的奇异果
+    name: Blended Kiwi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_LAVENDER:
+    source-name: 搅拌的薰衣草
+    name: Blended Lavender
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_LEEK:
+    source-name: 搅拌的韭葱
+    name: Blended Leek
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_LEMON:
+    source-name: 搅拌的柠檬
+    name: Blended Lemon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_LETTUCE:
+    source-name: 搅拌的生菜
+    name: Blended Lettuce
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_LICORICE:
+    source-name: 搅拌的甘草
+    name: Blended Licorice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_LIME:
+    source-name: 搅拌的酸橙
+    name: Blended Lime
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_MACE:
+    source-name: 搅拌的肉豆蔻
+    name: Blended Mace
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_MANGO:
+    source-name: 搅拌的芒果
+    name: Blended Mango
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_MARJORAM:
+    source-name: 搅拌的马郁兰
+    name: Blended Marjoram
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_MARROW:
+    source-name: 搅拌的嫩葫芦
+    name: Blended Marrow
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_MELON:
+    source-name: 搅拌的西瓜
+    name: Blended melon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_MINT:
+    source-name: 搅拌的薄荷
+    name: Blended Mint
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_MUSTARD_SEEDS:
+    source-name: 搅拌的芥菜种子
+    name: Blended Mustard Seeds
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_MUTTON:
+    source-name: 搅拌的生羊肉
+    name: Blended mutton
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_NETTLES:
+    source-name: 搅拌的荨麻
+    name: Blended Nettles
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_OKRA:
+    source-name: 搅拌的秋葵
+    name: Blended Okra
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_ONION:
+    source-name: 搅拌的洋葱
+    name: Blended Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_ORANGE:
+    source-name: 搅拌的橘子
+    name: Blended Orange
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_OREGANO:
+    source-name: 搅拌的牛至
+    name: Blended Oregano
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PARSLEY:
+    source-name: 搅拌的欧芹
+    name: Blended Parsley
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PARSNIP:
+    source-name: 搅拌的欧洲防风草
+    name: Blended Parsnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PEA:
+    source-name: 搅拌的豌豆
+    name: Blended Peas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PEACH:
+    source-name: 搅拌的桃子
+    name: Blended Peach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PEANUT:
+    source-name: 搅拌的花生
+    name: Blended Peanut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PEAR:
+    source-name: 搅拌的梨
+    name: Blended Pear
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PECAN:
+    source-name: 搅拌的山核桃
+    name: Blended Pecan
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PEPPER:
+    source-name: 搅拌的黑胡椒
+    name: Blended Black Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PEPPERONI:
+    source-name: 搅拌的意大利香肠
+    name: Blended Pepperoni
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PINEAPPLE:
+    source-name: 搅拌的菠萝
+    name: Blended Pineapple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PINTO_BEANS:
+    source-name: 搅拌的斑豆
+    name: Blended Pinto Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PORKCHOP:
+    source-name: 搅拌的生猪排
+    name: Blended porkchop
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_POTATO:
+    source-name: 搅拌的马铃薯
+    name: Blended potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PUFFERFISH:
+    source-name: 搅拌的河豚
+    name: Blended pufferfish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_PUMPKIN:
+    source-name: 搅拌的南瓜
+    name: Blended pumpkin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RABBIT:
+    source-name: 搅拌的生兔肉
+    name: Blended rabbit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RADDISH:
+    source-name: 搅拌的小红萝卜
+    name: Blended Raddish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RADICCHIO:
+    source-name: 搅拌的菊苣
+    name: Blended Radicchio
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RAPESEED:
+    source-name: 搅拌的油菜
+    name: Blended Rapeseed
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RED_MUSHROOM:
+    source-name: 搅拌的红色蘑菇
+    name: Blended red mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RHUBARB:
+    source-name: 搅拌的大黄
+    name: Blended Rhubarb
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RICE:
+    source-name: 搅拌的大米
+    name: Blended Rice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_ROSEMARY:
+    source-name: 搅拌的迷迭香
+    name: Blended Rosemary
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_ROTTEN_FLESH:
+    source-name: 搅拌的腐肉
+    name: Blended rotten flesh
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RUNNER_BEANS:
+    source-name: 搅拌的红花菜豆
+    name: Blended Runner Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_RUTABAGA:
+    source-name: 搅拌的芜菁甘蓝
+    name: Blended Rutabaga
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SALMON:
+    source-name: 搅拌的生鲑鱼
+    name: Blended salmon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SASSAFRAS:
+    source-name: 搅拌的黄樟
+    name: Blended Sassafras
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SHALLOT:
+    source-name: 搅拌的青葱
+    name: Blended Shallot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SHISO:
+    source-name: 搅拌的紫苏
+    name: Blended Shiso
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SOY_BEANS:
+    source-name: 搅拌的大豆
+    name: Blended Soy Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SPINACH:
+    source-name: 搅拌的菠菜
+    name: Blended Spinach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_STAR_ANISE:
+    source-name: 搅拌的八角
+    name: Blended Star Anise
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_STRAWBERRY:
+    source-name: 搅拌的草莓
+    name: Blended Strawberry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SUGAR:
+    source-name: 搅拌的糖
+    name: Blended sugar
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SWEETCORN:
+    source-name: 搅拌的甜玉米
+    name: Blended Sweetcorn
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SWEET_BERRIES:
+    source-name: 搅拌的甜浆果
+    name: Blended sweet berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_SWEET_POTATO:
+    source-name: 搅拌的甘薯
+    name: Blended Sweet Potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_TARRAGON:
+    source-name: 搅拌的龙蒿
+    name: Blended Tarragon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_THYME:
+    source-name: 搅拌的百里香
+    name: Blended Thyme
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_TOMATO:
+    source-name: 搅拌的番茄
+    name: Blended Tomato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_TURMERIC:
+    source-name: 搅拌的姜黄
+    name: Blended Turmeric
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_TURNIP:
+    source-name: 搅拌的大头菜
+    name: Blended Turnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_VANILLA:
+    source-name: 搅拌的香子兰
+    name: Blended Vanilla
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_WASABI:
+    source-name: 搅拌的山萮菜
+    name: Blended Wasabi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLENDED_WHEAT:
+    source-name: 搅拌的小麦
+    name: Blended wheat
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BLUE_CANDY:
+    source-name: 蓝色糖果
+    name: Candy (Blue)
+  CLT_BOILED_APPLE:
+    source-name: 煮熟的苹果
+    name: Boiled apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_APRICOT:
+    source-name: 煮熟的杏子
+    name: Boiled Apricot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_ARTICHOKE:
+    source-name: 煮熟的洋蓟
+    name: Boiled Artichoke
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_ASPARAGUS:
+    source-name: 煮熟的芦笋
+    name: Boiled Asparagus
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_AUBERGINE:
+    source-name: 煮熟的茄冰蕉
+    name: Boiled Aubergine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_AVOCADO:
+    source-name: 煮熟的鳄梨
+    name: Boiled Avocado
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BANANA:
+    source-name: 煮熟的香蕉
+    name: Boiled Banana
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BASIL:
+    source-name: 煮熟的罗勒
+    name: Boiled Basil
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BAY_LEAF:
+    source-name: 煮熟的香叶
+    name: Boiled Bay Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BEEF:
+    source-name: 煮熟的生牛肉
+    name: Boiled beef
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BEETROOT:
+    source-name: 煮熟的甜菜根
+    name: Boiled beetroot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BELL_PEPPER:
+    source-name: 煮熟的甜椒
+    name: Boiled Bell Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BLACK_BEANS:
+    source-name: 煮熟的黑豆
+    name: Boiled Black Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BREAD:
+    source-name: 煮熟的面包
+    name: Boiled bread
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BROCCOLI:
+    source-name: 煮熟的西兰花
+    name: Boiled Broccoli
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BROWN_MUSHROOM:
+    source-name: 煮熟的棕色蘑菇
+    name: Boiled brown mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_BRUSSELS_SPROUTS:
+    source-name: 煮熟的球芽甘蓝
+    name: Boiled Brussels Sprouts
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CABBAGE:
+    source-name: 煮熟的卷心菜
+    name: Boiled Cabbage
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CARROT:
+    source-name: 煮熟的胡萝卜
+    name: Boiled carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CAULIFLOWER:
+    source-name: 煮熟的花椰菜
+    name: Boiled Cauliflower
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CAYENNE_PEPPER:
+    source-name: 煮熟的卡宴辣椒
+    name: Boiled Cayenne Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CELERIAC:
+    source-name: 煮熟的块根芹
+    name: Boiled Celeriac
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CELERY:
+    source-name: 煮熟的芹菜
+    name: Boiled Celery
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CHERRY:
+    source-name: 煮熟的樱桃
+    name: Boiled Cherry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CHESTNUT:
+    source-name: 煮熟的板栗
+    name: Boiled Chestnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CHICKEN:
+    source-name: 煮熟的生鸡肉
+    name: Boiled chicken
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CHICKPEAS:
+    source-name: 煮熟的鹰嘴豆
+    name: Boiled Chickpeas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CHICORY:
+    source-name: 煮熟的菊苣
+    name: Boiled Chicory
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CHILLY_PEPPER:
+    source-name: 煮熟的辣椒
+    name: Boiled Chilly Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CHIVES:
+    source-name: 煮熟的韭菜
+    name: Boiled Chives
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CHORUS_FRUIT:
+    source-name: 煮熟的紫颂果
+    name: Boiled chorus fruit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CILANTRO:
+    source-name: 煮熟的香菜
+    name: Boiled Cilantro
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CINNAMON:
+    source-name: 煮熟的肉桂
+    name: Boiled Cinnamon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CLOVE:
+    source-name: 煮熟的丁香
+    name: Boiled Clove
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_COCOA_BEANS:
+    source-name: 煮熟的可可豆
+    name: Boiled cocoa beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_COD:
+    source-name: 煮熟的生鳕鱼
+    name: Boiled cod
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_COURGETTE:
+    source-name: 煮熟的西葫芦
+    name: Boiled Courgette
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CUCUMBER:
+    source-name: 煮熟的黄瓜
+    name: Boiled Cucumber
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CUMIN:
+    source-name: 煮熟的孜然
+    name: Boiled Cumin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_CURRY_LEAF:
+    source-name: 煮熟的咖喱叶
+    name: Boiled Curry Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_DILL:
+    source-name: 煮熟的莳萝
+    name: Boiled Dill
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_EGG:
+    source-name: 煮熟的鸡蛋
+    name: Boiled egg
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_ENCHANTED_GOLDEN_APPLE:
+    source-name: 煮熟的附魔金苹果
+    name: Boiled enchanted golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_FENNEL:
+    source-name: 煮熟的茴香
+    name: Boiled Fennel
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GARLIC:
+    source-name: 煮熟的大蒜
+    name: Boiled Garlic
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GINGER:
+    source-name: 煮熟的姜
+    name: Boiled Ginger
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GLOW_BERRIES:
+    source-name: 煮熟的发光浆果
+    name: Boiled glow berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GOLDEN_APPLE:
+    source-name: 煮熟的金苹果
+    name: Boiled golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GOLDEN_CARROT:
+    source-name: 煮熟的金胡萝卜
+    name: Boiled golden carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GRAPE:
+    source-name: 煮熟的葡萄
+    name: Boiled Grape
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GREEN_APPLE:
+    source-name: 煮熟的青苹果
+    name: Boiled Green Apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GREEN_BEANS:
+    source-name: 煮熟的四季豆
+    name: Boiled Green Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_GREEN_ONION:
+    source-name: 煮熟的嫩葱
+    name: Boiled Green Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_HAZELNUT:
+    source-name: 煮熟的榛子
+    name: Boiled Hazelnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_HORSERADISH:
+    source-name: 煮熟的辣根
+    name: Boiled Horseradish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_JALAPENO:
+    source-name: 煮熟的墨西哥胡椒
+    name: Boiled Jalapeno
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_JASMINE:
+    source-name: 煮熟的茉莉
+    name: Boiled Jasmine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_JUNIPER_BERRY:
+    source-name: 煮熟的杜松子
+    name: Boiled Juniper Berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_KAFFIR_LIME:
+    source-name: 煮熟的泰国青柠叶
+    name: Boiled Kaffir Lime Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_KALE:
+    source-name: 煮熟的羽衣甘蓝
+    name: Boiled Kale
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_KELP:
+    source-name: 煮熟的海带
+    name: Boiled kelp
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_KIWI:
+    source-name: 煮熟的奇异果
+    name: Boiled Kiwi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_LAVENDER:
+    source-name: 煮熟的薰衣草
+    name: Boiled Lavender
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_LEEK:
+    source-name: 煮熟的韭葱
+    name: Boiled Leek
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_LEMON:
+    source-name: 煮熟的柠檬
+    name: Boiled Lemon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_LETTUCE:
+    source-name: 煮熟的生菜
+    name: Boiled Lettuce
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_LICORICE:
+    source-name: 煮熟的甘草
+    name: Boiled Licorice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_LIME:
+    source-name: 煮熟的酸橙
+    name: Boiled Lime
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_MACE:
+    source-name: 煮熟的肉豆蔻
+    name: Boiled Mace
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_MANGO:
+    source-name: 煮熟的芒果
+    name: Boiled Mango
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_MARJORAM:
+    source-name: 煮熟的马郁兰
+    name: Boiled Marjoram
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_MARROW:
+    source-name: 煮熟的嫩葫芦
+    name: Boiled Marrow
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_MELON:
+    source-name: 煮熟的西瓜
+    name: Boiled melon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_MINT:
+    source-name: 煮熟的薄荷
+    name: Boiled Mint
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_MUSTARD_SEEDS:
+    source-name: 煮熟的芥菜种子
+    name: Boiled Mustard Seeds
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_MUTTON:
+    source-name: 煮熟的生羊肉
+    name: Boiled mutton
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_NETTLES:
+    source-name: 煮熟的荨麻
+    name: Boiled Nettles
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_OKRA:
+    source-name: 煮熟的秋葵
+    name: Boiled Okra
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_ONION:
+    source-name: 煮熟的洋葱
+    name: Boiled Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_ORANGE:
+    source-name: 煮熟的橘子
+    name: Boiled Orange
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_OREGANO:
+    source-name: 煮熟的牛至
+    name: Boiled Oregano
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PARSLEY:
+    source-name: 煮熟的欧芹
+    name: Boiled Parsley
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PARSNIP:
+    source-name: 煮熟的欧洲防风草
+    name: Boiled Parsnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PEA:
+    source-name: 煮熟的豌豆
+    name: Boiled Peas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PEACH:
+    source-name: 煮熟的桃子
+    name: Boiled Peach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PEANUT:
+    source-name: 煮熟的花生
+    name: Boiled Peanut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PEAR:
+    source-name: 煮熟的梨
+    name: Boiled Pear
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PECAN:
+    source-name: 煮熟的山核桃
+    name: Boiled Pecan
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PEPPER:
+    source-name: 煮熟的黑胡椒
+    name: Boiled Black Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PEPPERONI:
+    source-name: 煮熟的意大利香肠
+    name: Boiled Pepperoni
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PINEAPPLE:
+    source-name: 煮熟的菠萝
+    name: Boiled Pineapple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PINTO_BEANS:
+    source-name: 煮熟的斑豆
+    name: Boiled Pinto Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PORKCHOP:
+    source-name: 煮熟的生猪排
+    name: Boiled porkchop
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_POTATO:
+    source-name: 煮熟的马铃薯
+    name: Boiled potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PUFFERFISH:
+    source-name: 煮熟的河豚
+    name: Boiled pufferfish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_PUMPKIN:
+    source-name: 煮熟的南瓜
+    name: Boiled pumpkin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RABBIT:
+    source-name: 煮熟的生兔肉
+    name: Boiled rabbit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RADDISH:
+    source-name: 煮熟的小红萝卜
+    name: Boiled Raddish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RADICCHIO:
+    source-name: 煮熟的菊苣
+    name: Boiled Radicchio
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RAPESEED:
+    source-name: 煮熟的油菜
+    name: Boiled Rapeseed
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RED_MUSHROOM:
+    source-name: 煮熟的红色蘑菇
+    name: Boiled red mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RHUBARB:
+    source-name: 煮熟的大黄
+    name: Boiled Rhubarb
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RICE:
+    source-name: 煮熟的大米
+    name: Boiled Rice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_ROSEMARY:
+    source-name: 煮熟的迷迭香
+    name: Boiled Rosemary
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_ROTTEN_FLESH:
+    source-name: 煮熟的腐肉
+    name: Boiled rotten flesh
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RUNNER_BEANS:
+    source-name: 煮熟的红花菜豆
+    name: Boiled Runner Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_RUTABAGA:
+    source-name: 煮熟的芜菁甘蓝
+    name: Boiled Rutabaga
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SALMON:
+    source-name: 煮熟的生鲑鱼
+    name: Boiled salmon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SASSAFRAS:
+    source-name: 煮熟的黄樟
+    name: Boiled Sassafras
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SHALLOT:
+    source-name: 煮熟的青葱
+    name: Boiled Shallot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SHISO:
+    source-name: 煮熟的紫苏
+    name: Boiled Shiso
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SOY_BEANS:
+    source-name: 煮熟的大豆
+    name: Boiled Soy Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SPINACH:
+    source-name: 煮熟的菠菜
+    name: Boiled Spinach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_STAR_ANISE:
+    source-name: 煮熟的八角
+    name: Boiled Star Anise
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_STRAWBERRY:
+    source-name: 煮熟的草莓
+    name: Boiled Strawberry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SUGAR:
+    source-name: 煮熟的糖
+    name: Boiled sugar
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SWEETCORN:
+    source-name: 煮熟的甜玉米
+    name: Boiled Sweetcorn
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SWEET_BERRIES:
+    source-name: 煮熟的甜浆果
+    name: Boiled sweet berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_SWEET_POTATO:
+    source-name: 煮熟的甘薯
+    name: Boiled Sweet Potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_TARRAGON:
+    source-name: 煮熟的龙蒿
+    name: Boiled Tarragon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_THYME:
+    source-name: 煮熟的百里香
+    name: Boiled Thyme
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_TOMATO:
+    source-name: 煮熟的番茄
+    name: Boiled Tomato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_TURMERIC:
+    source-name: 煮熟的姜黄
+    name: Boiled Turmeric
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_TURNIP:
+    source-name: 煮熟的大头菜
+    name: Boiled Turnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_VANILLA:
+    source-name: 煮熟的香子兰
+    name: Boiled Vanilla
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_WASABI:
+    source-name: 煮熟的山萮菜
+    name: Boiled Wasabi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOILED_WHEAT:
+    source-name: 煮熟的小麦
+    name: Boiled wheat
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_BOWL_OF_STEVE:
+    source-name: 一碗…史蒂夫？
+    name: Bowl of... Steve?
+  CLT_BROCCOLI:
+    source-name: 西兰花
+    name: Broccoli
+  CLT_BRUSSELS_SPROUTS:
+    source-name: 球芽甘蓝
+    name: Brussels Sprouts
+  CLT_CABBAGE:
+    source-name: 卷心菜
+    name: Cabbage
+  CLT_CAESAR_SALAD:
+    source-name: 凯撒沙拉
+    name: Caesar Salad
+  CLT_CAJUN_GARLIC_BUTTER_COD:
+    source-name: 卡津大蒜黄油鳕鱼
+    name: Cajun Garlic Butter Cod
+  CLT_CAULIFLOWER:
+    source-name: 花椰菜
+    name: Cauliflower
+  CLT_CAYENNE_PEPPER:
+    source-name: 卡宴辣椒
+    name: Cayenne Pepper
+  CLT_CELERIAC:
+    source-name: 块根芹
+    name: Celeriac
+  CLT_CELERY:
+    source-name: 芹菜
+    name: Celery
+  CLT_CHEESE_BURGER:
+    source-name: 汉堡
+    name: Burger
+  CLT_CHEESY_SCALLOPED_COURGETTE:
+    source-name: 芝士西葫芦
+    name: Cheesy Scalloped Courgette
+  CLT_CHERRY:
+    source-name: 樱桃
+    name: Cherry
+  CLT_CHESTNUT:
+    source-name: 板栗
+    name: Chestnut
+  CLT_CHICKEN_ALFREDO_MAC_AND_CHEESE:
+    source-name: 鸡肉白酱通心粉
+    name: Chicken Alfredo Mac and Cheese
+  CLT_CHICKEN_PASTA_BAKE:
+    source-name: 烤鸡意大利面
+    name: Chicken Pasta Bake
+  CLT_CHICKEN_POT_PIE:
+    source-name: 鸡肉馅饼
+    name: Chicken Pot Pie
+  CLT_CHICKPEAS:
+    source-name: 鹰嘴豆
+    name: Chickpeas
+  CLT_CHICORY:
+    source-name: 菊苣
+    name: Chicory
+  CLT_CHILLY_PEPPER:
+    source-name: 辣椒
+    name: Chilly Pepper
+  CLT_CHIVES:
+    source-name: 韭菜
+    name: Chives
+  CLT_CHOPPED_APPLE:
+    source-name: 切碎的苹果
+    name: Chopped apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_APRICOT:
+    source-name: 切碎的杏子
+    name: Chopped Apricot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_ARTICHOKE:
+    source-name: 切碎的洋蓟
+    name: Chopped Artichoke
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_ASPARAGUS:
+    source-name: 切碎的芦笋
+    name: Chopped Asparagus
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_AUBERGINE:
+    source-name: 切碎的茄冰蕉
+    name: Chopped Aubergine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_AVOCADO:
+    source-name: 切碎的鳄梨
+    name: Chopped Avocado
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BANANA:
+    source-name: 切碎的香蕉
+    name: Chopped Banana
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BASIL:
+    source-name: 切碎的罗勒
+    name: Chopped Basil
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BAY_LEAF:
+    source-name: 切碎的香叶
+    name: Chopped Bay Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BEEF:
+    source-name: 切碎的生牛肉
+    name: Chopped beef
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BEETROOT:
+    source-name: 切碎的甜菜根
+    name: Chopped beetroot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BELL_PEPPER:
+    source-name: 切碎的甜椒
+    name: Chopped Bell Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BLACK_BEANS:
+    source-name: 切碎的黑豆
+    name: Chopped Black Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BREAD:
+    source-name: 切碎的面包
+    name: Chopped bread
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BROCCOLI:
+    source-name: 切碎的西兰花
+    name: Chopped Broccoli
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BROWN_MUSHROOM:
+    source-name: 切碎的棕色蘑菇
+    name: Chopped brown mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_BRUSSELS_SPROUTS:
+    source-name: 切碎的球芽甘蓝
+    name: Chopped Brussels Sprouts
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CABBAGE:
+    source-name: 切碎的卷心菜
+    name: Chopped Cabbage
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CARROT:
+    source-name: 切碎的胡萝卜
+    name: Chopped carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CAULIFLOWER:
+    source-name: 切碎的花椰菜
+    name: Chopped Cauliflower
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CAYENNE_PEPPER:
+    source-name: 切碎的卡宴辣椒
+    name: Chopped Cayenne Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CELERIAC:
+    source-name: 切碎的块根芹
+    name: Chopped Celeriac
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CELERY:
+    source-name: 切碎的芹菜
+    name: Chopped Celery
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CHERRY:
+    source-name: 切碎的樱桃
+    name: Chopped Cherry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CHESTNUT:
+    source-name: 切碎的板栗
+    name: Chopped Chestnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CHICKEN:
+    source-name: 切碎的生鸡肉
+    name: Chopped chicken
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CHICKPEAS:
+    source-name: 切碎的鹰嘴豆
+    name: Chopped Chickpeas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CHICORY:
+    source-name: 切碎的菊苣
+    name: Chopped Chicory
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CHILLY_PEPPER:
+    source-name: 切碎的辣椒
+    name: Chopped Chilly Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CHIVES:
+    source-name: 切碎的韭菜
+    name: Chopped Chives
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CHORUS_FRUIT:
+    source-name: 切碎的紫颂果
+    name: Chopped chorus fruit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CILANTRO:
+    source-name: 切碎的香菜
+    name: Chopped Cilantro
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CINNAMON:
+    source-name: 切碎的肉桂
+    name: Chopped Cinnamon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CLOVE:
+    source-name: 切碎的丁香
+    name: Chopped Clove
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_COCOA_BEANS:
+    source-name: 切碎的可可豆
+    name: Chopped cocoa beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_COD:
+    source-name: 切碎的生鳕鱼
+    name: Chopped cod
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_COURGETTE:
+    source-name: 切碎的西葫芦
+    name: Chopped Courgette
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CUCUMBER:
+    source-name: 切碎的黄瓜
+    name: Chopped Cucumber
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CUMIN:
+    source-name: 切碎的孜然
+    name: Chopped Cumin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_CURRY_LEAF:
+    source-name: 切碎的咖喱叶
+    name: Chopped Curry Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_DILL:
+    source-name: 切碎的莳萝
+    name: Chopped Dill
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_EGG:
+    source-name: 切碎的鸡蛋
+    name: Chopped egg
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_ENCHANTED_GOLDEN_APPLE:
+    source-name: 切碎的附魔金苹果
+    name: Chopped enchanted golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_FENNEL:
+    source-name: 切碎的茴香
+    name: Chopped Fennel
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GARLIC:
+    source-name: 切碎的大蒜
+    name: Chopped Garlic
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GINGER:
+    source-name: 切碎的姜
+    name: Chopped Ginger
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GLOW_BERRIES:
+    source-name: 切碎的发光浆果
+    name: Chopped glow berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GOLDEN_APPLE:
+    source-name: 切碎的金苹果
+    name: Chopped golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GOLDEN_CARROT:
+    source-name: 切碎的金胡萝卜
+    name: Chopped golden carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GRAPE:
+    source-name: 切碎的葡萄
+    name: Chopped Grape
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GREEN_APPLE:
+    source-name: 切碎的青苹果
+    name: Chopped Green Apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GREEN_BEANS:
+    source-name: 切碎的四季豆
+    name: Chopped Green Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_GREEN_ONION:
+    source-name: 切碎的嫩葱
+    name: Chopped Green Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_HAZELNUT:
+    source-name: 切碎的榛子
+    name: Chopped Hazelnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_HORSERADISH:
+    source-name: 切碎的辣根
+    name: Chopped Horseradish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_JALAPENO:
+    source-name: 切碎的墨西哥胡椒
+    name: Chopped Jalapeno
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_JASMINE:
+    source-name: 切碎的茉莉
+    name: Chopped Jasmine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_JUNIPER_BERRY:
+    source-name: 切碎的杜松子
+    name: Chopped Juniper Berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_KAFFIR_LIME:
+    source-name: 切碎的泰国青柠叶
+    name: Chopped Kaffir Lime Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_KALE:
+    source-name: 切碎的羽衣甘蓝
+    name: Chopped Kale
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_KELP:
+    source-name: 切碎的海带
+    name: Chopped kelp
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_KIWI:
+    source-name: 切碎的奇异果
+    name: Chopped Kiwi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_LAVENDER:
+    source-name: 切碎的薰衣草
+    name: Chopped Lavender
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_LEEK:
+    source-name: 切碎的韭葱
+    name: Chopped Leek
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_LEMON:
+    source-name: 切碎的柠檬
+    name: Chopped Lemon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_LETTUCE:
+    source-name: 切碎的生菜
+    name: Chopped Lettuce
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_LICORICE:
+    source-name: 切碎的甘草
+    name: Chopped Licorice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_LIME:
+    source-name: 切碎的酸橙
+    name: Chopped Lime
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_MACE:
+    source-name: 切碎的肉豆蔻
+    name: Chopped Mace
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_MANGO:
+    source-name: 切碎的芒果
+    name: Chopped Mango
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_MARJORAM:
+    source-name: 切碎的马郁兰
+    name: Chopped Marjoram
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_MARROW:
+    source-name: 切碎的嫩葫芦
+    name: Chopped Marrow
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_MELON:
+    source-name: 切碎的西瓜
+    name: Chopped melon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_MINT:
+    source-name: 切碎的薄荷
+    name: Chopped Mint
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_MUSTARD_SEEDS:
+    source-name: 切碎的芥菜种子
+    name: Chopped Mustard Seeds
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_MUTTON:
+    source-name: 切碎的生羊肉
+    name: Chopped mutton
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_NETTLES:
+    source-name: 切碎的荨麻
+    name: Chopped Nettles
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_OKRA:
+    source-name: 切碎的秋葵
+    name: Chopped Okra
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_ONION:
+    source-name: 切碎的洋葱
+    name: Chopped Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_ORANGE:
+    source-name: 切碎的橘子
+    name: Chopped Orange
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_OREGANO:
+    source-name: 切碎的牛至
+    name: Chopped Oregano
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PARSLEY:
+    source-name: 切碎的欧芹
+    name: Chopped Parsley
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PARSNIP:
+    source-name: 切碎的欧洲防风草
+    name: Chopped Parsnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PEA:
+    source-name: 切碎的豌豆
+    name: Chopped Peas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PEACH:
+    source-name: 切碎的桃子
+    name: Chopped Peach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PEANUT:
+    source-name: 切碎的花生
+    name: Chopped Peanut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PEAR:
+    source-name: 切碎的梨
+    name: Chopped Pear
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PECAN:
+    source-name: 切碎的山核桃
+    name: Chopped Pecan
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PEPPER:
+    source-name: 切碎的黑胡椒
+    name: Chopped Black Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PEPPERONI:
+    source-name: 切碎的意大利香肠
+    name: Chopped Pepperoni
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PINEAPPLE:
+    source-name: 切碎的菠萝
+    name: Chopped Pineapple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PINTO_BEANS:
+    source-name: 切碎的斑豆
+    name: Chopped Pinto Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PORKCHOP:
+    source-name: 切碎的生猪排
+    name: Chopped porkchop
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_POTATO:
+    source-name: 切碎的马铃薯
+    name: Chopped potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PUFFERFISH:
+    source-name: 切碎的河豚
+    name: Chopped pufferfish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_PUMPKIN:
+    source-name: 切碎的南瓜
+    name: Chopped pumpkin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RABBIT:
+    source-name: 切碎的生兔肉
+    name: Chopped rabbit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RADDISH:
+    source-name: 切碎的小红萝卜
+    name: Chopped Raddish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RADICCHIO:
+    source-name: 切碎的菊苣
+    name: Chopped Radicchio
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RAPESEED:
+    source-name: 切碎的油菜
+    name: Chopped Rapeseed
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RED_MUSHROOM:
+    source-name: 切碎的红色蘑菇
+    name: Chopped red mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RHUBARB:
+    source-name: 切碎的大黄
+    name: Chopped Rhubarb
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RICE:
+    source-name: 切碎的大米
+    name: Chopped Rice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_ROSEMARY:
+    source-name: 切碎的迷迭香
+    name: Chopped Rosemary
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_ROTTEN_FLESH:
+    source-name: 切碎的腐肉
+    name: Chopped rotten flesh
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RUNNER_BEANS:
+    source-name: 切碎的红花菜豆
+    name: Chopped Runner Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_RUTABAGA:
+    source-name: 切碎的芜菁甘蓝
+    name: Chopped Rutabaga
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SALMON:
+    source-name: 切碎的生鲑鱼
+    name: Chopped salmon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SASSAFRAS:
+    source-name: 切碎的黄樟
+    name: Chopped Sassafras
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SHALLOT:
+    source-name: 切碎的青葱
+    name: Chopped Shallot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SHISO:
+    source-name: 切碎的紫苏
+    name: Chopped Shiso
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SOY_BEANS:
+    source-name: 切碎的大豆
+    name: Chopped Soy Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SPINACH:
+    source-name: 切碎的菠菜
+    name: Chopped Spinach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_STAR_ANISE:
+    source-name: 切碎的八角
+    name: Chopped Star Anise
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_STRAWBERRY:
+    source-name: 切碎的草莓
+    name: Chopped Strawberry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SUGAR:
+    source-name: 切碎的糖
+    name: Chopped sugar
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SWEETCORN:
+    source-name: 切碎的甜玉米
+    name: Chopped Sweetcorn
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SWEET_BERRIES:
+    source-name: 切碎的甜浆果
+    name: Chopped sweet berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_SWEET_POTATO:
+    source-name: 切碎的甘薯
+    name: Chopped Sweet Potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_TARRAGON:
+    source-name: 切碎的龙蒿
+    name: Chopped Tarragon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_THYME:
+    source-name: 切碎的百里香
+    name: Chopped Thyme
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_TOMATO:
+    source-name: 切碎的番茄
+    name: Chopped Tomato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_TURMERIC:
+    source-name: 切碎的姜黄
+    name: Chopped Turmeric
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_TURNIP:
+    source-name: 切碎的大头菜
+    name: Chopped Turnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_VANILLA:
+    source-name: 切碎的香子兰
+    name: Chopped Vanilla
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_WASABI:
+    source-name: 切碎的山萮菜
+    name: Chopped Wasabi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CHOPPED_WHEAT:
+    source-name: 切碎的小麦
+    name: Chopped wheat
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_CILANTRO:
+    source-name: 香菜
+    name: Cilantro
+  CLT_CINNAMON:
+    source-name: 肉桂
+    name: Cinnamon
+  CLT_CINNAMON_ROLL:
+    source-name: 肉桂卷
+    name: Cinnamon Roll
+  CLT_CLOVE:
+    source-name: 丁香
+    name: Clove
+  CLT_COMPRESSED_BISCUIT:
+    source-name: 压缩饼干
+    name: Compressed Biscuit
+  CLT_COOKED_BURGER_PATTY:
+    source-name: 熟汉堡肉饼
+    name: Cooked Burger Patty
+  CLT_COUNTER_BLENDER:
+    source-name: '厨房柜台: 搅拌机'
+    name: 'Kitchen Counter: Blender'
+  CLT_COUNTER_BOILING:
+    source-name: '厨房柜台: 大锅'
+    name: 'Kitchen Counter: Boiling Pot'
+  CLT_COUNTER_CHOPPING:
+    source-name: '厨房柜台: 砧板'
+    name: 'Kitchen Counter: Chopping Board'
+  CLT_COUNTER_FINISHING:
+    source-name: '厨房柜台: 上菜'
+    name: 'Kitchen Counter: Finishing'
+  CLT_COUNTER_FRYING:
+    source-name: '厨房柜台: 煎锅'
+    name: 'Kitchen Counter: Frying Pan'
+  CLT_COUNTER_GRILL:
+    source-name: '厨房柜台: 烤架'
+    name: 'Kitchen Counter: Grill'
+  CLT_COUNTER_GRINDER:
+    source-name: '厨房柜台: 研磨杵和研钵'
+    name: 'Kitchen Counter: Grinding Pestle and Mortar'
+  CLT_COUNTER_MASHER:
+    source-name: '厨房柜台: 捣碎碗'
+    name: 'Kitchen Counter: Mashing Bowl'
+  CLT_COUNTER_NOTHING:
+    source-name: '厨房柜台: 空'
+    name: 'Kitchen Counter: Empty'
+  CLT_COUNTER_OVEN:
+    source-name: '厨房柜台: 烤箱'
+    name: 'Kitchen Counter: Oven'
+  CLT_COUNTER_SLICING:
+    source-name: '厨房柜台: 切片板'
+    name: 'Kitchen Counter: Slicing Board'
+  CLT_COURGETTE:
+    source-name: 西葫芦
+    name: Courgette
+  CLT_CREAM_CHEESE:
+    source-name: 奶油芝士
+    name: Cream Cheese
+  CLT_CROP_STICKS:
+    source-name: 作物架
+    name: Crop Sticks
+  CLT_CUCUMBER:
+    source-name: 黄瓜
+    name: Cucumber
+  CLT_CUMIN:
+    source-name: 孜然
+    name: Cumin
+  CLT_CURRY_LEAF:
+    source-name: 咖喱叶
+    name: Curry Leaf
+  CLT_DILL:
+    source-name: 莳萝
+    name: Dill
+  CLT_DOUGH:
+    source-name: 面团
+    name: Dough
+  CLT_EGG_SALAD:
+    source-name: 鸡蛋沙拉
+    name: Egg Salad
+  CLT_EGG_SALAD_SANDWICH:
+    source-name: 鸡蛋沙拉三明治
+    name: Egg Salad Sandwich
+  CLT_FENNEL:
+    source-name: 茴香
+    name: Fennel
+  CLT_FRIED_APPLE:
+    source-name: 油炸的苹果
+    name: Fried apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_APRICOT:
+    source-name: 油炸的杏子
+    name: Fried Apricot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_ARTICHOKE:
+    source-name: 油炸的洋蓟
+    name: Fried Artichoke
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_ASPARAGUS:
+    source-name: 油炸的芦笋
+    name: Fried Asparagus
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_AUBERGINE:
+    source-name: 油炸的茄冰蕉
+    name: Fried Aubergine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_AVOCADO:
+    source-name: 油炸的鳄梨
+    name: Fried Avocado
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BANANA:
+    source-name: 油炸的香蕉
+    name: Fried Banana
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BASIL:
+    source-name: 油炸的罗勒
+    name: Fried Basil
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BAY_LEAF:
+    source-name: 油炸的香叶
+    name: Fried Bay Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BEEF:
+    source-name: 油炸的生牛肉
+    name: Fried beef
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BEETROOT:
+    source-name: 油炸的甜菜根
+    name: Fried beetroot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BELL_PEPPER:
+    source-name: 油炸的甜椒
+    name: Fried Bell Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BLACK_BEANS:
+    source-name: 油炸的黑豆
+    name: Fried Black Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BREAD:
+    source-name: 油炸的面包
+    name: Fried bread
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BROCCOLI:
+    source-name: 油炸的西兰花
+    name: Fried Broccoli
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BROWN_MUSHROOM:
+    source-name: 油炸的棕色蘑菇
+    name: Fried brown mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_BRUSSELS_SPROUTS:
+    source-name: 油炸的球芽甘蓝
+    name: Fried Brussels Sprouts
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CABBAGE:
+    source-name: 油炸的卷心菜
+    name: Fried Cabbage
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CARROT:
+    source-name: 油炸的胡萝卜
+    name: Fried carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CAULIFLOWER:
+    source-name: 油炸的花椰菜
+    name: Fried Cauliflower
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CAYENNE_PEPPER:
+    source-name: 油炸的卡宴辣椒
+    name: Fried Cayenne Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CELERIAC:
+    source-name: 油炸的块根芹
+    name: Fried Celeriac
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CELERY:
+    source-name: 油炸的芹菜
+    name: Fried Celery
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CHERRY:
+    source-name: 油炸的樱桃
+    name: Fried Cherry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CHESTNUT:
+    source-name: 油炸的板栗
+    name: Fried Chestnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CHICKEN:
+    source-name: 油炸的生鸡肉
+    name: Fried chicken
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CHICKPEAS:
+    source-name: 油炸的鹰嘴豆
+    name: Fried Chickpeas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CHICORY:
+    source-name: 油炸的菊苣
+    name: Fried Chicory
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CHILLY_PEPPER:
+    source-name: 油炸的辣椒
+    name: Fried Chilly Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CHIVES:
+    source-name: 油炸的韭菜
+    name: Fried Chives
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CHORUS_FRUIT:
+    source-name: 油炸的紫颂果
+    name: Fried chorus fruit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CILANTRO:
+    source-name: 油炸的香菜
+    name: Fried Cilantro
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CINNAMON:
+    source-name: 油炸的肉桂
+    name: Fried Cinnamon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CLOVE:
+    source-name: 油炸的丁香
+    name: Fried Clove
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_COCOA_BEANS:
+    source-name: 油炸的可可豆
+    name: Fried cocoa beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_COD:
+    source-name: 油炸的生鳕鱼
+    name: Fried cod
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_COURGETTE:
+    source-name: 油炸的西葫芦
+    name: Fried Courgette
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CUCUMBER:
+    source-name: 油炸的黄瓜
+    name: Fried Cucumber
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CUMIN:
+    source-name: 油炸的孜然
+    name: Fried Cumin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_CURRY_LEAF:
+    source-name: 油炸的咖喱叶
+    name: Fried Curry Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_DILL:
+    source-name: 油炸的莳萝
+    name: Fried Dill
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_EGG:
+    source-name: 油炸的鸡蛋
+    name: Fried egg
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_ENCHANTED_GOLDEN_APPLE:
+    source-name: 油炸的附魔金苹果
+    name: Fried enchanted golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_FENNEL:
+    source-name: 油炸的茴香
+    name: Fried Fennel
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GARLIC:
+    source-name: 油炸的大蒜
+    name: Fried Garlic
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GINGER:
+    source-name: 油炸的姜
+    name: Fried Ginger
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GLOW_BERRIES:
+    source-name: 油炸的发光浆果
+    name: Fried glow berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GOLDEN_APPLE:
+    source-name: 油炸的金苹果
+    name: Fried golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GOLDEN_CARROT:
+    source-name: 油炸的金胡萝卜
+    name: Fried golden carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GRAPE:
+    source-name: 油炸的葡萄
+    name: Fried Grape
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GREEN_APPLE:
+    source-name: 油炸的青苹果
+    name: Fried Green Apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GREEN_BEANS:
+    source-name: 油炸的四季豆
+    name: Fried Green Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_GREEN_ONION:
+    source-name: 油炸的嫩葱
+    name: Fried Green Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_HAZELNUT:
+    source-name: 油炸的榛子
+    name: Fried Hazelnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_HORSERADISH:
+    source-name: 油炸的辣根
+    name: Fried Horseradish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_JALAPENO:
+    source-name: 油炸的墨西哥胡椒
+    name: Fried Jalapeno
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_JASMINE:
+    source-name: 油炸的茉莉
+    name: Fried Jasmine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_JUNIPER_BERRY:
+    source-name: 油炸的杜松子
+    name: Fried Juniper Berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_KAFFIR_LIME:
+    source-name: 油炸的泰国青柠叶
+    name: Fried Kaffir Lime Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_KALE:
+    source-name: 油炸的羽衣甘蓝
+    name: Fried Kale
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_KELP:
+    source-name: 油炸的海带
+    name: Fried kelp
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_KIWI:
+    source-name: 油炸的奇异果
+    name: Fried Kiwi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_LAVENDER:
+    source-name: 油炸的薰衣草
+    name: Fried Lavender
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_LEEK:
+    source-name: 油炸的韭葱
+    name: Fried Leek
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_LEMON:
+    source-name: 油炸的柠檬
+    name: Fried Lemon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_LETTUCE:
+    source-name: 油炸的生菜
+    name: Fried Lettuce
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_LICORICE:
+    source-name: 油炸的甘草
+    name: Fried Licorice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_LIME:
+    source-name: 油炸的酸橙
+    name: Fried Lime
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_MACE:
+    source-name: 油炸的肉豆蔻
+    name: Fried Mace
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_MANGO:
+    source-name: 油炸的芒果
+    name: Fried Mango
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_MARJORAM:
+    source-name: 油炸的马郁兰
+    name: Fried Marjoram
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_MARROW:
+    source-name: 油炸的嫩葫芦
+    name: Fried Marrow
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_MELON:
+    source-name: 油炸的西瓜
+    name: Fried melon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_MINT:
+    source-name: 油炸的薄荷
+    name: Fried Mint
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_MUSTARD_SEEDS:
+    source-name: 油炸的芥菜种子
+    name: Fried Mustard Seeds
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_MUTTON:
+    source-name: 油炸的生羊肉
+    name: Fried mutton
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_NETTLES:
+    source-name: 油炸的荨麻
+    name: Fried Nettles
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_OKRA:
+    source-name: 油炸的秋葵
+    name: Fried Okra
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_ONION:
+    source-name: 油炸的洋葱
+    name: Fried Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_ORANGE:
+    source-name: 油炸的橘子
+    name: Fried Orange
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_OREGANO:
+    source-name: 油炸的牛至
+    name: Fried Oregano
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PARSLEY:
+    source-name: 油炸的欧芹
+    name: Fried Parsley
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PARSNIP:
+    source-name: 油炸的欧洲防风草
+    name: Fried Parsnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PEA:
+    source-name: 油炸的豌豆
+    name: Fried Peas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PEACH:
+    source-name: 油炸的桃子
+    name: Fried Peach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PEANUT:
+    source-name: 油炸的花生
+    name: Fried Peanut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PEAR:
+    source-name: 油炸的梨
+    name: Fried Pear
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PECAN:
+    source-name: 油炸的山核桃
+    name: Fried Pecan
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PEPPER:
+    source-name: 油炸的黑胡椒
+    name: Fried Black Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PEPPERONI:
+    source-name: 油炸的意大利香肠
+    name: Fried Pepperoni
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PINEAPPLE:
+    source-name: 油炸的菠萝
+    name: Fried Pineapple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PINTO_BEANS:
+    source-name: 油炸的斑豆
+    name: Fried Pinto Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PORKCHOP:
+    source-name: 油炸的生猪排
+    name: Fried porkchop
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_POTATO:
+    source-name: 油炸的马铃薯
+    name: Fried potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PUFFERFISH:
+    source-name: 油炸的河豚
+    name: Fried pufferfish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_PUMPKIN:
+    source-name: 油炸的南瓜
+    name: Fried pumpkin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RABBIT:
+    source-name: 油炸的生兔肉
+    name: Fried rabbit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RADDISH:
+    source-name: 油炸的小红萝卜
+    name: Fried Raddish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RADICCHIO:
+    source-name: 油炸的菊苣
+    name: Fried Radicchio
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RAPESEED:
+    source-name: 油炸的油菜
+    name: Fried Rapeseed
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RED_MUSHROOM:
+    source-name: 油炸的红色蘑菇
+    name: Fried red mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RHUBARB:
+    source-name: 油炸的大黄
+    name: Fried Rhubarb
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RICE:
+    source-name: 油炸的大米
+    name: Fried Rice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_ROSEMARY:
+    source-name: 油炸的迷迭香
+    name: Fried Rosemary
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_ROTTEN_FLESH:
+    source-name: 油炸的腐肉
+    name: Fried rotten flesh
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RUNNER_BEANS:
+    source-name: 油炸的红花菜豆
+    name: Fried Runner Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_RUTABAGA:
+    source-name: 油炸的芜菁甘蓝
+    name: Fried Rutabaga
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SALMON:
+    source-name: 油炸的生鲑鱼
+    name: Fried salmon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SASSAFRAS:
+    source-name: 油炸的黄樟
+    name: Fried Sassafras
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SHALLOT:
+    source-name: 油炸的青葱
+    name: Fried Shallot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SHISO:
+    source-name: 油炸的紫苏
+    name: Fried Shiso
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SOY_BEANS:
+    source-name: 油炸的大豆
+    name: Fried Soy Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SPINACH:
+    source-name: 油炸的菠菜
+    name: Fried Spinach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_STAR_ANISE:
+    source-name: 油炸的八角
+    name: Fried Star Anise
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_STRAWBERRY:
+    source-name: 油炸的草莓
+    name: Fried Strawberry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SUGAR:
+    source-name: 油炸的糖
+    name: Fried sugar
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SWEETCORN:
+    source-name: 油炸的甜玉米
+    name: Fried Sweetcorn
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SWEET_BERRIES:
+    source-name: 油炸的甜浆果
+    name: Fried sweet berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_SWEET_POTATO:
+    source-name: 油炸的甘薯
+    name: Fried Sweet Potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_TARRAGON:
+    source-name: 油炸的龙蒿
+    name: Fried Tarragon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_THYME:
+    source-name: 油炸的百里香
+    name: Fried Thyme
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_TOMATO:
+    source-name: 油炸的番茄
+    name: Fried Tomato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_TURMERIC:
+    source-name: 油炸的姜黄
+    name: Fried Turmeric
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_TURNIP:
+    source-name: 油炸的大头菜
+    name: Fried Turnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_VANILLA:
+    source-name: 油炸的香子兰
+    name: Fried Vanilla
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_WASABI:
+    source-name: 油炸的山萮菜
+    name: Fried Wasabi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRIED_WHEAT:
+    source-name: 油炸的小麦
+    name: Fried wheat
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_FRUIT_SALAD:
+    source-name: 水果沙拉
+    name: Fruit Salad
+  CLT_FUGU:
+    source-name: 河豚
+    name: Fugu
+  CLT_GARDEN_CLOCHE:
+    source-name: 园艺玻璃罩
+    name: Garden Cloche
+  CLT_GARLIC:
+    source-name: 大蒜
+    name: Garlic
+  CLT_GARLIC_BUTTER_MUSHROOMS:
+    source-name: 蒜蓉黄油蘑菇
+    name: Garlic Butter Mushrooms
+  CLT_GINGER:
+    source-name: 姜
+    name: Ginger
+  CLT_GRAPE:
+    source-name: 葡萄
+    name: Grape
+  CLT_GRAPE_JELLY:
+    source-name: 葡萄酱
+    name: Grape Jelly
+  CLT_GREEN_APPLE:
+    source-name: 青苹果
+    name: Green Apple
+  CLT_GREEN_BEANS:
+    source-name: 四季豆
+    name: Green Beans
+  CLT_GREEN_ONION:
+    source-name: 嫩葱
+    name: Green Onion
+  CLT_GRILLED_APPLE:
+    source-name: 烤制的苹果
+    name: Grilled apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_APRICOT:
+    source-name: 烤制的杏子
+    name: Grilled Apricot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_ARTICHOKE:
+    source-name: 烤制的洋蓟
+    name: Grilled Artichoke
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_ASPARAGUS:
+    source-name: 烤制的芦笋
+    name: Grilled Asparagus
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_AUBERGINE:
+    source-name: 烤制的茄冰蕉
+    name: Grilled Aubergine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_AVOCADO:
+    source-name: 烤制的鳄梨
+    name: Grilled Avocado
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BANANA:
+    source-name: 烤制的香蕉
+    name: Grilled Banana
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BASIL:
+    source-name: 烤制的罗勒
+    name: Grilled Basil
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BAY_LEAF:
+    source-name: 烤制的香叶
+    name: Grilled Bay Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BEEF:
+    source-name: 烤制的生牛肉
+    name: Grilled beef
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BEETROOT:
+    source-name: 烤制的甜菜根
+    name: Grilled beetroot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BELL_PEPPER:
+    source-name: 烤制的甜椒
+    name: Grilled Bell Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BLACK_BEANS:
+    source-name: 烤制的黑豆
+    name: Grilled Black Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BREAD:
+    source-name: 烤制的面包
+    name: Grilled bread
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BROCCOLI:
+    source-name: 烤制的西兰花
+    name: Grilled Broccoli
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BROWN_MUSHROOM:
+    source-name: 烤制的棕色蘑菇
+    name: Grilled brown mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_BRUSSELS_SPROUTS:
+    source-name: 烤制的球芽甘蓝
+    name: Grilled Brussels Sprouts
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CABBAGE:
+    source-name: 烤制的卷心菜
+    name: Grilled Cabbage
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CARROT:
+    source-name: 烤制的胡萝卜
+    name: Grilled carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CAULIFLOWER:
+    source-name: 烤制的花椰菜
+    name: Grilled Cauliflower
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CAYENNE_PEPPER:
+    source-name: 烤制的卡宴辣椒
+    name: Grilled Cayenne Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CELERIAC:
+    source-name: 烤制的块根芹
+    name: Grilled Celeriac
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CELERY:
+    source-name: 烤制的芹菜
+    name: Grilled Celery
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CHERRY:
+    source-name: 烤制的樱桃
+    name: Grilled Cherry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CHESTNUT:
+    source-name: 烤制的板栗
+    name: Grilled Chestnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CHICKEN:
+    source-name: 烤制的生鸡肉
+    name: Grilled chicken
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CHICKPEAS:
+    source-name: 烤制的鹰嘴豆
+    name: Grilled Chickpeas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CHICORY:
+    source-name: 烤制的菊苣
+    name: Grilled Chicory
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CHILLY_PEPPER:
+    source-name: 烤制的辣椒
+    name: Grilled Chilly Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CHIVES:
+    source-name: 烤制的韭菜
+    name: Grilled Chives
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CHORUS_FRUIT:
+    source-name: 烤制的紫颂果
+    name: Grilled chorus fruit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CILANTRO:
+    source-name: 烤制的香菜
+    name: Grilled Cilantro
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CINNAMON:
+    source-name: 烤制的肉桂
+    name: Grilled Cinnamon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CLOVE:
+    source-name: 烤制的丁香
+    name: Grilled Clove
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_COCOA_BEANS:
+    source-name: 烤制的可可豆
+    name: Grilled cocoa beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_COD:
+    source-name: 烤制的生鳕鱼
+    name: Grilled cod
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_COURGETTE:
+    source-name: 烤制的西葫芦
+    name: Grilled Courgette
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CUCUMBER:
+    source-name: 烤制的黄瓜
+    name: Grilled Cucumber
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CUMIN:
+    source-name: 烤制的孜然
+    name: Grilled Cumin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_CURRY_LEAF:
+    source-name: 烤制的咖喱叶
+    name: Grilled Curry Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_DILL:
+    source-name: 烤制的莳萝
+    name: Grilled Dill
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_EGG:
+    source-name: 烤制的鸡蛋
+    name: Grilled egg
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_ENCHANTED_GOLDEN_APPLE:
+    source-name: 烤制的附魔金苹果
+    name: Grilled enchanted golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_FENNEL:
+    source-name: 烤制的茴香
+    name: Grilled Fennel
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GARLIC:
+    source-name: 烤制的大蒜
+    name: Grilled Garlic
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GINGER:
+    source-name: 烤制的姜
+    name: Grilled Ginger
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GLOW_BERRIES:
+    source-name: 烤制的发光浆果
+    name: Grilled glow berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GOLDEN_APPLE:
+    source-name: 烤制的金苹果
+    name: Grilled golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GOLDEN_CARROT:
+    source-name: 烤制的金胡萝卜
+    name: Grilled golden carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GRAPE:
+    source-name: 烤制的葡萄
+    name: Grilled Grape
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GREEN_APPLE:
+    source-name: 烤制的青苹果
+    name: Grilled Green Apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GREEN_BEANS:
+    source-name: 烤制的四季豆
+    name: Grilled Green Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_GREEN_ONION:
+    source-name: 烤制的嫩葱
+    name: Grilled Green Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_HAZELNUT:
+    source-name: 烤制的榛子
+    name: Grilled Hazelnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_HORSERADISH:
+    source-name: 烤制的辣根
+    name: Grilled Horseradish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_JALAPENO:
+    source-name: 烤制的墨西哥胡椒
+    name: Grilled Jalapeno
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_JASMINE:
+    source-name: 烤制的茉莉
+    name: Grilled Jasmine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_JUNIPER_BERRY:
+    source-name: 烤制的杜松子
+    name: Grilled Juniper Berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_KAFFIR_LIME:
+    source-name: 烤制的泰国青柠叶
+    name: Grilled Kaffir Lime Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_KALE:
+    source-name: 烤制的羽衣甘蓝
+    name: Grilled Kale
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_KELP:
+    source-name: 烤制的海带
+    name: Grilled kelp
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_KIWI:
+    source-name: 烤制的奇异果
+    name: Grilled Kiwi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_LAVENDER:
+    source-name: 烤制的薰衣草
+    name: Grilled Lavender
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_LEEK:
+    source-name: 烤制的韭葱
+    name: Grilled Leek
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_LEMON:
+    source-name: 烤制的柠檬
+    name: Grilled Lemon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_LETTUCE:
+    source-name: 烤制的生菜
+    name: Grilled Lettuce
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_LICORICE:
+    source-name: 烤制的甘草
+    name: Grilled Licorice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_LIME:
+    source-name: 烤制的酸橙
+    name: Grilled Lime
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_MACE:
+    source-name: 烤制的肉豆蔻
+    name: Grilled Mace
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_MANGO:
+    source-name: 烤制的芒果
+    name: Grilled Mango
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_MARJORAM:
+    source-name: 烤制的马郁兰
+    name: Grilled Marjoram
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_MARROW:
+    source-name: 烤制的嫩葫芦
+    name: Grilled Marrow
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_MELON:
+    source-name: 烤制的西瓜
+    name: Grilled melon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_MINT:
+    source-name: 烤制的薄荷
+    name: Grilled Mint
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_MUSTARD_SEEDS:
+    source-name: 烤制的芥菜种子
+    name: Grilled Mustard Seeds
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_MUTTON:
+    source-name: 烤制的生羊肉
+    name: Grilled mutton
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_NETTLES:
+    source-name: 烤制的荨麻
+    name: Grilled Nettles
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_OKRA:
+    source-name: 烤制的秋葵
+    name: Grilled Okra
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_ONION:
+    source-name: 烤制的洋葱
+    name: Grilled Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_ORANGE:
+    source-name: 烤制的橘子
+    name: Grilled Orange
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_OREGANO:
+    source-name: 烤制的牛至
+    name: Grilled Oregano
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PARSLEY:
+    source-name: 烤制的欧芹
+    name: Grilled Parsley
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PARSNIP:
+    source-name: 烤制的欧洲防风草
+    name: Grilled Parsnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PEA:
+    source-name: 烤制的豌豆
+    name: Grilled Peas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PEACH:
+    source-name: 烤制的桃子
+    name: Grilled Peach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PEANUT:
+    source-name: 烤制的花生
+    name: Grilled Peanut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PEAR:
+    source-name: 烤制的梨
+    name: Grilled Pear
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PECAN:
+    source-name: 烤制的山核桃
+    name: Grilled Pecan
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PEPPER:
+    source-name: 烤制的黑胡椒
+    name: Grilled Black Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PEPPERONI:
+    source-name: 烤制的意大利香肠
+    name: Grilled Pepperoni
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PINEAPPLE:
+    source-name: 烤制的菠萝
+    name: Grilled Pineapple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PINTO_BEANS:
+    source-name: 烤制的斑豆
+    name: Grilled Pinto Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PORKCHOP:
+    source-name: 烤制的生猪排
+    name: Grilled porkchop
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_POTATO:
+    source-name: 烤制的马铃薯
+    name: Grilled potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PUFFERFISH:
+    source-name: 烤制的河豚
+    name: Grilled pufferfish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_PUMPKIN:
+    source-name: 烤制的南瓜
+    name: Grilled pumpkin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RABBIT:
+    source-name: 烤制的生兔肉
+    name: Grilled rabbit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RADDISH:
+    source-name: 烤制的小红萝卜
+    name: Grilled Raddish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RADICCHIO:
+    source-name: 烤制的菊苣
+    name: Grilled Radicchio
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RAPESEED:
+    source-name: 烤制的油菜
+    name: Grilled Rapeseed
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RED_MUSHROOM:
+    source-name: 烤制的红色蘑菇
+    name: Grilled red mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RHUBARB:
+    source-name: 烤制的大黄
+    name: Grilled Rhubarb
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RICE:
+    source-name: 烤制的大米
+    name: Grilled Rice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_ROSEMARY:
+    source-name: 烤制的迷迭香
+    name: Grilled Rosemary
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_ROTTEN_FLESH:
+    source-name: 烤制的腐肉
+    name: Grilled rotten flesh
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RUNNER_BEANS:
+    source-name: 烤制的红花菜豆
+    name: Grilled Runner Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_RUTABAGA:
+    source-name: 烤制的芜菁甘蓝
+    name: Grilled Rutabaga
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SALMON:
+    source-name: 烤制的生鲑鱼
+    name: Grilled salmon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SALMON_SALAD:
+    source-name: 烤三文鱼沙拉
+    name: Grilled Salmon Salad
+  CLT_GRILLED_SASSAFRAS:
+    source-name: 烤制的黄樟
+    name: Grilled Sassafras
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SHALLOT:
+    source-name: 烤制的青葱
+    name: Grilled Shallot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SHISO:
+    source-name: 烤制的紫苏
+    name: Grilled Shiso
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SOY_BEANS:
+    source-name: 烤制的大豆
+    name: Grilled Soy Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SPINACH:
+    source-name: 烤制的菠菜
+    name: Grilled Spinach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_STAR_ANISE:
+    source-name: 烤制的八角
+    name: Grilled Star Anise
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_STRAWBERRY:
+    source-name: 烤制的草莓
+    name: Grilled Strawberry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SUGAR:
+    source-name: 烤制的糖
+    name: Grilled sugar
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SWEETCORN:
+    source-name: 烤制的甜玉米
+    name: Grilled Sweetcorn
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SWEET_BERRIES:
+    source-name: 烤制的甜浆果
+    name: Grilled sweet berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_SWEET_POTATO:
+    source-name: 烤制的甘薯
+    name: Grilled Sweet Potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_TARRAGON:
+    source-name: 烤制的龙蒿
+    name: Grilled Tarragon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_THYME:
+    source-name: 烤制的百里香
+    name: Grilled Thyme
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_TOMATO:
+    source-name: 烤制的番茄
+    name: Grilled Tomato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_TURMERIC:
+    source-name: 烤制的姜黄
+    name: Grilled Turmeric
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_TURNIP:
+    source-name: 烤制的大头菜
+    name: Grilled Turnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_VANILLA:
+    source-name: 烤制的香子兰
+    name: Grilled Vanilla
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_WASABI:
+    source-name: 烤制的山萮菜
+    name: Grilled Wasabi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GRILLED_WHEAT:
+    source-name: 烤制的小麦
+    name: Grilled wheat
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_APPLE:
+    source-name: 剁碎的苹果
+    name: Ground apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_APRICOT:
+    source-name: 剁碎的杏子
+    name: Ground Apricot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_ARTICHOKE:
+    source-name: 剁碎的洋蓟
+    name: Ground Artichoke
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_ASPARAGUS:
+    source-name: 剁碎的芦笋
+    name: Ground Asparagus
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_AUBERGINE:
+    source-name: 剁碎的茄冰蕉
+    name: Ground Aubergine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_AVOCADO:
+    source-name: 剁碎的鳄梨
+    name: Ground Avocado
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BANANA:
+    source-name: 剁碎的香蕉
+    name: Ground Banana
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BASIL:
+    source-name: 剁碎的罗勒
+    name: Ground Basil
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BAY_LEAF:
+    source-name: 剁碎的香叶
+    name: Ground Bay Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BEEF:
+    source-name: 剁碎的生牛肉
+    name: Ground beef
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BEETROOT:
+    source-name: 剁碎的甜菜根
+    name: Ground beetroot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BELL_PEPPER:
+    source-name: 剁碎的甜椒
+    name: Ground Bell Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BLACK_BEANS:
+    source-name: 剁碎的黑豆
+    name: Ground Black Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BREAD:
+    source-name: 剁碎的面包
+    name: Ground bread
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BROCCOLI:
+    source-name: 剁碎的西兰花
+    name: Ground Broccoli
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BROWN_MUSHROOM:
+    source-name: 剁碎的棕色蘑菇
+    name: Ground brown mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_BRUSSELS_SPROUTS:
+    source-name: 剁碎的球芽甘蓝
+    name: Ground Brussels Sprouts
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CABBAGE:
+    source-name: 剁碎的卷心菜
+    name: Ground Cabbage
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CARROT:
+    source-name: 剁碎的胡萝卜
+    name: Ground carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CAULIFLOWER:
+    source-name: 剁碎的花椰菜
+    name: Ground Cauliflower
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CAYENNE_PEPPER:
+    source-name: 剁碎的卡宴辣椒
+    name: Ground Cayenne Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CELERIAC:
+    source-name: 剁碎的块根芹
+    name: Ground Celeriac
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CELERY:
+    source-name: 剁碎的芹菜
+    name: Ground Celery
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CHERRY:
+    source-name: 剁碎的樱桃
+    name: Ground Cherry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CHESTNUT:
+    source-name: 剁碎的板栗
+    name: Ground Chestnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CHICKEN:
+    source-name: 剁碎的生鸡肉
+    name: Ground chicken
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CHICKPEAS:
+    source-name: 剁碎的鹰嘴豆
+    name: Ground Chickpeas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CHICORY:
+    source-name: 剁碎的菊苣
+    name: Ground Chicory
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CHILLY_PEPPER:
+    source-name: 剁碎的辣椒
+    name: Ground Chilly Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CHIVES:
+    source-name: 剁碎的韭菜
+    name: Ground Chives
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CHORUS_FRUIT:
+    source-name: 剁碎的紫颂果
+    name: Ground chorus fruit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CILANTRO:
+    source-name: 剁碎的香菜
+    name: Ground Cilantro
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CINNAMON:
+    source-name: 剁碎的肉桂
+    name: Ground Cinnamon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CLOVE:
+    source-name: 剁碎的丁香
+    name: Ground Clove
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_COCOA_BEANS:
+    source-name: 剁碎的可可豆
+    name: Ground cocoa beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_COD:
+    source-name: 剁碎的生鳕鱼
+    name: Ground cod
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_COURGETTE:
+    source-name: 剁碎的西葫芦
+    name: Ground Courgette
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CUCUMBER:
+    source-name: 剁碎的黄瓜
+    name: Ground Cucumber
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CUMIN:
+    source-name: 剁碎的孜然
+    name: Ground Cumin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_CURRY_LEAF:
+    source-name: 剁碎的咖喱叶
+    name: Ground Curry Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_DILL:
+    source-name: 剁碎的莳萝
+    name: Ground Dill
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_EGG:
+    source-name: 剁碎的鸡蛋
+    name: Ground egg
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_ENCHANTED_GOLDEN_APPLE:
+    source-name: 剁碎的附魔金苹果
+    name: Ground enchanted golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_FENNEL:
+    source-name: 剁碎的茴香
+    name: Ground Fennel
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GARLIC:
+    source-name: 剁碎的大蒜
+    name: Ground Garlic
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GINGER:
+    source-name: 剁碎的姜
+    name: Ground Ginger
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GLOW_BERRIES:
+    source-name: 剁碎的发光浆果
+    name: Ground glow berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GOLDEN_APPLE:
+    source-name: 剁碎的金苹果
+    name: Ground golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GOLDEN_CARROT:
+    source-name: 剁碎的金胡萝卜
+    name: Ground golden carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GRAPE:
+    source-name: 剁碎的葡萄
+    name: Ground Grape
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GREEN_APPLE:
+    source-name: 剁碎的青苹果
+    name: Ground Green Apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GREEN_BEANS:
+    source-name: 剁碎的四季豆
+    name: Ground Green Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_GREEN_ONION:
+    source-name: 剁碎的嫩葱
+    name: Ground Green Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_HAZELNUT:
+    source-name: 剁碎的榛子
+    name: Ground Hazelnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_HORSERADISH:
+    source-name: 剁碎的辣根
+    name: Ground Horseradish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_JALAPENO:
+    source-name: 剁碎的墨西哥胡椒
+    name: Ground Jalapeno
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_JASMINE:
+    source-name: 剁碎的茉莉
+    name: Ground Jasmine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_JUNIPER_BERRY:
+    source-name: 剁碎的杜松子
+    name: Ground Juniper Berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_KAFFIR_LIME:
+    source-name: 剁碎的泰国青柠叶
+    name: Ground Kaffir Lime Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_KALE:
+    source-name: 剁碎的羽衣甘蓝
+    name: Ground Kale
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_KELP:
+    source-name: 剁碎的海带
+    name: Ground kelp
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_KIWI:
+    source-name: 剁碎的奇异果
+    name: Ground Kiwi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_LAVENDER:
+    source-name: 剁碎的薰衣草
+    name: Ground Lavender
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_LEEK:
+    source-name: 剁碎的韭葱
+    name: Ground Leek
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_LEMON:
+    source-name: 剁碎的柠檬
+    name: Ground Lemon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_LETTUCE:
+    source-name: 剁碎的生菜
+    name: Ground Lettuce
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_LICORICE:
+    source-name: 剁碎的甘草
+    name: Ground Licorice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_LIME:
+    source-name: 剁碎的酸橙
+    name: Ground Lime
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_MACE:
+    source-name: 剁碎的肉豆蔻
+    name: Ground Mace
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_MANGO:
+    source-name: 剁碎的芒果
+    name: Ground Mango
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_MARJORAM:
+    source-name: 剁碎的马郁兰
+    name: Ground Marjoram
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_MARROW:
+    source-name: 剁碎的嫩葫芦
+    name: Ground Marrow
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_MELON:
+    source-name: 剁碎的西瓜
+    name: Ground melon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_MINT:
+    source-name: 剁碎的薄荷
+    name: Ground Mint
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_MUSTARD_SEEDS:
+    source-name: 剁碎的芥菜种子
+    name: Ground Mustard Seeds
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_MUTTON:
+    source-name: 剁碎的生羊肉
+    name: Ground mutton
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_NETTLES:
+    source-name: 剁碎的荨麻
+    name: Ground Nettles
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_OKRA:
+    source-name: 剁碎的秋葵
+    name: Ground Okra
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_ONION:
+    source-name: 剁碎的洋葱
+    name: Ground Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_ORANGE:
+    source-name: 剁碎的橘子
+    name: Ground Orange
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_OREGANO:
+    source-name: 剁碎的牛至
+    name: Ground Oregano
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PARSLEY:
+    source-name: 剁碎的欧芹
+    name: Ground Parsley
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PARSNIP:
+    source-name: 剁碎的欧洲防风草
+    name: Ground Parsnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PEA:
+    source-name: 剁碎的豌豆
+    name: Ground Peas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PEACH:
+    source-name: 剁碎的桃子
+    name: Ground Peach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PEANUT:
+    source-name: 剁碎的花生
+    name: Ground Peanut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PEAR:
+    source-name: 剁碎的梨
+    name: Ground Pear
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PECAN:
+    source-name: 剁碎的山核桃
+    name: Ground Pecan
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PEPPER:
+    source-name: 剁碎的黑胡椒
+    name: Ground Black Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PEPPERONI:
+    source-name: 剁碎的意大利香肠
+    name: Ground Pepperoni
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PINEAPPLE:
+    source-name: 剁碎的菠萝
+    name: Ground Pineapple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PINTO_BEANS:
+    source-name: 剁碎的斑豆
+    name: Ground Pinto Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PORKCHOP:
+    source-name: 剁碎的生猪排
+    name: Ground porkchop
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_POTATO:
+    source-name: 剁碎的马铃薯
+    name: Ground potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PUFFERFISH:
+    source-name: 剁碎的河豚
+    name: Ground pufferfish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_PUMPKIN:
+    source-name: 剁碎的南瓜
+    name: Ground pumpkin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RABBIT:
+    source-name: 剁碎的生兔肉
+    name: Ground rabbit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RADDISH:
+    source-name: 剁碎的小红萝卜
+    name: Ground Raddish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RADICCHIO:
+    source-name: 剁碎的菊苣
+    name: Ground Radicchio
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RAPESEED:
+    source-name: 剁碎的油菜
+    name: Ground Rapeseed
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RED_MUSHROOM:
+    source-name: 剁碎的红色蘑菇
+    name: Ground red mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RHUBARB:
+    source-name: 剁碎的大黄
+    name: Ground Rhubarb
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RICE:
+    source-name: 剁碎的大米
+    name: Ground Rice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_ROSEMARY:
+    source-name: 剁碎的迷迭香
+    name: Ground Rosemary
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_ROTTEN_FLESH:
+    source-name: 剁碎的腐肉
+    name: Ground rotten flesh
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RUNNER_BEANS:
+    source-name: 剁碎的红花菜豆
+    name: Ground Runner Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_RUTABAGA:
+    source-name: 剁碎的芜菁甘蓝
+    name: Ground Rutabaga
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SALMON:
+    source-name: 剁碎的生鲑鱼
+    name: Ground salmon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SASSAFRAS:
+    source-name: 剁碎的黄樟
+    name: Ground Sassafras
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SHALLOT:
+    source-name: 剁碎的青葱
+    name: Ground Shallot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SHISO:
+    source-name: 剁碎的紫苏
+    name: Ground Shiso
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SOY_BEANS:
+    source-name: 剁碎的大豆
+    name: Ground Soy Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SPINACH:
+    source-name: 剁碎的菠菜
+    name: Ground Spinach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_STAR_ANISE:
+    source-name: 剁碎的八角
+    name: Ground Star Anise
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_STRAWBERRY:
+    source-name: 剁碎的草莓
+    name: Ground Strawberry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SUGAR:
+    source-name: 剁碎的糖
+    name: Ground sugar
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SWEETCORN:
+    source-name: 剁碎的甜玉米
+    name: Ground Sweetcorn
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SWEET_BERRIES:
+    source-name: 剁碎的甜浆果
+    name: Ground sweet berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_SWEET_POTATO:
+    source-name: 剁碎的甘薯
+    name: Ground Sweet Potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_TARRAGON:
+    source-name: 剁碎的龙蒿
+    name: Ground Tarragon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_THYME:
+    source-name: 剁碎的百里香
+    name: Ground Thyme
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_TOMATO:
+    source-name: 剁碎的番茄
+    name: Ground Tomato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_TURMERIC:
+    source-name: 剁碎的姜黄
+    name: Ground Turmeric
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_TURNIP:
+    source-name: 剁碎的大头菜
+    name: Ground Turnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_VANILLA:
+    source-name: 剁碎的香子兰
+    name: Ground Vanilla
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_WASABI:
+    source-name: 剁碎的山萮菜
+    name: Ground Wasabi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_GROUND_WHEAT:
+    source-name: 剁碎的小麦
+    name: Ground wheat
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_HAZELNUT:
+    source-name: 榛子
+    name: Hazelnut
+  CLT_HORSERADISH:
+    source-name: 辣根
+    name: Horseradish
+  CLT_JALAPENO:
+    source-name: 墨西哥胡椒
+    name: Jalapeno
+  CLT_JASMINE:
+    source-name: 茉莉
+    name: Jasmine
+  CLT_JUNIPER_BERRY:
+    source-name: 杜松子
+    name: Juniper Berries
+  CLT_KAFFIR_LIME:
+    source-name: 泰国青柠叶
+    name: Kaffir Lime Leaf
+  CLT_KALE:
+    source-name: 羽衣甘蓝
+    name: Kale
+  CLT_KETCHUP:
+    source-name: 蕃茄酱
+    name: Ketchup
+  CLT_KEY_LIME_PIE:
+    source-name: 青柠派
+    name: Key Lime Pie
+  CLT_KIWI:
+    source-name: 奇异果
+    name: Kiwi
+  CLT_LASAGNA:
+    source-name: 宽面
+    name: Lasagna
+  CLT_LAVENDER:
+    source-name: 薰衣草
+    name: Lavender
+  CLT_LEEK:
+    source-name: 韭葱
+    name: Leek
+  CLT_LEMON:
+    source-name: 柠檬
+    name: Lemon
+  CLT_LEMON_DROP:
+    source-name: 柠檬糖
+    name: Lemon Drop
+  CLT_LETTUCE:
+    source-name: 生菜
+    name: Lettuce
+  CLT_LICORICE:
+    source-name: 甘草
+    name: Licorice
+  CLT_LIME:
+    source-name: 酸橙
+    name: Lime
+  CLT_MACE:
+    source-name: 肉豆蔻
+    name: Mace
+  CLT_MANGO:
+    source-name: 芒果
+    name: Mango
+  CLT_MARJORAM:
+    source-name: 马郁兰
+    name: Marjoram
+  CLT_MARROW:
+    source-name: 嫩葫芦
+    name: Marrow
+  CLT_MASHED_APPLE:
+    source-name: 捣碎的苹果
+    name: Mashed apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_APRICOT:
+    source-name: 捣碎的杏子
+    name: Mashed Apricot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_ARTICHOKE:
+    source-name: 捣碎的洋蓟
+    name: Mashed Artichoke
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_ASPARAGUS:
+    source-name: 捣碎的芦笋
+    name: Mashed Asparagus
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_AUBERGINE:
+    source-name: 捣碎的茄冰蕉
+    name: Mashed Aubergine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_AVOCADO:
+    source-name: 捣碎的鳄梨
+    name: Mashed Avocado
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BANANA:
+    source-name: 捣碎的香蕉
+    name: Mashed Banana
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BASIL:
+    source-name: 捣碎的罗勒
+    name: Mashed Basil
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BAY_LEAF:
+    source-name: 捣碎的香叶
+    name: Mashed Bay Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BEEF:
+    source-name: 捣碎的生牛肉
+    name: Mashed beef
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BEETROOT:
+    source-name: 捣碎的甜菜根
+    name: Mashed beetroot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BELL_PEPPER:
+    source-name: 捣碎的甜椒
+    name: Mashed Bell Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BLACK_BEANS:
+    source-name: 捣碎的黑豆
+    name: Mashed Black Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BREAD:
+    source-name: 捣碎的面包
+    name: Mashed bread
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BROCCOLI:
+    source-name: 捣碎的西兰花
+    name: Mashed Broccoli
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BROWN_MUSHROOM:
+    source-name: 捣碎的棕色蘑菇
+    name: Mashed brown mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_BRUSSELS_SPROUTS:
+    source-name: 捣碎的球芽甘蓝
+    name: Mashed Brussels Sprouts
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CABBAGE:
+    source-name: 捣碎的卷心菜
+    name: Mashed Cabbage
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CARROT:
+    source-name: 捣碎的胡萝卜
+    name: Mashed carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CAULIFLOWER:
+    source-name: 捣碎的花椰菜
+    name: Mashed Cauliflower
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CAYENNE_PEPPER:
+    source-name: 捣碎的卡宴辣椒
+    name: Mashed Cayenne Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CELERIAC:
+    source-name: 捣碎的块根芹
+    name: Mashed Celeriac
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CELERY:
+    source-name: 捣碎的芹菜
+    name: Mashed Celery
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CHERRY:
+    source-name: 捣碎的樱桃
+    name: Mashed Cherry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CHESTNUT:
+    source-name: 捣碎的板栗
+    name: Mashed Chestnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CHICKEN:
+    source-name: 捣碎的生鸡肉
+    name: Mashed chicken
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CHICKPEAS:
+    source-name: 捣碎的鹰嘴豆
+    name: Mashed Chickpeas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CHICORY:
+    source-name: 捣碎的菊苣
+    name: Mashed Chicory
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CHILLY_PEPPER:
+    source-name: 捣碎的辣椒
+    name: Mashed Chilly Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CHIVES:
+    source-name: 捣碎的韭菜
+    name: Mashed Chives
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CHORUS_FRUIT:
+    source-name: 捣碎的紫颂果
+    name: Mashed chorus fruit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CILANTRO:
+    source-name: 捣碎的香菜
+    name: Mashed Cilantro
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CINNAMON:
+    source-name: 捣碎的肉桂
+    name: Mashed Cinnamon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CLOVE:
+    source-name: 捣碎的丁香
+    name: Mashed Clove
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_COCOA_BEANS:
+    source-name: 捣碎的可可豆
+    name: Mashed cocoa beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_COD:
+    source-name: 捣碎的生鳕鱼
+    name: Mashed cod
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_COURGETTE:
+    source-name: 捣碎的西葫芦
+    name: Mashed Courgette
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CUCUMBER:
+    source-name: 捣碎的黄瓜
+    name: Mashed Cucumber
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CUMIN:
+    source-name: 捣碎的孜然
+    name: Mashed Cumin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_CURRY_LEAF:
+    source-name: 捣碎的咖喱叶
+    name: Mashed Curry Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_DILL:
+    source-name: 捣碎的莳萝
+    name: Mashed Dill
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_EGG:
+    source-name: 捣碎的鸡蛋
+    name: Mashed egg
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_ENCHANTED_GOLDEN_APPLE:
+    source-name: 捣碎的附魔金苹果
+    name: Mashed enchanted golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_FENNEL:
+    source-name: 捣碎的茴香
+    name: Mashed Fennel
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GARLIC:
+    source-name: 捣碎的大蒜
+    name: Mashed Garlic
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GINGER:
+    source-name: 捣碎的姜
+    name: Mashed Ginger
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GLOW_BERRIES:
+    source-name: 捣碎的发光浆果
+    name: Mashed glow berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GOLDEN_APPLE:
+    source-name: 捣碎的金苹果
+    name: Mashed golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GOLDEN_CARROT:
+    source-name: 捣碎的金胡萝卜
+    name: Mashed golden carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GRAPE:
+    source-name: 捣碎的葡萄
+    name: Mashed Grape
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GREEN_APPLE:
+    source-name: 捣碎的青苹果
+    name: Mashed Green Apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GREEN_BEANS:
+    source-name: 捣碎的四季豆
+    name: Mashed Green Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_GREEN_ONION:
+    source-name: 捣碎的嫩葱
+    name: Mashed Green Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_HAZELNUT:
+    source-name: 捣碎的榛子
+    name: Mashed Hazelnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_HORSERADISH:
+    source-name: 捣碎的辣根
+    name: Mashed Horseradish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_JALAPENO:
+    source-name: 捣碎的墨西哥胡椒
+    name: Mashed Jalapeno
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_JASMINE:
+    source-name: 捣碎的茉莉
+    name: Mashed Jasmine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_JUNIPER_BERRY:
+    source-name: 捣碎的杜松子
+    name: Mashed Juniper Berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_KAFFIR_LIME:
+    source-name: 捣碎的泰国青柠叶
+    name: Mashed Kaffir Lime Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_KALE:
+    source-name: 捣碎的羽衣甘蓝
+    name: Mashed Kale
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_KELP:
+    source-name: 捣碎的海带
+    name: Mashed kelp
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_KIWI:
+    source-name: 捣碎的奇异果
+    name: Mashed Kiwi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_LAVENDER:
+    source-name: 捣碎的薰衣草
+    name: Mashed Lavender
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_LEEK:
+    source-name: 捣碎的韭葱
+    name: Mashed Leek
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_LEMON:
+    source-name: 捣碎的柠檬
+    name: Mashed Lemon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_LETTUCE:
+    source-name: 捣碎的生菜
+    name: Mashed Lettuce
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_LICORICE:
+    source-name: 捣碎的甘草
+    name: Mashed Licorice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_LIME:
+    source-name: 捣碎的酸橙
+    name: Mashed Lime
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_MACE:
+    source-name: 捣碎的肉豆蔻
+    name: Mashed Mace
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_MANGO:
+    source-name: 捣碎的芒果
+    name: Mashed Mango
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_MARJORAM:
+    source-name: 捣碎的马郁兰
+    name: Mashed Marjoram
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_MARROW:
+    source-name: 捣碎的嫩葫芦
+    name: Mashed Marrow
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_MELON:
+    source-name: 捣碎的西瓜
+    name: Mashed melon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_MINT:
+    source-name: 捣碎的薄荷
+    name: Mashed Mint
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_MUSTARD_SEEDS:
+    source-name: 捣碎的芥菜种子
+    name: Mashed Mustard Seeds
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_MUTTON:
+    source-name: 捣碎的生羊肉
+    name: Mashed mutton
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_NETTLES:
+    source-name: 捣碎的荨麻
+    name: Mashed Nettles
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_OKRA:
+    source-name: 捣碎的秋葵
+    name: Mashed Okra
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_ONION:
+    source-name: 捣碎的洋葱
+    name: Mashed Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_ORANGE:
+    source-name: 捣碎的橘子
+    name: Mashed Orange
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_OREGANO:
+    source-name: 捣碎的牛至
+    name: Mashed Oregano
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PARSLEY:
+    source-name: 捣碎的欧芹
+    name: Mashed Parsley
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PARSNIP:
+    source-name: 捣碎的欧洲防风草
+    name: Mashed Parsnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PEA:
+    source-name: 捣碎的豌豆
+    name: Mashed Peas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PEACH:
+    source-name: 捣碎的桃子
+    name: Mashed Peach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PEANUT:
+    source-name: 捣碎的花生
+    name: Mashed Peanut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PEAR:
+    source-name: 捣碎的梨
+    name: Mashed Pear
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PECAN:
+    source-name: 捣碎的山核桃
+    name: Mashed Pecan
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PEPPER:
+    source-name: 捣碎的黑胡椒
+    name: Mashed Black Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PEPPERONI:
+    source-name: 捣碎的意大利香肠
+    name: Mashed Pepperoni
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PINEAPPLE:
+    source-name: 捣碎的菠萝
+    name: Mashed Pineapple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PINTO_BEANS:
+    source-name: 捣碎的斑豆
+    name: Mashed Pinto Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PORKCHOP:
+    source-name: 捣碎的生猪排
+    name: Mashed porkchop
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_POTATO:
+    source-name: 捣碎的马铃薯
+    name: Mashed potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PUFFERFISH:
+    source-name: 捣碎的河豚
+    name: Mashed pufferfish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_PUMPKIN:
+    source-name: 捣碎的南瓜
+    name: Mashed pumpkin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RABBIT:
+    source-name: 捣碎的生兔肉
+    name: Mashed rabbit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RADDISH:
+    source-name: 捣碎的小红萝卜
+    name: Mashed Raddish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RADICCHIO:
+    source-name: 捣碎的菊苣
+    name: Mashed Radicchio
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RAPESEED:
+    source-name: 捣碎的油菜
+    name: Mashed Rapeseed
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RED_MUSHROOM:
+    source-name: 捣碎的红色蘑菇
+    name: Mashed red mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RHUBARB:
+    source-name: 捣碎的大黄
+    name: Mashed Rhubarb
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RICE:
+    source-name: 捣碎的大米
+    name: Mashed Rice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_ROSEMARY:
+    source-name: 捣碎的迷迭香
+    name: Mashed Rosemary
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_ROTTEN_FLESH:
+    source-name: 捣碎的腐肉
+    name: Mashed rotten flesh
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RUNNER_BEANS:
+    source-name: 捣碎的红花菜豆
+    name: Mashed Runner Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_RUTABAGA:
+    source-name: 捣碎的芜菁甘蓝
+    name: Mashed Rutabaga
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SALMON:
+    source-name: 捣碎的生鲑鱼
+    name: Mashed salmon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SASSAFRAS:
+    source-name: 捣碎的黄樟
+    name: Mashed Sassafras
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SHALLOT:
+    source-name: 捣碎的青葱
+    name: Mashed Shallot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SHISO:
+    source-name: 捣碎的紫苏
+    name: Mashed Shiso
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SOY_BEANS:
+    source-name: 捣碎的大豆
+    name: Mashed Soy Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SPINACH:
+    source-name: 捣碎的菠菜
+    name: Mashed Spinach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_STAR_ANISE:
+    source-name: 捣碎的八角
+    name: Mashed Star Anise
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_STRAWBERRY:
+    source-name: 捣碎的草莓
+    name: Mashed Strawberry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SUGAR:
+    source-name: 捣碎的糖
+    name: Mashed sugar
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SWEETCORN:
+    source-name: 捣碎的甜玉米
+    name: Mashed Sweetcorn
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SWEET_BERRIES:
+    source-name: 捣碎的甜浆果
+    name: Mashed sweet berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_SWEET_POTATO:
+    source-name: 捣碎的甘薯
+    name: Mashed Sweet Potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_TARRAGON:
+    source-name: 捣碎的龙蒿
+    name: Mashed Tarragon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_THYME:
+    source-name: 捣碎的百里香
+    name: Mashed Thyme
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_TOMATO:
+    source-name: 捣碎的番茄
+    name: Mashed Tomato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_TURMERIC:
+    source-name: 捣碎的姜黄
+    name: Mashed Turmeric
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_TURNIP:
+    source-name: 捣碎的大头菜
+    name: Mashed Turnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_VANILLA:
+    source-name: 捣碎的香子兰
+    name: Mashed Vanilla
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_WASABI:
+    source-name: 捣碎的山萮菜
+    name: Mashed Wasabi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MASHED_WHEAT:
+    source-name: 捣碎的小麦
+    name: Mashed wheat
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_MAYONNAISE:
+    source-name: 蛋黄酱
+    name: Mayonnaise
+  CLT_MEATBALLS:
+    source-name: 肉球
+    name: Meatballs
+  CLT_MEATLOAF:
+    source-name: 肉饼
+    name: Meatloaf
+  CLT_MINT:
+    source-name: 薄荷
+    name: Mint
+  CLT_MUSTARD:
+    source-name: 芥末
+    name: Mustard
+  CLT_MUSTARD_SEEDS:
+    source-name: 芥菜种子
+    name: Mustard Seeds
+  CLT_NETTLES:
+    source-name: 荨麻
+    name: Nettles
+  CLT_OKRA:
+    source-name: 秋葵
+    name: Okra
+  CLT_ONION:
+    source-name: 洋葱
+    name: Onion
+  CLT_ORANGE:
+    source-name: 橘子
+    name: Orange
+  CLT_ORANGE_JUICE:
+    source-name: 橙汁
+    name: Orange Juice
+  CLT_OREGANO:
+    source-name: 牛至
+    name: Oregano
+  CLT_PARSLEY:
+    source-name: 欧芹
+    name: Parsley
+  CLT_PARSNIP:
+    source-name: 欧洲防风草
+    name: Parsnip
+  CLT_PASTA:
+    source-name: 意大利通心粉
+    name: Pasta
+  CLT_PEA:
+    source-name: 豌豆
+    name: Peas
+  CLT_PEACH:
+    source-name: 桃子
+    name: Peach
+  CLT_PEANUT:
+    source-name: 花生
+    name: Peanut
+  CLT_PEANUT_BUTTER:
+    source-name: 花生酱
+    name: Peanut Butter
+  CLT_PEANUT_BUTTER_JELLY_SANDWICH:
+    source-name: 花生酱果冻三明治
+    name: Peanut Butter Jelly Sandwich
+  CLT_PEAR:
+    source-name: 梨
+    name: Pear
+  CLT_PECAN:
+    source-name: 山核桃
+    name: Pecan
+  CLT_PECAN_PIE:
+    source-name: 山核桃派
+    name: Pecan Pie
+  CLT_PEPPER:
+    source-name: 黑胡椒
+    name: Black Pepper
+  CLT_PEPPERONI:
+    source-name: 意大利香肠
+    name: Pepperoni
+  CLT_PICO_DE_GALLO:
+    source-name: 墨西哥莎莎酱
+    name: Pico de Gallo
+  CLT_PIE_CRUST:
+    source-name: 馅饼皮
+    name: Pie Crust
+  CLT_PINEAPPLE:
+    source-name: 菠萝
+    name: Pineapple
+  CLT_PINTO_BEANS:
+    source-name: 斑豆
+    name: Pinto Beans
+  CLT_PIZZA_CHEESE:
+    source-name: 芝士披萨
+    name: Cheese Pizza
+  CLT_PIZZA_MUSHROOM:
+    source-name: 蘑菇披萨
+    name: Mushroom Pizza
+  CLT_PIZZA_PEPPERONI:
+    source-name: 意大利香肠披萨
+    name: Pepperoni Pizza
+  CLT_PLANT_AIR:
+    source-name: '农耕工艺 - 原始植物: 空气'
+    name: 'Primal Plant: Air'
+  CLT_PLANT_ANALYSER:
+    source-name: 植物分析仪
+    name: Plant Analyser
+  CLT_PLANT_DARKNESS:
+    source-name: '农耕工艺 - 原始植物: 黑暗'
+    name: 'Primal Plant: Darkness'
+  CLT_PLANT_EARTH:
+    source-name: '农耕工艺 - 原始植物: 大地'
+    name: 'Primal Plant: Earth'
+  CLT_PLANT_LIGHT:
+    source-name: '农耕工艺 - 原始植物: 光明'
+    name: 'Primal Plant: Light'
+  CLT_PLANT_POWER:
+    source-name: '农耕工艺 - 原始植物: 力量'
+    name: 'Primal Plant: Power'
+  CLT_RADDISH:
+    source-name: 小红萝卜
+    name: Raddish
+  CLT_RADICCHIO:
+    source-name: 菊苣
+    name: Radicchio
+  CLT_RAMEN_BEEF:
+    source-name: 牛肉拉面
+    name: Ramen (Beef)
+  CLT_RAMEN_BEEF_HEARTY:
+    source-name: 丰盛的牛肉拉面
+    name: Ramen (Beef) (Hearty)
+  CLT_RAMEN_CHICKEN:
+    source-name: 鸡肉拉面
+    name: Ramen (Chicken)
+  CLT_RAMEN_CHICKEN_HEARTY:
+    source-name: 丰盛的鸡肉拉面
+    name: Ramen (Chicken) (Hearty)
+  CLT_RAMEN_SEAFOOD:
+    source-name: 海鲜拉面
+    name: Ramen (Seafood)
+  CLT_RAMEN_SEAFOOD_HEARTY:
+    source-name: 丰盛的海鲜拉面
+    name: Ramen (Seafood) (Hearty)
+  CLT_RAPESEED:
+    source-name: 油菜
+    name: Rapeseed
+  CLT_RHUBARB:
+    source-name: 大黄
+    name: Rhubarb
+  CLT_RICE:
+    source-name: 大米
+    name: Rice
+  CLT_ROSEMARY:
+    source-name: 迷迭香
+    name: Rosemary
+  CLT_RUNNER_BEANS:
+    source-name: 红花菜豆
+    name: Runner Beans
+  CLT_RUTABAGA:
+    source-name: 芜菁甘蓝
+    name: Rutabaga
+  CLT_SALMON_NIGIRI:
+    source-name: 三文鱼寿司
+    name: Salmon Nigiri
+  CLT_SASSAFRAS:
+    source-name: 黄樟
+    name: Sassafras
+  CLT_SAUSAGE:
+    source-name: 香肠
+    name: Sausage
+  CLT_SEED_PACK:
+    source-name: 种子袋
+    name: Seed Pack
+  CLT_SHAKSHUKA:
+    source-name: 沙卡蔬卡
+    name: Shakshuka
+  CLT_SHALLOT:
+    source-name: 青葱
+    name: Shallot
+  CLT_SHEPHERDS_PIE:
+    source-name: 牧羊人派
+    name: Shepherds Pie
+  CLT_SHISO:
+    source-name: 紫苏
+    name: Shiso
+  CLT_SLICED_APPLE:
+    source-name: 切片的苹果
+    name: Sliced apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_APRICOT:
+    source-name: 切片的杏子
+    name: Sliced Apricot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_ARTICHOKE:
+    source-name: 切片的洋蓟
+    name: Sliced Artichoke
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_ASPARAGUS:
+    source-name: 切片的芦笋
+    name: Sliced Asparagus
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_AUBERGINE:
+    source-name: 切片的茄冰蕉
+    name: Sliced Aubergine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_AVOCADO:
+    source-name: 切片的鳄梨
+    name: Sliced Avocado
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BANANA:
+    source-name: 切片的香蕉
+    name: Sliced Banana
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BASIL:
+    source-name: 切片的罗勒
+    name: Sliced Basil
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BAY_LEAF:
+    source-name: 切片的香叶
+    name: Sliced Bay Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BEEF:
+    source-name: 切片的生牛肉
+    name: Sliced beef
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BEETROOT:
+    source-name: 切片的甜菜根
+    name: Sliced beetroot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BELL_PEPPER:
+    source-name: 切片的甜椒
+    name: Sliced Bell Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BLACK_BEANS:
+    source-name: 切片的黑豆
+    name: Sliced Black Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BREAD:
+    source-name: 切片的面包
+    name: Sliced bread
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BROCCOLI:
+    source-name: 切片的西兰花
+    name: Sliced Broccoli
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BROWN_MUSHROOM:
+    source-name: 切片的棕色蘑菇
+    name: Sliced brown mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_BRUSSELS_SPROUTS:
+    source-name: 切片的球芽甘蓝
+    name: Sliced Brussels Sprouts
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CABBAGE:
+    source-name: 切片的卷心菜
+    name: Sliced Cabbage
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CARROT:
+    source-name: 切片的胡萝卜
+    name: Sliced carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CAULIFLOWER:
+    source-name: 切片的花椰菜
+    name: Sliced Cauliflower
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CAYENNE_PEPPER:
+    source-name: 切片的卡宴辣椒
+    name: Sliced Cayenne Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CELERIAC:
+    source-name: 切片的块根芹
+    name: Sliced Celeriac
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CELERY:
+    source-name: 切片的芹菜
+    name: Sliced Celery
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CHERRY:
+    source-name: 切片的樱桃
+    name: Sliced Cherry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CHESTNUT:
+    source-name: 切片的板栗
+    name: Sliced Chestnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CHICKEN:
+    source-name: 切片的生鸡肉
+    name: Sliced chicken
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CHICKPEAS:
+    source-name: 切片的鹰嘴豆
+    name: Sliced Chickpeas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CHICORY:
+    source-name: 切片的菊苣
+    name: Sliced Chicory
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CHILLY_PEPPER:
+    source-name: 切片的辣椒
+    name: Sliced Chilly Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CHIVES:
+    source-name: 切片的韭菜
+    name: Sliced Chives
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CHORUS_FRUIT:
+    source-name: 切片的紫颂果
+    name: Sliced chorus fruit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CILANTRO:
+    source-name: 切片的香菜
+    name: Sliced Cilantro
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CINNAMON:
+    source-name: 切片的肉桂
+    name: Sliced Cinnamon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CLOVE:
+    source-name: 切片的丁香
+    name: Sliced Clove
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_COCOA_BEANS:
+    source-name: 切片的可可豆
+    name: Sliced cocoa beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_COD:
+    source-name: 切片的生鳕鱼
+    name: Sliced cod
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_COURGETTE:
+    source-name: 切片的西葫芦
+    name: Sliced Courgette
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CUCUMBER:
+    source-name: 切片的黄瓜
+    name: Sliced Cucumber
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CUMIN:
+    source-name: 切片的孜然
+    name: Sliced Cumin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_CURRY_LEAF:
+    source-name: 切片的咖喱叶
+    name: Sliced Curry Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_DILL:
+    source-name: 切片的莳萝
+    name: Sliced Dill
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_EGG:
+    source-name: 切片的鸡蛋
+    name: Sliced egg
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_ENCHANTED_GOLDEN_APPLE:
+    source-name: 切片的附魔金苹果
+    name: Sliced enchanted golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_FENNEL:
+    source-name: 切片的茴香
+    name: Sliced Fennel
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GARLIC:
+    source-name: 切片的大蒜
+    name: Sliced Garlic
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GINGER:
+    source-name: 切片的姜
+    name: Sliced Ginger
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GLOW_BERRIES:
+    source-name: 切片的发光浆果
+    name: Sliced glow berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GOLDEN_APPLE:
+    source-name: 切片的金苹果
+    name: Sliced golden apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GOLDEN_CARROT:
+    source-name: 切片的金胡萝卜
+    name: Sliced golden carrot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GRAPE:
+    source-name: 切片的葡萄
+    name: Sliced Grape
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GREEN_APPLE:
+    source-name: 切片的青苹果
+    name: Sliced Green Apple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GREEN_BEANS:
+    source-name: 切片的四季豆
+    name: Sliced Green Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_GREEN_ONION:
+    source-name: 切片的嫩葱
+    name: Sliced Green Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_HAZELNUT:
+    source-name: 切片的榛子
+    name: Sliced Hazelnut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_HORSERADISH:
+    source-name: 切片的辣根
+    name: Sliced Horseradish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_JALAPENO:
+    source-name: 切片的墨西哥胡椒
+    name: Sliced Jalapeno
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_JASMINE:
+    source-name: 切片的茉莉
+    name: Sliced Jasmine
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_JUNIPER_BERRY:
+    source-name: 切片的杜松子
+    name: Sliced Juniper Berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_KAFFIR_LIME:
+    source-name: 切片的泰国青柠叶
+    name: Sliced Kaffir Lime Leaf
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_KALE:
+    source-name: 切片的羽衣甘蓝
+    name: Sliced Kale
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_KELP:
+    source-name: 切片的海带
+    name: Sliced kelp
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_KIWI:
+    source-name: 切片的奇异果
+    name: Sliced Kiwi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_LAVENDER:
+    source-name: 切片的薰衣草
+    name: Sliced Lavender
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_LEEK:
+    source-name: 切片的韭葱
+    name: Sliced Leek
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_LEMON:
+    source-name: 切片的柠檬
+    name: Sliced Lemon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_LETTUCE:
+    source-name: 切片的生菜
+    name: Sliced Lettuce
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_LICORICE:
+    source-name: 切片的甘草
+    name: Sliced Licorice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_LIME:
+    source-name: 切片的酸橙
+    name: Sliced Lime
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_MACE:
+    source-name: 切片的肉豆蔻
+    name: Sliced Mace
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_MANGO:
+    source-name: 切片的芒果
+    name: Sliced Mango
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_MARJORAM:
+    source-name: 切片的马郁兰
+    name: Sliced Marjoram
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_MARROW:
+    source-name: 切片的嫩葫芦
+    name: Sliced Marrow
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_MELON:
+    source-name: 切片的西瓜
+    name: Sliced melon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_MINT:
+    source-name: 切片的薄荷
+    name: Sliced Mint
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_MUSTARD_SEEDS:
+    source-name: 切片的芥菜种子
+    name: Sliced Mustard Seeds
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_MUTTON:
+    source-name: 切片的生羊肉
+    name: Sliced mutton
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_NETTLES:
+    source-name: 切片的荨麻
+    name: Sliced Nettles
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_OKRA:
+    source-name: 切片的秋葵
+    name: Sliced Okra
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_ONION:
+    source-name: 切片的洋葱
+    name: Sliced Onion
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_ORANGE:
+    source-name: 切片的橘子
+    name: Sliced Orange
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_OREGANO:
+    source-name: 切片的牛至
+    name: Sliced Oregano
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PARSLEY:
+    source-name: 切片的欧芹
+    name: Sliced Parsley
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PARSNIP:
+    source-name: 切片的欧洲防风草
+    name: Sliced Parsnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PEA:
+    source-name: 切片的豌豆
+    name: Sliced Peas
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PEACH:
+    source-name: 切片的桃子
+    name: Sliced Peach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PEANUT:
+    source-name: 切片的花生
+    name: Sliced Peanut
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PEAR:
+    source-name: 切片的梨
+    name: Sliced Pear
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PECAN:
+    source-name: 切片的山核桃
+    name: Sliced Pecan
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PEPPER:
+    source-name: 切片的黑胡椒
+    name: Sliced Black Pepper
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PEPPERONI:
+    source-name: 切片的意大利香肠
+    name: Sliced Pepperoni
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PINEAPPLE:
+    source-name: 切片的菠萝
+    name: Sliced Pineapple
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PINTO_BEANS:
+    source-name: 切片的斑豆
+    name: Sliced Pinto Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PORKCHOP:
+    source-name: 切片的生猪排
+    name: Sliced porkchop
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_POTATO:
+    source-name: 切片的马铃薯
+    name: Sliced potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PUFFERFISH:
+    source-name: 切片的河豚
+    name: Sliced pufferfish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_PUMPKIN:
+    source-name: 切片的南瓜
+    name: Sliced pumpkin
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RABBIT:
+    source-name: 切片的生兔肉
+    name: Sliced rabbit
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RADDISH:
+    source-name: 切片的小红萝卜
+    name: Sliced Raddish
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RADICCHIO:
+    source-name: 切片的菊苣
+    name: Sliced Radicchio
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RAPESEED:
+    source-name: 切片的油菜
+    name: Sliced Rapeseed
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RED_MUSHROOM:
+    source-name: 切片的红色蘑菇
+    name: Sliced red mushroom
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RHUBARB:
+    source-name: 切片的大黄
+    name: Sliced Rhubarb
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RICE:
+    source-name: 切片的大米
+    name: Sliced Rice
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_ROSEMARY:
+    source-name: 切片的迷迭香
+    name: Sliced Rosemary
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_ROTTEN_FLESH:
+    source-name: 切片的腐肉
+    name: Sliced rotten flesh
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RUNNER_BEANS:
+    source-name: 切片的红花菜豆
+    name: Sliced Runner Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_RUTABAGA:
+    source-name: 切片的芜菁甘蓝
+    name: Sliced Rutabaga
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SALMON:
+    source-name: 切片的生鲑鱼
+    name: Sliced salmon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SASSAFRAS:
+    source-name: 切片的黄樟
+    name: Sliced Sassafras
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SHALLOT:
+    source-name: 切片的青葱
+    name: Sliced Shallot
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SHISO:
+    source-name: 切片的紫苏
+    name: Sliced Shiso
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SOY_BEANS:
+    source-name: 切片的大豆
+    name: Sliced Soy Beans
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SPINACH:
+    source-name: 切片的菠菜
+    name: Sliced Spinach
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_STAR_ANISE:
+    source-name: 切片的八角
+    name: Sliced Star Anise
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_STRAWBERRY:
+    source-name: 切片的草莓
+    name: Sliced Strawberry
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SUGAR:
+    source-name: 切片的糖
+    name: Sliced sugar
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SWEETCORN:
+    source-name: 切片的甜玉米
+    name: Sliced Sweetcorn
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SWEET_BERRIES:
+    source-name: 切片的甜浆果
+    name: Sliced sweet berries
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_SWEET_POTATO:
+    source-name: 切片的甘薯
+    name: Sliced Sweet Potato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_TARRAGON:
+    source-name: 切片的龙蒿
+    name: Sliced Tarragon
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_THYME:
+    source-name: 切片的百里香
+    name: Sliced Thyme
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_TOMATO:
+    source-name: 切片的番茄
+    name: Sliced Tomato
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_TURMERIC:
+    source-name: 切片的姜黄
+    name: Sliced Turmeric
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_TURNIP:
+    source-name: 切片的大头菜
+    name: Sliced Turnip
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_VANILLA:
+    source-name: 切片的香子兰
+    name: Sliced Vanilla
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_WASABI:
+    source-name: 切片的山萮菜
+    name: Sliced Wasabi
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SLICED_WHEAT:
+    source-name: 切片的小麦
+    name: Sliced wheat
+    source-lore:
+    - ''
+    - ''
+    - 副产品
+    lore:
+    - ''
+    - ''
+    - By-Product
+  CLT_SOFT_BOILED_EGG:
+    source-name: 水煮蛋
+    name: Soft Boiled Egg
+  CLT_SOYLENT:
+    source-name: Soylent
+    name: Soylent
+  CLT_SOY_BEANS:
+    source-name: 大豆
+    name: Soy Beans
+  CLT_SPAGHETTI:
+    source-name: 意大利面
+    name: Spaghetti
+  CLT_SPAGHETTI_AND_MEATBALLS:
+    source-name: 肉球意大利面
+    name: Spaghetti and Meatballs
+  CLT_SPINACH:
+    source-name: 菠菜
+    name: Spinach
+  CLT_STAR_ANISE:
+    source-name: 八角
+    name: Star Anise
+  CLT_STRAWBERRY:
+    source-name: 草莓
+    name: Strawberry
+  CLT_STRAWBERRY_JELLY:
+    source-name: 草莓酱
+    name: Strawberry Jelly
+  CLT_SUGARED_SKULL:
+    source-name: 加糖的骷髅头
+    name: Sugared Skull
+  CLT_SWEETCORN:
+    source-name: 甜玉米
+    name: Sweetcorn
+  CLT_SWEET_BEEHIVE:
+    source-name: 甜蜂巢
+    name: Sweet Beehive
+  CLT_SWEET_POTATO:
+    source-name: 甘薯
+    name: Sweet Potato
+  CLT_TAQUITO:
+    source-name: 塔基托
+    name: Taquito
+  CLT_TARRAGON:
+    source-name: 龙蒿
+    name: Tarragon
+  CLT_TATER_TOTS:
+    source-name: 土豆饼
+    name: Tater Tots
+  CLT_THYME:
+    source-name: 百里香
+    name: Thyme
+  CLT_TOMATO:
+    source-name: 番茄
+    name: Tomato
+  CLT_TORTILLAS:
+    source-name: 玉米粉圆饼
+    name: Tortillas
+  CLT_TURMERIC:
+    source-name: 姜黄
+    name: Turmeric
+  CLT_TURNIP:
+    source-name: 大头菜
+    name: Turnip
+  CLT_VANILLA:
+    source-name: 香子兰
+    name: Vanilla
+  CLT_WASABI:
+    source-name: 山萮菜
+    name: Wasabi
+  CLT_WITHER_ROSE_SALAD:
+    source-name: 凋灵玫瑰沙拉
+    name: Wither Rose Salad

@@ -40,6 +40,7 @@ public final class ResourcePackInstaller {
     public static final String FD_PACK_DIRECTORY = "cer_fd_gui";
     public static final String CUSTOMCROPS_PACK_DIRECTORY = "cer_ccrops_gui";
     public static final String CULTIVATION_PACK_DIRECTORY = "cer_cultivation_gui";
+    public static final String VANILLA_PACK_DIRECTORY = "cer_vanilla_gui";
     public static final String API_PACK_DIRECTORY = "cer_api_gui";
     public static final String MANAGEMENT_PACK_DIRECTORY = "cer_manage_gui";
     public static final String RECIPE_BOOK_PACK_DIRECTORY = "cer_recipe_book";
@@ -49,11 +50,11 @@ public final class ResourcePackInstaller {
      * 扩展 JAR 安装，不能由核心补齐为空的回退资源包。
      */
     public static final List<String> REQUIRED_GUI_PACKS = List.of(
-            CULTIVATION_PACK_DIRECTORY,
+            CULTIVATION_PACK_DIRECTORY, VANILLA_PACK_DIRECTORY,
             API_PACK_DIRECTORY,
             MANAGEMENT_PACK_DIRECTORY);
     public static final List<String> REQUIRED_CORE_PACKS = Platform.current().items().resources().requiredCorePacks(
-            List.of(CULTIVATION_PACK_DIRECTORY, API_PACK_DIRECTORY,
+            List.of(CULTIVATION_PACK_DIRECTORY, VANILLA_PACK_DIRECTORY, API_PACK_DIRECTORY,
                     MANAGEMENT_PACK_DIRECTORY, RECIPE_BOOK_PACK_DIRECTORY));
 
     private ResourcePackInstaller() {}
@@ -197,7 +198,7 @@ public final class ResourcePackInstaller {
                 }
             }
             StringBuilder metadata = new StringBuilder()
-                    .append("author: CraftEngineRecipe\n")
+                    .append("author: CraftEngineRecipe,che1s\n")
                     .append("version: ").append(version == null || version.isBlank() ? "1" : version).append("\n")
                     .append("description: CraftEngineRecipe managed resource bundle\n")
                     .append("namespace: cer_bundle\n")
@@ -266,12 +267,6 @@ public final class ResourcePackInstaller {
                 Files.deleteIfExists(path);
             }
         }
-    }
-
-    /** 删除早期测试结构，避免旧 menu.yml 与 pages/ 混入新的 menu/ 声明文件。 */
-    static void removeLegacyMenuLayouts(Path packRoot) throws IOException {
-        Files.deleteIfExists(packRoot.resolve("menu.yml"));
-        deleteRecursively(packRoot.resolve("pages"));
     }
 
     private static int replenish(Path jarPath, Path localRoot, String packDirectory,

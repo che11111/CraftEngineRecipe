@@ -55,9 +55,9 @@ class ExternalRecipeServiceTest {
 
     @Test
     void sourceDirectoriesAreDiscoverableForThirdPartyProviders() {
-        assertEquals(Map.of("private-output", "private_alchemy"),
+        assertEquals(Map.of("custom-output", "custom_source"),
                 ExternalRecipeService.sourceDirectoryIndex(List.of(
-                        provider("private_alchemy", "private-output"))));
+                        provider("custom_source", "custom-output"))));
 
         assertThrows(IllegalArgumentException.class, () ->
                 ExternalRecipeService.sourceDirectoryIndex(List.of(

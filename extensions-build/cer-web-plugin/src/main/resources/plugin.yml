@@ -1,0 +1,12 @@
+name: CERWeb
+author: che1s
+version: '${project.version}'
+main: dev.che1s.cerweb.WebPlugin
+api-version: '1.21'
+depend: [CraftEngineRecipe, CraftEngine]
+folia-supported: true
+commands:
+  cerweb:
+    usage: /cerweb export
+    description: Export the current CER recipe index to a static website
+    permission: craftenginerecipe.admin

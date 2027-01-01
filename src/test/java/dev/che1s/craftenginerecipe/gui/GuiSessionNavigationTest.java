@@ -5,6 +5,7 @@ import dev.che1s.craftenginerecipe.recipe.RecipeEntry;
 import net.momirealms.craftengine.core.item.recipe.RecipeType;
 import net.momirealms.craftengine.core.util.Key;
 import org.junit.jupiter.api.Test;
+import org.bukkit.event.inventory.InventoryCloseEvent;
 
 import java.util.List;
 
@@ -18,6 +19,14 @@ class GuiSessionNavigationTest {
     private static final Key CATEGORY = Key.of("test:child");
     private static final Key PARENT = Key.of("test:parent");
     private static final Key ITEM = Key.of("test:result");
+
+    @Test
+    void finalPluginAndUnknownCloseReasonsKeepTheRememberedPage() {
+        assertTrue(BrowserService.rememberOnFinalClose(InventoryCloseEvent.Reason.PLAYER));
+        assertTrue(BrowserService.rememberOnFinalClose(InventoryCloseEvent.Reason.PLUGIN));
+        assertTrue(BrowserService.rememberOnFinalClose(InventoryCloseEvent.Reason.UNKNOWN));
+        assertFalse(BrowserService.rememberOnFinalClose(InventoryCloseEvent.Reason.DISCONNECT));
+    }
 
     @Test
     void enteringWorkstationPreservesCraftEngineNavigation() throws ReflectiveOperationException {

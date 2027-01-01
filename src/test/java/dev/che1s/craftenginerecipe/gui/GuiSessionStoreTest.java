@@ -43,13 +43,21 @@ class GuiSessionStoreTest {
     }
 
     @Test
+    void oldWorkstationSnapshotsDefaultToTheFirstDirectoryPosition() {
+        var restored = GuiSessionStore.parseSnapshot("workstation-id: minecraft:crafting\nworkstation-page: 2\n");
+        assertEquals(0, restored.workstationOffset());
+        assertEquals(2, restored.workstationPage());
+        assertEquals(null, restored.workstationFolder());
+    }
+
+    @Test
     void sessionSnapshotsRoundTripThroughTheDatabasePayload() {
         GuiSession.Snapshot snapshot = new GuiSession.Snapshot(
                 "test:category", 3, "test:parent", true,
                 "farmersdelight:cooking", 2, "soup",
                 "test:result", 1, false, true,
                 List.of(new GuiSession.HistoryPage("test:previous", true, 2, false)),
-                4, "鳕鱼");
+                4, "鳕鱼", 8, "processing/heat", "farming/bakery", null);
 
         GuiSession.Snapshot restored = GuiSessionStore.parseSnapshot(
                 GuiSessionStore.snapshotYaml(snapshot));

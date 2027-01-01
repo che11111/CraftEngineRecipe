@@ -1,0 +1,8 @@
+source-label: "{ru_RU}"
+station.name: "Slimefun · {station}"
+recipe.title: "<white>Slimefun·{station}</white>"
+recipe.station-title: "<white>Slimefun·{station}</white>"
+note.type: "<gray>Тип рецепта: {type}</gray>"
+note.group: "<gray>Группа предметов: {group}</gray>"
+note.research: "<gray>Исследование: {research}</gray>"
+note.amount: "<gray>Всего требуется: {amount}</gray>"

@@ -1,4 +1,4 @@
-# Generated ja_JP translation.
+# 自动生成的 ja_JP 翻译。 / Generated ja_JP translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
   debug-usage: '<#E4D397>使用法: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
@@ -34,9 +34,10 @@ messages:
   player-only: <#E58B8B>このコマンドはプレイヤーのみが使用できます。</#E58B8B>
   recipe-book-disabled: <#E58B8B>CER レシピブック機能は無効です。</#E58B8B>
   recipe-book-not-ready: <#E4D397>レシピブックのアイテムはまだ準備できていません。CraftEngine の読み込み後にもう一度お試しください。</#E4D397>
+  recipes-loading: <#E4D397>レシピ索引を初回構築しています。開く前にしばらくお待ちください。/cer debug status で進捗を確認できます。</#E4D397>
   recipe-book-given: <#98C69A>CER レシピブックを受け取りました。</#98C69A>
   recipe-book-given-other: <#98C69A>{player} に CER レシピブックを渡しました。</#98C69A>
-  recipe-book-give-usage: '<#E4D397>使用法: /cer givebook &lt;プレイヤー名&gt;</#E4D397>'
+  recipe-book-give-usage: '<#E4D397>使用法: /cer givebook \<プレイヤー名></#E4D397>'
   recipe-book-player-not-found: '<#E58B8B>プレイヤーが見つからないかオンラインではありません: {player}</#E58B8B>'
   offhand-empty: <#E58B8B>オフハンドが空です。</#E58B8B>
   offhand-item-unavailable: <#E58B8B>オフハンドのアイテムはレシピ索引にありません。</#E58B8B>
@@ -104,14 +105,14 @@ messages:
   api-integration-ready: <#98C69A>{recipes} レシピを追加しました。インデックスの準備ができました。</#98C69A>
   api-integration-updated: '<#79CFC9>API レシピ ソース {plugin} ({namespace}) 更新: {previous} -> {current} レシピ。インデックスが更新されました。</#79CFC9>'
   api-integration-unregistered: <#E58B8B>API レシピ ソース {plugin} ({namespace}) が登録されていません。 {recipes} レシピが削除され、インデックスが更新されました。</#E58B8B>
-  recipe-export-usage: '<#E4D397>Usage: /cer エクスポート &lt;拡張ソース ID|all></#E4D397>'
+  recipe-export-usage: '<#E4D397>Usage: /cer エクスポート \<拡張ソース ID|all></#E4D397>'
   recipe-export-started: <#E4D397>ソース プラグインを読み取り、レシピ ファイルを再生成しています。お待ちください。</#E4D397>
   recipe-export-complete: '<#98C69A>レシピのエクスポートが完了しました: {sources} ソース、{files} ファイル、および {recipes} レシピ。失敗: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>レシピ ソースは正常にエクスポートされませんでした: {failures}</#E58B8B>'
   reload-start: <#E4D397>再読み込みを開始しました。完了時に通知されます。</#E4D397>
   reload-success: <#98C69A>再読み込みが完了しました。</#98C69A>
   reload-failed: <#E58B8B>Rebuild が失敗したか、このリクエストは新しいリロードに置き換えられました。コンソールを確認してください。</#E58B8B>
-  reload-usage: '<#E4D397>使用法: /cer reload &lt;all|config|recipe></#E4D397>'
+  reload-usage: '<#E4D397>使用法: /cer reload \<all|config|recipe></#E4D397>'
   manage-usage: '<#E4D397>使用法: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>データの準備ができていません: {reason}</#E4D397>'
   not-ready-reason: データが初期化中、再構築中、または最後の再構築が失敗しました。お待ちください;必要に応じて、/cer reload all を実行し、コンソールを確認します。
@@ -127,6 +128,24 @@ messages:
 command:
   description: CraftEngineRecipe アイテム カテゴリ メニューを開く
 ui:
+  folders:
+    browse: "左クリック · フォルダーを開く"
+    move-tree: "持ち替えキー · フォルダーと中身を移動"
+    confirm: "ここに移動"
+    create: "新しいサブフォルダー"
+    name: "サブフォルダー名"
+    collision: "ここには同名のフォルダーがあります"
+    invalid: "有効なサブフォルダー名を入力してください"
+    back: "戻る"
+    manage-tooltip: "/cer manage に戻る"
+    subtree: "このフォルダーとすべての子項目を移動します。親フォルダーを指定するか、空欄で最上位へ移動します。"
+    vanilla: "バニラ"
+    stations: "{name}の作業台"
+    up: "親フォルダー"
+    move: "持ち替えキー · {path} を移動"
+    edit: "フォルダーを移動"
+    help: "/ で階層を区切ります。空欄で最上位に移動します。"
+    path: "移動先"
   legacy-form:
     edit-hint: 'クリックで編集、右クリックで逆順に切り替えます。'
     enter-text: 'チャットに新しい値を入力してください。/clear で消去、/cancel で取消。'
@@ -294,7 +313,7 @@ ui:
     integrations-name: '<#D8B278>レシピの提供元</#D8B278>'
     integrations-unsupported-name: <#D8B278>サポートされていない拡張機能</#D8B278>
     integrations-lore: '<#B8C0CC>レシピ提供元とリソースパックのカテゴリ設定を有効化</#B8C0CC>'
-    integrations-file: '<#8793A5>設定先: integrations.yml</#8793A5>'
+    integrations-file: '<#8793A5>設定先: extdata/{id}/integration.yml</#8793A5>'
     integrations-summary: <#8793A5>{plugins} サポートされているプラグインと {presets} リソース パック プリセットが検出されました</#8793A5>
     menu-packs-name: '<#D8B278>メニューのスタイル</#D8B278>'
     menu-packs-lore: '<#B8C0CC>プレイヤーメニューのスタイルを切り替えてプレビュー</#B8C0CC>'
@@ -351,8 +370,17 @@ ui:
     item-id: <#8793A5>{id}</#8793A5>
     item-toggle: <#79CFC9>クリックして表示を切り替えます</#79CFC9>
     workstation-id: <#8793A5>{id}</#8793A5>
-    workstation-use: '<#79CFC9>左クリック: このワークステーション ページを開きます</#79CFC9>'
     workstation-order: '<#E4D397>Shift+左: 上に移動 / Shift+右: 下に移動</#E4D397>'
+  extension-editor:
+    chat-help: "チャットのページ番号を押すと原文が入力されます。前後の引用符を残し、改行には \\n を使ってください。保存するとファイル全体に反映されます。機密項目のプレースホルダーは残してください。"
+    title: "拡張プラグイン設定"
+    page: "{page} / {total} ページ"
+    empty: "この拡張には編集できる設定ファイルがありません。"
+    help: "YAML とコメントを直接編集できます。ページを移動しても下書きは保持され、保存するとファイル全体に反映されます。パスワードなどのプレースホルダーは残してください。"
+    conflict: "ファイルが変更されました。戻って最新のファイルを開き直してから保存してください。"
+    protected: "機密項目とプレースホルダーは元の位置に残してください。認証情報はサーバー上のファイルで変更できます。"
+    invalid: "YAML の形式が正しくありません。インデント、引用符、キーの重複を確認してください。"
+    failed: "設定ファイルを読み書きできません。"
   config-editor:
     home-title: <bold><#D8B278>config.yml · 設定ホーム</#D8B278></bold>
     home-description: <#B8C0CC>設定カテゴリを選択してください。</#B8C0CC>
@@ -367,6 +395,7 @@ ui:
     cancel: <#E58B8B>キャンセル</#E58B8B>
     cancel-tooltip: <#B8C0CC>これらの変更を破棄して管理に戻ります</#B8C0CC>
     open-data: <#79CFC9>レシピ関連設定</#79CFC9>
+    open-extension: "<#79CFC9>拡張プラグイン設定</#79CFC9>"
     open-general: <#79CFC9>プラグイン設定</#79CFC9>
     open-page-tooltip: <#B8C0CC>このダイアログを保存せずに他の設定ページに切り替えます</#B8C0CC>
     open-recipe-book: <#79CFC9>レシピブック設定</#79CFC9>
@@ -480,6 +509,7 @@ ui:
       stonecutting: バニラ・ストーンカッター
       smithing: バニラ・鍛冶台
       brewing: バニラ・醸造スタンド
+      anvil: バニラ・金床
       cultivation: 栽培
     category-lore:
     - <#B8C0CC>クリックすると、このワークステーションのレシピ出力が表示されます</#B8C0CC>
@@ -496,6 +526,8 @@ ui:
     title-stonecutting: <#292D35>バニラ・ストーンカッター</#292D35>
     title-smithing: <#292D35>バニラ・鍛冶台</#292D35>
     title-brewing: <#292D35>バニラ・醸造スタンド</#292D35>
+    title-anvil: <#292D35>バニラ・金床</#292D35>
+    title-tree: <#292D35>バニラ・樹木</#292D35>
     title-none: <#292D35>レシピなし</#292D35>
   search:
     dialog-title: <bold><#D8B278>アイテムを検索</#D8B278></bold>
@@ -518,6 +550,8 @@ ui:
   vanilla-items:
     name: バニラアイテム
 logs:
+  recipe-layout-overflow: 'レシピ {recipe} はレイアウトの容量を超えています（入力 {inputs} 件、出力 {outputs} 件）。今回は既定のレイアウト {layout} で表示します。'
+  recipe-source-export-skipped: "{source} の出力をスキップし、既存のレシピファイルを読み込みます。{reason}"
   debug-export-failed: レシピ診断ファイルのエクスポートに失敗しました
   debug-report-failed: CER 診断レポートの書き込みに失敗しました
   recipe-source-ready: 'レシピソース {source} 更新: {count} レシピを表示します。ファイル: {files}'
@@ -580,3 +614,46 @@ headers:
     使用済みの条項は再ダウンロード後に削除され、他の条項は原属性を保持します
 
     適用されたエントリはリロード時に削除されます。他のエントリはそのプロパティを保持します'
+
+progress:
+  web-reload: "CERWeb 設定再読み込み"
+  web-export: "CERWeb サイト更新"
+  web-ftp: "CERWeb FTP 公開"
+  web-wait: "レシピ索引の準備待ち"
+  web-collect: "レシピを収集中"
+  web-icons: "アイテムアイコンを生成中"
+  web-pages: "レシピページを生成中"
+  web-write: "サイトデータを書き込み中"
+  web-queued: "アップロード待ち"
+  web-compare: "リモートファイルを比較中"
+  web-upload: "ファイルをアップロード中"
+  web-activate: "トップページを公開中"
+  web-retry: "再試行待ち"
+  config: "設定"
+  recipes: "レシピ"
+  catalog: "アイテム一覧"
+  prepare: "準備中"
+  resources: "リソース"
+  menus: "メニュー"
+  read: "ファイル読み込み"
+  names: "名前の収集"
+  index: "レシピ索引の構築"
+  compile: "検索索引の構築"
+  done: "完了"
+  failed: "失敗"
+  export: "エクスポート"
+  sources: "ソースの出力"
+item-command:
+  id: "<#E4D397>{id}</#E4D397>"
+  copy-id: "<#79CFC9><bold>[</bold>CER アイテム ID をコピー<bold>]</bold></#79CFC9>"
+  copy-open: "<#79CFC9><bold>[</bold>レシピを開くコマンドをコピー<bold>]</bold></#79CFC9>"
+  open: "<#98C69A><bold>[</bold>アイテムのレシピを開く<bold>]</bold></#98C69A>"
+  opened: "{player} に {id} のレシピを開きました"
+  failed: "{player} に {id} を開けませんでした"
+  copy-id-hover: "クリックでこのアイテムの CER ID をコピー"
+  copy-open-hover: "クリックでコマンドをコピー：{command}"
+  open-hover: "クリックでこのアイテムのレシピを開く"
+item-pick:
+  success: "アイテムを1個受け取りました"
+  full: "インベントリがいっぱいです"
+  unavailable: "取得できるアイテムがありません"

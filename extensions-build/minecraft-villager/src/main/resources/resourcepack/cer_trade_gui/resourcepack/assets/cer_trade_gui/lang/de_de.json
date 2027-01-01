@@ -1,0 +1,20 @@
+{
+  "entity.minecraft.villager.armorer": "Panzermacher",
+  "entity.minecraft.villager.butcher": "Metzger",
+  "entity.minecraft.villager.cartographer": "Kartograf",
+  "entity.minecraft.villager.cleric": "Geistlicher",
+  "entity.minecraft.villager.farmer": "Bauer",
+  "entity.minecraft.villager.fisherman": "Fischer",
+  "entity.minecraft.villager.fletcher": "Pfeilmacher",
+  "entity.minecraft.villager.leatherworker": "Gerber",
+  "entity.minecraft.villager.librarian": "Bibliothekar",
+  "entity.minecraft.villager.mason": "Maurer",
+  "entity.minecraft.villager.shepherd": "Schäfer",
+  "entity.minecraft.villager.toolsmith": "Grobschmied",
+  "entity.minecraft.villager.weaponsmith": "Waffenschmied",
+  "merchant.level.1": "Neuling",
+  "merchant.level.2": "Lehrling",
+  "merchant.level.3": "Geselle",
+  "merchant.level.4": "Experte",
+  "merchant.level.5": "Meister"
+}

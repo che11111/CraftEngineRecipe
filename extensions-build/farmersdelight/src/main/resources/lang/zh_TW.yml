@@ -1,4 +1,4 @@
-# Generated zh_TW translation from zh_CN.yml.
+# 依据 zh_CN.yml 生成 zh_TW 翻译。 / Generated zh_TW translation from zh_CN.yml.
 title.cooking_pot: 農夫樂事·烹飪鍋
 title.cooking_pot_group: 農夫樂事·烹飪鍋·{group}
 title.cutting_board: 農夫樂事·砧板
@@ -6,6 +6,7 @@ title.special: 農夫樂事·特殊配方
 title.skillet: 農夫樂事·煎鍋
 title.unknown_addon: 農夫樂事·附加配方
 title.addon_prefix: 農夫樂事·
+title.kaleidoscope_stockpot: "森羅物語·高湯鍋"
 addon.keg: 發酵桶
 addon.grill: 烤肉架
 addon.skewer: 配料盆

@@ -1,13 +1,11 @@
-# Generated de_DE translation from en_US.yml.
+# 依据 en_US.yml 生成 de_DE 翻译。 / Generated de_DE translation from en_US.yml.
 separator: ', '
 title.station: CustomCrops·{pot}
 title.recipe: CustomCrops·{suffix}
 title.suffix.default: Topf
-title.suffix.aquatic_crops: Hydroponischer Topf
 title.suffix.nether: Nethertopf
 title.suffix.end: Endtopf
 pot.default: Topf
-pot.aquatic_crops: Hydroponischer Topf
 pot.nether: Nethertopf
 pot.end: Endtopf
 season.spring: Frühling

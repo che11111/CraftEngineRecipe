@@ -2,6 +2,8 @@ package dev.che1s.craftenginerecipe.gui;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
+import dev.che1s.craftenginerecipe.api.CerItemId;
+import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.category.CategoryApplyPromptService;
 import dev.che1s.craftenginerecipe.category.CategoryGraph;
 import dev.che1s.craftenginerecipe.category.CategoryNamespaces;
@@ -9,9 +11,11 @@ import dev.che1s.craftenginerecipe.config.CerConfig;
 import dev.che1s.craftenginerecipe.config.IntegrationSettings;
 import dev.che1s.craftenginerecipe.config.MenuView;
 import dev.che1s.craftenginerecipe.config.WorkstationConfig;
+import dev.che1s.craftenginerecipe.config.NavigationFolders;
 import dev.che1s.craftenginerecipe.dialog.ButtonEditorDialogService;
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
 import dev.che1s.craftenginerecipe.integration.extension.ExtensionManager;
+import dev.che1s.craftenginerecipe.recipe.presentation.StationNames;
 import dev.che1s.craftenginerecipe.util.ButtonActions;
 import dev.che1s.craftenginerecipe.util.DisplayNames;
 import dev.che1s.craftenginerecipe.util.ItemBridge;
@@ -44,6 +48,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** 管理员配置中心：浏览和修改 categories*.yml 与 workstations.yml 的实际快照。 */
 final class ManagementBrowserService {
@@ -83,15 +89,25 @@ final class ManagementBrowserService {
         MENU_PACK_PREVIEW
     }
 
-    private record View(Page page, String namespace, String category, int contentPage) {
+    private record View(Page page, String namespace, String category, int contentPage, String folder, View parent) {
+        View(Page page, String namespace, String category, int contentPage) {
+            this(page, namespace, category, contentPage, "", null);
+        }
+
+        View child(Page page, String namespace, String category, String folder) {
+            return new View(page, namespace, category, 0, folder, this);
+        }
+
         static View home() {
             return new View(Page.HOME, null, null, 0);
         }
 
         View withPage(int page) {
-            return new View(this.page, this.namespace, this.category, Math.max(0, page));
+            return new View(this.page, this.namespace, this.category, Math.max(0, page), this.folder, this.parent);
         }
     }
+
+    private record ManagedEntry(String folder, Supplier<Item> item) {}
 
     private final CraftEngineRecipePlugin plugin;
     private final BrowserService browser;
@@ -162,11 +178,11 @@ final class ManagementBrowserService {
             return;
         }
         List<Item> content = switch (view.page()) {
-            case CATEGORIES -> this.categoryEntryItems(player, true);
-            case UNAPPLIED -> this.categoryEntryItems(player, false);
+            case CATEGORIES -> this.folderItems(player, view, NavigationFolders.Kind.CATEGORY, this.categoryEntries(player, true));
+            case UNAPPLIED -> this.categoryEntries(player, false).stream().map(entry -> entry.item().get()).toList();
             case HIDDEN_CATEGORIES -> this.hiddenCategoryItems(player, view.namespace());
             case CATEGORY_ITEMS -> this.categoryItemItems(player, view.namespace(), view.category());
-            case WORKSTATIONS -> this.workstationItems(player);
+            case WORKSTATIONS -> this.folderItems(player, view, NavigationFolders.Kind.WORKSTATION, this.workstationEntries(player));
             case INTEGRATIONS -> this.integrationItems(player);
             case UNSUPPORTED_INTEGRATIONS -> this.unsupportedIntegrationItems(player);
             case MENU_PACKS -> this.menuPackItems(player);
@@ -197,7 +213,8 @@ final class ManagementBrowserService {
         this.browser.openWindow(Window.builder().setViewer(player)
                 .setUpperGui(gui)
                 .setTitle(ui.mm(MANAGEMENT_TITLE_PREFIX
-                        + this.lang(player).text("ui.management.title", "category", title)))
+                        + this.lang(player).text("ui.management.title", "category", title))
+                        .append(view.folder().isEmpty() ? Component.empty() : Component.text(" · /" + view.folder())))
                 .build());
     }
 
@@ -593,18 +610,7 @@ final class ManagementBrowserService {
     }
 
     private ItemStack sourceIcon(Player player, String id) {
-        for (String candidate : this.plugin.extensions().integrationButtonIcons(id)) {
-            try {
-                ItemStack stack = ItemBridge.build(Key.of(candidate), player);
-                if (stack != null && !stack.getType().isAir()
-                        && stack.getType() != Material.BARRIER) {
-                    return stack;
-                }
-            } catch (IllegalArgumentException ignored) {
-                // 跳过无效候选，继续尝试后续声明的图标。
-            }
-        }
-        return new ItemStack(sourceMaterial(id));
+        return ItemBridge.firstAvailableIcon(this.plugin.extensions().integrationButtonIcons(id), player, sourceMaterial(id));
     }
 
     private List<String> availableExtensionIds() {
@@ -722,18 +728,27 @@ final class ManagementBrowserService {
         });
     }
 
-    private List<Item> categoryEntryItems(Player player, boolean applied) {
+    private List<ManagedEntry> categoryEntries(Player player, boolean applied) {
         CategoryNamespaces namespaces = this.plugin.data().namespaces();
         List<CategoryNamespaces.Entry> entries = applied
                 ? namespaces.entries() : namespaces.unappliedAllEntries();
-        List<Item> items = new ArrayList<>(entries.size());
+        List<ManagedEntry> items = new ArrayList<>(entries.size());
+        var tops = applied ? this.browser.allTopCategories() : List.<Category>of();
         for (int index = 0; index < entries.size(); index++) {
             CategoryNamespaces.Entry entry = entries.get(index);
             int entryIndex = index;
             if (entry instanceof CategoryNamespaces.NamespaceEntry namespace) {
-                items.add(this.namespaceItem(player, namespace, applied, entryIndex));
+                String folder = this.categoryFolder(entry);
+                items.add(new ManagedEntry(folder, () -> this.namespaceItem(player, namespace, applied, entryIndex)));
+                for (Category top : tops) {
+                    if (!top.id().namespace().equals(namespace.id())) continue;
+                    String path = this.plugin.folders().folder(NavigationFolders.Kind.CATEGORY, top.id().toString());
+                    if (!path.equals(folder)) {
+                        items.add(new ManagedEntry(path, () -> this.categoryManagementItem(player, namespace.id(), top, true)));
+                    }
+                }
             } else if (entry instanceof CategoryNamespaces.ButtonEntry button) {
-                items.add(this.categoryButtonItem(player, button, applied, entryIndex));
+                items.add(new ManagedEntry(this.categoryFolder(entry), () -> this.categoryButtonItem(player, button, applied, entryIndex)));
             }
         }
         return items;
@@ -742,7 +757,7 @@ final class ManagementBrowserService {
     private Item namespaceItem(Player player, CategoryNamespaces.NamespaceEntry namespace,
                                boolean applied, int index) {
         Category category = this.firstCategory(namespace.id());
-        ItemStack stack = category == null ? new ItemStack(Material.COMPASS)
+        ItemStack stack = category == null ? FolderItems.namespaceIcon(this.plugin, player, namespace.id(), Material.COMPASS)
                 : ItemBridge.build(category.icon(), player);
         List<Component> lore = new ArrayList<>();
         lore.add(this.lang(player).component(applied
@@ -760,6 +775,7 @@ final class ManagementBrowserService {
         lore.add(this.lang(player).component(applied
                 ? "ui.management.namespace-hide" : "ui.management.namespace-hide-unapplied"));
         if (applied) {
+            lore.add(this.folderHint(player, NavigationFolders.Kind.CATEGORY, namespace.id()));
             lore.add(this.lang(player).component("ui.management.namespace-order"));
             lore.add(this.lang(player).component("ui.management.namespace-unapply"));
         } else {
@@ -777,9 +793,13 @@ final class ManagementBrowserService {
 
     private void handleNamespaceClick(Player player, CategoryNamespaces.NamespaceEntry namespace,
                                       boolean applied, int index, ClickType click) {
+        if (applied && click == ClickType.SWAP_OFFHAND) {
+            this.editFolder(player, NavigationFolders.Kind.CATEGORY, namespace.id());
+            return;
+        }
         if (!applied && click == ClickType.SHIFT_LEFT) {
             Sounds.play(player, this.browser.managementUi().sounds().click());
-            this.navigate(player, new View(Page.HIDDEN_CATEGORIES, namespace.id(), null, 0));
+            this.navigate(player, this.currentView(player).child(Page.HIDDEN_CATEGORIES, namespace.id(), null, ""));
             return;
         }
         if (click == ClickType.RIGHT || click == ClickType.SHIFT_RIGHT && !applied) {
@@ -792,7 +812,7 @@ final class ManagementBrowserService {
         if (click == ClickType.MIDDLE || click == ClickType.CREATIVE) {
             if (applied) {
                 Sounds.play(player, this.browser.managementUi().sounds().click());
-                this.navigate(player, new View(Page.HIDDEN_CATEGORIES, namespace.id(), null, 0));
+                this.navigate(player, this.currentView(player).child(Page.HIDDEN_CATEGORIES, namespace.id(), null, ""));
             } else {
                 this.apply(player, namespace.id(), namespace);
             }
@@ -803,11 +823,11 @@ final class ManagementBrowserService {
             return;
         }
         if (applied && click == ClickType.SHIFT_LEFT) {
-            this.moveCategoryEntry(player, index, -1, true, namespace);
+            this.moveCategoryEntry(player, index, -1, namespace);
             return;
         }
         if (applied && click == ClickType.SHIFT_RIGHT) {
-            this.moveCategoryEntry(player, index, 1, true, namespace);
+            this.moveCategoryEntry(player, index, 1, namespace);
             return;
         }
         Category category = this.firstCategory(namespace.id());
@@ -818,7 +838,7 @@ final class ManagementBrowserService {
             return;
         }
         Sounds.play(player, this.browser.managementUi().sounds().click());
-        this.navigate(player, new View(Page.HIDDEN_CATEGORIES, namespace.id(), null, 0));
+        this.navigate(player, this.currentView(player).child(Page.HIDDEN_CATEGORIES, namespace.id(), null, ""));
     }
 
     private Item categoryButtonItem(Player player, CategoryNamespaces.ButtonEntry button,
@@ -863,9 +883,9 @@ final class ManagementBrowserService {
                                 this.lang(player).text("ui.management.button-name")));
                         this.unapplyEntry(viewer, index, name, button);
                     } else if (applied && type == ClickType.SHIFT_LEFT) {
-                        this.moveCategoryEntry(viewer, index, -1, true, button);
+                        this.moveCategoryEntry(viewer, index, -1, button);
                     } else if (applied && type == ClickType.SHIFT_RIGHT) {
-                        this.moveCategoryEntry(viewer, index, 1, true, button);
+                        this.moveCategoryEntry(viewer, index, 1, button);
                     } else {
                         Sounds.play(viewer, this.browser.managementUi().sounds().click());
                         ButtonActions.run(viewer, button, type);
@@ -893,34 +913,43 @@ final class ManagementBrowserService {
         categories = categoryManagementEntries(namespace, categories,
                 this.plugin.data().categoryGraph(), configured);
         List<Item> items = new ArrayList<>(categories.size());
+        Set<Key> folderTargets = this.browser.allTopCategories().stream().map(Category::id)
+                .collect(java.util.stream.Collectors.toSet());
         for (Category category : categories) {
-            String id = category.id().toString();
-            boolean categoryHidden = this.plugin.data().namespaces().isCategoryHidden(id);
-            Set<String> hidden = this.plugin.data().namespaces().hiddenItems(id);
-            boolean allHidden = hidden != null && hidden.contains("*");
-            List<CategoryGraph.Member> members = this.plugin.data().categoryGraph().members(category.id());
-            int directItems = (int) members.stream().filter(member -> !member.category()).count();
-            int children = (int) members.stream().filter(CategoryGraph.Member::category).count();
-            List<Component> lore = List.of(
-                    this.lang(player).component(categoryHidden
-                            ? "ui.management.category-hidden" : "ui.management.category-visible"),
-                    this.lang(player).component("ui.management.category-count",
-                            "items", String.valueOf(directItems), "children", String.valueOf(children)),
-                    this.lang(player).component("ui.management.category-open-items"),
-                    this.lang(player).component("ui.management.category-toggle"),
-                    this.lang(player).component(allHidden
-                            ? "ui.management.items-all-hidden" : "ui.management.items-toggle-all"));
-            ItemStack stack = new ItemBuilder(ItemBridge.build(category.icon(), player))
-                    .setName(this.browser.managementUi().mm(DisplayNames.of(
-                            category, this.plugin.data().resourcePackTranslations(player))))
-                    .setLore(lore)
-                    .setGlint(categoryHidden || allHidden ? Boolean.TRUE : null)
-                    .build();
-            items.add(Item.builder().setItemProvider(stack).addClickHandler(click -> this.managementClick(
-                    click.player(), () -> this.handleCategoryClick(click.player(), namespace, category,
-                            click.clickType()))).build());
+            items.add(this.categoryManagementItem(player, namespace, category, folderTargets.contains(category.id())));
         }
         return items;
+    }
+
+    private Item categoryManagementItem(Player player, String namespace, Category category, boolean movable) {
+        String id = category.id().toString();
+        boolean categoryHidden = this.plugin.data().namespaces().isCategoryHidden(id);
+        Set<String> hidden = this.plugin.data().namespaces().hiddenItems(id);
+        boolean allHidden = hidden != null && hidden.contains("*");
+        List<CategoryGraph.Member> members = this.plugin.data().categoryGraph().members(category.id());
+        int directItems = (int) members.stream().filter(member -> !member.category()).count();
+        int children = (int) members.stream().filter(CategoryGraph.Member::category).count();
+        List<Component> lore = new ArrayList<>(List.of(
+                this.lang(player).component(categoryHidden
+                        ? "ui.management.category-hidden" : "ui.management.category-visible"),
+                this.lang(player).component("ui.management.category-count",
+                        "items", String.valueOf(directItems), "children", String.valueOf(children)),
+                this.lang(player).component("ui.management.category-open-items"),
+                this.lang(player).component("ui.management.category-toggle"),
+                this.lang(player).component(allHidden
+                        ? "ui.management.items-all-hidden" : "ui.management.items-toggle-all")));
+        if (movable) {
+            lore.add(this.folderHint(player, NavigationFolders.Kind.CATEGORY, id));
+        }
+        ItemStack stack = new ItemBuilder(ItemBridge.build(category.icon(), player))
+                .setName(this.browser.managementUi().mm(DisplayNames.of(
+                        category, this.plugin.data().resourcePackTranslations(player))))
+                .setLore(lore)
+                .setGlint(categoryHidden || allHidden ? Boolean.TRUE : null)
+                .build();
+        return Item.builder().setItemProvider(stack).addClickHandler(click -> this.managementClick(
+                click.player(), () -> this.handleCategoryClick(click.player(), namespace, category,
+                        click.clickType()))).build();
     }
 
     /** 单一根仅用于包装子分类时，不在进入后的管理列表重复显示这个空容器。 */
@@ -965,6 +994,11 @@ final class ManagementBrowserService {
 
     private void handleCategoryClick(Player player, String namespace, Category category, ClickType click) {
         String id = category.id().toString();
+        if (click == ClickType.SWAP_OFFHAND
+                && this.browser.allTopCategories().stream().anyMatch(top -> top.id().equals(category.id()))) {
+            this.editFolder(player, NavigationFolders.Kind.CATEGORY, id);
+            return;
+        }
         if (click == ClickType.RIGHT) {
             this.mutate(player, () -> this.plugin.data().namespaces().setCategoryHidden(namespace, id,
                     !this.plugin.data().namespaces().isCategoryHidden(id)), "messages.management-saved");
@@ -978,7 +1012,7 @@ final class ManagementBrowserService {
             return;
         }
         Sounds.play(player, this.browser.managementUi().sounds().click());
-        this.navigate(player, new View(Page.CATEGORY_ITEMS, namespace, id, 0));
+        this.navigate(player, this.currentView(player).child(Page.CATEGORY_ITEMS, namespace, id, ""));
     }
 
     private List<Item> categoryItemItems(Player player, String namespace, String categoryId) {
@@ -1007,7 +1041,7 @@ final class ManagementBrowserService {
                             this.lang(player).component("ui.management.item-recipe-count",
                                     "recipes", String.valueOf(recipeCount),
                                     "usages", String.valueOf(usageCount)),
-                            this.lang(player).component("ui.management.item-id", "id", itemId),
+                            this.lang(player).component("ui.management.item-id", "id", CerItemId.format(RecipeItem.of(itemId))),
                             this.lang(player).component("ui.management.item-toggle")))
                     .setGlint(isHidden ? Boolean.TRUE : null)
                     .build();
@@ -1023,70 +1057,169 @@ final class ManagementBrowserService {
                 itemId, !hidden, direct), "messages.management-saved");
     }
 
-    private List<Item> workstationItems(Player player) {
+    private List<ManagedEntry> workstationEntries(Player player) {
         Map<String, RecipeWorkstation> stations = new LinkedHashMap<>();
         for (RecipeWorkstation station : this.plugin.recipeIndex().workstations(player)) {
             stations.put(station.id(), station);
         }
         List<WorkstationConfig.Entry> entries = this.plugin.workstationConfig().entries();
-        List<Item> items = new ArrayList<>(entries.size());
+        List<ManagedEntry> items = new ArrayList<>(entries.size());
         for (int index = 0; index < entries.size(); index++) {
             WorkstationConfig.Entry entry = entries.get(index);
             int entryIndex = index;
             if (entry instanceof WorkstationConfig.StationEntry station) {
-                RecipeWorkstation definition = stations.get(station.id());
-                ItemStack stack = definition == null
-                        ? new ItemStack(Material.CRAFTING_TABLE)
-                        : ItemBridge.build(definition.icon(), player, 1);
-                String name = definition == null ? station.id() : definition.name();
-                stack = new ItemBuilder(stack)
-                        .setName(this.browser.managementUi().mm(
-                                name == null || name.isBlank() ? station.id() : name))
-                        .setLore(List.of(
-                                this.lang(player).component("ui.management.workstation-id", "id", station.id()),
-                                this.lang(player).component("ui.management.workstation-use"),
-                                this.lang(player).component("ui.management.workstation-order")))
-                        .build();
-                items.add(Item.builder().setItemProvider(stack).addClickHandler(click ->
-                        this.managementClick(click.player(), () -> {
-                            if (click.clickType() == ClickType.SHIFT_LEFT) {
-                                this.moveWorkstation(click.player(), entryIndex, -1, entry);
-                            } else if (click.clickType() == ClickType.SHIFT_RIGHT) {
-                                this.moveWorkstation(click.player(), entryIndex, 1, entry);
-                            } else {
-                                Sounds.play(click.player(), this.browser.managementUi().sounds().click());
-                                this.browser.openWorkstation(click.player(), station.id());
-                            }
-                        })).build());
+                items.add(new ManagedEntry(this.workstationFolder(entry), () ->
+                        this.stationItem(player, station, stations.get(station.id()), entryIndex)));
             } else if (entry instanceof WorkstationConfig.ButtonEntry button) {
-                ItemStack stack = new ItemBuilder(this.buttonIcon(button.button(), player))
-                        .setName(this.plainOr(player,
-                                button.button().display().name().resolve(this.lang(player)),
-                                this.lang(player).text("ui.management.button-name")))
-                        .setLore(List.of(
-                                this.lang(player).component("ui.management.button-type"),
-                                this.lang(player).component("ui.management.button-edit"),
-                                this.lang(player).component("ui.management.workstation-order")))
-                        .build();
-                items.add(Item.builder().setItemProvider(stack).addClickHandler(click ->
-                        this.managementClick(click.player(), () -> {
-                            ClickType type = click.clickType();
-                            if (type == ClickType.RIGHT) {
-                                Sounds.play(click.player(), this.browser.managementUi().sounds().click());
-                                this.plugin.dialogs().buttons().open(click.player(),
-                                        ButtonEditorDialogService.Source.WORKSTATIONS, entryIndex, button.button());
-                            } else if (type == ClickType.SHIFT_LEFT) {
-                                this.moveWorkstation(click.player(), entryIndex, -1, entry);
-                            } else if (type == ClickType.SHIFT_RIGHT) {
-                                this.moveWorkstation(click.player(), entryIndex, 1, entry);
-                            } else {
-                                Sounds.play(click.player(), this.browser.managementUi().sounds().click());
-                                ButtonActions.run(click.player(), button.button(), type);
-                            }
-                        })).build());
+                items.add(new ManagedEntry(this.workstationFolder(entry), () -> this.workstationButtonItem(player, button, entryIndex)));
             }
         }
         return items;
+    }
+
+    private Item stationItem(Player player, WorkstationConfig.StationEntry station, RecipeWorkstation definition, int entryIndex) {
+        ItemStack stack = definition == null
+                ? new ItemStack(Material.CRAFTING_TABLE)
+                : ItemBridge.build(definition.icon(), player, 1);
+        String name = definition == null ? station.id() : DisplayNames.expandTranslations(
+                StationNames.resolve(definition, this.lang(player)), this.plugin.data().resourcePackTranslations(player), player);
+        stack = new ItemBuilder(stack)
+                .setName(this.browser.managementUi().mm(
+                        name == null || name.isBlank() ? station.id() : name))
+                .setLore(List.of(
+                        this.lang(player).component("ui.management.workstation-id", "id", definition == null
+                                ? station.id() : this.plugin.recipeIndex().stationAddress(definition.id())),
+                        this.folderHint(player, NavigationFolders.Kind.WORKSTATION, station.id()),
+                        this.lang(player).component("ui.management.workstation-order")))
+                .build();
+        return Item.builder().setItemProvider(stack).addClickHandler(click ->
+                this.managementClick(click.player(), () -> {
+                    if (click.clickType() == ClickType.SWAP_OFFHAND) {
+                        this.editFolder(click.player(), NavigationFolders.Kind.WORKSTATION, station.id());
+                    } else if (click.clickType() == ClickType.SHIFT_LEFT) {
+                        this.moveWorkstation(click.player(), entryIndex, -1, station);
+                    } else if (click.clickType() == ClickType.SHIFT_RIGHT) {
+                        this.moveWorkstation(click.player(), entryIndex, 1, station);
+                    }
+                })).build();
+    }
+
+    private Item workstationButtonItem(Player player, WorkstationConfig.ButtonEntry button, int entryIndex) {
+        ItemStack stack = new ItemBuilder(this.buttonIcon(button.button(), player))
+                .setName(this.plainOr(player,
+                        button.button().display().name().resolve(this.lang(player)),
+                        this.lang(player).text("ui.management.button-name")))
+                .setLore(List.of(
+                        this.lang(player).component("ui.management.button-type"),
+                        this.lang(player).component("ui.management.button-edit"),
+                        this.lang(player).component("ui.management.workstation-order")))
+                .build();
+        return Item.builder().setItemProvider(stack).addClickHandler(click ->
+                this.managementClick(click.player(), () -> {
+                    ClickType type = click.clickType();
+                    if (type == ClickType.RIGHT) {
+                        Sounds.play(click.player(), this.browser.managementUi().sounds().click());
+                        this.plugin.dialogs().buttons().open(click.player(),
+                                ButtonEditorDialogService.Source.WORKSTATIONS, entryIndex, button.button());
+                    } else if (type == ClickType.SHIFT_LEFT) {
+                        this.moveWorkstation(click.player(), entryIndex, -1, button);
+                    } else if (type == ClickType.SHIFT_RIGHT) {
+                        this.moveWorkstation(click.player(), entryIndex, 1, button);
+                    } else {
+                        Sounds.play(click.player(), this.browser.managementUi().sounds().click());
+                        ButtonActions.run(click.player(), button.button(), type);
+                    }
+                })).build();
+    }
+
+    private String workstationFolder(WorkstationConfig.Entry entry) {
+        return entry instanceof WorkstationConfig.StationEntry station
+                ? this.plugin.folders().folder(NavigationFolders.Kind.WORKSTATION, station.id())
+                : this.plugin.folders().folder(NavigationFolders.Kind.WORKSTATION, ((WorkstationConfig.ButtonEntry) entry).button().placement());
+    }
+
+    private String categoryFolder(CategoryNamespaces.Entry entry) {
+        return entry instanceof CategoryNamespaces.NamespaceEntry namespace
+                ? this.plugin.folders().folder(NavigationFolders.Kind.CATEGORY, namespace.id())
+                : this.plugin.folders().folder(NavigationFolders.Kind.CATEGORY, ((CategoryNamespaces.ButtonEntry) entry).placement());
+    }
+
+    private View currentView(Player player) {
+        return this.views.getOrDefault(player.getUniqueId(), View.home());
+    }
+
+    private List<Item> folderItems(Player player, View view, NavigationFolders.Kind kind, List<ManagedEntry> leaves) {
+        List<ManagedEntry> children = NavigationFolders.children(view.folder(), leaves, ManagedEntry::folder,
+                path -> new ManagedEntry(path, () -> this.folderItem(player, kind, path)));
+        return new LazyItems<>(children, entry -> BrowserService.lazyItem(entry.item()));
+    }
+
+    private Item folderItem(Player player, NavigationFolders.Kind kind, String path) {
+        var ui = this.browser.managementUi();
+        ItemStack icon = FolderItems.folderIcon(this.plugin, player, kind, path);
+        String name = FolderItems.name(this.plugin, player, path, kind == NavigationFolders.Kind.WORKSTATION);
+        boolean reorderable = kind == NavigationFolders.Kind.WORKSTATION && NavigationFolders.parent(path).isEmpty();
+        List<Component> lore = new ArrayList<>(FolderItems.folderLore(this.plugin, player, kind, path, ui));
+        lore.addAll(List.of(Component.text("/" + path),
+                this.lang(player).component("ui.folders.browse"), this.lang(player).component("ui.folders.move-tree")));
+        if (reorderable) lore.add(this.lang(player).component("ui.management.workstation-order"));
+        ItemStack stack = ItemBridge.decorate(icon, ui.styledName(ui.categoryBarNamePrefix(), name),
+                BrowserService.directoryLore(lore));
+        return Item.builder().setItemProvider(stack).addClickHandler(click -> this.managementClick(player, () -> {
+            if (click.clickType() == ClickType.SWAP_OFFHAND) {
+                this.editFolder(player, kind, path, true);
+            } else if (reorderable && (click.clickType() == ClickType.SHIFT_LEFT || click.clickType() == ClickType.SHIFT_RIGHT)) {
+                var config = this.plugin.workstationConfig();
+                boolean moved = config.moveRootFolder(path, click.clickType() == ClickType.SHIFT_LEFT ? -1 : 1,
+                        this::workstationFolder);
+                this.completeMutation(player, moved, config.pendingWrites(), saved -> this.afterMove(player, saved, moved));
+            } else if (click.clickType() == ClickType.LEFT) {
+                View parent = this.currentView(player);
+                Sounds.play(player, ui.sounds().changeCategory());
+                this.navigate(player, parent.child(parent.page(), null, null, path));
+            }
+        })).build();
+    }
+
+    private Component folderHint(Player player, NavigationFolders.Kind kind, String id) {
+        String path = this.plugin.folders().folder(kind, id);
+        return this.lang(player).component("ui.folders.move", "path", "/" + path)
+                .colorIfAbsent(net.kyori.adventure.text.format.NamedTextColor.GRAY);
+    }
+
+    private void editFolder(Player player, NavigationFolders.Kind kind, String id) {
+        this.editFolder(player, kind, id, false);
+    }
+
+    private void editFolder(Player player, NavigationFolders.Kind kind, String id, boolean subtree) {
+        List<ManagedEntry> entries = kind == NavigationFolders.Kind.WORKSTATION
+                ? this.workstationEntries(player) : this.categoryEntries(player, true);
+        List<String> paths = entries.stream().map(ManagedEntry::folder).distinct().toList();
+        String expected = subtree ? NavigationFolders.parent(id) : this.plugin.folders().folder(kind, id);
+        long revision = this.plugin.folders().revision();
+        var picker = new FolderMovePicker(this.plugin, this.browser, player, kind, id, subtree, paths,
+                () -> this.reopen(player), destination -> {
+                    var write = subtree ? this.plugin.folders().moveFolder(kind, id, destination, revision)
+                            : this.plugin.folders().move(kind, id, expected, destination, revision);
+                    this.completeMutation(player, true, write, success -> {
+                        player.sendMessage(this.lang(player).message(success ? "messages.management-saved" : "messages.management-save-failed"));
+                        if (success) this.openFolder(player, kind, destination);
+                        else this.reopen(player);
+                    });
+                });
+        picker.open("");
+    }
+
+    private void openFolder(Player player, NavigationFolders.Kind kind, String path) {
+        Page page = kind == NavigationFolders.Kind.WORKSTATION ? Page.WORKSTATIONS : Page.CATEGORIES;
+        View view = new View(page, null, null, 0);
+        if (!path.isEmpty()) {
+            for (String segment : path.split("/")) {
+                String child = view.folder().isEmpty() ? segment : view.folder() + "/" + segment;
+                view = view.child(page, null, null, child);
+            }
+        }
+        this.navigate(player, view);
     }
 
     private void apply(Player player, String namespace, CategoryNamespaces.NamespaceEntry expected) {
@@ -1122,32 +1255,42 @@ final class ManagementBrowserService {
                     ? "messages.management-unapplied" : "messages.management-save-failed", "entry", label));
             Sounds.play(player, moved ? this.browser.managementUi().sounds().click()
                     : this.browser.managementUi().sounds().queryFailure());
-            if (moved) this.navigate(player, new View(Page.CATEGORIES, null, null, 0));
+            if (moved) this.reopen(player);
         });
     }
 
-    private void moveCategoryEntry(Player player, int index, int offset, boolean applied, CategoryNamespaces.Entry expected) {
+    private void moveCategoryEntry(Player player, int index, int offset, CategoryNamespaces.Entry expected) {
         var namespaces = this.plugin.data().namespaces();
-        boolean moved = namespaces.moveEntry(index, offset, expected);
+        List<CategoryNamespaces.Entry> entries = namespaces.entries();
+        int sibling = siblingIndex(entries, index, offset, this::categoryFolder);
+        boolean moved = sibling >= 0 && namespaces.swapEntries(index, expected, sibling, entries.get(sibling));
         this.completeMutation(player, moved, namespaces.pendingWrites(),
-                saved -> this.afterMove(player, saved, moved, applied ? Page.CATEGORIES : Page.UNAPPLIED));
+                saved -> this.afterMove(player, saved, moved));
     }
 
     private void moveWorkstation(Player player, int index, int offset, WorkstationConfig.Entry expected) {
         var config = this.plugin.workstationConfig();
-        boolean moved = config.moveEntry(index, offset, expected);
-        this.completeMutation(player, moved, config.pendingWrites(), saved -> this.afterMove(player, saved, moved, Page.WORKSTATIONS));
+        List<WorkstationConfig.Entry> entries = config.entries();
+        int sibling = siblingIndex(entries, index, offset, this::workstationFolder);
+        boolean moved = sibling >= 0 && config.swapEntries(index, expected, sibling, entries.get(sibling));
+        this.completeMutation(player, moved, config.pendingWrites(), saved -> this.afterMove(player, saved, moved));
     }
 
-    private void afterMove(Player player, boolean moved, boolean accepted, Page page) {
+    static <T> int siblingIndex(List<T> entries, int index, int direction, Function<T, String> folder) {
+        if (index < 0 || index >= entries.size() || Math.abs(direction) != 1) return -1;
+        String parent = folder.apply(entries.get(index));
+        for (int i = index + direction; i >= 0 && i < entries.size(); i += direction) {
+            if (folder.apply(entries.get(i)).equals(parent)) return i;
+        }
+        return -1;
+    }
+
+    private void afterMove(Player player, boolean moved, boolean accepted) {
         player.sendMessage(this.lang(player).message(moved
                 ? "messages.management-moved" : accepted ? "messages.management-save-failed" : "messages.management-edge"));
         Sounds.play(player, moved ? this.browser.managementUi().sounds().click()
                 : this.browser.managementUi().sounds().queryFailure());
-        if (moved) {
-            View current = this.views.getOrDefault(player.getUniqueId(), new View(page, null, null, 0));
-            this.navigate(player, new View(page, current.namespace(), current.category(), current.contentPage()));
-        }
+        if (moved) this.reopen(player);
     }
 
     private void mutate(Player player, java.util.function.BooleanSupplier action, String messageKey) {
@@ -1222,6 +1365,10 @@ final class ManagementBrowserService {
         return Item.builder().setItemProvider(stack).addClickHandler(click ->
                 this.managementClick(click.player(), () -> {
                     Sounds.play(click.player(), ui.sounds().back());
+                    if (view.parent() != null) {
+                        this.navigate(click.player(), view.parent());
+                        return;
+                    }
                     switch (view.page()) {
                         case HOME -> this.browser.openDefault(click.player());
                         case CATEGORIES, UNAPPLIED, WORKSTATIONS, INTEGRATIONS,
@@ -1399,7 +1546,6 @@ final class ManagementBrowserService {
             case "trailandtalesdelight" -> Material.DECORATED_POT;
             case "kaleidoscope" -> Material.CAMPFIRE;
             case "customcrops" -> Material.WHEAT_SEEDS;
-            case "private_alchemy" -> Material.BREWING_STAND;
             default -> Material.COMMAND_BLOCK;
         };
     }

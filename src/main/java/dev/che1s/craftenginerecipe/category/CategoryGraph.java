@@ -1,5 +1,7 @@
 package dev.che1s.craftenginerecipe.category;
 
+import dev.che1s.craftenginerecipe.api.VanillaEnchantedBook;
+import dev.che1s.craftenginerecipe.api.VanillaPotion;
 import net.momirealms.craftengine.core.plugin.gui.category.Category;
 import net.momirealms.craftengine.core.util.Key;
 
@@ -56,6 +58,14 @@ public final class CategoryGraph {
     /** 记录已捕获分类中出现过的物品，包括无法通过允许路径到达的物品。 */
     public boolean hasItemReference(Key item) {
         return this.referencedItems.contains(item);
+    }
+
+    /** 分类可以单独管理某种药水；未单列的药水沿用瓶型的分类可见性。 */
+    public Key visibilityKey(Key item) {
+        if (!"minecraft".equals(item.namespace()) || hasItemReference(item)) return item;
+        if (VanillaEnchantedBook.parse(item.toString()) != null) return Key.of(VanillaEnchantedBook.MATERIAL);
+        var potion = VanillaPotion.parse(item.toString());
+        return potion == null ? item : Key.of(potion.bottle().getKey().toString());
     }
 
     public Set<Key> visible(Collection<Category> roots, Predicate<Category> permitted,

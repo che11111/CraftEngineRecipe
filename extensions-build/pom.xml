@@ -12,8 +12,8 @@
     <properties>
         <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <paper.version>26.3.build.181-stable</paper.version>
-        <craftengine.version>26.8.1</craftengine.version>
+        <paper.version>26.4.1.build.90-beta</paper.version>
+        <craftengine.version>26.12.1</craftengine.version>
         <junit.version>5.11.4</junit.version>
     </properties>
 
@@ -32,7 +32,7 @@
         <dependency>
             <groupId>dev.che1s</groupId>
             <artifactId>craftenginerecipe</artifactId>
-            <version>1.2.0-alpha6</version>
+            <version>1.2.0-alpha17</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -90,15 +90,35 @@
     <modules>
         <module>craftengine</module>
         <module>craftengine-cultivation</module>
+        <module>craftengine-worldgen</module>
+        <module>minecraft-worldgen</module>
         <module>minecraft-cultivation</module>
+        <module>minecraft-villager</module>
+        <module>minecraft-fishing</module>
+        <module>redstone-machines</module>
+        <module>quickshop-hikari</module>
+        <module>craftorithm</module>
         <module>farmersdelight</module>
         <module>farmersdelightpro</module>
         <module>trailtalesdelight</module>
+        <module>pylon</module>
         <module>kaleidoscope</module>
         <module>customcrops</module>
-        <module>private-alchemy</module>
+        <module>customfishing</module>
+        <module>mekanized</module>
     </modules>
     <profiles>
+        <profile>
+            <id>local-cer-web</id>
+            <activation>
+                <file>
+                    <exists>cer-web-plugin/pom.xml</exists>
+                </file>
+            </activation>
+            <modules>
+                <module>cer-web-plugin</module>
+            </modules>
+        </profile>
         <profile>
             <id>local-slimefun</id>
             <activation>

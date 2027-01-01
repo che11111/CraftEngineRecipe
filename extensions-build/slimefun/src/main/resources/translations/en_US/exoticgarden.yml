@@ -1,0 +1,920 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/TheBusyBiscuit/ExoticGarden
+items:
+  ALUMINUM_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 铝
+    lore:
+    - ''
+    - Aluminum
+  ALUMINUM_PLANT:
+    source-name: 铝植物
+    name: Aluminum Plant
+  APPLE_PEAR_CAKE:
+    source-name: 苹果梨子蛋糕
+    name: Apple Pear Cake
+  BACON:
+    source-name: 培根
+    name: Bacon
+  BACON_BURGER:
+    source-name: 培根汉堡
+    name: Bacon Burger
+  BACON_CHEESEBURGER:
+    source-name: 芝士培根汉堡
+    name: Bacon Cheeseburger
+  BACON_SANDWICH:
+    source-name: 培根三明治
+    name: Bacon Sandwich
+  BACON_WRAPPED_CHEESE_FILLED_HOT_DOG:
+    source-name: 培根奶酪热狗
+    name: Bacon wrapped Cheese filled Hot Dog
+  BAGEL:
+    source-name: 面包圈
+    name: Bagel
+  BBQ_BACON_WRAPPED_HOT_DOG:
+    source-name: 烤肉培根热狗
+    name: BBQ Bacon wrapped Hot Dog
+  BBQ_DOUBLE_BACON_WRAPPED_HOT_DOG_IN_A_TORTILLA_WITH_CHEESE:
+    source-name: 双层烤肉培根裹芝士热狗玉米饼
+    name: BBQ Double Bacon wrapped Hot Dog in a Tortilla with Cheese
+  BBQ_SAUCE:
+    source-name: BBQ 烤肉酱
+    name: BBQ Sauce
+  BISCUIT:
+    source-name: 小饼干
+    name: Biscuit
+  BISCUITS_GRAVY:
+    source-name: 乡村肉汁饼干
+    name: Biscuits and Country Gravy
+  BLACKBERRY:
+    source-name: 黑莓
+    name: Blackberry
+  BLACKBERRY_BUSH:
+    source-name: 黑莓灌木丛
+    name: Blackberry Bush
+  BLACKBERRY_COBBLER:
+    source-name: 黑莓馅饼
+    name: Blackberry Cobbler
+  BLACKBERRY_JELLY_SANDWICH:
+    source-name: 黑莓果酱三明治
+    name: Blackberry Jelly Sandwich
+  BLACKBERRY_JUICE:
+    source-name: 黑莓汁
+    name: Blackberry Juice
+  BLACKBERRY_PIE:
+    source-name: 黑莓派
+    name: Blackberry Pie
+  BLACKBERRY_SMOOTHIE:
+    source-name: 黑莓冰沙
+    name: Blackberry Smoothie
+  BLACK_PEPPER:
+    source-name: 黑胡椒
+    name: Black Pepper
+  BLACK_PEPPER_BUSH:
+    source-name: 黑胡椒植物
+    name: Black Pepper Plant
+  BLT:
+    source-name: 培根生菜番茄三明治
+    name: BLT
+  BLUEBERRY:
+    source-name: 蓝莓
+    name: Blueberry
+  BLUEBERRY_BUSH:
+    source-name: 蓝莓灌木丛
+    name: Blueberry Bush
+  BLUEBERRY_CHEESECAKE:
+    source-name: 蓝莓奶酪蛋糕
+    name: Blueberry Cheesecake
+  BLUEBERRY_JELLY_SANDWICH:
+    source-name: 蓝莓果酱三明治
+    name: Blueberry Jelly Sandwich
+  BLUEBERRY_JUICE:
+    source-name: 蓝莓汁
+    name: Blueberry Juice
+  BLUEBERRY_MUFFIN:
+    source-name: 蓝莓松饼
+    name: Blueberry Muffin
+  BLUEBERRY_PANCAKES:
+    source-name: 蓝莓煎饼
+    name: Blueberry Pancakes
+  BLUEBERRY_PIE:
+    source-name: 蓝莓派
+    name: Blueberry Pie
+  BLUEBERRY_SMOOTHIE:
+    source-name: 蓝莓冰沙
+    name: Blueberry Smoothie
+  BOSTON_CREAM_PIE:
+    source-name: 波士顿奶油馅饼
+    name: Boston Cream Pie
+  BROWN_SUGAR:
+    source-name: 红糖
+    name: Brown Sugar
+  BURRITO:
+    source-name: 玉米煎饼
+    name: Burrito
+  CABBAGE:
+    source-name: 卷心菜
+    name: Cabbage
+  CABBAGE_BUSH:
+    source-name: 卷心菜植物
+    name: Cabbage Plant
+  CARROT_CAKE:
+    source-name: 胡萝卜蛋糕
+    name: Carrot Cake
+  CHEESEBURGER:
+    source-name: 芝士汉堡
+    name: Cheeseburger
+  CHEESECAKE:
+    source-name: 奶酪蛋糕
+    name: Cheesecake
+  CHERRY:
+    source-name: 樱桃
+    name: Cherry
+  CHERRY_CHEESECAKE:
+    source-name: 樱桃奶酪蛋糕
+    name: Cherry Cheesecake
+  CHERRY_ICED_TEA:
+    source-name: 冰镇樱桃茶
+    name: Cherry Iced Tea
+  CHERRY_JUICE:
+    source-name: 樱桃汁
+    name: Cherry Juice
+  CHERRY_PIE:
+    source-name: 樱桃派
+    name: Cherry Pie
+  CHERRY_SAPLING:
+    source-name: 樱桃树苗
+    name: Cherry Sapling
+  CHICKEN_BURGER:
+    source-name: 鸡肉汉堡
+    name: Chickenburger
+  CHICKEN_BURRITO:
+    source-name: 鸡肉玉米煎饼
+    name: Chicken Burrito
+  CHICKEN_CHEESEBURGER:
+    source-name: 鸡肉芝士汉堡
+    name: Chicken Cheeseburger
+  CHICKEN_CURRY:
+    source-name: 咖喱鸡
+    name: Chicken Curry
+  CHICKEN_POT_PIE:
+    source-name: 鸡肉派
+    name: Chicken Pot Pie
+  CHICKEN_SANDWICH:
+    source-name: 鸡肉三明治
+    name: Chicken Sandwich
+  CHOCOLATE_BAR:
+    source-name: 巧克力棒
+    name: Chocolate Bar
+  CHOCOLATE_CAKE:
+    source-name: 巧克力蛋糕
+    name: Chocolate Cake
+  CHOCOLATE_CHIP_MUFFIN:
+    source-name: 巧克力片松饼
+    name: Chocolate Chip Muffin
+  CHOCOLATE_PEAR_CAKE:
+    source-name: 巧克力梨子蛋糕
+    name: Chocolate Pear Cake
+  CHOCOLATE_STRAWBERRY:
+    source-name: 草莓巧克力
+    name: Chocolate Strawberry
+  CILANTRO:
+    source-name: 香菜
+    name: Cilantro
+  CILANTRO_BUSH:
+    source-name: 香菜植物
+    name: Cilantro Plant
+  CLUB_SANDWICH:
+    source-name: 总汇三明治
+    name: Club Sandwich
+  COAL_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 煤炭
+    lore:
+    - ''
+    - Coal
+  COAL_PLANT:
+    source-name: 煤炭植物
+    name: Coal Plant
+  COCONUT:
+    source-name: 椰子
+    name: Coconut
+  COCONUT_CHICKEN_CURRY:
+    source-name: 椰子咖喱鸡
+    name: Coconut Chicken Curry
+  COCONUT_MILK:
+    source-name: 椰奶
+    name: Coconut Milk
+  COCONUT_SAPLING:
+    source-name: 椰子树苗
+    name: Coconut Sapling
+  COPPER_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 铜
+    lore:
+    - ''
+    - Copper
+  COPPER_PLANT:
+    source-name: 铜植物
+    name: Copper Plant
+  CORN:
+    source-name: 玉米
+    name: Corn
+  CORNMEAL:
+    source-name: 玉米粉
+    name: Cornmeal
+  CORN_BUSH:
+    source-name: 玉米植物
+    name: Corn Plant
+  CORN_ON_THE_COB:
+    source-name: 玉米棒
+    name: Corn on the Cob
+  COUNTRY_GRAVY:
+    source-name: 乡村肉汁
+    name: Country Gravy
+  COWBERRY:
+    source-name: 越橘
+    name: Cowberry
+  COWBERRY_BUSH:
+    source-name: 越橘灌木丛
+    name: Cowberry Bush
+  COWBERRY_JELLY_SANDWICH:
+    source-name: 越橘果酱三明治
+    name: Cowberry Jelly Sandwich
+  COWBERRY_JUICE:
+    source-name: 越橘汁
+    name: Cowberry Juice
+  COWBERRY_PIE:
+    source-name: 越橘派
+    name: Cowberry Pie
+  COWBERRY_SMOOTHIE:
+    source-name: 越橘冰沙
+    name: Cowberry Smoothie
+  CRANBERRY:
+    source-name: 蔓越莓
+    name: Cranberry
+  CRANBERRY_BUSH:
+    source-name: 蔓越莓灌木丛
+    name: Cranberry Bush
+  CRANBERRY_JELLY_SANDWICH:
+    source-name: 蔓越莓果酱三明治
+    name: Cranberry Jelly Sandwich
+  CRANBERRY_JUICE:
+    source-name: 蔓越莓汁
+    name: Cranberry Juice
+  CRANBERRY_PIE:
+    source-name: 蔓越莓派
+    name: Cranberry Pie
+  CRANBERRY_SMOOTHIE:
+    source-name: 蔓越莓冰沙
+    name: Cranberry Smoothie
+  CREAMED_CORN:
+    source-name: 奶油玉米
+    name: Creamed Corn
+  CREAM_COOKIE:
+    source-name: 奶油曲奇
+    name: Cream Cookie
+  CROOK:
+    source-name: 钩子
+    name: Crook
+  CURRY_LEAF:
+    source-name: 咖喱叶
+    name: Curry Leaf
+  CURRY_LEAF_BUSH:
+    source-name: 咖喱叶植物
+    name: Curry Leaf Plant
+  DELUXE_CHEESEBURGER:
+    source-name: 巨无霸
+    name: Deluxe Cheeseburger
+  DIAMOND_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 钻石
+    lore:
+    - ''
+    - Diamond
+  DIAMOND_PLANT:
+    source-name: 钻石植物
+    name: Diamond Plant
+  DIRT_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 泥土
+    lore:
+    - ''
+    - Dirt
+  DIRT_PLANT:
+    source-name: 泥土植物
+    name: Dirt Plant
+  DRAGON_FRUIT:
+    source-name: 火龙果
+    name: Dragon Fruit
+  DRAGON_FRUIT_JUICE:
+    source-name: 火龙果汁
+    name: Dragon Fruit Juice
+  DRAGON_FRUIT_PIE:
+    source-name: 火龙果派
+    name: Dragon Fruit Pie
+  DRAGON_FRUIT_SAPLING:
+    source-name: 火龙果树苗
+    name: Dragon Fruit Sapling
+  EGG_SALAD:
+    source-name: 鸡蛋沙拉
+    name: Egg Salad
+  ELDERBERRY:
+    source-name: 接骨木果
+    name: Elderberry
+  ELDERBERRY_BUSH:
+    source-name: 接骨木果灌木丛
+    name: Elderberry Bush
+  ELDERBERRY_JELLY_SANDWICH:
+    source-name: 接骨木果果酱三明治
+    name: Elderberry Jelly Sandwich
+  ELDERBERRY_JUICE:
+    source-name: 接骨木果汁
+    name: Elderberry Juice
+  ELDERBERRY_PIE:
+    source-name: 接骨木果派
+    name: Elderberry Pie
+  ELDERBERRY_SMOOTHIE:
+    source-name: 接骨木果冰沙
+    name: Elderberry Smoothie
+  EMERALD_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 绿宝石
+    lore:
+    - ''
+    - Emerald
+  EMERALD_PLANT:
+    source-name: 绿宝石植物
+    name: Emerald Plant
+  ENDER_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 末影珍珠
+    lore:
+    - ''
+    - Ender
+  ENDER_PLANT:
+    source-name: 末影珍珠植物
+    name: Ender Plant
+  FISH_SANDWICH:
+    source-name: 鱼肉三明治
+    name: Fish Sandwich
+  FISH_TACO:
+    source-name: 鱼肉卷饼
+    name: Fish Taco
+  FRIES:
+    source-name: 薯条
+    name: Fries
+  GARLIC:
+    source-name: 大蒜
+    name: Garlic
+  GARLIC_BREAD:
+    source-name: 蒜蓉面包
+    name: Garlic Bread
+  GARLIC_BUSH:
+    source-name: 大蒜植物
+    name: Garlic Plant
+  GARLIC_CHEESE_BREAD:
+    source-name: 芝士蒜蓉面包
+    name: Garlic Cheese Bread
+  GLOWSTONE_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 萤石
+    lore:
+    - ''
+    - Glowstone
+  GLOWSTONE_PLANT:
+    source-name: 萤石植物
+    name: Glowstone Plant
+  GOLD_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 金
+    lore:
+    - ''
+    - Gold
+  GOLD_PLANT:
+    source-name: 金植物
+    name: Gold Plant
+  GRAPE:
+    source-name: 葡萄
+    name: Grape
+  GRAPE_BUSH:
+    source-name: 葡萄灌木丛
+    name: Grape Bush
+  GRAPE_JELLY_SANDWICH:
+    source-name: 葡萄果酱三明治
+    name: Grape Jelly Sandwich
+  GRAPE_JUICE:
+    source-name: 葡萄汁
+    name: Grape Juice
+  GRAPE_PIE:
+    source-name: 葡萄派
+    name: Grape Pie
+  GRAPE_SALAD:
+    source-name: 葡萄沙拉
+    name: Grape Salad
+  GRAPE_SMOOTHIE:
+    source-name: 葡萄冰沙
+    name: Grape Smoothie
+  GRASS_SEEDS:
+    source-name: 草种子
+    name: Grass Seeds
+  GRILLED_SANDWICH:
+    source-name: 烤芝士三明治
+    name: Grilled Sandwich
+  HAMBURGER:
+    source-name: 汉堡
+    name: Hamburger
+  HOT_CHOCOLATE:
+    source-name: 热可可
+    name: Hot Chocolate
+  HOT_DOG:
+    source-name: 热狗
+    name: Hot Dog
+  ICE_COLA:
+    source-name: 冰可乐
+    name: Iced Cola
+  ICE_CREAM:
+    source-name: 冰淇淋
+    name: Ice Cream
+  ICE_CUBE:
+    source-name: 冰块
+    name: Ice Cube
+  IRON_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 铁锭
+    lore:
+    - ''
+    - Iron
+  IRON_PLANT:
+    source-name: 铁锭植物
+    name: Iron Plant
+  JAMMY_DODGER:
+    source-name: 树莓汁饼干
+    name: Jammy Dodger
+  KITCHEN:
+    source-name: 厨房
+    name: Kitchen
+    source-lore:
+    - ''
+    - 你可以在此做出各式各样的美味!
+    - 做好的成品可以在熔炉里获取
+    lore:
+    - ''
+    - Make a variety of dishes here!
+    - Collect the finished dishes from the furnace.
+  LAMINGTON:
+    source-name: 巧克力椰丝蛋糕
+    name: Lamington
+  LAPIS_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 青金石
+    lore:
+    - ''
+    - Lapis
+  LAPIS_PLANT:
+    source-name: 青金石植物
+    name: Lapis Plant
+  LASAGNA:
+    source-name: 千层面
+    name: Lasagna
+  LEAD_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 铅
+    lore:
+    - ''
+    - Lead
+  LEAD_PLANT:
+    source-name: 铅植物
+    name: Lead Plant
+  LEAFY_CHICKEN_SANDWICH:
+    source-name: 鸡肉生菜三明治
+    name: Leafy Chicken Sandwich
+  LEAFY_FISH_SANDWICH:
+    source-name: 鱼肉生菜三明治
+    name: Leafy Fish Sandwich
+  LEMON:
+    source-name: 柠檬
+    name: Lemon
+  LEMONADE:
+    source-name: 柠檬水
+    name: Lemonade
+  LEMON_ICED_TEA:
+    source-name: 冰镇柠檬茶
+    name: Lemon Iced Tea
+  LEMON_JUICE:
+    source-name: 柠檬汁
+    name: Lemon Juice
+  LEMON_PIE:
+    source-name: 柠檬派
+    name: Lemon Pie
+  LEMON_SAPLING:
+    source-name: 柠檬树苗
+    name: Lemon Sapling
+  LETTUCE:
+    source-name: 生菜
+    name: Lettuce
+  LETTUCE_BUSH:
+    source-name: 生菜植物
+    name: Lettuce Plant
+  LIME:
+    source-name: 酸橙
+    name: Lime
+  LIME_JUICE:
+    source-name: 酸橙汁
+    name: Lime Juice
+  LIME_PIE:
+    source-name: 酸橙派
+    name: Lime Pie
+  LIME_SAPLING:
+    source-name: 酸橙树苗
+    name: Lime Sapling
+  LIME_SMOOTHIE:
+    source-name: 酸橙冰沙
+    name: Lime Smoothie
+  MAYO:
+    source-name: 蛋黄酱
+    name: Mayo
+  MOLASSES:
+    source-name: 糖浆
+    name: Molasses
+  MUSTARD:
+    source-name: 芥末
+    name: Mustard
+  MUSTARD_SEED:
+    source-name: 芥菜籽
+    name: Mustard Seed
+  MUSTARD_SEED_BUSH:
+    source-name: 芥菜籽植物
+    name: Mustard Seed Plant
+  NETHERITE_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 下界合金
+    lore:
+    - ''
+    - Netherite
+  NETHERITE_PLANT:
+    source-name: 下界合金植物
+    name: Netherite Plant
+  OAK_APPLE:
+    source-name: 橡树苹果
+    name: Oak Apple
+  OAK_APPLE_JUICE:
+    source-name: 橡树苹果汁
+    name: Oak Apple Juice
+  OAK_APPLE_PIE:
+    source-name: 橡树苹果派
+    name: Oak Apple Pie
+  OAK_APPLE_SAPLING:
+    source-name: 橡树苹果树苗
+    name: Oak Apple Sapling
+  OBSIDIAN_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 黑曜石
+    lore:
+    - ''
+    - Obsidian
+  OBSIDIAN_PLANT:
+    source-name: 黑曜石植物
+    name: Obsidian Plant
+  ONION:
+    source-name: 洋葱
+    name: Onion
+  ONION_BUSH:
+    source-name: 洋葱植物
+    name: Onion Plant
+  ORANGE:
+    source-name: 橙子
+    name: Orange
+  ORANGE_JUICE:
+    source-name: 橙汁
+    name: Orange Juice
+  ORANGE_PIE:
+    source-name: 橙子派
+    name: Orange Pie
+  ORANGE_SAPLING:
+    source-name: 橙子树苗
+    name: Orange Sapling
+  PANCAKES:
+    source-name: 煎饼
+    name: Pancakes
+  PAVLOVA:
+    source-name: 奶油蛋白甜饼
+    name: Pavlova
+  PEACH:
+    source-name: 桃子
+    name: Peach
+  PEACH_ICED_TEA:
+    source-name: 冰镇蜜桃茶
+    name: Peach Iced Tea
+  PEACH_JUICE:
+    source-name: 桃汁
+    name: Peach Juice
+  PEACH_PIE:
+    source-name: 桃子派
+    name: Peach Pie
+  PEACH_SAPLING:
+    source-name: 桃子树苗
+    name: Peach Sapling
+  PEAR:
+    source-name: 梨子
+    name: Pear
+  PEAR_JUICE:
+    source-name: 梨汁
+    name: Pear Juice
+  PEAR_PIE:
+    source-name: 梨子派
+    name: Pear Pie
+  PEAR_SAPLING:
+    source-name: 梨子树苗
+    name: Pear Sapling
+  PINACOLADA:
+    source-name: 椰林飘香
+    name: Pinacolada
+  PINEAPPLE:
+    source-name: 菠萝
+    name: Pineapple
+  PINEAPPLE_BUSH:
+    source-name: 菠萝植物
+    name: Pineapple Plant
+  PINEAPPLE_JUICE:
+    source-name: 菠萝汁
+    name: Pineapple Juice
+  PINEAPPLE_SMOOTHIE:
+    source-name: 菠萝冰沙
+    name: Pineapple Smoothie
+  PLUM:
+    source-name: 梅子
+    name: Plum
+  PLUM_JUICE:
+    source-name: 酸梅汤
+    name: Plum Juice
+  PLUM_PIE:
+    source-name: 梅子派
+    name: Plum Pie
+  PLUM_SAPLING:
+    source-name: 梅子树苗
+    name: Plum Sapling
+  POMEGRANATE:
+    source-name: 石榴
+    name: Pomegranate
+  POMEGRANATE_JUICE:
+    source-name: 石榴汁
+    name: Pomegranate Juice
+  POMEGRANATE_PIE:
+    source-name: 石榴派
+    name: Pomegranate Pie
+  POMEGRANATE_SAPLING:
+    source-name: 石榴树苗
+    name: Pomegranate Sapling
+  POPCORN:
+    source-name: 爆米花
+    name: Popcorn
+  POTATO_SALAD:
+    source-name: 土豆沙拉
+    name: Potato Salad
+  PUMPKIN_BREAD:
+    source-name: 南瓜面包
+    name: Pumpkin Bread
+  PUMPKIN_CHEESECAKE:
+    source-name: 南瓜奶酪蛋糕
+    name: Pumpkin Cheesecake
+  PUMPKIN_MUFFIN:
+    source-name: 南瓜松饼
+    name: Pumpkin Muffin
+  QUARTZ_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 石英
+    lore:
+    - ''
+    - Quartz
+  QUARTZ_PLANT:
+    source-name: 石英植物
+    name: Quartz Plant
+  RASPBERRY:
+    source-name: 树莓
+    name: Raspberry
+  RASPBERRY_BUSH:
+    source-name: 树莓灌木丛
+    name: Raspberry Bush
+  RASPBERRY_ICED_TEA:
+    source-name: 冰镇树莓茶
+    name: Raspberry Iced Tea
+  RASPBERRY_JELLY_SANDWICH:
+    source-name: 树莓果酱三明治
+    name: Raspberry Jelly Sandwich
+  RASPBERRY_JUICE:
+    source-name: 树莓汁
+    name: Raspberry Juice
+  RASPBERRY_PIE:
+    source-name: 树莓派
+    name: Raspberry Pie
+  RASPBERRY_SMOOTHIE:
+    source-name: 树莓冰沙
+    name: Raspberry Smoothie
+  REDSTONE_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 红石
+    lore:
+    - ''
+    - Redstone
+  REDSTONE_PLANT:
+    source-name: 红石植物
+    name: Redstone Plant
+  RED_BELL_PEPPER:
+    source-name: 红甜椒
+    name: Red Bell Pepper
+  RED_BELL_PEPPER_BUSH:
+    source-name: 红甜椒植物
+    name: Red Bell Pepper Plant
+  SALTY_POPCORN:
+    source-name: 咸爆米花
+    name: Popcorn (Salty)
+  SANDWICH:
+    source-name: 三明治
+    name: Sandwich
+  SHEPARDS_PIE:
+    source-name: 牧羊人派
+    name: Shepard's Pie
+  SILVER_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 银
+    lore:
+    - ''
+    - Silver
+  SILVER_PLANT:
+    source-name: 银植物
+    name: Silver Plant
+  SLIME_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 粘液球
+    lore:
+    - ''
+    - Slime
+  SLIME_PLANT:
+    source-name: 粘液球植物
+    name: Slime Plant
+  STRAWBERRY:
+    source-name: 草莓
+    name: Strawberry
+  STRAWBERRY_BUSH:
+    source-name: 草莓灌木丛
+    name: Strawberry Bush
+  STRAWBERRY_ICED_TEA:
+    source-name: 冰镇草莓茶
+    name: Strawberry Iced Tea
+  STRAWBERRY_JELLY_SANDWICH:
+    source-name: 草莓果酱三明治
+    name: Strawberry Jelly Sandwich
+  STRAWBERRY_JUICE:
+    source-name: 草莓汁
+    name: Strawberry Juice
+  STRAWBERRY_PIE:
+    source-name: 草莓派
+    name: Strawberry Pie
+  STRAWBERRY_SALAD:
+    source-name: 草莓沙拉
+    name: Strawberry Salad
+  STRAWBERRY_SMOOTHIE:
+    source-name: 草莓冰沙
+    name: Strawberry Smoothie
+  STREET_TACO:
+    source-name: 炸玉米卷
+    name: Street Taco
+  STUFFED_RED_BELL_PEPPER:
+    source-name: 酿制红甜椒
+    name: Stuffed Red Bell Pepper
+  SWEETENED_PEAR_CHEESECAKE:
+    source-name: 蜜梨奶酪蛋糕
+    name: Sweetened Pear Cheesecake
+  SWEETENED_TEA:
+    source-name: 甜茶
+    name: Sweetened Tea
+  SWEET_BERRY_PANCAKES:
+    source-name: 甜浆果煎饼
+    name: Sweet Berry Pancakes
+  SWEET_POPCORN:
+    source-name: 甜爆米花
+    name: Popcorn (Sweet)
+  SWEET_POTATO:
+    source-name: 地瓜
+    name: Sweet Potato
+  SWEET_POTATO_BUSH:
+    source-name: 地瓜植物
+    name: Sweet Potato Plant
+  SWEET_POTATO_PIE:
+    source-name: 红薯派
+    name: Sweet Potato Pie
+  TACO:
+    source-name: 墨西哥卷饼
+    name: Taco
+  TEA_LEAF:
+    source-name: 茶叶
+    name: Tea Leaf
+  TEA_LEAF_BUSH:
+    source-name: 茶叶植物
+    name: Tea Leaf Plant
+  THAI_TEA:
+    source-name: 泰式奶茶
+    name: Thai Tea
+  TIN_ESSENCE:
+    source-name: 魔法精华
+    name: Magical Essence
+    source-lore:
+    - ''
+    - 锡
+    lore:
+    - ''
+    - Tin
+  TIN_PLANT:
+    source-name: 锡植物
+    name: Tin Plant
+  TIRAMISU:
+    source-name: 提拉米苏
+    name: Tiramisu
+  TIRAMISU_WITH_BLACKBERRIES:
+    source-name: 黑莓提拉米苏
+    name: Tiramisu with Blackberries
+  TIRAMISU_WITH_RASPBERRIES:
+    source-name: 树莓提拉米苏
+    name: Tiramisu with Raspberries
+  TIRAMISU_WITH_STRAWBERRIES:
+    source-name: 草莓提拉米苏
+    name: Tiramisu with Strawberries
+  TOMATO:
+    source-name: 番茄
+    name: Tomato
+  TOMATO_BUSH:
+    source-name: 番茄植物
+    name: Tomato Plant
+  TOMATO_JUICE:
+    source-name: 番茄汁
+    name: Tomato Juice
+  TOMATO_SOUP:
+    source-name: 番茄汤
+    name: Tomato Soup
+  VEGETABLE_OIL:
+    source-name: 植物油
+    name: Vegetable Oil
+  WAFFLES:
+    source-name: 华夫饼
+    name: Waffles
+  WINE:
+    source-name: 葡萄酒
+    name: Wine
+  YEAST:
+    source-name: 酵母
+    name: Yeast

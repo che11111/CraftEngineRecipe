@@ -5,6 +5,7 @@ import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import org.junit.jupiter.api.Test;
 
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -34,7 +35,155 @@ class KaleidoscopeRecipeSourceTest {
         assertTrue(entries.stream().allMatch(entry -> entry.workstation().id().startsWith("kc:")));
         assertTrue(entries.stream().allMatch(entry -> entry.layout().pattern().equals(List.of(
                 "     AAAA", "     AAAA", "     AAAA", "         ", "     BBBB", "     BBBB"))));
-        assertEquals("KaleidoscopeCookeryPlugin", KaleidoscopeRecipeSource.PLUGIN_NAME);
+        assertEquals("KaleidoscopeLib", KaleidoscopeRecipeSource.PLUGIN_NAME);
+    }
+
+    @Test
+    void keepsExactBatchesOfOneDishAndRepeatedIngredientSlotsInTheSameSnapshot() {
+        Registry registry = new Registry();
+        K leaf = k("kaleidoscopecookery:fresh_tea_leaves");
+        K result = k("kaleidoscopecookery:dried_tea_leaves");
+        var single = new Exact(k("kaleidoscopecookery:tea_dry_1"), result, Appliance.POT,
+                List.of(leaf), List.of(), null, 1, 200, 3, List.of());
+        var batch = new Exact(k("kaleidoscopecookery:tea_dry_2"), result, Appliance.POT,
+                List.of(leaf, leaf), List.of(), k("minecraft:air"), 2, 200, 3, List.of());
+        registry.dishes.put(Appliance.POT, Map.of(result, List.of(
+                new Variant(single, false), new Variant(batch, false))));
+
+        var entries = source(registry).capture();
+
+        assertEquals(1, registry.snapshots);
+        assertEquals(List.of("kc:flex/exact/pot/kaleidoscopecookery/tea_dry_1",
+                        "kc:flex/exact/pot/kaleidoscopecookery/tea_dry_2"),
+                entries.stream().map(DisplayRecipe::id).toList());
+        assertTrue(entries.stream().allMatch(entry -> "kc:pot".equals(entry.workstation().id())
+                && "kaleidoscopecookery.recipe.browse".equals(entry.permission())));
+        assertTrue(entries.stream().flatMap(entry -> entry.ingredients().stream())
+                .noneMatch(i -> i.role() == RecipeIngredient.Role.CONTAINER));
+        var second = entries.getLast();
+        var inputs = second.ingredients().stream().filter(i -> i.role() == RecipeIngredient.Role.INGREDIENT).toList();
+        assertEquals(List.of(5, 6), inputs.stream().map(RecipeIngredient::slot).toList());
+        assertTrue(inputs.stream().allMatch(i -> i.amount() == 1 && i.choices().equals(List.of(RecipeItem.of(leaf.value())))));
+        assertEquals(1, entries.getFirst().results().getFirst().amount());
+        assertEquals(2, second.results().getFirst().amount());
+        assertEquals(result.value(), second.results().getFirst().item().id());
+        assertTrue(second.description().stream().anyMatch(text -> text.contains("200 tick")));
+        assertTrue(second.description().stream().anyMatch(text -> text.contains("翻炒次数") && text.contains("3")));
+    }
+
+    @Test
+    void separatesFixedAndProportionalBatchesEvenWithTheSameId() {
+        Registry registry = new Registry();
+        var recipe = new Exact(k("test:shared"), k("test:tea"), Appliance.POT,
+                List.of(k("test:leaf")), List.of(), null, 1, 200, 3, List.of());
+        registry.dishes.put(Appliance.POT, Map.of(recipe.result(), List.of(
+                new Variant(recipe, false), new Variant(recipe, true), new Variant(recipe, false))));
+
+        assertEquals(List.of("kc:flex/exact/pot/test/shared", "kc:flex/proportional/pot/test/shared"),
+                source(registry).capture().stream().map(DisplayRecipe::id).toList());
+    }
+
+    @Test
+    void keepsAlsoAcceptAsOneInputWithoutMixingMenuOverrides() {
+        Registry registry = new Registry();
+        var a = accurate();
+        var c = chopping("SINGLE_EXTRA");
+        var alt = k("test:alternative");
+        registry.accurate.put(Appliance.STEAMER, List.of(a, new Accurate(a.id(), alt, a.results(),
+                a.rotations(), a.resultCount(), a.lore(), a.cookingTime()), a));
+        registry.chopping = List.of(c, new Chopping(c.id(), alt, c.stage(), c.mode(), c.results(), c.extras()), c);
+        registry.menuChopping = List.of(new Chopping(c.id(), k("test:menu"), c.stage(), c.mode(), c.results(), c.extras()));
+
+        var entries = source(registry, null, null, null, null, List.of(),
+                new KaleidoscopeRecipeSource.Options(true, true, true, true)).capture();
+
+        assertEquals(2, entries.size());
+        for (var entry : entries) {
+            var inputs = entry.ingredients().stream().filter(i -> i.role() == RecipeIngredient.Role.INGREDIENT).toList();
+            assertEquals(1, inputs.size());
+            assertEquals(List.of("minecraft:beef", "test:alternative"),
+                    inputs.getFirst().choices().stream().map(RecipeItem::id).toList());
+        }
+    }
+
+    @Test
+    void readsProportionalSlotOptionsAndOneLiquidChoiceWithBaseYield() {
+        Registry registry = new Registry();
+        K bean = k("test:bean");
+        K rice = k("test:rice");
+        var recipe = new Exact(k("test:flex_stockpot/porridge"), k("test:porridge"), Appliance.STOCKPOT,
+                List.of(bean, rice), List.of(k("minecraft:water"), k("minecraft:milk_bucket")),
+                k("minecraft:bowl"), 3, 300, 0, List.of(
+                        Set.of(bean, k("test:adzuki"), k("minecraft:cocoa_beans")), Set.of(rice)));
+        registry.dishes.put(Appliance.STOCKPOT, Map.of(recipe.result(), List.of(new Variant(recipe, true))));
+        var options = new KaleidoscopeRecipeSource.Options(false, false, false, false, false);
+
+        var entry = source(registry, null, null, null, null, List.of(), options).capture().getFirst();
+
+        assertEquals("kc:flex/proportional/stockpot/test/flex_stockpot/porridge", entry.id());
+        assertEquals("kc:stockpot", entry.workstation().id());
+        assertNull(entry.permission());
+        var inputs = entry.ingredients().stream().filter(i -> i.role() == RecipeIngredient.Role.INGREDIENT).toList();
+        assertEquals(2, inputs.size());
+        assertTrue(inputs.stream().allMatch(i -> i.amount() == 1));
+        assertEquals(List.of("test:bean", "minecraft:cocoa_beans", "test:adzuki"),
+                inputs.getFirst().choices().stream().map(RecipeItem::id).toList());
+        assertEquals(List.of(RecipeItem.of(rice.value())), inputs.getLast().choices());
+        assertTrue(entry.ingredients().stream().anyMatch(i -> i.role() == RecipeIngredient.Role.CONTAINER
+                && i.choices().equals(List.of(RecipeItem.of("minecraft:bowl")))));
+        var liquids = entry.ingredients().stream().filter(i -> i.role() == RecipeIngredient.Role.INFO
+                && !KaleidoscopeRecipeSource.isInformationIngredient(entry.id(), i)).toList();
+        assertEquals(1, liquids.size());
+        assertEquals(List.of("minecraft:water_bucket", "minecraft:milk_bucket"),
+                liquids.getFirst().choices().stream().map(RecipeItem::id).toList());
+        assertEquals(3, entry.results().getFirst().amount());
+        assertTrue(entry.results().getFirst().note().contains("基础份数"));
+        assertTrue(entry.description().stream().anyMatch(text -> text.contains("300 tick")));
+    }
+
+    @Test
+    void cookbookFiltersCoveredFlexRecipesEvenWhenTheMenuAlsoContainsThem() {
+        Registry registry = new Registry();
+        var covered = flex();
+        var exact = new Exact(k("test:pot/stew"), covered.result(), Appliance.POT,
+                List.of(k("minecraft:beef"), k("minecraft:beef"), k("test:vegetable")),
+                covered.liquids(), covered.carrier(), 1, 200, 3, List.of());
+        registry.dishes.put(Appliance.POT, Map.of(exact.result(), List.of(new Variant(exact, false))));
+        var extra = new Flex(k("test:extra"), k("test:soup"), Map.of(k("minecraft:potato"), 1),
+                List.of(), null, true, true, 0, 4);
+        var menuOnly = new Flex(k("test:menu"), k("test:dish"), Map.of(k("minecraft:beetroot"), 1),
+                List.of(), null, true, true, 0, 4);
+        var menuCopy = new Flex(exact.id(), covered.result(), covered.perfect(), covered.liquids(),
+                covered.carrier(), true, true, 0, 3);
+        registry.flex.put(Appliance.POT, List.of(covered, extra));
+        registry.additional.put(Appliance.POT, List.of(extra));
+        registry.menuFlex.put(Appliance.POT, List.of(covered, extra, menuCopy, menuOnly));
+
+        var normal = source(registry).capture();
+        assertEquals(2, normal.size());
+        assertTrue(normal.stream().anyMatch(entry -> entry.id().equals("kc:flex/exact/pot/test/pot/stew")));
+        assertTrue(normal.stream().anyMatch(entry -> entry.id().equals("kc:flex/pot/test/extra")));
+        assertFalse(registry.menuRead);
+
+        var withMenu = source(registry, null, null, null, null, List.of(),
+                new KaleidoscopeRecipeSource.Options(true, true, true, true)).capture();
+        assertTrue(registry.menuRead);
+        assertEquals(3, withMenu.size());
+        assertEquals(Set.of("kc:flex/exact/pot/test/pot/stew", "kc:flex/pot/test/extra", "kc:flex/pot/test/menu"),
+                Set.copyOf(withMenu.stream().map(DisplayRecipe::id).toList()));
+    }
+
+    @Test
+    void disablingBrowsePermissionExportsPublicRecipesForEveryRuntimeFamily() {
+        Registry registry = new Registry();
+        registry.accurate.put(Appliance.STEAMER, List.of(accurate()));
+        registry.flex.put(Appliance.POT, List.of(flex()));
+        registry.chopping = List.of(chopping("SINGLE_EXTRA"));
+        registry.teapot = List.of(teapot());
+        var options = new KaleidoscopeRecipeSource.Options(false, true, true, true, false);
+        var recipes = source(registry, null, null, null, null, List.of(), options).capture();
+        assertEquals(4, recipes.size());
+        assertTrue(recipes.stream().allMatch(recipe -> recipe.permission() == null && recipe.visibility() == null));
     }
 
     @Test
@@ -110,14 +259,14 @@ class KaleidoscopeRecipeSourceTest {
     }
 
     @Test
-    void mapsSixApplianceGuiTexturesWithoutInventingASteamerTexture() {
-        assertEquals("cer_kc_gui:chopping_board_gui", KaleidoscopeRecipeSource.backgroundImage("kc:chopping_board"));
-        assertEquals("cer_kc_gui:millstone_gui", KaleidoscopeRecipeSource.backgroundImage("kc:millstone"));
-        assertEquals("cer_kc_gui:pot_gui", KaleidoscopeRecipeSource.backgroundImage("kc:pot"));
-        assertEquals("cer_kc_gui:shawarma_spit_gui", KaleidoscopeRecipeSource.backgroundImage("kc:shawarma"));
-        assertEquals("cer_kc_gui:stockpot_gui", KaleidoscopeRecipeSource.backgroundImage("kc:stockpot"));
-        assertEquals("cer_kc_gui:steamer_full_lid", KaleidoscopeRecipeSource.backgroundImage("kc:steamer"));
-        assertEquals("cer_kc_gui:teapot_gui", KaleidoscopeRecipeSource.backgroundImage("kc:teapot"));
+    void mapsTheSevenWorkstationBackgrounds() {
+        assertEquals("cer_kc_gui:standard_chopping_board_gui", KaleidoscopeRecipeSource.backgroundImage("kc:chopping_board"));
+        assertEquals("cer_kc_gui:standard_millstone_gui", KaleidoscopeRecipeSource.backgroundImage("kc:millstone"));
+        assertEquals("cer_kc_gui:standard_pot_gui", KaleidoscopeRecipeSource.backgroundImage("kc:pot"));
+        assertEquals("cer_kc_gui:standard_shawarma_spit_gui", KaleidoscopeRecipeSource.backgroundImage("kc:shawarma"));
+        assertEquals("cer_kc_gui:standard_stockpot_gui", KaleidoscopeRecipeSource.backgroundImage("kc:stockpot"));
+        assertEquals("cer_kc_gui:standard_steamer_full_lid", KaleidoscopeRecipeSource.backgroundImage("kc:steamer"));
+        assertEquals("cer_kc_gui:standard_teapot_gui", KaleidoscopeRecipeSource.backgroundImage("kc:teapot"));
         assertNull(KaleidoscopeRecipeSource.backgroundImage("kc:unknown"));
     }
 
@@ -163,7 +312,7 @@ class KaleidoscopeRecipeSourceTest {
     }
 
     @Test
-    void showsFlexRatiosContainersAndLiquidConditionsWithoutClaimingFixedYield() {
+    void showsSeedDependentFlexYieldContainersAndLiquidConditions() {
         Registry registry = new Registry();
         registry.flex.put(Appliance.POT, List.of(flex()));
 
@@ -177,12 +326,13 @@ class KaleidoscopeRecipeSourceTest {
                 && i.choices().getFirst().id().equals("minecraft:water_bucket")));
         assertEquals(1, entry.results().getFirst().amount());
         assertTrue(entry.results().getFirst().note().contains("实际份数"));
-        assertTrue(entry.description().stream().anyMatch(text -> text.contains("理想配比")));
+        assertTrue(entry.description().stream().anyMatch(text -> text.contains("最佳用量随世界种子变化")));
         assertTrue(entry.description().stream().anyMatch(text -> text.contains("等效食材")));
         assertTrue(entry.description().stream().anyMatch(text -> text.contains("动态修改")));
-        assertTrue(entry.description().stream().anyMatch(text -> text.contains("理想配比")));
         assertTrue(entry.description().stream().anyMatch(text -> text.contains("翻炒次数")));
-        assertTrue(entry.description().stream().anyMatch(text -> text.contains("品质越高")));
+        assertTrue(entry.description().stream().anyMatch(text -> text.contains("200 tick")));
+        assertTrue(entry.description().stream().anyMatch(text -> text.contains("品质")));
+        assertFalse(entry.description().stream().anyMatch(text -> text.contains("越接近理想配比")));
         assertFalse(entry.description().stream().anyMatch(text -> text.contains("右键锅盛出")));
         assertEquals(List.of(5, 6, 7, 8, 33, 34),
                 entry.ingredients().stream().map(RecipeIngredient::slot).toList());
@@ -331,12 +481,25 @@ class KaleidoscopeRecipeSourceTest {
     public record Accurate(K id, K input, List<Weighted> results, int rotations, int resultCount, List<String> lore, int cookingTime) {}
     public record Flex(K id, K result, Map<K, Integer> perfect, List<K> liquids, K carrier,
                        boolean useEquivalentFoods, boolean useSeasonings, int cookingTime, int stirFryCount) {}
+    public record Exact(K id, K result, Appliance cook, List<K> ingredients, List<K> liquids, K carrier,
+                        int count, int cookingTime, int stirFryCount, List<Set<K>> choices) {}
+    public record Variant(Exact recipe, boolean proportional) {
+        public List<K> options(int slot) {
+            K primary = recipe.ingredients().get(slot);
+            if (recipe.choices().isEmpty()) return List.of(primary);
+            return recipe.choices().get(slot).stream()
+                    .sorted(Comparator.comparing((K key) -> !key.equals(primary)).thenComparing(K::asString))
+                    .toList();
+        }
+    }
     public record Chopping(K id, K input, int stage, String mode, List<Chopped> results, List<Chopped> extras) {}
     public record Teapot(K id, K fluid, K input, int ingredientCount, K result, int resultCount, int time) {}
 
     public static class Registry {
         final Map<Appliance, List<?>> accurate = new EnumMap<>(Appliance.class);
         final Map<Appliance, List<?>> flex = new EnumMap<>(Appliance.class);
+        final Map<Appliance, Map<K, List<Variant>>> dishes = new EnumMap<>(Appliance.class);
+        final Map<Appliance, List<?>> additional = new EnumMap<>(Appliance.class);
         final Map<Appliance, List<?>> menuAccurate = new EnumMap<>(Appliance.class);
         final Map<Appliance, List<?>> menuFlex = new EnumMap<>(Appliance.class);
         List<?> chopping = List.of();
@@ -367,6 +530,20 @@ class KaleidoscopeRecipeSourceTest {
         public List<?> flexRecipes(Appliance appliance) {
             assertTrue(reading);
             return flex.getOrDefault(appliance, List.of());
+        }
+        public Cookbook cookbook() {
+            assertTrue(reading, "the cookbook must come from the same snapshot as the other tables");
+            return new Cookbook();
+        }
+        public class Cookbook {
+            public Map<K, List<Variant>> dishes(Appliance appliance) {
+                assertTrue(reading);
+                return dishes.getOrDefault(appliance, Map.of());
+            }
+            public List<?> additional(Appliance appliance) {
+                assertTrue(reading);
+                return additional.getOrDefault(appliance, flexRecipes(appliance));
+            }
         }
         public List<?> choppingRecipes() { assertTrue(reading); return chopping; }
         public List<?> teapotRecipes() { assertTrue(reading); return teapot; }

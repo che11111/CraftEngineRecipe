@@ -17,29 +17,86 @@ class IntegrationSettingsTest {
     @TempDir Path directory;
 
     @Test
-    void legacySourceSwitchesMigrateWithoutReplacingAnExplicitIntegrationChoice() {
-        YamlConfiguration main = new YamlConfiguration();
-        main.set("sources.craftengine", false);
-        main.set("sources.minecraft-cultivation", false);
-        YamlConfiguration integrations = new YamlConfiguration();
-        integrations.set("integrations.minecraft_cultivation.mode", "enabled");
-
-        assertTrue(IntegrationSettings.migrateLegacySources(main, integrations));
-        assertEquals(IntegrationSettings.Mode.DISABLED, IntegrationSettings.mode(integrations, "craftengine"));
-        assertEquals(IntegrationSettings.Mode.ENABLED, IntegrationSettings.mode(integrations, "minecraft_cultivation"));
-        assertFalse(integrations.isSet("integrations.craftengine_cultivation.mode"));
+    void installedCommentsRespectCustomTextAndStayStableAcrossReloads() throws Exception {
+        Path file = directory.resolve("extdata/custom/integration.yml");
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, "# 管理员的文件头 / Administrator header\n\nmode: enabled\n"
+                + "# 已自定义 / Customized\nexport-missing: false\ncultivation: true # 自定义行内说明 / Custom inline note\nfoo: true\n");
+        String previous = "";
+        for (int pass = 0; pass < 2; pass++) {
+            var settings = new YamlConfiguration();
+            var store = new ExtensionSettingsFiles(directory);
+            store.load(settings);
+            settings.setComments("integrations.custom.foo", java.util.List.of("扩展提供", "Extension option"));
+            store.save(settings, java.util.List.of("custom"), Map.of());
+            String saved = Files.readString(file);
+            assertTrue(saved.contains("管理员的文件头 / Administrator header"));
+            assertTrue(saved.contains("Extension mode:"));
+            assertTrue(saved.contains("已自定义 / Customized"));
+            assertFalse(saved.contains("Automatically export missing"));
+            assertTrue(saved.contains("# 自定义行内说明 / Custom inline note"));
+            assertFalse(saved.contains("Export the cultivation data"));
+            assertTrue(saved.contains("# 扩展提供\n# Extension option\nfoo: true"));
+            if (pass > 0) assertEquals(previous, saved);
+            previous = saved;
+        }
     }
 
     @Test
-    void absentLegacySourceSwitchesKeepExtensionDefaultsAndNewEditorUsesIntegrationState() {
+    void upgradeSeedsNewNestedOptionsAndReloadKeepsTheChosenTheme() throws Exception {
+        Path file = directory.resolve("extdata/kaleidoscope/integration.yml");
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, "mode: enabled\ncultivation: false\n");
+        var defaults = Map.of("gui.theme", "standard", "cultivation", true);
+        var settings = new YamlConfiguration();
+        var files = new ExtensionSettingsFiles(directory);
+        files.load(settings);
+        IntegrationSettings.applyMissingDefaults(settings, "kaleidoscope", IntegrationSettings.Mode.ASK, defaults);
+        files.save(settings, java.util.List.of("kaleidoscope"), Map.of());
+        var installed = YamlConfiguration.loadConfiguration(file.toFile());
+        assertEquals("standard", installed.getString("gui.theme"));
+        assertEquals("enabled", installed.getString("mode"));
+        assertFalse(installed.getBoolean("cultivation", true));
+
+        installed.set("gui.theme", "legacy");
+        installed.save(file.toFile());
+        var reloaded = new YamlConfiguration();
+        new ExtensionSettingsFiles(directory).load(reloaded);
+        IntegrationSettings.applyMissingDefaults(reloaded, "kaleidoscope", IntegrationSettings.Mode.ASK, defaults);
+        assertEquals("legacy", reloaded.getString("integrations.kaleidoscope.gui.theme"));
+    }
+
+    @Test
+    void splitFilesKeepNewOverridesAndWritePresetsBesideTheirOwner() throws Exception {
+        Path file = directory.resolve("extdata/farmersdelight/integration.yml");
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, "# user comment\nmode: disabled\n");
+        var legacy = new YamlConfiguration();
+        legacy.set("integrations.farmersdelight.mode", "enabled");
+        legacy.set("integrations.farmersdelight.export-missing", false);
+        legacy.set("integrations.slimefun.mode", "enabled");
+        legacy.set("category-presets", java.util.List.of(java.util.Map.of("id", "sf", "mode", "ask")));
+        var store = new ExtensionSettingsFiles(directory);
+        store.load(legacy);
+        assertEquals("disabled", legacy.getString("integrations.farmersdelight.mode"));
+        store.save(legacy, java.util.List.of("farmersdelight","slimefun"), java.util.Map.of("sf","slimefun"));
+        assertTrue(Files.readString(file).contains("# user comment"));
+        assertFalse(Files.readString(file).contains("presets"));
+        var reloaded = new YamlConfiguration();
+        new ExtensionSettingsFiles(directory).load(reloaded);
+        assertFalse(reloaded.getBoolean("integrations.farmersdelight.export-missing", true));
+        assertEquals("enabled", reloaded.getString("integrations.slimefun.mode"));
+        assertEquals("sf", reloaded.getMapList("category-presets").getFirst().get("id"));
+        Files.writeString(file, "# admin edit\nmode: ask\n");
+        legacy.set("integrations.farmersdelight.mode","enabled");
+        assertThrows(java.io.IOException.class, () -> store.save(legacy, java.util.List.of(), java.util.Map.of()));
+        assertEquals("# admin edit\nmode: ask\n", Files.readString(file));
+    }
+
+    @Test
+    void dataSettingsEditorUsesTheExtensionIntegrationState() {
         YamlConfiguration main = new YamlConfiguration();
         YamlConfiguration integrations = new YamlConfiguration();
-        YamlConfiguration inheritedDefaults = new YamlConfiguration();
-        inheritedDefaults.set("sources.craftengine", true);
-        main.setDefaults(inheritedDefaults);
-        assertFalse(IntegrationSettings.migrateLegacySources(main, integrations));
-        assertFalse(integrations.isSet("integrations"));
-
         PluginConfigEditor.DataSettings settings = new PluginConfigEditor.DataSettings(
                 false, true, false, true, 20, 30, 32, 200);
         IntegrationSettings.setCoreSourceModes(integrations, settings);

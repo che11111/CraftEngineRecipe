@@ -1,0 +1,885 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/ProfElements/DynaTech
+items:
+  DYNATECH_ADVANCED_MACHINE_SCRAP:
+    source-name: 高级机器碎片
+    name: Advanced Machine Scrap
+  DYNATECH_ADVANCED_ROBOTIC_BEE:
+    source-name: 高级机械蜜蜂
+    name: Advanced Robotic Bee
+  DYNATECH_ALUMINUMMINERALIZED_APIARY:
+    source-name: 铝矿化蜂箱
+    name: Aluminum Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_ALUMINUM_BRASSMINERALIZED_APIARY:
+    source-name: 铝黄铜矿化蜂箱
+    name: Aluminum Brass Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_ALUMINUM_BRONZEMINERALIZED_APIARY:
+    source-name: 铝青铜矿化蜂箱
+    name: Aluminum Bronze Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_ANCIENT_MACHINE_CORE:
+    source-name: 远古机器核心
+    name: Ancient Machine Core
+  DYNATECH_ANGEL_GEM:
+    source-name: 飞行宝石
+    name: Flight Gem
+  DYNATECH_ANTIGRAVITY_BUBBLE:
+    source-name: 反重力泡泡
+    name: Antigravity Bubble
+  DYNATECH_AUTO_INPUT_UPGRADE:
+    source-name: 自动输入升级模块
+    name: Auto Input Upgrade
+  DYNATECH_AUTO_OUTPUT_UPGRADE:
+    source-name: 自动输出升级模块
+    name: Auto Output Upgrade
+  DYNATECH_BANDAID_MANAGER:
+    source-name: 物品模组管理器
+    name: Item Band Manager
+  DYNATECH_BARBED_WIRE:
+    source-name: 铁丝网
+    name: Barbed Wire
+  DYNATECH_BEE:
+    source-name: 蜜蜂
+    name: Bee
+  DYNATECH_BILLONMINERALIZED_APIARY:
+    source-name: 银铜合金矿化蜂箱
+    name: Billon Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_BRASSMINERALIZED_APIARY:
+    source-name: 黄铜矿化蜂箱
+    name: Brass Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_CARBONADOMINERALIZED_APIARY:
+    source-name: 黑金刚石矿化蜂箱
+    name: Carbonado Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_COALMINERALIZED_APIARY:
+    source-name: 煤炭矿化蜂箱
+    name: Coal Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_COAL_COKE:
+    source-name: 焦炭
+    name: Coal Coke
+  DYNATECH_COBALTMINERALIZED_APIARY:
+    source-name: 钴矿化蜂箱
+    name: Cobalt Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_COPPERMINERALIZED_APIARY:
+    source-name: 铜矿化蜂箱
+    name: Copper Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_CORINTHIAN_BRONZEMINERALIZED_APIARY:
+    source-name: 科林斯青铜矿化蜂箱
+    name: Corinthian Bronze Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_DAMASCUS_STEELMINERALIZED_APIARY:
+    source-name: 大马士革钢矿化蜂箱
+    name: Damascus Steel Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_DEGRADED_EGG_MILL:
+    source-name: 破损的龙蛋发电机
+    name: Degraded Dragon Egg Mill
+  DYNATECH_DEGRADED_EGG_MILL_2:
+    source-name: 破损的龙蛋涡轮发电机
+    name: Degraded Dragon Egg Turbine
+  DYNATECH_DEGRADED_WATER_MILL:
+    source-name: 破损的水力发电机
+    name: Degraded Water Mill
+  DYNATECH_DEGRADED_WATER_MILL_2:
+    source-name: 破损的水力涡轮发电机
+    name: Degraded Hydro Turbine
+  DYNATECH_DEGRADED_WIND_MILL:
+    source-name: 破损的风力发电机
+    name: Degraded Wind Mill
+  DYNATECH_DEGRADED_WIND_MILL_2:
+    source-name: 破损的风力涡轮发电机
+    name: Degraded Wind Turbine
+  DYNATECH_DIAMONDMINERALIZED_APIARY:
+    source-name: 钻石矿化蜂箱
+    name: Diamond Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_DIAMOND_MACHINE_CORE:
+    source-name: 钻石机器核心
+    name: Diamond Machine Core
+  DYNATECH_DIMENSIONAL_HOME:
+    source-name: 异次元之家
+    name: Dimensional Home
+  DYNATECH_DURABILITY_GENERATOR:
+    source-name: 破碎发电机
+    name: Chipping Generator
+  DYNATECH_DURALUMINMINERALIZED_APIARY:
+    source-name: 硬铝矿化蜂箱
+    name: Duralumin Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_EGG_MILL:
+    source-name: 龙蛋发电机
+    name: Dragon Egg Mill
+  DYNATECH_EGG_MILL_2:
+    source-name: 龙蛋涡轮发电机
+    name: Dragon Egg Turbine
+  DYNATECH_ELECTRICAL_STIMULATOR:
+    source-name: 电力刺激器
+    name: Electrical Stimulator
+  DYNATECH_EMERALDMINERALIZED_APIARY:
+    source-name: 绿宝石矿化蜂箱
+    name: Emerald Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_ENCHANTED_MACHINE_CORE:
+    source-name: 附魔机器核心
+    name: Enchanted Machine Core
+  DYNATECH_END_GROWTH_CHAMBER:
+    source-name: 末地培育仓
+    name: End Growth Chamber
+  DYNATECH_END_GROWTH_CHAMBER_MARK_2:
+    source-name: 末地培育仓 MK2
+    name: End Growth Chamber MK2
+  DYNATECH_ENERGY_INPUT_COMPONENT:
+    source-name: 电力输入组件
+    name: Energy Input Component
+  DYNATECH_ENERGY_OUTPUT_COMPONENT:
+    source-name: 电力输出组件
+    name: Energy Output Component
+  DYNATECH_ENERGY_STORAGE_COMPONENT:
+    source-name: 电力储存组件
+    name: Energy Storage Component
+  DYNATECH_EXTERNAL_HEATER:
+    source-name: 外部加热器
+    name: External Heater
+  DYNATECH_FERROSILICONMINERALIZED_APIARY:
+    source-name: 硅铁矿化蜂箱
+    name: Ferrosilicon Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_FOOD_GENERATOR:
+    source-name: 烹饪发电机
+    name: Culinary Generator
+  DYNATECH_GHOSTLY_ESSENCE:
+    source-name: 幽灵精华
+    name: Ghostly Essence
+  DYNATECH_GILDED_IRONMINERALIZED_APIARY:
+    source-name: 镀金铁矿化蜂箱
+    name: Gilded Iron Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_GOLDMINERALIZED_APIARY:
+    source-name: 金矿化蜂箱
+    name: Gold Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_GROWTH_CHAMBER:
+    source-name: 培育仓
+    name: Growth Chamber
+  DYNATECH_GROWTH_CHAMBER_MARK_2:
+    source-name: 培育仓 MK2
+    name: Growth Chamber MK2
+  DYNATECH_HARDENED_METALMINERALIZED_APIARY:
+    source-name: 硬化金属矿化蜂箱
+    name: Hardened Metal Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_HASTE_ITEM_BAND:
+    source-name: 物品模组：急速
+    name: Hasty Item Band
+  DYNATECH_HEALTH_ITEM_BAND:
+    source-name: 物品模组：生命提升
+    name: Healthy Item Band
+  DYNATECH_INVENTORY_FILTER:
+    source-name: 背包过滤器
+    name: Inventory Filter
+  DYNATECH_IRONMINERALIZED_APIARY:
+    source-name: 铁矿化蜂箱
+    name: Iron Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_IRON_MACHINE_CORE:
+    source-name: 铁制机器核心
+    name: Iron Machine Core
+  DYNATECH_KITCHEN_AUTO_CRAFTER:
+    source-name: 厨房自动合成机
+    name: Kitchen Auto Crafter
+  DYNATECH_LAPIS_LAZULIMINERALIZED_APIARY:
+    source-name: 青金石矿化蜂箱
+    name: Lapis Lazuli Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_LEADMINERALIZED_APIARY:
+    source-name: 铅矿化蜂箱
+    name: Lead Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_LIQUID_TANK:
+    source-name: 便携式液体罐
+    name: Portable Liquid Tank
+  DYNATECH_LIVINGROCK:
+    source-name: Livingrock
+    name: Livingrock
+  DYNATECH_LIVINGWOOD:
+    source-name: Livingwood
+    name: Livingwood
+  DYNATECH_MACHINE_SCRAP:
+    source-name: 机器碎片
+    name: Machine Scrap
+  DYNATECH_MAGNESIUMMINERALIZED_APIARY:
+    source-name: 镁矿化蜂箱
+    name: Magnesium Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_MATERIAL_HIVE:
+    source-name: 材料蜂巢
+    name: Material Hive
+  DYNATECH_NETHERITEMINERALIZED_APIARY:
+    source-name: 下界合金矿化蜂箱
+    name: Netherite Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_NETHER_GROWTH_CHAMBER:
+    source-name: 下界培育仓
+    name: Nether Growth Chamber
+  DYNATECH_NETHER_GROWTH_CHAMBER_MARK_2:
+    source-name: 下界培育仓 MK2
+    name: Nether Growth Chamber MK2
+  DYNATECH_NICKELMINERALIZED_APIARY:
+    source-name: 镍矿化蜂箱
+    name: Nickel Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_OCEAN_GROWTH_CHAMBER:
+    source-name: 海洋培育仓
+    name: Ocean Growth Chamber
+  DYNATECH_OCEAN_GROWTH_CHAMBER_MARK_2:
+    source-name: 海洋培育仓 MK2
+    name: Ocean Growth Chamber MK2
+  DYNATECH_ORECHID:
+    source-name: 凝矿兰
+    name: Orechid
+  DYNATECH_PICNIC_BASKET:
+    source-name: 野餐篮
+    name: Picnic Basket
+  DYNATECH_POTION_SPRINKLER:
+    source-name: 药水喷洒器
+    name: Potion Sprinkler
+  DYNATECH_QUARTZMINERALIZED_APIARY:
+    source-name: 下界石英矿化蜂箱
+    name: Quartz Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_RECIPE_BOOK:
+    source-name: 动力科技配方书
+    name: Recipe Book
+  DYNATECH_REDSTONEMINERALIZED_APIARY:
+    source-name: 红石粉矿化蜂箱
+    name: Redstone Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_REDSTONE_ALLOYMINERALIZED_APIARY:
+    source-name: 红石合金矿化蜂箱
+    name: Redstone Alloy Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_REINFORCED_ALLOYMINERALIZED_APIARY:
+    source-name: 强化合金矿化蜂箱
+    name: Reinforced Alloy Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_ROBOTIC_BEE:
+    source-name: 机械蜜蜂
+    name: Robotic Bee
+  DYNATECH_SCOOP:
+    source-name: 勺子
+    name: Scoop
+  DYNATECH_SEED_PLUCKER:
+    source-name: 种子提取器
+    name: Seed Plucker
+  DYNATECH_SILVERMINERALIZED_APIARY:
+    source-name: 银矿化蜂箱
+    name: Silver Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_SOLDERMINERALIZED_APIARY:
+    source-name: 焊锡矿化蜂箱
+    name: Solder Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_SOUL_BOUND_PICNIC_BASKET:
+    source-name: 灵魂绑定野餐篮
+    name: Soulbound Picnic Basket
+  DYNATECH_STAINLESS_STEEL_INGOT:
+    source-name: 不锈钢锭
+    name: Stainless Steel Ingot
+  DYNATECH_STAINLESS_STEEL_ROTOR:
+    source-name: 不锈钢转子
+    name: Stainless Steel Rotor
+  DYNATECH_STARDUST_GENERATOR:
+    source-name: 星尘反应堆
+    name: Stardust Reactor
+  DYNATECH_STAR_DUST:
+    source-name: 星尘
+    name: Star Dust
+  DYNATECH_STEELMINERALIZED_APIARY:
+    source-name: 钢矿化蜂箱
+    name: Steel Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_STONE_MACHINE_CORE:
+    source-name: 石制机器核心
+    name: Stone Machine Core
+  DYNATECH_SYNTHETIC_DIAMONDMINERALIZED_APIARY:
+    source-name: 人造钻石矿化蜂箱
+    name: Synthetic Diamond Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_SYNTHETIC_EMERALDMINERALIZED_APIARY:
+    source-name: 人造绿宝石矿化蜂箱
+    name: Synthetic Emerald Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_SYNTHETIC_SAPPHIREMINERALIZED_APIARY:
+    source-name: 人造蓝宝石矿化蜂箱
+    name: Synthetic Sapphire Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_TESSERACT:
+    source-name: 光学传输仪
+    name: Tesseract
+  DYNATECH_TESSERACTING_OBJECT:
+    source-name: 光学物品
+    name: Tesseracting Object
+  DYNATECH_TESSERACT_BINDER:
+    source-name: 光学绑定仪
+    name: Tesseract Binder
+  DYNATECH_TINMINERALIZED_APIARY:
+    source-name: 锡矿化蜂箱
+    name: Tin Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  DYNATECH_VEX_GEM:
+    source-name: 恼鬼宝石
+    name: Vex Gem
+  DYNATECH_WATER_MILL:
+    source-name: 水力发电机
+    name: Water Mill
+  DYNATECH_WATER_MILL_2:
+    source-name: 水力涡轮发电机
+    name: Hydro Turbine
+  DYNATECH_WEATHER_CONTROLLER:
+    source-name: 天气控制器
+    name: Weather Controller
+  DYNATECH_WIND_MILL:
+    source-name: 风力发电机
+    name: Wind Mill
+  DYNATECH_WIND_MILL_2:
+    source-name: 风力涡轮发电机
+    name: Wind Turbine
+  DYNATECH_WIRELESS_CHARGER:
+    source-name: 无线充电器
+    name: Wireless Charger
+  DYNATECH_WIRELESS_ENERGY_BANK:
+    source-name: 无线能源库
+    name: Wireless Energy Bank
+  DYNATECH_WIRELESS_ENERGY_POINT:
+    source-name: 无线能源节点
+    name: Wireless Energy Point
+  DYNATECH_WIRELESS_ITEM_INPUT:
+    source-name: 无线物品输入节点
+    name: Wireless Item Input
+  DYNATECH_WIRELESS_ITEM_OUTPUT:
+    source-name: 无线物品输出节点
+    name: Wireless Item Output
+  DYNATECH_WITHER_SKELETON_GOLEM:
+    source-name: 多方块结构：凋灵傀儡
+    name: Wither Golem MultiBlock
+  DYNATECH_WOOD_MACHINE_CORE:
+    source-name: 木质机器核心
+    name: Wood Machine Core
+  DYNATECH_ZINCMINERALIZED_APIARY:
+    source-name: 锌矿化蜂箱
+    name: Zinc Mineralized Apiary
+    source-lore:
+    - ''
+    - 让蜜蜂来帮你
+    - 生产材料
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 16384 J 可储存
+    - ⇨ ⚡ 1,024 J/t
+    lore:
+    - ''
+    - Let bees produce materials for you.
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 16384 J Capacity
+    - ⇨ ⚡ 1,024 J/t
+  STARDUST_METEOR:
+    source-name: 星尘流星
+    name: Stardust Meteor

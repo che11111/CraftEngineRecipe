@@ -1,0 +1,16 @@
+station.crafting: Vanille·Basteltisch
+station.smelting: Vanille·Ofen
+station.blasting: Vanille·Hochofen
+station.smoking: Vanille·Smoker
+station.campfire_cooking: Vanille·Lagerfeuer
+station.stonecutting: Vanille·Steinmetz
+station.smithing: Vanille·Schmiedetisch
+station.brewing: Vanille·Brühständer
+station.anvil: "Amboss"
+lore.shapeless: "Die Reihenfolge der Zutaten ist beliebig."
+lore.cooking_time: "Garzeit: {ticks} Ticks"
+lore.experience: "Erfahrung: {experience}"
+lore.anvil_cost: "Kosten: {levels} Erfahrungsstufen"
+lore.trim: "Verziert die eingesetzte Rüstung mit dem gewählten Material."
+lore.trim_pattern: "Verzierungsmuster: {pattern}"
+item.trim_result: "Verzierte Rüstung"

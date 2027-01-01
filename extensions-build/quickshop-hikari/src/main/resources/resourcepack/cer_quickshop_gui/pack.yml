@@ -1,0 +1,5 @@
+author: CraftEngineRecipe,che1s
+version: 1.0.0
+description: CER QuickShop-Hikari interface
+namespace: cer_quickshop_gui
+enable: true

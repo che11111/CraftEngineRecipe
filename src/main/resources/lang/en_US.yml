@@ -1,4 +1,4 @@
-# Generated en_US translation.
+# 自动生成的 en_US 翻译。 / Generated en_US translation.
 prefix: '<#79CFC9>[<bold>CER</bold>]</#79CFC9> '
 messages:
   debug-usage: '<#E4D397>Usage: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
@@ -34,9 +34,10 @@ messages:
   player-only: <#E58B8B>This command can only be used by a player.</#E58B8B>
   recipe-book-disabled: <#E58B8B>The CER recipe book feature is disabled.</#E58B8B>
   recipe-book-not-ready: <#E4D397>The recipe book item is not ready; try again after CraftEngine finishes loading.</#E4D397>
+  recipes-loading: <#E4D397>The recipe index is being built for the first time. Please wait before opening it; use /cer debug status to check progress.</#E4D397>
   recipe-book-given: <#98C69A>You received the CER recipe book.</#98C69A>
   recipe-book-given-other: <#98C69A>Gave the CER recipe book to {player}.</#98C69A>
-  recipe-book-give-usage: '<#E4D397>Usage: /cer givebook &lt;player&gt;</#E4D397>'
+  recipe-book-give-usage: '<#E4D397>Usage: /cer givebook \<player></#E4D397>'
   recipe-book-player-not-found: '<#E58B8B>Player not found or not online: {player}</#E58B8B>'
   offhand-empty: <#E58B8B>Your offhand is empty.</#E58B8B>
   offhand-item-unavailable: <#E58B8B>The offhand item is not available in the recipe index.</#E58B8B>
@@ -104,14 +105,14 @@ messages:
   api-integration-ready: <#98C69A>Added {recipes} recipes; the index is ready.</#98C69A>
   api-integration-updated: '<#79CFC9>API recipe source {plugin} ({namespace}) updated: {previous} -> {current} recipes; the index has been refreshed.</#79CFC9>'
   api-integration-unregistered: <#E58B8B>API recipe source {plugin} ({namespace}) unregistered; {recipes} recipes were removed and the index has been refreshed.</#E58B8B>
-  recipe-export-usage: '<#E4D397>Usage: /cer export &lt;extension source ID|all&gt;</#E4D397>'
+  recipe-export-usage: '<#E4D397>Usage: /cer export \<extension source ID|all></#E4D397>'
   recipe-export-started: <#E4D397>Reading source plugins and regenerating recipe files, please wait.</#E4D397>
   recipe-export-complete: '<#98C69A>Recipe export complete: {sources} sources, {files} files and {recipes} recipes. Failures: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>No recipe source was exported successfully: {failures}</#E58B8B>'
   reload-start: <#E4D397>Reload started. You will be notified when it completes.</#E4D397>
   reload-success: <#98C69A>Reload completed.</#98C69A>
   reload-failed: <#E58B8B>Rebuild failed or a newer reload replaced this request. Check the console.</#E58B8B>
-  reload-usage: '<#E4D397>Usage: /cer reload &lt;all|config|recipe></#E4D397>'
+  reload-usage: '<#E4D397>Usage: /cer reload \<all|config|recipe></#E4D397>'
   manage-usage: '<#E4D397>Usage: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>Data is not ready: {reason}</#E4D397>'
   not-ready-reason: Data is initializing, rebuilding, or the last rebuild failed. Please wait; if needed, run /cer reload all and check the console.
@@ -127,6 +128,24 @@ messages:
 command:
   description: Open the CraftEngineRecipe item category menu
 ui:
+  folders:
+    browse: "Left click · Open folder"
+    move-tree: "Swap-hand key · Move this folder and its contents"
+    confirm: "Move here"
+    create: "New subfolder"
+    name: "Subfolder name"
+    collision: "A folder with this name already exists here"
+    invalid: "Enter a valid subfolder name"
+    back: "Back"
+    manage-tooltip: "Return to /cer manage"
+    subtree: "Move this folder and all its children. Enter a parent path, or leave it empty for the top level."
+    vanilla: "Vanilla"
+    stations: "{name} Workstations"
+    up: "Parent directory"
+    move: "Swap-hand key · Move from {path}"
+    edit: "Move to folder"
+    help: "Use / between levels. An empty path places the entry at the top level."
+    path: "Folder path"
   legacy-form:
     edit-hint: 'Click to edit; right-click to cycle backwards.'
     enter-text: 'Enter a new value in chat; /clear clears it and /cancel cancels.'
@@ -294,7 +313,7 @@ ui:
     integrations-name: '<#D8B278>Recipe Sources</#D8B278>'
     integrations-unsupported-name: <#D8B278>Unsupported Extensions</#D8B278>
     integrations-lore: '<#B8C0CC>Enable recipe sources and apply resource pack category presets</#B8C0CC>'
-    integrations-file: '<#8793A5>Configuration: integrations.yml</#8793A5>'
+    integrations-file: '<#8793A5>Configuration: extdata/{id}/integration.yml</#8793A5>'
     integrations-summary: <#8793A5>{plugins} supported plugins and {presets} resource-pack presets detected</#8793A5>
     menu-packs-name: '<#D8B278>Menu Styles</#D8B278>'
     menu-packs-lore: '<#B8C0CC>Enable, disable and preview player menu styles</#B8C0CC>'
@@ -351,8 +370,17 @@ ui:
     item-id: <#8793A5>{id}</#8793A5>
     item-toggle: <#79CFC9>Click to toggle visibility</#79CFC9>
     workstation-id: <#8793A5>{id}</#8793A5>
-    workstation-use: '<#79CFC9>Left-click: open this workstation page</#79CFC9>'
     workstation-order: '<#E4D397>Shift+Left: move up / Shift+Right: move down</#E4D397>'
+  extension-editor:
+    chat-help: "Click the page number in chat to fill in the text. Keep the outer quotes and use \\n for a new line. Save applies the full file. Keep sensitive placeholders."
+    title: "Extension configuration"
+    page: "Page {page} of {total}"
+    empty: "This extension has no editable configuration files."
+    help: "Edit YAML and comments directly. Changing pages keeps your draft. Save applies the full file. Keep placeholders for sensitive fields such as passwords."
+    conflict: "The file changed. Go back and reopen it to review the latest version before saving."
+    protected: "Keep sensitive fields and their placeholders in place. Edit credentials in the server file."
+    invalid: "Invalid YAML. Check indentation, quotation marks and duplicate keys."
+    failed: "Could not read or write this configuration file."
   config-editor:
     home-title: <bold><#D8B278>config.yml · Settings</#D8B278></bold>
     home-description: <#B8C0CC>Choose a settings category to continue.</#B8C0CC>
@@ -367,6 +395,7 @@ ui:
     cancel: <#E58B8B>Cancel</#E58B8B>
     cancel-tooltip: <#B8C0CC>Discard these changes and return to management</#B8C0CC>
     open-data: <#79CFC9>Recipe-related Settings</#79CFC9>
+    open-extension: "<#79CFC9>Extension configuration</#79CFC9>"
     open-general: <#79CFC9>Plugin Settings</#79CFC9>
     open-page-tooltip: <#B8C0CC>Switch to the other settings page without saving this dialog</#B8C0CC>
     open-recipe-book: <#79CFC9>Recipe Book Settings</#79CFC9>
@@ -480,6 +509,7 @@ ui:
       stonecutting: Vanilla·Stonecutter
       smithing: Vanilla·Smithing Table
       brewing: Vanilla·Brewing Stand
+      anvil: Vanilla·Anvil
       cultivation: Cultivation
     category-lore:
     - <#B8C0CC>Click to view recipe outputs for this workstation</#B8C0CC>
@@ -496,6 +526,8 @@ ui:
     title-stonecutting: <#292D35>Vanilla·Stonecutter</#292D35>
     title-smithing: <#292D35>Vanilla·Smithing Table</#292D35>
     title-brewing: <#292D35>Vanilla·Brewing Stand</#292D35>
+    title-anvil: <#292D35>Vanilla·Anvil</#292D35>
+    title-tree: <#292D35>Vanilla·Trees</#292D35>
     title-none: <#292D35>No Recipe</#292D35>
   search:
     dialog-title: <bold><#D8B278>Search Items</#D8B278></bold>
@@ -518,6 +550,8 @@ ui:
   vanilla-items:
     name: Vanilla Items
 logs:
+  recipe-layout-overflow: 'Recipe {recipe} exceeds its layout capacity ({inputs} input entries, {outputs} results). Using default layout {layout} for display.'
+  recipe-source-export-skipped: "Skipped live export of {source}. Existing recipe files will be read. {reason}"
   debug-export-failed: Failed to export the recipe diagnostic file
   debug-report-failed: Failed to write the CraftEngineRecipe diagnostic report
   recipe-source-ready: 'Recipe source {source} updated: {count} display recipes; files: {files}'
@@ -573,10 +607,53 @@ headers:
 
     Lists namespaces and custom buttons not present in categories.yml
 
-    将需要的条目复制到 categories.yml 的 entries 中，调整可见性后 /cer reload all
+    将需要的条目复制到 categories.yml 的 tree 中，调整可见性后 /cer reload all
 
     Copy desired entries into navigation/categories.yml, adjust visibility, then run /cer reload all
 
     已应用的条目在重载后移除，其他条目保留原有属性
 
     Applied entries are removed on reload; other entries retain their properties'
+
+progress:
+  web-reload: "CERWeb reload"
+  web-export: "CERWeb site refresh"
+  web-ftp: "CERWeb FTP publication"
+  web-wait: "Waiting for the recipe index"
+  web-collect: "Collecting recipes"
+  web-icons: "Rendering item icons"
+  web-pages: "Generating recipe pages"
+  web-write: "Writing site data"
+  web-queued: "Queued for upload"
+  web-compare: "Comparing remote files"
+  web-upload: "Uploading files"
+  web-activate: "Publishing the homepage"
+  web-retry: "Waiting to retry"
+  config: "Configuration"
+  recipes: "Recipes"
+  catalog: "Catalog"
+  prepare: "Preparing"
+  resources: "Resources"
+  menus: "Menus"
+  read: "Reading files"
+  names: "Collecting names"
+  index: "Indexing recipes"
+  compile: "Compiling search"
+  done: "Ready"
+  failed: "Failed"
+  export: "Export"
+  sources: "Exporting sources"
+item-command:
+  id: "<#E4D397>{id}</#E4D397>"
+  copy-id: "<#79CFC9><bold>[</bold>Copy CER item ID<bold>]</bold></#79CFC9>"
+  copy-open: "<#79CFC9><bold>[</bold>Copy recipe command<bold>]</bold></#79CFC9>"
+  open: "<#98C69A><bold>[</bold>Open item recipe<bold>]</bold></#98C69A>"
+  opened: "Opened {id} for {player}"
+  failed: "Could not open {id} for {player}"
+  copy-id-hover: "Click to copy this item’s CER ID"
+  copy-open-hover: "Click to copy {command}"
+  open-hover: "Click to view recipes for this item"
+item-pick:
+  success: "Added one item to your inventory"
+  full: "Your inventory is full"
+  unavailable: "This entry has no obtainable item"

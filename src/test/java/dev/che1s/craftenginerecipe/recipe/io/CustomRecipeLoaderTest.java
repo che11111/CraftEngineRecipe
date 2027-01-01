@@ -1,6 +1,9 @@
 package dev.che1s.craftenginerecipe.recipe.io;
 
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.QueryPolicy;
+import dev.che1s.craftenginerecipe.recipe.ExternalRecipeSnapshot;
+import dev.che1s.craftenginerecipe.recipe.RecipeEntry;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
@@ -50,6 +53,44 @@ class CustomRecipeLoaderTest {
     @Test
     void absentDirectoryHasNoPhantomRecipes() throws Exception {
         assertEquals(List.of(), this.loader().load());
+    }
+
+    @Test
+    void cultivationMenusKeepConfiguredSlots() throws Exception {
+        String recipe = """
+                Title: Cultivation
+                Workstation:
+                  id: minecraft:cultivation
+                  icon: minecraft:farmland
+                Layout:
+                  - '         '
+                  - '         '
+                  - ' S B XY  '
+                  - '     ZW  '
+                  - '         '
+                  - '         '
+                Icons:
+                  S: { Usage: ingredient, Display: { Material: minecraft:wheat_seeds } }
+                  B: { Usage: decoration, Display: { Material: minecraft:farmland } }
+                  X: { Usage: result, Display: { Material: minecraft:wheat } }
+                  Y: { Usage: result, Display: { Material: minecraft:wheat_seeds } }
+                  Z: { Usage: result, Display: { Material: minecraft:potato } }
+                  W: { Usage: result, Display: { Material: minecraft:carrot } }
+                Recipes:
+                  minecraft_cultivation:wheat: {}
+                  cultivation_default:flower: {}
+                  minecraft_cultivation:custom_art: { Title: '<image:custom:field>' }
+                """;
+        this.write("cultivation.yml", recipe);
+        List<DisplayRecipe> menus = this.loader().load();
+        assertEquals(3, menus.size());
+        for (DisplayRecipe menu : menus) {
+            assertEquals(List.of(19, 21),
+                    menu.ingredients().stream().map(RecipeIngredient::slot).toList());
+            assertEquals(List.of(23, 24, 32, 33),
+                    menu.results().stream().map(RecipeResult::slot).toList());
+            assertEquals('S', menu.layout().symbolAt(menu.ingredients().getFirst().slot()));
+        }
     }
 
     @Test
@@ -182,13 +223,14 @@ class CustomRecipeLoaderTest {
                   - '####T####'
                   - '####I####'
                 Icons:
-                  '#':
-                    Display:
-                      Material: gray stained glass pane
                   T:
+                    Usage: button
+                    Button: workstation
                     Display:
                       Material: farmersdelight:cooking_pot
                   I:
+                    Usage: button
+                    Button: information
                     Information: ['烹饪时间：10 秒']
                 Workstation:
                   id: farmersdelight:cooking_pot
@@ -199,20 +241,20 @@ class CustomRecipeLoaderTest {
                   farmersdelight:cooking_pot/soup:
                     Icons:
                       A:
-                        Ingredient:
-                          Amount: 2
-                          Choices:
-                            - Display:
-                                Material: minecraft:carrot
-                            - Display:
-                                Material: minecraft:potato
+                        Usage: ingredient
+                        Amount: 2
+                        Choices:
+                          - Display:
+                              Material: minecraft:carrot
+                          - Display:
+                              Material: minecraft:potato
                       B:
                         Display:
                           Material: farmersdelight:stew
                           Name: '<green>蔬菜炖汤'
-                        Result:
-                          Amount: 3
-                          Note: '<gray>热食'
+                        Usage: result
+                        Amount: 3
+                        Note: '<gray>热食'
                 """);
 
         DisplayRecipe recipe = this.loader().load().getFirst();
@@ -224,6 +266,43 @@ class CustomRecipeLoaderTest {
         assertEquals(16, recipe.results().getFirst().slot());
         assertEquals(3, recipe.results().getFirst().amount());
         assertEquals(List.of("烹饪时间：10 秒"), recipe.description());
+    }
+
+    @Test
+    void craftorithmAnvilKeepsTheDeclaredChestPage() throws Exception {
+        this.write("craftorithm/anvil.yml", """
+                Title: '<cer-lang:craftorithm:station.anvil>'
+                Workstation: {id: minecraft:anvil, icon: minecraft:anvil}
+                Layout: ['    A    ', '         ', '  F G H  ', '         ', '         ', 'C  DB   E']
+                Icons:
+                  A: {Usage: button, Button: workstation}
+                  B: {Usage: button, Button: information}
+                  C: {Usage: button, Button: previous}
+                  D: {Usage: button, Button: back}
+                  E: {Usage: button, Button: next}
+                  F: {Usage: ingredient, Display: {Material: minecraft:chipped_anvil}}
+                  G: {Usage: ingredient, Display: {Material: minecraft:iron_block}}
+                  H: {Usage: result, Display: {Material: minecraft:anvil}}
+                Recipes:
+                  craftorithm:original: {Description: ['2 levels']}
+                  craftorithm:explicit: {Options: {Page: chest}}
+                  craftorithm:other_title: {Title: 'Custom anvil'}
+                  craftorithm:moved:
+                    Layout: ['    A    ', '         ', ' F  G H  ', '         ', '         ', 'C  DB   E']
+                """);
+        var recipes = new CustomRecipeLoader(dataFolder, Set.of("craftorithm"), ignored -> true).load();
+        assertEquals(4, recipes.size());
+        for (var recipe : recipes) {
+            if (recipe.id().equals("craftorithm:original")) {
+                assertNull(recipe.layout().page());
+                assertEquals(List.of(20, 22), recipe.ingredients().stream().map(RecipeIngredient::slot).toList());
+                assertEquals(24, recipe.results().getFirst().slot());
+                assertEquals(List.of("2 levels"), recipe.description());
+            } else {
+                assertNull(recipe.layout().page(), recipe.id());
+                assertEquals(49, recipe.layout().informationSlot());
+            }
+        }
     }
 
     @Test
@@ -272,8 +351,8 @@ class CustomRecipeLoaderTest {
                   farmersdelight:addon/group/keg/bloody_mary:
                     Icons:
                       a:
-                        Ingredient:
-                          Amount: 1
+                        Usage: ingredient
+                        Amount: 1
                         Display:
                           Material: minecraft:carrot
                     Results:
@@ -292,7 +371,7 @@ class CustomRecipeLoaderTest {
     }
 
     @Test
-    void contentIconsUsingReservedControlLettersAreEscapedInsteadOfBeingDropped() throws Exception {
+    void rejectsIconsWithoutUsage() throws Exception {
         this.write("farmersdelight/reserved_result.yml", """
                 Title: 'Keg'
                 Layout:
@@ -315,11 +394,8 @@ class CustomRecipeLoaderTest {
                           Amount: 1
                 """);
 
-        DisplayRecipe recipe = this.loader().load().getFirst();
-
-        assertEquals(0, recipe.ingredients().getFirst().slot());
-        assertEquals(4, recipe.results().getFirst().slot());
-        assertEquals(-1, recipe.layout().previousSlot());
+        var failure = assertThrows(IOException.class, () -> this.loader().load());
+        assertTrue(failure.getMessage().contains(".icons.I.usage"), failure.getMessage());
     }
 
     @Test
@@ -365,7 +441,7 @@ class CustomRecipeLoaderTest {
     }
 
     @Test
-    void kaleidoscopeRecipesReceiveTheRequestedInputAndOutputRegions() throws Exception {
+    void kaleidoscopeRecipesKeepUnspecifiedCoordinatesAndNotes() throws Exception {
         this.write("kaleidoscope/layout.yml", """
                 Title: 'KC'
                 Layout:
@@ -397,14 +473,13 @@ class CustomRecipeLoaderTest {
 
         DisplayRecipe recipe = this.loader().load().getFirst();
 
-        assertEquals(List.of(5, 6), recipe.ingredients().stream().map(RecipeIngredient::slot).toList());
-        assertEquals(41, recipe.results().getFirst().slot());
-        assertTrue(recipe.description().stream().anyMatch(line -> line.contains("品质越高")));
-        assertTrue(recipe.description().stream().anyMatch(line -> line.contains("空手盛出")));
+        assertEquals(List.of(-1, -1), recipe.ingredients().stream().map(RecipeIngredient::slot).toList());
+        assertEquals(-1, recipe.results().getFirst().slot());
+        assertTrue(recipe.description().isEmpty());
     }
 
     @Test
-    void farmersDelightSpecialStationAlwaysUsesTheSourceRichSoilIcon() throws Exception {
+    void farmersDelightSpecialStationUsesConfiguredIcon() throws Exception {
         this.write("farmersdelight/special_icon.yml", """
                 Title: 'Special'
                 Layout:
@@ -428,12 +503,12 @@ class CustomRecipeLoaderTest {
 
         DisplayRecipe recipe = this.loader().load().getFirst();
 
-        assertEquals("farmersdelight:rich_soil", recipe.workstation().icon().id());
+        assertEquals("minecraft:apple", recipe.workstation().icon().id());
         assertEquals("Special Recipes", recipe.workstation().name());
     }
 
     @Test
-    void wildPlantDescriptionUsesSpecialDescriptionAndResultSlots() throws Exception {
+    void wildPlantDescriptionKeepsConfiguredIconAndSlots() throws Exception {
         this.write("farmersdelight/wild_description.yml", """
                 Title: 'Special'
                 Layout:
@@ -462,12 +537,12 @@ class CustomRecipeLoaderTest {
         DisplayRecipe recipe = this.loader().load().getFirst();
 
         assertEquals(4, recipe.ingredients().getFirst().slot());
-        assertEquals("minecraft:air", recipe.ingredients().getFirst().choices().getFirst().id());
-        assertEquals(16, recipe.results().getFirst().slot());
+        assertEquals("minecraft:paper", recipe.ingredients().getFirst().choices().getFirst().id());
+        assertEquals(-1, recipe.results().getFirst().slot());
     }
 
     @Test
-    void oldKegExportsDoNotKeepTheUnsupportedFillButton() throws Exception {
+    void kegKeepsOnlyConfiguredDecorations() throws Exception {
         this.write("farmersdelight/old_keg.yml", """
                 Title: 'Keg'
                 Layout:
@@ -504,12 +579,8 @@ class CustomRecipeLoaderTest {
 
         DisplayRecipe recipe = this.loader().load().getFirst();
 
-        assertTrue(recipe.ingredients().stream().noneMatch(ingredient ->
-                ingredient.choices().stream().anyMatch(item -> item.id().equals("minecraft:hopper"))));
-        assertTrue(recipe.ingredients().stream().anyMatch(ingredient ->
-                ingredient.choices().stream().anyMatch(item -> item.id().equals("brewinandchewin:gui_bubble"))));
-        assertTrue(recipe.ingredients().stream().anyMatch(ingredient -> ingredient.slot() == 23
-                && ingredient.choices().stream().anyMatch(item -> item.id().equals("farmersdelight:animated"))));
+        assertEquals(List.of("minecraft:carrot", "minecraft:hopper", "brewinandchewin:gui_bubble"),
+                recipe.ingredients().stream().map(ingredient -> ingredient.choices().getFirst().id()).toList());
     }
 
     @Test
@@ -573,8 +644,8 @@ class CustomRecipeLoaderTest {
 
         String yaml = Files.readString(this.dataFolder.resolve(
                 "recipes/farmersdelight/special.yml"));
-        assertTrue(yaml.contains("Material: minecraft:air"));
-        assertFalse(yaml.contains("Material: minecraft:paper"));
+        assertTrue(yaml.contains("Material: cer-item:minecraft/minecraft:air"));
+        assertFalse(yaml.contains("Material: cer-item:minecraft/minecraft:paper"));
         assertFalse(yaml.contains("Item-Model:"));
     }
 
@@ -644,7 +715,7 @@ class CustomRecipeLoaderTest {
 
         String yaml = Files.readString(this.dataFolder.resolve(
                 "recipes/farmersdelight/station.yml"));
-        assertTrue(yaml.contains("Material: minecraft:air"));
+        assertTrue(yaml.contains("Material: cer-item:cer_fd_gui/minecraft:air"));
         assertTrue(yaml.contains("Item-Model: cer_fd_gui:fake_button"));
         assertTrue(yaml.contains("Hide-Tooltip: true"));
         assertFalse(yaml.contains("Name:"));
@@ -681,6 +752,43 @@ class CustomRecipeLoaderTest {
                 .filter(ingredient -> KaleidoscopePresentation.isInformationIngredient(loaded.id(), ingredient))
                 .map(RecipeIngredient::slot).toList());
         assertTrue(loaded.description().contains("通用配方备注"));
+    }
+
+    @Test
+    void generatorCommentsDoNotAlterStockpotContents() throws Exception {
+        String recipe = """
+                Title: Stockpot
+                Layout:
+                  - '     A   '
+                  - '         '
+                  - '         '
+                  - '         '
+                  - '     B   '
+                  - '         '
+                Workstation:
+                  id: kc:stockpot
+                  icon: minecraft:cauldron
+                Recipes:
+                  kc:fd-stockpot/test/cider:
+                    Description: ['Cook for 10 s']
+                    Icons:
+                      A: {Usage: ingredient, Display: {Material: 'minecraft:apple'}}
+                      B: {Usage: result, Display: {Material: 'minecraft:honey_bottle'}}
+                """;
+        String oldHeader = "# Generated once from farmersdelight. After generation CER reads this file directly.\n";
+        this.write("farmersdelight/stockpot.yml", oldHeader + recipe);
+        var withHeader = this.loader().load().getFirst();
+        assertEquals(1, withHeader.ingredients().size());
+        assertEquals(List.of("Cook for 10 s"), withHeader.description());
+
+        this.write("farmersdelight/stockpot.yml", recipe);
+        assertEquals(withHeader, this.loader().load().getFirst());
+        String occupied = recipe.replace("- '         '\n  - '     B", "- '      C  '\n  - '     B")
+                + "      C: {Usage: decoration, Display: {Material: 'minecraft:diamond'}}\n";
+        this.write("farmersdelight/stockpot.yml", oldHeader + occupied);
+        var edited = this.loader().load().getFirst();
+        assertEquals(List.of("minecraft:apple", "minecraft:diamond"), edited.ingredients().stream()
+                .map(i -> i.choices().getFirst().id()).toList());
     }
 
     @Test
@@ -879,6 +987,259 @@ class CustomRecipeLoaderTest {
         assertNotSame(previous.documents().get(1), current.documents().get(1));
         assertEquals(List.of("garden:first", "garden:changed"),
                 loader.build(current).stream().map(DisplayRecipe::id).toList());
+    }
+
+    @Test
+    void wildcardItemAliasesUseExactThenMostSpecificRules() throws Exception {
+        RecipeItem ordinary = RecipeItem.of("legacy", "legacy:ordinary");
+        RecipeItem rare = RecipeItem.of("legacy", "legacy:rare_catch");
+        RecipeItem exact = RecipeItem.of("legacy", "legacy:exact_catch");
+        var page = new DisplayRecipe("legacy:page", new RecipeWorkstation("legacy:station",
+                RecipeItem.of("minecraft:crafting_table"), null), RecipeLayout.defaults(), List.of(),
+                List.of(new dev.che1s.craftenginerecipe.api.RecipeResult(ordinary, 1, 16, null),
+                        new dev.che1s.craftenginerecipe.api.RecipeResult(rare, 1, 25, null),
+                        new dev.che1s.craftenginerecipe.api.RecipeResult(exact, 1, 34, null)),
+                List.of(), null, null);
+        RecipeFileExporter.export(this.dataFolder.resolve("recipes"), "legacy", List.of(page));
+        this.write("aliases.yml", """
+                item-aliases:
+                  'cer-item:legacy/legacy:*': 'cer-item:minecraft/minecraft:*'
+                  'cer-item:legacy/legacy:rare_*': 'cer-item:minecraft/minecraft:diamond'
+                  'cer-item:legacy/legacy:exact_catch': 'cer-item:minecraft/minecraft:emerald'
+                """);
+
+        var cursor = this.loader().beginBuild(this.loader().readDocuments());
+        while (!cursor.complete()) cursor.advance(32, Long.MAX_VALUE);
+
+        var loaded = cursor.recipes().getFirst();
+        assertEquals(List.of("minecraft:ordinary", "minecraft:diamond", "minecraft:emerald"),
+                loaded.results().stream().map(result -> result.item().id()).toList());
+        assertEquals(RecipeItem.of("minecraft:diamond"), cursor.itemAliasMappings()
+                .resolve(RecipeItem.of("legacy", "legacy:rare_catch")));
+    }
+
+    @Test
+    void rejectsRetiredItemAddressInAliasDocument() throws Exception {
+        this.write("aliases.yml", "item-aliases:\n  'cer:custom/item': 'cer-item:minecraft/minecraft:diamond'\n");
+        var error = assertThrows(IOException.class, () -> this.loader().readDocuments());
+        assertTrue(error.getMessage().contains("item-aliases.cer:custom/item"), error.getMessage());
+    }
+
+    @Test
+    void wildcardItemAliasesRejectEqualPriorityOverlapAndCycles() throws Exception {
+        this.write("conflicts.yml", """
+                item-aliases:
+                  'cer-item:legacy/legacy:*_a': 'cer-item:minecraft/minecraft:diamond'
+                  'cer-item:legacy/legacy:x_*': 'cer-item:minecraft/minecraft:emerald'
+                """);
+        IOException conflict = assertThrows(IOException.class, () -> this.loader().readDocuments());
+        assertTrue(conflict.getMessage().contains("equal priority"));
+
+        Files.delete(this.dataFolder.resolve("recipes/conflicts.yml"));
+        this.write("cycles.yml", """
+                item-aliases:
+                  'cer-item:legacy/legacy:*': 'cer-item:other/other:*'
+                  'cer-item:other/other:*': 'cer-item:legacy/legacy:*'
+                """);
+        IOException cycle = assertThrows(IOException.class, () -> this.loader().readDocuments());
+        assertTrue(cycle.getMessage().contains("cycle"));
+    }
+
+    @Test
+    void patternsRespectProviderBoundaryAndRejectDifferentCapturesForOneTarget() {
+        var mappings = ItemAliasMappings.builder()
+                .add("cer-item:*/loot:*", "cer-item:minecraft/minecraft:diamond").build();
+        assertEquals("cer-item:minecraft/minecraft:diamond", mappings.resolveAddress("cer-item:thirdparty/loot:fish"));
+        assertEquals("cer-item:thirdparty/folder/loot:fish",
+                mappings.resolveAddress("cer-item:thirdparty/folder/loot:fish"));
+
+        var rules = ItemAliasMappings.builder().add("cer-item:legacy/legacy:x*", "cer-item:new/new:*");
+        assertThrows(IllegalArgumentException.class, () -> rules.add("cer-item:legacy/legacy:*x", "cer-item:new/new:*"));
+        var sameFixedTarget = ItemAliasMappings.builder()
+                .add("cer-item:legacy/legacy:x*", "cer-item:new/new:common")
+                .add("cer-item:legacy/legacy:*x", "cer-item:new/new:common").build();
+        assertEquals("cer-item:new/new:common", sameFixedTarget.resolveAddress("cer-item:legacy/legacy:xax"));
+    }
+
+    @Test
+    void indexesApiAndYamlRecipesUnderBothSlimefunAndCraftEngineInventoryAliases() throws Exception {
+        this.write("aliases.yml", """
+                item-aliases:
+                  'cer-item:slimefun/slimefun:legacy_*': 'cer-item:minecraft/minecraft:*'
+                  'cer-item:craftengine/garden:stew': 'cer-item:minecraft/minecraft:diamond'
+                """);
+        this.write("source.yml", minimal("kitchen:recipe"));
+        var loader = this.loader();
+        var cursor = loader.beginBuild(loader.readDocuments());
+        while (!cursor.complete()) cursor.advance(32, Long.MAX_VALUE);
+        var aliases = cursor.itemAliasMappings();
+
+        RecipeItem sf = new RecipeItem("slimefun", "slimefun:legacy_diamond", null, "Legacy catch",
+                List.of("old lore"), Map.of("zh_CN", "旧鱼获"), List.of());
+        var recipeOnly = new QueryPolicy(true, false);
+        RecipeItem ce = RecipeItem.of("garden:stew");
+        var input = new RecipeIngredient(List.of(sf, ce), 3, 10, RecipeIngredient.Role.TOOL, recipeOnly);
+        var result = new RecipeResult(sf, 2, 16, "note", player -> List.of(), QueryPolicy.NONE);
+        var station = new RecipeWorkstation("garden:press", ce, "Press", null, sf, recipeOnly);
+        var original = new DisplayRecipe("cer_api:kitchen/press", station, RecipeLayout.defaults(),
+                List.of(input), List.of(result), List.of("recipe note"), "kitchen.read", player -> true);
+
+        DisplayRecipe mapped = aliases.resolveRecipe(original);
+        var canonical = RecipeItem.of("minecraft:diamond");
+        var canonicalKey = ExternalRecipeSnapshot.key(canonical);
+        for (var choice : mapped.ingredients().getFirst().choices())
+            assertEquals(canonicalKey, ExternalRecipeSnapshot.key(choice));
+        assertEquals(canonicalKey, ExternalRecipeSnapshot.key(mapped.workstation().icon()));
+        assertEquals("旧鱼获", mapped.workstation().displayIcon().localizedName("zh_CN"));
+        assertEquals(station.query(), mapped.workstation().query());
+        var mappedInput = mapped.ingredients().getFirst();
+        assertEquals(input.query(), mappedInput.query());
+        assertEquals(input.role(), mappedInput.role());
+        assertEquals(input.slot(), mappedInput.slot());
+        assertEquals(input.amount(), mappedInput.amount());
+        var mappedOutput = mapped.results().getFirst();
+        assertEquals(result.query(), mappedOutput.query());
+        assertSame(result.viewerLore(), mappedOutput.viewerLore());
+        assertEquals(result.note(), mappedOutput.note());
+        assertEquals(result.amount(), mappedOutput.amount());
+        assertEquals(result.slot(), mappedOutput.slot());
+        assertEquals("Legacy catch", mappedOutput.item().name());
+        assertEquals(List.of("old lore"), mappedOutput.item().lore());
+        assertEquals(original.description(), mapped.description());
+        assertEquals(original.permission(), mapped.permission());
+        assertSame(original.visibility(), mapped.visibility());
+        assertSame(original.layout(), mapped.layout());
+        assertSame(original, ItemAliasMappings.empty().resolveRecipe(original));
+        assertSame(mapped, aliases.resolveRecipe(mapped));
+
+        var apiEntry = new RecipeEntry("api:kitchen", null, mapped, () -> true);
+        var yamlEntry = new RecipeEntry("kitchen", null, cursor.recipes().getFirst(), () -> true);
+        var snapshot = ExternalRecipeSnapshot.compile(List.of(yamlEntry, apiEntry));
+        for (var held : List.of(sf, ce)) {
+            var key = aliases.resolveKey(ExternalRecipeSnapshot.key(held));
+            assertEquals(List.of(yamlEntry, apiEntry), snapshot.results().get(key));
+            assertEquals(List.of(apiEntry), snapshot.usages().get(key));
+        }
+    }
+
+    @Test
+    void sharedLayoutsRequireExactReference() throws Exception {
+        List<List<String>> pairs = List.of(
+                List.of("cer-layout:test/layout/1", "test/layout/1"),
+                List.of("test/layout/1", "cer-layout:test/layout/1"),
+                List.of("cer-layout:test/layout/1", "cer-layout:test/layout/1"),
+                List.of("handwritten", "handwritten"));
+        for (int index = 0; index < pairs.size(); index++) {
+            Path root = this.dataFolder.resolve("layout-case-" + index);
+            Path recipes = root.resolve("recipes");
+            Files.createDirectories(recipes);
+            Files.writeString(recipes.resolve("layouts.yml"), """
+                    recipe-layouts:
+                      '%s':
+                        layout: ['A       R', '         ', '         ']
+                        icons:
+                          A: {usage: ingredient}
+                          R: {usage: result}
+                    """.formatted(pairs.get(index).getFirst()));
+            Files.writeString(recipes.resolve("data.yml"), """
+                    layout-ref: '%s'
+                    workstation: {id: test:table, icon: minecraft:crafting_table}
+                    recipes:
+                      test:recipe:
+                        icons:
+                          A: {display: cer-item:minecraft/minecraft:coal}
+                          R: {display: cer-item:minecraft/minecraft:diamond}
+                    """.formatted(pairs.get(index).get(1)));
+
+            var loader = new CustomRecipeLoader(root);
+            if (index < 2) {
+                var error = assertThrows(IOException.class, loader::load);
+                assertTrue(error.getMessage().contains("unknown recipe layout"));
+            } else {
+                assertEquals(3, loader.load().getFirst().layout().rows());
+            }
+        }
+
+        Path conflictRoot = this.dataFolder.resolve("layout-conflict");
+        Path conflictRecipes = conflictRoot.resolve("recipes");
+        Files.createDirectories(conflictRecipes);
+        Files.writeString(conflictRecipes.resolve("layouts.yml"), """
+                recipe-layouts:
+                  'cer-layout:test/layout/1': {layout: ['         ', '         ', '         ', '         '], icons: {}}
+                """);
+        Files.copy(conflictRecipes.resolve("layouts.yml"), conflictRecipes.resolve("duplicate.yml"));
+        IOException conflict = assertThrows(IOException.class,
+                () -> new CustomRecipeLoader(conflictRoot).readDocuments());
+        assertTrue(conflict.getMessage().contains("duplicate shared recipe layout"));
+    }
+
+    @Test
+    void worldgenSourcesShareOneDirectoryAndKeepIndependentRecipeAddresses() throws Exception {
+        String shared = "minecraft_worldgen:natural_generation";
+        String sharedAddress = "cer-station:minecraft_worldgen/" + shared;
+        String customAddress = "cer-station:thirdparty/" + shared;
+        this.write("worldgen/test.yml", minimal("cer-recipe:craftengine_worldgen/test:ce")
+                .replace("garden:pot", sharedAddress)
+                .replace("icon: minecraft:cauldron", "icon: minecraft:grass_block\n      name: '<cer-lang:craftengine_worldgen:station.vanilla_feature>'"));
+        this.write("worldgen/vanilla.yml", minimal("cer-recipe:minecraft_worldgen/test:vanilla")
+                .replace("garden:pot", sharedAddress).replace("minecraft:cauldron", "minecraft:grass_block"));
+        this.write("worldgen/custom.yml", minimal("cer-recipe:thirdparty/test:unrelated")
+                .replace("garden:pot", customAddress));
+        var loader = this.loader();
+        var cursor = loader.beginBuild(loader.readDocuments());
+        var entries = new java.util.ArrayList<RecipeEntry>();
+        while (!cursor.complete()) {
+            for (var loaded : cursor.advanceEntries(1, Long.MAX_VALUE)) {
+                entries.add(new RecipeEntry(loaded.owner(), null, loaded.display(), () -> true, loaded.stationOwner()));
+            }
+        }
+        var snapshot = ExternalRecipeSnapshot.compile(entries);
+        assertEquals(Set.of(shared, customAddress), snapshot.stations().keySet());
+        assertEquals(shared, snapshot.stationKey(sharedAddress));
+        var builtin = snapshot.stations().get(shared);
+        assertEquals(Set.of("cer-recipe:craftengine_worldgen/test:ce", "cer-recipe:minecraft_worldgen/test:vanilla"),
+                builtin.stream().map(RecipeEntry::recipeAddress).collect(java.util.stream.Collectors.toSet()));
+        assertTrue(builtin.stream().allMatch(entry -> entry.stationAddress().equals(sharedAddress)
+                && entry.display().workstation().icon().id().equals("minecraft:grass_block")));
+        assertEquals("<cer-lang:craftengine_worldgen:station.vanilla_feature>", builtin.stream()
+                .filter(row -> row.source().equals("craftengine_worldgen")).findFirst().orElseThrow().display().workstation().name());
+        assertEquals("minecraft:cauldron", snapshot.workstations().get(customAddress).icon().id());
+    }
+
+    @Test
+    void registeredDirectoriesAndExplicitAddressesIdentifyRecipesAcrossFormats() throws Exception {
+        String localId = "test:iron";
+        this.write("named-v3/old.yml", minimal(localId));
+        this.write("手写/other.yml", minimal("cer-recipe:second/" + localId)
+                .replace("id: garden:pot", "id: cer-station:kilns/machines:pot"));
+        this.write("手写/ordinary.yml", minimal("ordinary:ingot"));
+
+        var loader = new CustomRecipeLoader(this.dataFolder, Map.of("named-v3", "thirdparty"), ignored -> true);
+        var cursor = loader.beginBuild(loader.readDocuments());
+        var entries = new java.util.ArrayList<CustomRecipeLoader.LoadedRecipe>();
+        while (!cursor.complete()) entries.addAll(cursor.advanceEntries(1, Long.MAX_VALUE));
+        assertEquals(Set.of("thirdparty", "second", "recipes"), entries.stream()
+                .map(CustomRecipeLoader.LoadedRecipe::owner).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(2, entries.stream().filter(entry -> entry.display().id().equals(localId)).count());
+        var explicit = entries.stream().filter(entry -> entry.owner().equals("second")).findFirst().orElseThrow();
+        assertEquals("machines:pot", explicit.display().workstation().id());
+        assertEquals("kilns", explicit.stationOwner());
+
+        this.write("named-v3/wrong.yml", minimal("cer-recipe:unrelated/test:other"));
+        IOException mismatch = assertThrows(IOException.class, loader::load);
+        assertTrue(mismatch.getMessage().contains("directory owner thirdparty"), mismatch.getMessage());
+    }
+
+    @Test
+    void structuredLocalTemplatesAcceptShortAndQualifiedNames() throws Exception {
+        for (boolean shortDefinition : List.of(false, true)) {
+            String shortId = "press";
+            String address = "cer-layout:my_pack/press";
+            write("structured.yml", "layouts:\n  '" + (shortDefinition ? shortId : address)
+                    + "': {rows: 3}\n" + minimal("cer-recipe:my_pack/test:iron")
+                    .replace("layout: {rows: 3}", "layout: '" + (shortDefinition ? address : shortId) + "'"));
+            assertEquals(3, loader().load().getFirst().layout().rows());
+        }
     }
 
     private CustomRecipeLoader loader() { return new CustomRecipeLoader(this.dataFolder); }

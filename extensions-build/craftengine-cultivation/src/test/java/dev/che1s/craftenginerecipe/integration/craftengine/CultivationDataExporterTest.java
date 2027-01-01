@@ -1,6 +1,5 @@
 package dev.che1s.craftenginerecipe.integration.craftengine;
 
-import com.google.gson.JsonParser;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -156,39 +155,6 @@ class CultivationDataExporterTest {
         assertEquals(1, crops.size());
         assertEquals(List.of("example:onion"),
                 crops.getFirst().getAsJsonArray("seeds").asList().stream()
-                        .map(value -> value.getAsString()).toList());
-    }
-
-    @Test
-    void repairsLegacyBlockIdSeedsWithoutDiscardingOtherData() throws Exception {
-        Path target = this.temporaryDirectory.resolve("existing.json");
-        Files.writeString(target, """
-                {
-                  "schema": 1,
-                  "source": "craftengine",
-                  "namespace": "example",
-                  "custom": "keep",
-                  "crops": [
-                    {
-                      "id": "example:lantern_fruits",
-                      "seeds": ["example:lantern_fruits"],
-                      "products": ["example:lantern_fruit"]
-                    }
-                  ]
-                }
-                """);
-        JsonObject generated = new JsonObject();
-        generated.addProperty("id", "example:lantern_fruits");
-        generated.add("seeds", JsonParser.parseString(
-                "[\"example:lantern_fruit_seeds\"]").getAsJsonArray());
-
-        CultivationDataExporter.repairSeedFallbacks(target, List.of(generated));
-
-        JsonObject repaired = JsonParser.parseString(Files.readString(target)).getAsJsonObject();
-        assertEquals("keep", repaired.get("custom").getAsString());
-        assertEquals(List.of("example:lantern_fruit_seeds"),
-                repaired.getAsJsonArray("crops").get(0).getAsJsonObject()
-                        .getAsJsonArray("seeds").asList().stream()
                         .map(value -> value.getAsString()).toList());
     }
 

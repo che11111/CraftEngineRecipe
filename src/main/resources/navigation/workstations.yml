@@ -5,13 +5,67 @@
 # Custom buttons support visibility, permission, hide-inaccessible and actions.
 # 新发现的合成器会自动追加到末尾，不会覆盖此处已有顺序。
 # Newly discovered workstations are appended without replacing the order configured here.
-entries:
-- id: minecraft:crafting
-- id: minecraft:smelting
-- id: minecraft:blasting
-- id: minecraft:smoking
-- id: minecraft:campfire_cooking
-- id: minecraft:stonecutting
-- id: minecraft:smithing
-- id: minecraft:brewing
-- id: minecraft:cultivation
+# 在 tree 中按显示顺序排列条目；目录用 folder 命名，子项写在 children 下。
+# 目录可配置 icon（物品 ID）、name 和 lore；name/lore 支持多语言映射。
+# List entries in display order under tree. Folders support icon (item ID), name and lore.
+# name and lore accept per-locale maps.
+tree:
+  - folder: minecraft
+    icon: minecraft:crafting_table
+    name:
+      zh_CN: 原版工作站
+      en_US: Vanilla Workstations
+      zh_TW: 原版工作站
+      ja_JP: バニラの作業台
+      ko_KR: 바닐라 작업대
+      de_DE: Vanilla-Arbeitsstationen
+      fr_FR: Ateliers vanilla
+      es_ES: Estaciones vanilla
+      ru_RU: Ванильные рабочие станции
+    lore:
+      zh_CN:
+        - 点击查看原版工作站
+      en_US:
+        - Browse vanilla workstations
+    children:
+      - id: minecraft:crafting
+      - id: minecraft:smelting
+      - id: minecraft:blasting
+      - id: minecraft:smoking
+      - id: minecraft:campfire_cooking
+      - id: minecraft:stonecutting
+      - id: minecraft:smithing
+      - id: minecraft:brewing
+      - id: minecraft:cultivation
+  - folder: other
+    icon: minecraft:stonecutter
+    name:
+      zh_CN: 其他工作站
+      en_US: Other Workstations
+      zh_TW: 其他工作站
+      ja_JP: その他の作業台
+      ko_KR: 기타 작업대
+      de_DE: Andere Arbeitsstationen
+      fr_FR: Autres stations de travail
+      es_ES: Otras estaciones de trabajo
+      ru_RU: Другие рабочие станции
+    lore:
+      zh_CN:
+        - 浏览其他插件提供的工作站
+      en_US:
+        - Browse workstations provided by other plugins
+      zh_TW:
+        - 瀏覽其他外掛提供的工作站
+      ja_JP:
+        - 他のプラグインの作業台を表示
+      ko_KR:
+        - 다른 플러그인의 작업대 둘러보기
+      de_DE:
+        - Arbeitsstationen anderer Plugins anzeigen
+      fr_FR:
+        - Parcourir les ateliers des autres plugins
+      es_ES:
+        - Ver estaciones de otros plugins
+      ru_RU:
+        - Посмотреть рабочие станции других плагинов
+    children: []

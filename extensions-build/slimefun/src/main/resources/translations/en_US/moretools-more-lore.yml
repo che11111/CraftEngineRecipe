@@ -1,0 +1,18 @@
+# 英文说明仅在来源物品的原始 Lore 完全匹配时生效。
+# English descriptions apply only when the full original item Lore matches.
+items:
+  CRESCENT_HAMMER:
+    source-lore:
+      - "其实这只是个扳手"
+      - ""
+      - "左键点击 > 拆除机器。"
+      - "右键点击 > 旋转方块。"
+      - "蹲下 + 左键点击 > 增加货运节点信道。"
+      - "蹲下 + 左键点击 > 减少货运节点信道。"
+    lore:
+      - "<gray><italic>It's really just a wrench."
+      - ""
+      - "<yellow>Left-click > Dismantles machines."
+      - "<yellow>Right-click > Rotates blocks."
+      - "<yellow>Sneak + left-click > Increases a cargo node's channel."
+      - "<yellow>Sneak + right-click > Decreases a cargo node's channel."

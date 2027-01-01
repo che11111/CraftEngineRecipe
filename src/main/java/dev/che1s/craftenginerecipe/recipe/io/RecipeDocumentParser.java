@@ -2,8 +2,13 @@ package dev.che1s.craftenginerecipe.recipe.io;
 
 import dev.che1s.craftenginerecipe.platform.Platform;
 
+import dev.che1s.craftenginerecipe.api.CerItemId;
+import dev.che1s.craftenginerecipe.api.CerAddress;
+import dev.che1s.craftenginerecipe.recipe.io.CustomRecipeLoader.LoadedRecipe;
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.DefaultRecipePage;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
+import dev.che1s.craftenginerecipe.api.QueryPolicy;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
 import dev.che1s.craftenginerecipe.api.RecipeResult;
@@ -14,16 +19,13 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.yaml.snakeyaml.LoaderOptions;
 import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 import java.io.IOException;
-import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -37,15 +39,27 @@ import java.util.Set;
 /** 解析单个配方 YAML 文档。 */
 final class RecipeDocumentParser {
     private final Path file;
+    private final SplitRecipeDocuments shared;
+    private final String languageScope;
+    private final String directoryOwner;
 
-    RecipeDocumentParser(Path file) { this.file = file; }
+    RecipeDocumentParser(Path file) { this(file, new SplitRecipeDocuments(), "", null); }
+
+    RecipeDocumentParser(Path file, SplitRecipeDocuments shared, String languageScope, String directoryOwner) {
+        this.file = file;
+        this.shared = shared;
+        this.languageScope = languageScope;
+        this.directoryOwner = directoryOwner;
+    }
+
+    private RecipeItem translate(RecipeItem item) { return shared.translate(item, languageScope); }
 
     Map<String, Object> read() throws IOException {
         LoaderOptions options = new LoaderOptions();
         options.setAllowDuplicateKeys(false);
         // 自动生成的原版合成文件可能正常超过 SnakeYAML 默认的 3 MiB 限制。
         options.setCodePointLimit(64 * 1024 * 1024);
-        try (Reader reader = Files.newBufferedReader(this.file, StandardCharsets.UTF_8)) {
+        try (var reader = Files.newBufferedReader(this.file, StandardCharsets.UTF_8)) {
             Object root = new Yaml(new SafeConstructor(options)).load(reader);
             return root == null ? Map.of() : this.map(root, "root");
         } catch (RuntimeException error) {
@@ -55,12 +69,16 @@ final class RecipeDocumentParser {
 
     boolean isMenuDocument(Map<String, Object> root) {
         Map<String, Object> values = lowerKeys(root);
-        return values.containsKey("icons") || values.containsKey("layout")
-                && (values.containsKey("title") || values.containsKey("recipes"));
+        if (values.containsKey("icons") || values.containsKey("layout")
+                && (values.containsKey("title") || values.containsKey("recipes"))) return true;
+        if (!(values.get("recipes") instanceof Map<?, ?> menus)) return false;
+        if (values.containsKey("workstation")) return true;
+        return menus.values().stream().anyMatch(value -> value instanceof Map<?, ?> menu
+                && menu.keySet().stream().anyMatch(key -> "icons".equalsIgnoreCase(String.valueOf(key))));
     }
 
     /** 读取生成的配方文件所使用的 TrMenu 风格 Title/Layout/Icons 文档。 */
-    List<DisplayRecipe> menuRecipes(Map<String, Object> root) throws IOException {
+    List<LoadedRecipe> menuRecipes(Map<String, Object> root) throws IOException {
         Map<String, Object> document = lowerKeys(root);
         this.keys(document, "", Set.of("enabled", "title", "title-data", "layout", "icons", "recipes",
                 "options", "workstation"));
@@ -72,7 +90,7 @@ final class RecipeDocumentParser {
         Map<String, Object> menus = this.preserveKeyMap(configured, "recipes");
         if (menus.isEmpty()) throw this.error("recipes", "expected at least one recipe menu");
         Map<String, Object> commonIcons = this.iconMap(document.get("icons"), "icons");
-        List<DisplayRecipe> recipes = new ArrayList<>();
+        List<LoadedRecipe> recipes = new ArrayList<>();
         for (var entry : menus.entrySet()) {
             String path = "recipes." + entry.getKey();
             Map<String, Object> definition = this.lowerKeys(this.map(entry.getValue(), path));
@@ -90,27 +108,28 @@ final class RecipeDocumentParser {
             });
             Map<String, Object> icons = new LinkedHashMap<>(commonIcons);
             icons.putAll(this.iconMap(definition.get("icons"), path + ".icons"));
-            recipes.add(this.menuRecipe(entry.getKey(), merged, icons, path));
+            recipes.add(this.menuRecipe(this.recipeAddress(entry.getKey(), path), merged, icons, path));
         }
         return recipes;
     }
 
-    private DisplayRecipe menuRecipe(String id, Map<String, Object> definition,
+    private LoadedRecipe menuRecipe(CerAddress address, Map<String, Object> definition,
                                      Map<String, Object> icons, String path) throws IOException {
-        List<String> rows = new ArrayList<>(this.layoutRows(definition.get("layout"), icons, path + ".layout"));
-        boolean roleSchema = this.usesRoleSchema(icons);
-        if (!roleSchema) icons = this.escapeReservedContentSymbols(rows, icons);
+        String id = address.id();
+        List<String> rows = this.layoutRows(definition.get("layout"), icons, path + ".layout");
         Map<String, Integer> positions = new HashMap<>();
         for (int slot = 0; slot < rows.size() * 9; slot++) {
             char symbol = rows.get(slot / 9).charAt(slot % 9);
-            if (symbol != ' ' && (roleSchema || symbol != '#')
-                    && positions.putIfAbsent(String.valueOf(symbol), slot) != null
-                    && (roleSchema || !"TIPRN".contains(String.valueOf(symbol)))) {
+            if (symbol != ' ' && (symbol != '#' || icons.containsKey("#"))
+                    && positions.putIfAbsent(String.valueOf(symbol), slot) != null) {
                 throw this.error(path + ".layout", "content symbol '" + symbol + "' may appear only once");
             }
         }
 
-        String title = this.title(definition.get("title"), path + ".title");
+        LocalizedText titleTranslations = definition.get("title") instanceof Map<?, ?>
+                ? this.localizedText(definition.get("title"), path + ".title") : null;
+        String title = titleTranslations == null ? this.title(definition.get("title"), path + ".title")
+                : titleTranslations.resolve("en_US");
         if (definition.get("title-data") instanceof String encoded) {
             try {
                 title = RecipeLayout.JSON_TITLE_PREFIX + new String(
@@ -119,72 +138,60 @@ final class RecipeDocumentParser {
                 throw this.error(path + ".title-data", "invalid base64 title component", error);
             }
         }
-        int stationSlot = roleSchema ? -1 : positions.getOrDefault("T", -1);
-        int informationSlot = roleSchema ? -1 : positions.getOrDefault("I", -1);
-        int previousSlot = roleSchema ? -1 : positions.getOrDefault("P", -1);
-        int backSlot = roleSchema ? -1 : positions.getOrDefault("R", -1);
-        int nextSlot = roleSchema ? -1 : positions.getOrDefault("N", -1);
+        int stationSlot = -1;
+        int informationSlot = -1;
+        int previousSlot = -1;
+        int backSlot = -1;
+        int nextSlot = -1;
         boolean nativeUi = this.nativeUi(definition.get("options"), path + ".options");
         String page = this.page(definition.get("options"), path + ".options");
         if (page != null) nativeUi = true;
 
-        RecipeWorkstation workstation = this.workstation(definition.get("workstation"), icons,
-                path + ".workstation");
-        if ("farmersdelight:special".equals(workstation.id())) {
-            workstation = new RecipeWorkstation(workstation.id(),
-                    RecipeItem.of("farmersdelight:rich_soil"), workstation.name(), workstation.localizedText());
-        }
+        ParsedStation parsedStation = this.workstation(definition.get("workstation"),
+                path + ".workstation", address.source());
+        RecipeWorkstation workstation = parsedStation.station();
         List<RecipeIngredient> ingredients = new ArrayList<>();
         List<RecipeResult> results = new ArrayList<>();
         Set<String> descriptions = new LinkedHashSet<>(this.strings(definition.get("description"),
                 path + ".description"));
         for (var iconEntry : icons.entrySet()) {
             String symbol = iconEntry.getKey();
-            if (symbol.length() != 1 || !roleSchema && symbol.equals("#")) continue;
             Map<String, Object> icon = this.lowerKeys(this.map(iconEntry.getValue(), path + ".icons." + symbol));
             String iconPath = path + ".icons." + symbol;
             if (icon.containsKey("information")) {
                 descriptions.addAll(this.textLines(icon.get("information"), iconPath + ".information"));
             }
-            if (!roleSchema && "TIPRN".contains(symbol)) continue;
             int slot = positions.getOrDefault(symbol, this.iconSlot(icon, iconPath));
-            if (roleSchema && (icon.containsKey("usage") || icon.containsKey("用途") || icon.containsKey("use"))) {
-                IconRole role = this.iconRole(icon, iconPath);
-                switch (role.kind()) {
-                    case INGREDIENT -> ingredients.add(this.roleIngredient(icon, slot, iconPath));
-                    case RESULT -> results.add(this.roleResult(icon, slot, iconPath));
-                    case DECORATION -> {
-                        ingredients.add(this.roleDecoration(icon, slot, iconPath));
-                        descriptions.addAll(this.textLines(this.roleInformation(icon),
-                                iconPath + ".information"));
-                    }
-                    case BUTTON -> {
-                        Object configuredButton = icon.containsKey("button") ? icon.get("button") : icon.get("按钮");
-                        String button = this.string(configuredButton, iconPath + ".button", true)
-                                .trim().toLowerCase(Locale.ROOT);
-                        switch (button) {
-                            case "合成器", "工作站", "workstation" -> stationSlot = slot;
-                            case "说明", "information", "info" -> {
-                                informationSlot = slot;
-                                descriptions.addAll(this.textLines(this.roleInformation(icon),
-                                        iconPath + ".information"));
-                            }
-                            case "上一页", "上一配方", "previous", "prev" -> previousSlot = slot;
-                            case "返回", "back" -> backSlot = slot;
-                            case "下一页", "下一配方", "next" -> nextSlot = slot;
-                            default -> throw this.error(iconPath + ".button",
-                                    "expected workstation, information, previous, back or next");
+            IconRole role = this.iconRole(icon, iconPath);
+            switch (role.kind()) {
+                case INGREDIENT -> ingredients.add(this.roleIngredient(icon, slot, false, iconPath));
+                case RESULT -> results.add(this.roleResult(icon, slot, iconPath));
+                case DECORATION -> {
+                    ingredients.add(this.roleIngredient(icon, slot, true, iconPath));
+                    descriptions.addAll(this.textLines(this.roleInformation(icon),
+                            iconPath + ".information"));
+                }
+                case BUTTON -> {
+                    Object configuredButton = icon.containsKey("button") ? icon.get("button") : icon.get("按钮");
+                    String button = this.string(configuredButton, iconPath + ".button", true)
+                            .trim().toLowerCase(Locale.ROOT);
+                    switch (button) {
+                        case "合成器", "工作站", "workstation" -> {
+                            stationSlot = slot;
+                            workstation = workstation.withQuery(this.query(icon, workstation.query(), iconPath));
                         }
+                        case "说明", "information", "info" -> {
+                            informationSlot = slot;
+                            descriptions.addAll(this.textLines(this.roleInformation(icon),
+                                    iconPath + ".information"));
+                        }
+                        case "上一页", "上一配方", "previous", "prev" -> previousSlot = slot;
+                        case "返回", "back" -> backSlot = slot;
+                        case "下一页", "下一配方", "next" -> nextSlot = slot;
+                        default -> throw this.error(iconPath + ".button",
+                                "expected workstation, information, previous, back or next");
                     }
                 }
-            } else if (icon.containsKey("ingredient")) {
-                ingredients.add(this.menuIngredient(icon, slot, iconPath));
-            } else if (icon.containsKey("result")) {
-                results.add(this.menuResult(icon, slot, iconPath));
-            } else if (icon.containsKey("decoration")) {
-                ingredients.add(new RecipeIngredient(List.of(this.displayItem(icon, iconPath)), 1, slot,
-                        RecipeIngredient.Role.INFO));
-                descriptions.addAll(this.textLines(icon.get("decoration"), iconPath + ".decoration"));
             }
         }
         if (definition.containsKey("results")) {
@@ -194,137 +201,75 @@ final class RecipeDocumentParser {
                 results.add(this.declaredResult(declared.get(index), path + ".results[" + index + "]"));
             }
         }
-        if (results.isEmpty()) throw this.error(path + ".icons", "at least one icon must contain result");
+        if (results.isEmpty()) throw this.error(path + ".icons", "at least one result is required");
 
-        boolean specialRecipe = id.startsWith("farmersdelight:special/")
-                || id.startsWith("farmersdelightpro:special/");
-        boolean displayOnlySpecial = specialRecipe
-                && descriptions.stream().anyMatch(line -> line.contains("说明条目"));
-        if (specialRecipe) {
-            if (displayOnlySpecial && ingredients.stream().noneMatch(ingredient -> ingredient.slot() == 4)) {
-                for (int index = 0; index < ingredients.size(); index++) {
-                    RecipeIngredient ingredient = ingredients.get(index);
-                    if (ingredient.role() == RecipeIngredient.Role.INFO && ingredient.slot() < 0) {
-                        ingredients.set(index, new RecipeIngredient(ingredient.choices(), ingredient.amount(),
-                                4, ingredient.role()));
-                        break;
-                    }
-                }
-            }
-            for (int index = 0; index < ingredients.size(); index++) {
-                RecipeIngredient ingredient = ingredients.get(index);
-                if (ingredient.role() != RecipeIngredient.Role.INFO || ingredient.slot() != 4) continue;
-                List<RecipeItem> transparent = ingredient.choices().stream()
-                        .map(this::transparentDescriptionItem).toList();
-                ingredients.set(index, new RecipeIngredient(transparent, ingredient.amount(),
-                        ingredient.slot(), ingredient.role()));
-            }
+        var options = definition.get("options") == null ? Map.<String, Object>of()
+                : this.lowerKeys(this.map(definition.get("options"), path + ".options"));
+        List<String> pattern = definition.containsKey("layout") ? rows : List.of();
+        if (options.containsKey("content-slots")) {
+            pattern = this.strings(options.get("content-slots"), path + ".options.content-slots");
         }
-        if (displayOnlySpecial) {
-            if (!results.isEmpty() && results.getFirst().slot() < 0) {
-                RecipeResult result = results.getFirst();
-                results.set(0, new RecipeResult(result.item(), result.amount(), 16, result.note(),
-                        result.viewerLore()));
-            }
+        RecipeLayout layout;
+        try {
+            layout = new RecipeLayout(rows.size(), title, stationSlot, informationSlot,
+                    previousSlot, backSlot, nextSlot, pattern, nativeUi, page, titleTranslations);
+        } catch (IllegalArgumentException error) {
+            throw this.error(path + ".layout", error.getMessage(), error);
         }
-
-        if (id.startsWith("kc:")) {
-            ingredients = this.positionKaleidoscopeIngredients(ingredients);
-            results = this.positionKaleidoscopeResults(results);
-            if (id.startsWith("kc:flex/")) {
-                descriptions.add("投料越接近理想配比，品质越高。");
-                descriptions.add("多放杂料会拉低品质。");
-                boolean hasCarrier = ingredients.stream()
-                        .anyMatch(ingredient -> ingredient.role() == RecipeIngredient.Role.CONTAINER);
-                descriptions.add(hasCarrier ? "手持盛装容器右键锅盛出。" : "空手盛出，无需容器。");
-            }
-        }
-        if (workstation.id().startsWith("farmersdelight:addon/brewinandchewin")) {
-            ingredients = new ArrayList<>(ingredients.stream()
-                    .filter(ingredient -> !this.unsupportedFillDecoration(ingredient))
-                    .toList());
-            boolean hasProgress = ingredients.stream().anyMatch(ingredient ->
-                    ingredient.choices().stream().anyMatch(item -> item.id().equals("farmersdelight:animated")));
-            boolean progressSlotOccupied = ingredients.stream().anyMatch(ingredient -> ingredient.slot() == 23)
-                    || results.stream().anyMatch(result -> result.slot() == 23);
-            if (!hasProgress && !progressSlotOccupied && rows.size() * 9 > 23) {
-                ingredients.add(new RecipeIngredient(
-                        List.of(RecipeItem.of("craftengine", "farmersdelight:animated")),
-                        1, 23, RecipeIngredient.Role.INFO));
-            }
-        }
-
-        RecipeLayout layout = new RecipeLayout(rows.size(), title, stationSlot, informationSlot,
-                previousSlot, backSlot, nextSlot, rows, nativeUi, page);
         this.validateSlots(layout, ingredients, ingredients.size(), results, path);
         try {
-            return new DisplayRecipe(id, workstation, layout, ingredients, results, List.copyOf(descriptions),
-                    this.string(definition.get("permission"), path + ".permission", false), null);
+            DisplayRecipe recipe = new DisplayRecipe(id, workstation, layout, ingredients, results,
+                    List.copyOf(descriptions), this.string(definition.get("permission"), path + ".permission", false), null);
+            String requested = this.string(options.get("default-layout"), path + ".options.default-layout", false);
+            if (requested != null) {
+                if (nativeUi || options.containsKey("content-slots")) throw this.error(path + ".options.default-layout",
+                        "cannot combine a default chest layout with native UI, another page or content-slots");
+                boolean automatic = "auto".equalsIgnoreCase(requested);
+                DefaultRecipePage preset = automatic ? DefaultRecipePage.select(recipe) : DefaultRecipePage.byId(requested);
+                if (preset == null) throw this.error(path + ".options.default-layout", "unknown default layout " + requested);
+                boolean showInformation = definition.containsKey("layout") ? informationSlot >= 0 : !descriptions.isEmpty();
+                // 保留来源声明的物品槽位，供工作站主题与后续编辑使用。
+                if (presetConvertible(recipe)) {
+                    var projected = preset.apply(recipe);
+                    layout = preset.layout(title, titleTranslations, showInformation);
+                    if (automatic) layout = layout.asAutomatic();
+                    recipe = new DisplayRecipe(id, projected.workstation(), layout, projected.ingredients(), projected.results(),
+                            recipe.description(), recipe.permission(), null);
+                } else if (automatic) {
+                    recipe = withLayout(recipe, layout.asAutomatic());
+                } else {
+                    recipe = withLayout(recipe, preset.layout(title, titleTranslations, showInformation));
+                }
+            } else if (!nativeUi && !options.containsKey("content-slots")
+                    && simpleTitle(title, titleTranslations) && !definition.containsKey("layout") && positions.isEmpty()
+                    && ingredients.stream().allMatch(i -> i.slot() < 0) && results.stream().allMatch(r -> r.slot() < 0)) {
+                recipe = withLayout(recipe, layout.asAutomatic());
+            }
+            return new LoadedRecipe(address.source(), parsedStation.owner(), recipe);
         } catch (IllegalArgumentException | NullPointerException error) {
             throw this.error(path, error.getMessage(), error);
         }
     }
 
-    private List<RecipeIngredient> positionKaleidoscopeIngredients(List<RecipeIngredient> ingredients) {
-        Set<Integer> used = new LinkedHashSet<>();
-        for (RecipeIngredient ingredient : ingredients) {
-            if (ingredient.slot() >= 0) used.add(ingredient.slot());
-        }
-        int next = 0;
-        List<RecipeIngredient> placed = new ArrayList<>(ingredients.size());
-        for (RecipeIngredient ingredient : ingredients) {
-            int slot = ingredient.slot();
-            if (slot < 0) {
-                while (next < RecipeDocumentSchema.KALEIDOSCOPE_INGREDIENT_SLOTS.size()
-                        && used.contains(RecipeDocumentSchema.KALEIDOSCOPE_INGREDIENT_SLOTS.get(next))) next++;
-                if (next < RecipeDocumentSchema.KALEIDOSCOPE_INGREDIENT_SLOTS.size()) {
-                    slot = RecipeDocumentSchema.KALEIDOSCOPE_INGREDIENT_SLOTS.get(next++);
-                    used.add(slot);
-                }
-            }
-            placed.add(new RecipeIngredient(ingredient.choices(), ingredient.amount(), slot, ingredient.role()));
-        }
-        return placed;
+    private static DisplayRecipe withLayout(DisplayRecipe recipe, RecipeLayout layout) {
+        return new DisplayRecipe(recipe.id(), recipe.workstation(), layout, recipe.ingredients(), recipe.results(),
+                recipe.description(), recipe.permission(), recipe.visibility());
     }
 
-    private boolean unsupportedFillDecoration(RecipeIngredient ingredient) {
-        return ingredient.role() == RecipeIngredient.Role.INFO
-                && ingredient.choices().stream().allMatch(item ->
-                item.id().equals("minecraft:hopper") || item.id().equals("minecraft:barrier"));
+    private static boolean simpleTitle(String title, LocalizedText translations) {
+        return (title == null || !title.startsWith(RecipeLayout.JSON_TITLE_PREFIX)
+                && !title.contains("<image:") && !title.contains("<shift:"))
+                && (translations == null || translations.translations().values().stream().allMatch(t -> simpleTitle(t, null)));
     }
 
-    private List<RecipeResult> positionKaleidoscopeResults(List<RecipeResult> results) {
-        Set<Integer> used = new LinkedHashSet<>();
-        for (RecipeResult result : results) {
-            if (result.slot() >= 0) used.add(result.slot());
-        }
-        int next = 0;
-        List<RecipeResult> placed = new ArrayList<>(results.size());
-        for (RecipeResult result : results) {
-            int slot = result.slot();
-            if (slot < 0) {
-                while (next < RecipeDocumentSchema.KALEIDOSCOPE_RESULT_SLOTS.size()
-                        && used.contains(RecipeDocumentSchema.KALEIDOSCOPE_RESULT_SLOTS.get(next))) next++;
-                if (next < RecipeDocumentSchema.KALEIDOSCOPE_RESULT_SLOTS.size()) {
-                    slot = RecipeDocumentSchema.KALEIDOSCOPE_RESULT_SLOTS.get(next++);
-                    used.add(slot);
-                }
-            }
-            placed.add(new RecipeResult(result.item(), result.amount(), slot, result.note(), result.viewerLore()));
-        }
-        return placed;
+    private static boolean apiNote(RecipeIngredient item) {
+        return item.role() == RecipeIngredient.Role.INFO && item.choices().size() == 1
+                && item.choices().getFirst().provider().equals("cer_api") && item.choices().getFirst().id().equals("note");
     }
 
-    private boolean usesRoleSchema(Map<String, Object> icons) {
-        for (Object value : icons.values()) {
-            if (!(value instanceof Map<?, ?> map)) continue;
-            for (Object key : map.keySet()) {
-                String field = String.valueOf(key);
-                if (field.equals("用途") || field.equalsIgnoreCase("use")
-                        || field.equalsIgnoreCase("usage")) return true;
-            }
-        }
-        return false;
+    private static boolean presetConvertible(DisplayRecipe recipe) {
+        return recipe.ingredients().stream().allMatch(i -> i.slot() < 0 || apiNote(i))
+                && recipe.results().stream().allMatch(r -> r.slot() < 0);
     }
 
     private IconRole iconRole(Map<String, Object> icon, String path) throws IOException {
@@ -341,17 +286,21 @@ final class RecipeDocumentParser {
         };
     }
 
-    private RecipeIngredient roleIngredient(Map<String, Object> icon, int slot, String path) throws IOException {
-        Map<String, Object> marker = new LinkedHashMap<>();
-        marker.put("amount", this.roleAmount(icon, path));
-        Object role = icon.containsKey("role") ? icon.get("role") : icon.get("角色");
-        if (role != null) marker.put("role", this.recipeRole(role, path + ".role").name());
-        Object choices = icon.containsKey("choices") ? icon.get("choices")
-                : icon.containsKey("候选") ? icon.get("候选") : null;
-        if (choices != null) marker.put("choices", choices);
-        Map<String, Object> compatible = new LinkedHashMap<>(icon);
-        compatible.put("ingredient", marker);
-        return this.menuIngredient(compatible, slot, path);
+    private RecipeIngredient roleIngredient(Map<String, Object> icon, int slot, boolean decoration, String path) throws IOException {
+        Object configuredRole = icon.getOrDefault("role", icon.get("角色"));
+        RecipeIngredient.Role role = decoration ? RecipeIngredient.Role.INFO : configuredRole == null
+                ? RecipeIngredient.Role.INGREDIENT : this.recipeRole(configuredRole, path + ".role");
+        List<RecipeItem> choices = new ArrayList<>();
+        Object configuredChoices = icon.getOrDefault("choices", icon.get("候选"));
+        if (configuredChoices != null) {
+            List<?> values = this.list(configuredChoices, path + ".choices");
+            for (int i = 0; i < values.size(); i++) {
+                choices.add(this.choiceItem(values.get(i), path + ".choices[" + i + "]"));
+            }
+        }
+        if (choices.isEmpty()) choices.add(this.displayItem(icon, path));
+        return new RecipeIngredient(choices, this.roleAmount(icon, path), slot, role,
+                this.query(icon, role == RecipeIngredient.Role.INFO ? QueryPolicy.NONE : QueryPolicy.BOTH, path));
     }
 
     private RecipeIngredient.Role recipeRole(Object configured, String path) throws IOException {
@@ -372,9 +321,10 @@ final class RecipeDocumentParser {
     }
 
     private int roleAmount(Map<String, Object> icon, String path) throws IOException {
-        if (icon.containsKey("amount")) return this.integer(icon.get("amount"), path + ".amount");
-        if (icon.containsKey("数量")) return this.integer(icon.get("数量"), path + ".数量");
-        return this.displayAmount(icon, path);
+        Object configured = icon.getOrDefault("amount", icon.get("数量"));
+        int amount = configured == null ? this.displayAmount(icon, path) : this.integer(configured, path + ".amount");
+        if (amount < 1) throw this.error(path + ".amount", "must be positive");
+        return amount;
     }
 
     private Object roleInformation(Map<String, Object> icon) {
@@ -384,68 +334,13 @@ final class RecipeDocumentParser {
     }
 
     private RecipeResult roleResult(Map<String, Object> icon, int slot, String path) throws IOException {
-        Map<String, Object> marker = new LinkedHashMap<>();
-        marker.put("amount", icon.containsKey("amount") ? icon.get("amount")
-                : icon.containsKey("数量") ? icon.get("数量") : this.displayAmount(icon, path));
-        Object note = icon.containsKey("note") ? icon.get("note") : icon.get("备注");
-        if (note != null) marker.put("note", note);
-        Map<String, Object> compatible = new LinkedHashMap<>(icon);
-        compatible.put("result", marker);
-        return this.menuResult(compatible, slot, path);
-    }
-
-    private RecipeIngredient roleDecoration(Map<String, Object> icon, int slot, String path) throws IOException {
-        Map<String, Object> marker = new LinkedHashMap<>();
-        marker.put("amount", this.roleAmount(icon, path));
-        marker.put("role", RecipeIngredient.Role.INFO.name());
-        Object choices = icon.containsKey("choices") ? icon.get("choices")
-                : icon.containsKey("候选") ? icon.get("候选") : null;
-        if (choices != null) marker.put("choices", choices);
-        Map<String, Object> compatible = new LinkedHashMap<>(icon);
-        compatible.put("ingredient", marker);
-        return this.menuIngredient(compatible, slot, path);
+        Object note = icon.getOrDefault("note", icon.get("备注"));
+        return new RecipeResult(this.displayItem(icon, path), this.roleAmount(icon, path), slot,
+                this.string(note, path + ".note", false), null, this.query(icon, QueryPolicy.BOTH, path));
     }
 
     private enum RoleKind { INGREDIENT, RESULT, DECORATION, BUTTON }
     private record IconRole(RoleKind kind) {}
-
-    private Map<String, Object> escapeReservedContentSymbols(List<String> rows,
-                                                              Map<String, Object> icons) throws IOException {
-        Map<String, Object> normalized = new LinkedHashMap<>();
-        for (var entry : icons.entrySet()) {
-            String symbol = entry.getKey();
-            if (!"TIPRN".contains(symbol) || !this.isContentIcon(entry.getValue())) {
-                normalized.put(symbol, entry.getValue());
-                continue;
-            }
-            char replacement = this.freeContentSymbol(rows, normalized);
-            for (int row = 0; row < rows.size(); row++) {
-                rows.set(row, rows.get(row).replace(symbol.charAt(0), replacement));
-            }
-            normalized.put(String.valueOf(replacement), entry.getValue());
-        }
-        return java.util.Collections.unmodifiableMap(normalized);
-    }
-
-    private boolean isContentIcon(Object configured) {
-        if (!(configured instanceof Map<?, ?> map)) return false;
-        for (Object key : map.keySet()) {
-            String field = String.valueOf(key);
-            if (field.equalsIgnoreCase("ingredient") || field.equalsIgnoreCase("result")
-                    || field.equalsIgnoreCase("decoration")) return true;
-        }
-        return false;
-    }
-
-    private char freeContentSymbol(List<String> rows, Map<String, Object> icons) throws IOException {
-        String candidates = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        for (char candidate : candidates.toCharArray()) {
-            if ("TIPRN#".indexOf(candidate) >= 0 || icons.containsKey(String.valueOf(candidate))
-                    || rows.stream().anyMatch(row -> row.indexOf(candidate) >= 0)) continue;
-            return candidate;
-        }
-        throw this.error("icons", "no free symbol remains after escaping a reserved content character");
-    }
 
     private List<String> layoutRows(Object configured, Map<String, Object> icons, String path) throws IOException {
         List<String> rows = new ArrayList<>();
@@ -462,8 +357,7 @@ final class RecipeDocumentParser {
             }
             if (rows.isEmpty()) throw this.error(path, "expected at least one row");
         } else {
-            String empty = this.usesRoleSchema(icons) ? "         " : "#########";
-            for (int i = 0; i < 6; i++) rows.add(empty);
+            for (int i = 0; i < 6; i++) rows.add("         ");
         }
         if (rows.size() > 6) throw this.error(path, "at most 6 rows are supported");
 
@@ -471,19 +365,12 @@ final class RecipeDocumentParser {
         // 仍保留为 '#' 的占位符只用于装饰。
         for (var entry : icons.entrySet()) {
             String symbol = entry.getKey();
-            Map<String, Object> icon = symbol.length() == 1
-                    ? this.lowerKeys(this.map(entry.getValue(), path + ".icons." + symbol)) : Map.of();
-            boolean roleIcon = icon.containsKey("用途") || icon.containsKey("use")
-                    || icon.containsKey("usage");
-            if (symbol.length() != 1 || !roleIcon && " ITIPRN#".contains(symbol) && !symbol.equals("T")
-                    && !symbol.equals("I") && !symbol.equals("P") && !symbol.equals("R")
-                    && !symbol.equals("N")) {
-                continue;
-            }
+            if (symbol.length() != 1 || symbol.isBlank()) continue;
+            Map<String, Object> icon = this.lowerKeys(this.map(entry.getValue(), path + ".icons." + symbol));
             int slot = this.iconSlot(icon, path + ".icons." + symbol);
             if (slot < 0 || this.containsSymbol(rows, symbol.charAt(0))) continue;
             int row = slot / 9;
-            while (rows.size() <= row) rows.add("#########");
+            while (rows.size() <= row) rows.add("         ");
             char[] chars = rows.get(row).toCharArray();
             chars[slot % 9] = symbol.charAt(0);
             rows.set(row, new String(chars));
@@ -500,8 +387,8 @@ final class RecipeDocumentParser {
         Map<String, Object> input = this.map(configured, path);
         Map<String, Object> icons = new LinkedHashMap<>();
         for (var entry : input.entrySet()) {
-            if (entry.getKey().length() != 1) {
-                throw this.error(path + "." + entry.getKey(), "icon keys must be one character");
+            if (entry.getKey().length() != 1 && !entry.getKey().matches("item-[0-9]+")) {
+                throw this.error(path + "." + entry.getKey(), "icon keys must be one character or item-<number>");
             }
             icons.put(entry.getKey(), entry.getValue());
         }
@@ -511,7 +398,8 @@ final class RecipeDocumentParser {
     private boolean nativeUi(Object configured, String path) throws IOException {
         if (configured == null) return false;
         Map<String, Object> options = this.lowerKeys(this.map(configured, path));
-        this.keys(options, path, Set.of("native-ui", "nativeui", "hide-controls", "page", "type", "ui"));
+        this.keys(options, path, Set.of("native-ui", "nativeui", "hide-controls", "page", "type", "ui",
+                "content-slots", "default-layout"));
         return Boolean.TRUE.equals(options.get("native-ui")) || Boolean.TRUE.equals(options.get("nativeui"))
                 || Boolean.TRUE.equals(options.get("hide-controls"));
     }
@@ -536,80 +424,74 @@ final class RecipeDocumentParser {
         };
         if (value.equals("chest")) return null;
         if (!Set.of("crafting", "smelting", "blasting", "smoking", "campfire",
-                "stonecutting", "smithing", "brewing").contains(value)) {
-            throw this.error(path + ".page", "expected chest, crafting, smelting, blasting, smoking, campfire, stonecutting, smithing or brewing");
+                "stonecutting", "smithing", "brewing", "anvil", "tree").contains(value)) {
+            throw this.error(path + ".page", "expected chest, crafting, smelting, blasting, smoking, campfire, stonecutting, smithing, brewing, anvil or tree");
         }
         return value;
     }
 
-    private RecipeWorkstation workstation(Object configured, Map<String, Object> icons, String path) throws IOException {
+    private record ParsedStation(String owner, RecipeWorkstation station) {}
+
+    private CerAddress recipeAddress(String key, String path) throws IOException {
+        try {
+            if (key.startsWith("cer-recipe:")) {
+                CerAddress address = CerAddress.parse(key, CerAddress.Kind.RECIPE);
+                if (directoryOwner != null && !directoryOwner.equals(address.source()))
+                    throw this.error(path, "recipe source " + address.source() + " differs from directory owner " + directoryOwner);
+                return address;
+            }
+            return CerAddress.recipe(directoryOwner == null ? "recipes" : directoryOwner, key);
+        } catch (IllegalArgumentException error) {
+            throw this.error(path, error.getMessage(), error);
+        }
+    }
+
+    private CerAddress stationAddress(Object configured, String path, String recipeOwner) throws IOException {
+        String id = this.string(configured, path, true);
+        try {
+            if (id.startsWith("cer-station:")) return CerAddress.parse(id, CerAddress.Kind.STATION);
+            return CerAddress.station(CerAddress.stationOwner(recipeOwner, id), id);
+        } catch (IllegalArgumentException error) {
+            throw this.error(path, error.getMessage(), error);
+        }
+    }
+
+    private ParsedStation workstation(Object configured, String path,
+                                      String recipeOwner) throws IOException {
         Map<String, Object> station = configured == null ? Map.of()
                 : this.lowerKeys(this.map(configured, path));
         Object stationIcon = station.getOrDefault("icon", station.get("display"));
-        if (stationIcon == null) {
-            Object icon = icons.get("T");
-            if (icon != null) {
-                Map<String, Object> values = this.lowerKeys(this.map(icon, path + ".icon"));
-                if (values.containsKey("workstation")) {
-                    Object marker = values.get("workstation");
-                    if (marker instanceof Map<?, ?>) station = this.lowerKeys(this.map(marker, path));
-                }
-                stationIcon = values.getOrDefault("display", values);
-            }
-        }
         if (stationIcon == null) stationIcon = "minecraft:crafting_table";
-        String id = this.string(station.get("id"), path + ".id", true);
+        CerAddress address = stationAddress(station.get("id"), path + ".id", recipeOwner);
         RecipeItem icon = this.parseItem(stationIcon, path + ".icon");
-        return new RecipeWorkstation(id, icon, this.string(station.get("name"), path + ".name", false),
-                this.localizedText(station.get("name-translations"), path + ".name-translations"));
-    }
-
-    private RecipeIngredient menuIngredient(Map<String, Object> icon, int slot, String path) throws IOException {
-        Map<String, Object> marker = this.marker(icon.get("ingredient"), path + ".ingredient");
-        List<RecipeItem> choices = new ArrayList<>();
-        Object configuredChoices = marker.containsKey("choices") ? marker.get("choices") : icon.get("choices");
-        if (configuredChoices != null) {
-            List<?> values = this.list(configuredChoices, path + ".ingredient.choices");
-            for (int i = 0; i < values.size(); i++) {
-                choices.add(this.choiceItem(values.get(i), path + ".ingredient.choices[" + i + "]"));
-            }
-        }
-        if (choices.isEmpty()) choices.add(this.displayItem(icon, path));
-        RecipeIngredient.Role role = RecipeIngredient.Role.INGREDIENT;
-        if (marker.containsKey("role")) {
-            try {
-                role = RecipeIngredient.Role.valueOf(this.string(marker.get("role"), path + ".ingredient.role", true)
-                        .toUpperCase(Locale.ROOT));
-            } catch (IllegalArgumentException error) {
-                throw this.error(path + ".ingredient.role", "expected INGREDIENT, TOOL, CONTAINER, FUEL or INFO", error);
-            }
-        }
-        int amount = this.intValue(marker, "amount", this.displayAmount(icon, path), path + ".ingredient");
-        if (amount < 1) throw this.error(path + ".ingredient.amount", "must be positive");
-        return new RecipeIngredient(choices, amount, slot, role);
-    }
-
-    private RecipeResult menuResult(Map<String, Object> icon, int slot, String path) throws IOException {
-        Map<String, Object> marker = this.marker(icon.get("result"), path + ".result");
-        int amount = this.intValue(marker, "amount", this.displayAmount(icon, path), path + ".result");
-        if (amount < 1) throw this.error(path + ".result.amount", "must be positive");
-        return new RecipeResult(this.displayItem(icon, path), amount, slot,
-                this.string(marker.get("note"), path + ".result.note", false));
+        Object configuredDisplayIcon = station.get("display-icon");
+        RecipeItem displayIcon = configuredDisplayIcon == null ? null
+                : this.parseItem(configuredDisplayIcon, path + ".display-icon");
+        return new ParsedStation(address.source(), new RecipeWorkstation(address.id(), icon,
+                this.string(station.get("name"), path + ".name", false),
+                this.localizedText(station.get("name-translations"), path + ".name-translations"),
+                displayIcon, this.query(station, QueryPolicy.BOTH, path)));
     }
 
     private RecipeResult declaredResult(Object configured, String path) throws IOException {
         Map<String, Object> result = this.lowerKeys(this.map(configured, path));
-        this.keys(result, path, Set.of("display", "amount", "slot", "note"));
+        this.keys(result, path, Set.of("display", "amount", "slot", "note", "query-recipe", "query-usage"));
         Object display = result.get("display");
         if (display == null) throw this.error(path + ".display", "a result display is required");
         int slot = result.containsKey("slot") ? this.integer(result.get("slot"), path + ".slot") : -1;
         int amount = this.intValue(result, "amount", 1, path);
         if (amount < 1) throw this.error(path + ".amount", "must be positive");
         return new RecipeResult(this.parseItem(display, path + ".display"), amount, slot,
-                this.string(result.get("note"), path + ".note", false));
+                this.string(result.get("note"), path + ".note", false), null, this.query(result, QueryPolicy.BOTH, path));
+    }
+
+    private QueryPolicy query(Map<String, Object> fields, QueryPolicy defaults, String path) throws IOException {
+        return new QueryPolicy(this.bool(fields, "query-recipe", defaults.recipe(), path + ".query-recipe"),
+                this.bool(fields, "query-usage", defaults.usage(), path + ".query-usage"));
     }
 
     private RecipeItem choiceItem(Object value, String path) throws IOException {
+        if (value instanceof String) return this.parseItem(value, path);
         Map<String, Object> choice = this.lowerKeys(this.map(value, path));
         return this.parseItem(choice.getOrDefault("display", choice), path);
     }
@@ -621,17 +503,19 @@ final class RecipeDocumentParser {
 
     private RecipeItem parseItem(Object configured, String path) throws IOException {
         if (configured instanceof String value) {
-            String id = this.materialId(value, path);
-            return RecipeItem.of(id);
+            return this.translate(this.identity(this.materialId(value, path), path));
         }
         Map<String, Object> item = this.lowerKeys(this.map(configured, path));
         this.keys(item, path, Set.of("material", "id", "provider", "name", "lore", "amount", "data",
                 "item-model", "hide-tooltip", "lore-translations"));
         String raw = this.string(item.getOrDefault("id", item.get("material")), path + ".material", true);
-        String id = this.materialId(raw, path);
-        String provider = item.containsKey("provider")
-                ? this.string(item.get("provider"), path + ".provider", true)
-                : id.startsWith("minecraft:") ? "minecraft" : "craftengine";
+        Object suppliedProvider = item.get("provider");
+        boolean external = suppliedProvider instanceof String providerId
+                && !providerId.equals("minecraft") && !providerId.equals("craftengine");
+        String id = external ? raw : this.materialId(raw, path);
+        RecipeItem identity = this.identity(id, item, path);
+        id = identity.id();
+        String provider = identity.provider();
         ItemStack icon = null;
         if (item.get("data") instanceof byte[] bytes) {
             try {
@@ -677,10 +561,21 @@ final class RecipeDocumentParser {
             localizedLore.add(line);
         }
         try {
-            return new RecipeItem(provider, id, icon, name.value(), lore, name.localized(), localizedLore);
+            return this.translate(new RecipeItem(provider, id, icon, name.value(), lore, name.localized(), localizedLore));
         } catch (IllegalArgumentException error) {
             throw this.error(path, error.getMessage(), error);
         }
+    }
+
+    private RecipeItem identity(String raw, String path) throws IOException {
+        try { return CerItemId.isAddress(raw) ? CerItemId.parse(raw) : RecipeItem.of(raw); }
+        catch (IllegalArgumentException e) { throw this.error(path, e.getMessage(), e); }
+    }
+
+    private RecipeItem identity(String raw, Map<String,Object> item, String path) throws IOException {
+        if (!item.containsKey("provider")) return this.identity(raw, path);
+        try { return RecipeItem.of(this.string(item.get("provider"), path + ".provider", true), raw); }
+        catch (IllegalArgumentException error) { throw this.error(path, error.getMessage(), error); }
     }
 
     private String materialId(String raw, String path) throws IOException {
@@ -695,26 +590,6 @@ final class RecipeDocumentParser {
         }
         if (material == null) throw this.error(path, "unknown material or item id: " + raw);
         return material.getKey().toString();
-    }
-
-    private RecipeItem transparentDescriptionItem(RecipeItem item) {
-        try {
-            ItemStack carrier = item.icon();
-            if (carrier == null || carrier.getType().isAir()) carrier = new ItemStack(Material.PAPER);
-            carrier = Platform.current().items().apply(carrier, "minecraft:air");
-            return new RecipeItem("minecraft", "minecraft:air", carrier, item.name(), item.lore(),
-                    item.localizedNames(), item.localizedLore());
-        } catch (RuntimeException | LinkageError unavailableRegistry) {
-            // 单元测试中的 Bukkit 桩没有注册表；实际服务器路径会提供空气模型。
-            return new RecipeItem("minecraft", "minecraft:air", item.icon(), item.name(), item.lore(),
-                    item.localizedNames(), item.localizedLore());
-        }
-    }
-
-    private Map<String, Object> marker(Object configured, String path) throws IOException {
-        if (configured == null || Boolean.TRUE.equals(configured)) return Map.of();
-        if (configured instanceof String text) return Map.of("note", text);
-        return this.lowerKeys(this.map(configured, path));
     }
 
     private Object markerValue(Object configured) {
@@ -780,15 +655,44 @@ final class RecipeDocumentParser {
         return this.map(value, path);
     }
 
-    DisplayRecipe recipe(String id, Map<String, Object> values, Map<String, Object> templates, String path) throws IOException {
+    private Object localTemplate(Map<String, Object> templates, String reference,
+                                 String owner, String path) throws IOException {
+        Object exact = templates.get(reference);
+        try {
+            String alternate;
+            if (reference.startsWith("cer-layout:")) {
+                CerAddress address = CerAddress.parse(reference, CerAddress.Kind.LAYOUT);
+                alternate = owner.equals(address.source()) ? address.id() : null;
+            } else if (!reference.isBlank() && reference.chars().noneMatch(Character::isWhitespace)) {
+                alternate = CerAddress.layout(owner, reference).toString();
+            } else {
+                alternate = null;
+            }
+            Object other = alternate == null ? null : templates.get(alternate);
+            if (exact != null && other != null)
+                throw this.error(path, "duplicate layout template: " + reference + " and " + alternate);
+            if (exact != null || other != null) return exact != null ? exact : other;
+        } catch (IllegalArgumentException error) {
+            throw this.error(path, error.getMessage(), error);
+        }
+        throw this.error(path, "unknown template " + reference);
+    }
+
+    LoadedRecipe recipe(String key, Map<String, Object> values, Map<String, Object> templates, String path) throws IOException {
+        CerAddress address = this.recipeAddress(key, path);
         this.keys(values, path, Set.of("enabled", "workstation", "layout", "ingredients", "results", "description", "permission", "decorations"));
         Map<String, Object> station = this.map(values.get("workstation"), path + ".workstation");
-        this.keys(station, path + ".workstation", Set.of("id", "icon", "name", "slot"));
+        this.keys(station, path + ".workstation", Set.of("id", "icon", "display-icon", "name", "slot", "query-recipe", "query-usage"));
+        CerAddress stationAddress = stationAddress(station.get("id"), path + ".workstation.id", address.source());
         RecipeWorkstation workstation;
         try {
-            workstation = new RecipeWorkstation(this.string(station.get("id"), path + ".workstation.id", true),
+            workstation = new RecipeWorkstation(stationAddress.id(),
                     this.item(station.get("icon"), path + ".workstation.icon"),
-                    this.string(station.get("name"), path + ".workstation.name", false));
+                    this.string(station.get("name"), path + ".workstation.name", false),
+                    null,
+                    station.get("display-icon") == null ? null
+                            : this.item(station.get("display-icon"), path + ".workstation.display-icon"),
+                    this.query(station, QueryPolicy.BOTH, path + ".workstation"));
         } catch (IllegalArgumentException | NullPointerException error) {
             throw this.error(path + ".workstation", error.getMessage(), error);
         }
@@ -805,8 +709,8 @@ final class RecipeDocumentParser {
         this.keys(layoutValues, path + ".layout", RecipeDocumentSchema.LAYOUT_KEYS);
         Map<String, Object> merged = new LinkedHashMap<>();
         if (templateId != null) {
-            if (!templates.containsKey(templateId)) throw this.error(path + ".layout.template", "unknown template " + templateId);
-            merged.putAll(this.map(templates.get(templateId), "layouts." + templateId));
+            Object template = this.localTemplate(templates, templateId, address.source(), path + ".layout.template");
+            merged.putAll(this.map(template, "layouts." + templateId));
         }
         merged.putAll(layoutValues);
         Integer stationSlot = station.containsKey("slot") ? this.integer(station.get("slot"), path + ".workstation.slot") : null;
@@ -823,13 +727,20 @@ final class RecipeDocumentParser {
             Map<String, Object> result = this.map(configuredResults.get(i), resultPath);
             this.keys(result, resultPath, RecipeDocumentSchema.RESULT_KEYS);
             results.add(new RecipeResult(this.entryItem(result, resultPath), this.amount(result, resultPath),
-                    this.contentSlot(result, resultPath, layout.rows()), this.string(result.get("note"), resultPath + ".note", false)));
+                    this.contentSlot(result, resultPath, layout.rows()), this.string(result.get("note"), resultPath + ".note", false),
+                    null, this.query(result, QueryPolicy.BOTH, resultPath)));
+        }
+        if (templateId == null && layoutValues.keySet().stream().allMatch("title"::equals)
+                && simpleTitle(layout.title(), null) && stationSlot == null
+                && ingredients.stream().allMatch(i -> i.slot() < 0) && results.stream().allMatch(r -> r.slot() < 0)) {
+            layout = layout.asAutomatic();
         }
         this.validateSlots(layout, ingredients, decorationStart, results, path);
         try {
-            return new DisplayRecipe(id, workstation, layout, ingredients, results,
-                    this.strings(values.get("description"), path + ".description"),
-                    this.string(values.get("permission"), path + ".permission", false), null);
+            return new LoadedRecipe(address.source(), stationAddress.source(),
+                    new DisplayRecipe(address.id(), workstation, layout, ingredients, results,
+                            this.strings(values.get("description"), path + ".description"),
+                            this.string(values.get("permission"), path + ".permission", false), null));
         } catch (IllegalArgumentException | NullPointerException error) {
             throw this.error(path, error.getMessage(), error);
         }
@@ -859,7 +770,8 @@ final class RecipeDocumentParser {
                     choices.add(overrideDisplay(item, entry, entryPath));
                 }
             } else choices.add(this.entryItem(entry, entryPath));
-            output.add(new RecipeIngredient(choices, this.amount(entry, entryPath), this.contentSlot(entry, entryPath, rows), role));
+            output.add(new RecipeIngredient(choices, this.amount(entry, entryPath), this.contentSlot(entry, entryPath, rows), role,
+                    this.query(entry, role == RecipeIngredient.Role.INFO ? QueryPolicy.NONE : QueryPolicy.BOTH, entryPath)));
         }
     }
 
@@ -878,18 +790,18 @@ final class RecipeDocumentParser {
 
     private RecipeItem item(Object value, String path) throws IOException {
         if (value instanceof String id) {
-            try { return RecipeItem.of(id); }
+            try { return this.translate(this.identity(id, path)); }
             catch (IllegalArgumentException error) { throw this.error(path, error.getMessage(), error); }
         }
         Map<String, Object> item = this.map(value, path);
         this.keys(item, path, RecipeDocumentSchema.ITEM_KEYS);
         String id = this.string(item.get("id"), path + ".id", true);
-        String provider = item.containsKey("provider") ? this.string(item.get("provider"), path + ".provider", true)
-                : id.startsWith("minecraft:") ? "minecraft" : "craftengine";
+        RecipeItem identity = this.identity(id, item, path);
+        String provider = identity.provider();
         LocalizedName name = this.localizedName(item.get("name"), path + ".name");
         try {
-            return new RecipeItem(provider, id, null, name.value(), this.optionalLore(item, path),
-                    name.localized());
+            return this.translate(new RecipeItem(provider, identity.id(), null, name.value(), this.optionalLore(item, path),
+                    name.localized()));
         } catch (IllegalArgumentException error) { throw this.error(path, error.getMessage(), error); }
     }
 

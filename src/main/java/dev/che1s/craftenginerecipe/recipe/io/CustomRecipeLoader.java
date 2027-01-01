@@ -1,23 +1,11 @@
 package dev.che1s.craftenginerecipe.recipe.io;
 
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
-import dev.che1s.craftenginerecipe.api.RecipeIngredient;
+import dev.che1s.craftenginerecipe.api.CerAddress;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
-import dev.che1s.craftenginerecipe.api.RecipeLayout;
-import dev.che1s.craftenginerecipe.api.RecipeResult;
-import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
-import org.bukkit.plugin.java.JavaPlugin;
-import org.yaml.snakeyaml.LoaderOptions;
-import org.yaml.snakeyaml.Yaml;
-import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 import java.io.IOException;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
@@ -41,15 +29,7 @@ public final class CustomRecipeLoader {
     private final Path directory;
     private final BooleanSupplier craftEngineEnabled;
     private final Predicate<String> integrationEnabled;
-    private final Set<String> managedSourceDirectories;
-
-    public CustomRecipeLoader(JavaPlugin plugin) {
-        this(plugin.getDataFolder().toPath(),
-                () -> plugin.getConfig().getBoolean("sources.craftengine", true),
-                source -> plugin instanceof dev.che1s.craftenginerecipe.CraftEngineRecipePlugin cer
-                        && cer.integrations().enabled(source),
-                OPTIONAL_SOURCE_DIRECTORIES);
-    }
+    private final Map<String, String> directoryOwners;
 
     /** 为扩展拥有的数据快照创建加载器。 */
     public static CustomRecipeLoader allSources(Path dataFolder) {
@@ -67,10 +47,16 @@ public final class CustomRecipeLoader {
 
     CustomRecipeLoader(Path dataFolder, BooleanSupplier craftEngineEnabled,
                        Predicate<String> integrationEnabled, Set<String> managedSourceDirectories) {
+        this(dataFolder, craftEngineEnabled, integrationEnabled, managedSourceDirectories.stream()
+                .collect(java.util.stream.Collectors.toMap(id -> id, id -> id)));
+    }
+
+    private CustomRecipeLoader(Path dataFolder, BooleanSupplier craftEngineEnabled,
+                               Predicate<String> integrationEnabled, Map<String, String> directoryOwners) {
         this.directory = dataFolder.resolve("recipes");
         this.craftEngineEnabled = craftEngineEnabled;
         this.integrationEnabled = integrationEnabled;
-        this.managedSourceDirectories = Set.copyOf(managedSourceDirectories);
+        this.directoryOwners = Map.copyOf(directoryOwners);
     }
 
     /** 使用启动/重载时刻的配置快照，避免异步文件扫描继续读取 Bukkit 配置。 */
@@ -85,6 +71,11 @@ public final class CustomRecipeLoader {
         this(dataFolder, () -> true, sourceEnabled, managedSourceDirectories);
     }
 
+    /** 目录名可以带版本号，以注册的扩展 ID 作为配方地址的来源。 */
+    public CustomRecipeLoader(Path dataFolder, Map<String, String> directoryOwners, Predicate<String> sourceEnabled) {
+        this(dataFolder, () -> true, sourceEnabled, directoryOwners);
+    }
+
     /**
      * 只读取并解析 YAML，不创建 Bukkit 物品对象。该阶段可安全地放到异步线程。
      *
@@ -96,7 +87,7 @@ public final class CustomRecipeLoader {
         List<Path> files = this.recipeFiles();
         Map<String, ReadDocument> cached = new HashMap<>();
         if (previous != null) {
-            for (ReadDocument document : previous.documents()) {
+            for (ReadDocument document : previous.rawDocuments()) {
                 cached.put(this.relativeKey(document.file()), document);
             }
         }
@@ -112,7 +103,7 @@ public final class CustomRecipeLoader {
                 documents.add(new ReadDocument(file, source.read()));
             }
         }
-        return new PreparedDocuments(documents);
+        return SplitRecipeDocuments.prepare(documents);
     }
 
     /** 读取全部文件，适合启动和手动全量重载。 */
@@ -136,27 +127,57 @@ public final class CustomRecipeLoader {
 
     /** 使用游标将 Bukkit 转换限制为全局调度器上的短批次任务。 */
     public BuildCursor beginBuild(PreparedDocuments prepared) {
-        return new BuildCursor(prepared);
+        return new BuildCursor(prepared, this.directory, this.directoryOwners);
     }
+
+    public record LoadedRecipe(String owner, String stationOwner, DisplayRecipe display) {}
 
     public static final class BuildCursor {
         private final Iterator<ReadDocument> documents;
         private final List<DisplayRecipe> recipes = new ArrayList<>();
         private final Map<String, String> ids = new HashMap<>();
+        private final SplitRecipeDocuments shared;
+        private final Path directory;
+        private final Map<String, String> directoryOwners;
         private RecipeDocumentParser source;
         private ReadDocument document;
         private Map<String, Object> templates;
         private Iterator<Map.Entry<String, Object>> entries = Map.<String, Object>of().entrySet().iterator();
         private String menuKey;
         private boolean complete;
+        private final int total;
+        private int processed;
 
-        private BuildCursor(PreparedDocuments prepared) {
+        public Map<String, RecipeItem> itemAliases() { return this.shared.itemAliases(); }
+
+        public ItemAliasMappings itemAliasMappings() { return this.shared.itemAliasMappings(); }
+
+        public int processed() { return this.processed; }
+        public int total() { return this.total; }
+
+        private static int entryCount(ReadDocument document) {
+            for (var e : document.root().entrySet()) {
+                if (e.getKey().equalsIgnoreCase("recipes") && e.getValue() instanceof Map<?, ?> entries) return entries.size();
+            }
+            return 0;
+        }
+
+
+        private BuildCursor(PreparedDocuments prepared, Path directory, Map<String, String> directoryOwners) {
+            this.total = prepared.documents().stream().mapToInt(BuildCursor::entryCount).sum();
             this.documents = prepared.documents().iterator();
+            this.shared = prepared.shared();
+            this.directory = directory;
+            this.directoryOwners = directoryOwners;
         }
 
         /** 仅返回本批新增配方；发生错误时保留已发布的快照。 */
         public List<DisplayRecipe> advance(int maxEntries, long budgetNanos) throws IOException {
-            List<DisplayRecipe> batch = new ArrayList<>();
+            return advanceEntries(maxEntries, budgetNanos).stream().map(LoadedRecipe::display).toList();
+        }
+
+        public List<LoadedRecipe> advanceEntries(int maxEntries, long budgetNanos) throws IOException {
+            List<LoadedRecipe> batch = new ArrayList<>();
             long started = System.nanoTime();
             int remaining = Math.max(1, maxEntries);
             while (!this.complete && remaining-- > 0) {
@@ -166,28 +187,32 @@ public final class CustomRecipeLoader {
                         break;
                     }
                     this.open(this.documents.next());
+                    if (!this.entries.hasNext()) this.processed += entryCount(this.document);
                 } else {
                     var entry = this.entries.next();
-                    DisplayRecipe recipe;
+                    ++this.processed;
+                    LoadedRecipe loaded;
                     if (this.menuKey != null) {
                         Map<String, Object> single = new LinkedHashMap<>(this.document.root());
                         Map<String, Object> definition = new LinkedHashMap<>();
                         definition.put(entry.getKey(), entry.getValue());
                         single.put(this.menuKey, definition);
-                        List<DisplayRecipe> parsed = this.source.menuRecipes(single);
-                        recipe = parsed.isEmpty() ? null : parsed.getFirst();
+                        List<LoadedRecipe> parsed = this.source.menuRecipes(single);
+                        loaded = parsed.isEmpty() ? null : parsed.getFirst();
                     } else {
                         String path = "recipes." + entry.getKey();
                         Map<String, Object> definition = this.source.map(entry.getValue(), path);
-                        recipe = this.source.bool(definition, "enabled", true, path + ".enabled")
+                        loaded = this.source.bool(definition, "enabled", true, path + ".enabled")
                                 ? this.source.recipe(entry.getKey(), definition, this.templates, path) : null;
                     }
-                    if (recipe != null) {
-                        String previous = this.ids.putIfAbsent(recipe.id(), this.document.file().toString());
-                        if (previous != null) throw this.source.error("recipes." + recipe.id(),
-                                "duplicate recipe id; also declared in " + previous);
+                    if (loaded != null) {
+                        DisplayRecipe recipe = loaded.display();
+                        String address = CerAddress.recipe(loaded.owner(), recipe.id()).toString();
+                        String previous = this.ids.putIfAbsent(address, this.document.file().toString());
+                        if (previous != null) throw this.source.error("recipes." + entry.getKey(),
+                                "duplicate recipe id " + address + "; also declared in " + previous);
                         this.recipes.add(recipe);
-                        batch.add(recipe);
+                        batch.add(loaded);
                     }
                 }
                 if (System.nanoTime() - started >= budgetNanos) break;
@@ -197,7 +222,9 @@ public final class CustomRecipeLoader {
 
         private void open(ReadDocument document) throws IOException {
             this.document = document;
-            this.source = new RecipeDocumentParser(document.file());
+            Path relative = this.directory.relativize(document.file());
+            String owner = relative.getNameCount() > 1 ? this.directoryOwners.get(relative.getName(0).toString()) : null;
+            this.source = new RecipeDocumentParser(document.file(), this.shared, document.languageScope(), owner);
             Map<String, Object> root = document.root();
             this.menuKey = null;
             if (this.source.isMenuDocument(root)) {
@@ -263,24 +290,27 @@ public final class CustomRecipeLoader {
                 && relative.getName(0).toString().equals("craftengine")) return false;
         if (relative.getNameCount() > 1) {
             String source = relative.getName(0).toString().toLowerCase(Locale.ROOT);
-            if (this.managedSourceDirectories.contains(source)
+            if (this.directoryOwners.containsKey(source)
                     && !this.integrationEnabled.test(source)) return false;
         }
         return RecipeFiles.isRecipe(relative);
     }
 
-    public record ReadDocument(Path file, Map<String, Object> root) {
+    public record ReadDocument(Path file, Map<String, Object> root, String languageScope) {
+        public ReadDocument(Path file, Map<String, Object> root) { this(file, root, ""); }
         public ReadDocument {
             if (file == null || root == null) throw new IllegalArgumentException("parsed document is incomplete");
         }
     }
 
     /** 不包含 Bukkit 对象、可跨线程传递的 YAML 解析快照。 */
-    public record PreparedDocuments(List<ReadDocument> documents) {
+    public record PreparedDocuments(List<ReadDocument> documents, List<ReadDocument> rawDocuments, SplitRecipeDocuments shared) {
+        public PreparedDocuments(List<ReadDocument> documents) { this(documents, documents, new SplitRecipeDocuments()); }
         public static final PreparedDocuments EMPTY = new PreparedDocuments(List.of());
 
         public PreparedDocuments {
             documents = List.copyOf(documents);
+            rawDocuments = List.copyOf(rawDocuments);
         }
     }
 

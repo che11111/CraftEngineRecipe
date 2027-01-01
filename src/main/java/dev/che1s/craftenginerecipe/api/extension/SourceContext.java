@@ -51,8 +51,13 @@ public interface SourceContext {
 
     boolean sourceEnabled(String sourceId);
 
-    /** 读取所选来源在 integrations.yml 配置项下的布尔选项。 */
+    /** 读取所选来源在其 integration.yml 中的布尔选项。 */
     default boolean sourceOption(String sourceId, String option, boolean fallback) {
+        return fallback;
+    }
+
+    /** 读取所选来源在其 integration.yml 中的字符串选项；嵌套选项使用点分路径。 */
+    default String sourceOption(String sourceId, String option, String fallback) {
         return fallback;
     }
 
@@ -74,6 +79,14 @@ public interface SourceContext {
     /** 按照核心支持的配方格式加载配方文档。 */
     default List<DisplayRecipe> loadRecipes(Path dataFolder) throws IOException {
         throw new UnsupportedOperationException("Recipe document loading is unavailable");
+    }
+
+    /**
+     * 在核心的全局区域线程上执行任务。来源实现需要重试读取或等待来源插件
+     * 完成一次全局线程状态变更时，应使用此方法，无需依赖 Paper/Folia 的内部调度类。
+     */
+    default void runOnGlobalThread(Runnable action) {
+        throw new UnsupportedOperationException("Global scheduling is unavailable");
     }
 
     Function<String, String> coreText();

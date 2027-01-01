@@ -1,6 +1,8 @@
 schema: 1
 presets:
   - id: farmersdelight
+    folder: farmersdelight
+    icons: [farmersdelight:cabbage, minecraft:carrot]
     authors:
       - HuiDu_OwO
     visibility: player
@@ -8,11 +10,15 @@ presets:
       - farmersdelight:gui
       - farmersdelight:item_display
   - id: barbequesdelight
+    folder: farmersdelight
+    icons: [barbequesdelight:grilled_beef_skewer, minecraft:cooked_beef]
     authors:
       - huidu
       - HuiDu_OwO
     visibility: player
   - id: brewinandchewin
+    folder: farmersdelight
+    icons: [brewinandchewin:keg, minecraft:barrel]
     authors:
       - HuiDu_OwO
     visibility: player
@@ -20,10 +26,14 @@ presets:
       - brewinandchewin:gui
       - brewinandchewin:item_display
   - id: corndelight
+    folder: farmersdelight
+    icons: [corndelight:corn, minecraft:wheat]
     authors:
       - HuiDu_OwO
     visibility: player
   - id: crabbersdelight
+    folder: farmersdelight
+    icons: [crabbersdelight:crab, minecraft:nautilus_shell]
     authors:
       - HuiDu_OwO
     visibility: player
@@ -31,6 +41,8 @@ presets:
       - crabbersdelight:gui
       - crabbersdelight:item_display
   - id: endsdelight
+    folder: farmersdelight
+    icons: [endsdelight:bubble_tea, minecraft:chorus_fruit]
     authors:
       - HuiDu_OwO
     visibility: player

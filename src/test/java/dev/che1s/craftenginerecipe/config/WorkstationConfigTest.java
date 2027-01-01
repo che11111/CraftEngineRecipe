@@ -22,12 +22,13 @@ class WorkstationConfigTest {
 
     @Test
     void configuredStationsComeFirstAndUnlistedStationsKeepTheirOrder() throws Exception {
-        Files.writeString(this.directory.resolve("workstations.yml"), """
-                order:
-                  - test:b
-                  - test:missing
-                  - test:a
-                  - test:b
+        Path navigation = Files.createDirectories(this.directory.resolve("navigation"));
+        Files.writeString(navigation.resolve("workstations.yml"), """
+                tree:
+                  - id: test:b
+                  - id: test:missing
+                  - id: test:a
+                  - id: test:b
                 """);
         WorkstationConfig config = new WorkstationConfig(this.directory, Logger.getAnonymousLogger());
         config.load();
@@ -50,11 +51,31 @@ class WorkstationConfigTest {
     }
 
     @Test
+    void rootFolderMovesAcrossSiblingsWithNestedAndInterleavedStations() {
+        var config = new WorkstationConfig(directory, Logger.getAnonymousLogger());
+        config.sync(List.of("a:one", "root:station", "b:one", "a:two", "b:two"));
+        java.util.function.Function<WorkstationConfig.Entry, String> folder = entry -> switch (
+                ((WorkstationConfig.StationEntry) entry).id()) {
+            case "a:one" -> "a";
+            case "a:two" -> "a/nested";
+            case "root:station" -> "";
+            default -> "b";
+        };
+        assertFalse(config.moveRootFolder("a", -1, folder));
+        assertTrue(config.moveRootFolder("a", 1, folder));
+        assertTrue(config.moveRootFolder("b", -1, folder));
+        config.load();
+        assertEquals(List.of("root:station", "b:one", "b:two", "a:one", "a:two"),
+                config.entries().stream().map(entry -> ((WorkstationConfig.StationEntry) entry).id()).toList());
+        assertFalse(config.moveRootFolder("a", 1, folder));
+    }
+
+    @Test
     void newStationsAreAppendedWithoutMovingConfiguredButtons() throws Exception {
         Path file = this.directory.resolve("navigation/workstations.yml");
         Files.createDirectories(file.getParent());
         Files.writeString(file, """
-                entries:
+                tree:
                 - id: test:b
                 - display:
                     material: minecraft:compass
@@ -86,7 +107,7 @@ class WorkstationConfigTest {
         Path file = this.directory.resolve("navigation/workstations.yml");
         Files.createDirectories(file.getParent());
         Files.writeString(file, """
-                entries:
+                tree:
                 - id: test:a
                 - display:
                     material: minecraft:compass
@@ -119,11 +140,52 @@ class WorkstationConfigTest {
     }
 
     @Test
+    void sharedWorldgenStationKeepsPlacementWhenItsActiveOwnerChanges() throws Exception {
+        String mc = "cer-ext-minecraft-worldgen.jar";
+        String ce = "cer-ext-craftengine-worldgen.jar";
+        String id = "minecraft_worldgen:natural_generation";
+        String other = "cer-station:other/" + id;
+        Path file = this.directory.resolve("navigation/workstations.yml");
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, """
+                tree:
+                - folder: minecraft
+                  children:
+                  - id: local:press
+                - folder: personal
+                  name: My Items
+                  children:
+                  - id: minecraft_worldgen:natural_generation
+                    cer-managed-by: cer-ext-craftengine-worldgen.jar
+                  - id: cer-station:other/minecraft_worldgen:natural_generation
+                """);
+        Logger logger = Logger.getAnonymousLogger();
+        var folders = new NavigationFolders(this.directory, NavigationPersistence.direct(logger), null, logger);
+        folders.load();
+        var config = new WorkstationConfig(this.directory, logger, folders);
+        config.load();
+        assertEquals("personal", folders.folder(NavigationFolders.Kind.WORKSTATION, id));
+        var order = List.of("local:press", id, other);
+        for (var jars : List.of(Set.of(mc), Set.of(ce), Set.of(mc, ce))) {
+            String owner = jars.contains(mc) ? mc : ce;
+            var presets = jars.stream().map(jar -> new ExtensionManager.ManagedWorkstationPreset(id, jar)).toList();
+            config.reconcile(order, presets, jars, key -> key.equals(id) ? owner : "");
+            assertEquals(order, config.entries().stream().map(WorkstationConfig.StationEntry.class::cast)
+                    .map(WorkstationConfig.StationEntry::id).toList());
+            assertEquals(owner, ((WorkstationConfig.StationEntry) config.entries().get(1)).managedBy());
+            assertTrue(Files.readString(file).contains("name: My Items"));
+        }
+        config.load();
+        assertEquals(order, config.entries().stream().map(WorkstationConfig.StationEntry.class::cast)
+                .map(WorkstationConfig.StationEntry::id).toList());
+    }
+
+    @Test
     void extensionPresetsAssignOwnershipAndInactiveJarsAreRemoved() throws Exception {
         Path file = this.directory.resolve("navigation/workstations.yml");
         Files.createDirectories(file.getParent());
         Files.writeString(file, """
-                entries:
+                tree:
                 - id: local:station
                 - id: removed:station
                   cer-managed-by: cer-ext-old.jar
@@ -158,7 +220,7 @@ class WorkstationConfigTest {
         Path file = this.directory.resolve("navigation/workstations.yml");
         Files.createDirectories(file.getParent());
         Files.writeString(file, """
-                entries:
+                tree:
                   - display:
                       material: minecraft:book
                       name: First

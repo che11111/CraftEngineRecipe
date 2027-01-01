@@ -1,0 +1,16 @@
+station.crafting: 原版·工作台
+station.smelting: 原版·熔爐
+station.blasting: 原版·高爐
+station.smoking: 原廠·煙熏爐
+station.campfire_cooking: 原版·營火
+station.stonecutting: 原版·切石機
+station.smithing: 原版鍛造台
+station.brewing: 原版·釀酒台
+station.anvil: "鐵砧"
+lore.shapeless: "材料可按任意順序擺放。"
+lore.cooking_time: "燒煉耗時 {ticks} 遊戲刻"
+lore.experience: "燒煉經驗 {experience}"
+lore.anvil_cost: "消耗 {levels} 級經驗"
+lore.trim: "將所選材料的紋飾套用至放入的盔甲。"
+lore.trim_pattern: "紋飾圖案 {pattern}"
+item.trim_result: "帶紋飾的盔甲"

@@ -1,4 +1,4 @@
-# Generated zh_TW translation from en_US.yml.
+# 依据 en_US.yml 生成 zh_TW 翻译。 / Generated zh_TW translation from en_US.yml.
 prefix: '<#79CFC9>[<bold>CER</bold>]</#79CFC9> '
 messages:
   debug-usage: '<#E4D397>用法：/cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
@@ -34,9 +34,10 @@ messages:
   player-only: <#E58B8B>該指令只能由玩家執行。</#E58B8B>
   recipe-book-disabled: <#E58B8B>CER 配方書功能已關閉。</#E58B8B>
   recipe-book-not-ready: <#E4D397>配方書物品尚未就緒，請等待 CraftEngine 完成載入後重試。</#E4D397>
+  recipes-loading: <#E4D397>配方索引正在首次建立，請稍候再開啟。/cer debug status 可查看進度。</#E4D397>
   recipe-book-given: <#98C69A>已獲得 CER 配方書。</#98C69A>
   recipe-book-given-other: <#98C69A>已將 CER 配方書給予 {player}。</#98C69A>
-  recipe-book-give-usage: '<#E4D397>用法：/cer givebook &lt;玩家名&gt;</#E4D397>'
+  recipe-book-give-usage: '<#E4D397>用法：/cer givebook \<玩家名></#E4D397>'
   recipe-book-player-not-found: '<#E58B8B>找不到玩家或玩家不在線：{player}</#E58B8B>'
   offhand-empty: <#E58B8B>副手為空。</#E58B8B>
   offhand-item-unavailable: <#E58B8B>配方索引中沒有找到副手物品。</#E58B8B>
@@ -104,14 +105,14 @@ messages:
   api-integration-ready: <#98C69A>已接入 {recipes} 條配方，索引構建完成。</#98C69A>
   api-integration-updated: <#79CFC9>API 配方來源 {plugin}（{namespace}）已更新：{previous} → {current} 條配方，索引已重新整理。</#79CFC9>
   api-integration-unregistered: <#E58B8B>API 配方來源 {plugin}（{namespace}）已登出，移除 {recipes} 條配方，索引已重新整理。</#E58B8B>
-  recipe-export-usage: <#E4D397>用法：/cer export &lt;擴充套件來源ID|all&gt;</#E4D397>
+  recipe-export-usage: <#E4D397>用法：/cer export \<擴充套件來源ID|all></#E4D397>
   recipe-export-started: <#E4D397>正在讀取來源外掛並重新生成配方檔案，請稍候。</#E4D397>
   recipe-export-complete: <#98C69A>配方匯出完成：成功 {sources} 個來源，共 {files} 個檔案、{recipes} 個配方。失敗：{failures}</#98C69A>
   recipe-export-failed: <#E58B8B>沒有成功匯出任何配方來源：{failures}</#E58B8B>
   reload-start: <#E4D397>已開始過載，完成後會通知你。</#E4D397>
   reload-success: <#98C69A>過載完成。</#98C69A>
   reload-failed: <#E58B8B>構建失敗或請求被新的過載替代，請檢視控制檯。</#E58B8B>
-  reload-usage: '<#E4D397>用法：/cer reload &lt;all|config|recipe></#E4D397>'
+  reload-usage: '<#E4D397>用法：/cer reload \<all|config|recipe></#E4D397>'
   manage-usage: '<#E4D397>用法：/cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: <#E4D397>資料尚未就緒：{reason}</#E4D397>
   not-ready-reason: 資料正在初始化、重建或上次構建失敗，請稍候；仍未就緒時執行 /cer reload all 並檢查控制檯
@@ -127,6 +128,24 @@ messages:
 command:
   description: 開啟 CraftEngineRecipe 物品分類選單
 ui:
+  folders:
+    browse: "左鍵 · 進入目錄"
+    move-tree: "交換副手鍵 · 移動此目錄及其子項"
+    confirm: "移動到此目錄"
+    create: "新增子目錄"
+    name: "子目錄名稱"
+    collision: "請選擇其他位置，此處已有同名目錄"
+    invalid: "請輸入有效的子目錄名稱"
+    back: "返回"
+    manage-tooltip: "返回 /cer manage 管理首頁"
+    subtree: "移動此目錄及所有子項。輸入目標父目錄，留空可移至最上層。"
+    vanilla: "原版"
+    stations: "{name}工作站"
+    up: "上一層"
+    move: "交換副手鍵 · 移動目錄 {path}"
+    edit: "移動目錄"
+    help: "使用 / 分隔層級，例如 farmersdelight/烹飪。留空會移至頂層。"
+    path: "目標目錄"
   legacy-form:
     edit-hint: '點擊編輯；右鍵反向切換。'
     enter-text: '在聊天中輸入新值；/clear 清空，/cancel 取消。'
@@ -294,7 +313,7 @@ ui:
     integrations-name: '<#D8B278>配方來源</#D8B278>'
     integrations-unsupported-name: <#D8B278>不支援的擴充套件</#D8B278>
     integrations-lore: '<#B8C0CC>啟用配方來源並套用資源包的分類預設</#B8C0CC>'
-    integrations-file: '<#8793A5>設定位置：integrations.yml</#8793A5>'
+    integrations-file: '<#8793A5>設定位置：extdata/{id}/integration.yml</#8793A5>'
     integrations-summary: <#8793A5>檢測到 {plugins} 個適配外掛、{presets} 個資源包預設</#8793A5>
     menu-packs-name: '<#D8B278>選單樣式</#D8B278>'
     menu-packs-lore: '<#B8C0CC>啟用、停用並預覽玩家選單樣式</#B8C0CC>'
@@ -351,8 +370,17 @@ ui:
     item-id: <#8793A5>{id}</#8793A5>
     item-toggle: <#79CFC9>點選切換隱藏狀態</#79CFC9>
     workstation-id: <#8793A5>{id}</#8793A5>
-    workstation-use: <#79CFC9>左鍵：開啟此合成器頁面</#79CFC9>
     workstation-order: <#E4D397>Shift+左鍵上移 / Shift+右鍵下移</#E4D397>
+  extension-editor:
+    chat-help: "點擊聊天中的頁碼填入原文。保留外層雙引號，用 \\n 換行。儲存會套用整份檔案，請保留機密欄位的預留文字。"
+    title: "擴充套件設定"
+    page: "第 {page} / {total} 頁"
+    empty: "此擴充套件目錄沒有可編輯的設定檔。"
+    help: "直接編輯 YAML 和註解。換頁會保留草稿，儲存會套用整份檔案。請保留密碼等敏感欄位的預留文字。"
+    conflict: "檔案已變更。請返回並重新開啟，核對最新內容後再儲存。"
+    protected: "敏感欄位受到保護。請保留原位置及預留文字；若要更改憑證，請編輯伺服器上的檔案。"
+    invalid: "YAML 格式有誤，請檢查縮排、引號及重複的鍵。"
+    failed: "無法讀寫此設定檔。"
   config-editor:
     home-title: <bold><#D8B278>config.yml · 配置首頁</#D8B278></bold>
     home-description: <#B8C0CC>請選擇一個設定分類進入子頁面。</#B8C0CC>
@@ -367,6 +395,7 @@ ui:
     cancel: <#E58B8B>取消</#E58B8B>
     cancel-tooltip: <#B8C0CC>放棄修改並返回管理頁</#B8C0CC>
     open-data: <#79CFC9>配方相關設定</#79CFC9>
+    open-extension: "<#79CFC9>擴充套件設定</#79CFC9>"
     open-general: <#79CFC9>外掛配置</#79CFC9>
     open-page-tooltip: <#B8C0CC>切換到另一組配置，不儲存當前 Dialog</#B8C0CC>
     open-recipe-book: <#79CFC9>配方書設定</#79CFC9>
@@ -480,6 +509,7 @@ ui:
       stonecutting: 原版·切石機
       smithing: 原版·鍛造臺
       brewing: 原版·釀造臺
+      anvil: 原版·鐵砧
       cultivation: 耕地
     category-lore:
     - <#B8C0CC>點選檢視此合成器的配方產物</#B8C0CC>
@@ -496,6 +526,8 @@ ui:
     title-stonecutting: <#292D35><bold>原版·切石機</bold></#292D35>
     title-smithing: <#292D35><bold>原版·鍛造臺</bold></#292D35>
     title-brewing: <#292D35><bold>原版·釀造臺</bold></#292D35>
+    title-anvil: <#292D35><bold>原版·鐵砧</bold></#292D35>
+    title-tree: <#292D35><bold>原版·樹木</bold></#292D35>
     title-none: <#292D35><bold>無配方</bold></#292D35>
   search:
     dialog-title: <bold><#D8B278>搜尋物品</#D8B278></bold>
@@ -518,6 +550,8 @@ ui:
   vanilla-items:
     name: 原版物品
 logs:
+  recipe-layout-overflow: '配方 {recipe} 超出目前版面容量（輸入項目 {inputs} 個，產物 {outputs} 個），本次顯示使用預設版面 {layout}。'
+  recipe-source-export-skipped: "略過 {source} 的即時匯出，繼續使用現有配方檔案。{reason}"
   debug-export-failed: 配方除錯檔案匯出失敗
   debug-report-failed: CER 診斷報告寫入失敗
   recipe-source-ready: 配方來源 {source} 已更新：{count} 個展示配方；檔案：{files}
@@ -573,10 +607,53 @@ headers:
 
     Lists namespaces and custom buttons not present in categories.yml
 
-    將需要的條目複製到 navigation/categories.yml 的 entries 中，調整可見性後 /cer reload all
+    將需要的條目複製到 navigation/categories.yml 的 tree 中，調整可見性後 /cer reload all
 
     Copy desired entries into categories.yml, adjust visibility, then run /cer reload all
 
     已應用的條目在過載後移除，其他條目保留原有屬性
 
     Applied entries are removed on reload; other entries retain their properties'
+
+progress:
+  web-reload: "CERWeb 設定重載"
+  web-export: "CERWeb 網頁更新"
+  web-ftp: "CERWeb FTP 發佈"
+  web-wait: "等待配方索引"
+  web-collect: "收集配方"
+  web-icons: "產生物品圖示"
+  web-pages: "產生配方頁面"
+  web-write: "寫入網頁資料"
+  web-queued: "等待上傳"
+  web-compare: "比對遠端檔案"
+  web-upload: "上傳檔案"
+  web-activate: "發佈遠端首頁"
+  web-retry: "等待重試"
+  config: "設定"
+  recipes: "配方"
+  catalog: "物品目錄"
+  prepare: "準備"
+  resources: "讀取資源"
+  menus: "載入選單"
+  read: "讀取配方檔案"
+  names: "建立名稱索引"
+  index: "建立配方索引"
+  compile: "編譯搜尋索引"
+  done: "完成"
+  failed: "失敗"
+  export: "來源匯出"
+  sources: "匯出來源"
+item-command:
+  id: "<#E4D397>{id}</#E4D397>"
+  copy-id: "<#79CFC9><bold>[</bold>複製此物品的 CER ID<bold>]</bold></#79CFC9>"
+  copy-open: "<#79CFC9><bold>[</bold>複製開啟配方頁的指令<bold>]</bold></#79CFC9>"
+  open: "<#98C69A><bold>[</bold>開啟此物品的配方頁<bold>]</bold></#98C69A>"
+  opened: "已為 {player} 開啟 {id} 的配方"
+  failed: "{player} 無法查看 {id} 的合成配方"
+  copy-id-hover: "點擊複製此物品的 CER ID"
+  copy-open-hover: "點擊複製指令：{command}"
+  open-hover: "點擊查看此物品的合成配方"
+item-pick:
+  success: "已放入背包 ×1"
+  full: "背包已滿"
+  unavailable: "此項目沒有可領取的物品"

@@ -110,6 +110,7 @@ public final class BrowserVisibility implements RecipeAccessPolicy {
             if (!entry.canView(this.player)) return false;
             Key result = WorkstationRecipes.resultKey(entry.nativeRecipe());
             if (result == null) return true;
+            result = this.data.categoryGraph().visibilityKey(result);
             boolean minecraftNamespaceVisible = this.data.namespaces().entries().stream()
                     .anyMatch(candidate -> candidate instanceof CategoryNamespaces.NamespaceEntry namespace
                             && namespace.id().equals("minecraft"))
@@ -143,13 +144,13 @@ public final class BrowserVisibility implements RecipeAccessPolicy {
         for (RecipeEntry entry : this.snapshot.entries()) {
             if (!this.canView(entry)) continue;
             for (var result : entry.display().results()) {
-                visible.add(ExternalRecipeSnapshot.key(result.item()));
+                visible.add(this.snapshot.canonicalItemKey(ExternalRecipeSnapshot.key(result.item())));
             }
+            visible.add(this.snapshot.canonicalItemKey(ExternalRecipeSnapshot.key(entry.display().workstation().icon())));
             for (var ingredient : entry.display().ingredients()) {
-                if (ingredient.role() == RecipeIngredient.Role.INFO) continue;
                 for (var item : ingredient.choices()) {
                     Key key = ExternalRecipeSnapshot.key(item);
-                    if (this.canQuery(key)) visible.add(key);
+                    visible.add(this.snapshot.canonicalItemKey(key));
                 }
             }
         }
@@ -157,6 +158,7 @@ public final class BrowserVisibility implements RecipeAccessPolicy {
     }
 
     private boolean nativeItemVisible(Key id, Set<Key> visible) {
+        id = this.data.categoryGraph().visibilityKey(id);
         boolean minecraftNamespaceVisible = this.data.namespaces().entries().stream()
                 .anyMatch(entry -> entry instanceof CategoryNamespaces.NamespaceEntry namespace
                         && namespace.id().equals("minecraft"))

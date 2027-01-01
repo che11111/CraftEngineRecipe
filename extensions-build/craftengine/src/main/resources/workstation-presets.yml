@@ -1,4 +1,37 @@
-schema: 1
+schema: 2
+folder:
+  id: craftengine
+  icons:
+    - minecraft:command_block
+  name:
+    en_US: CraftEngine Recipes
+    zh_CN: CraftEngine 配方
+    zh_TW: CraftEngine 配方
+    ja_JP: CraftEngine レシピ
+    ko_KR: CraftEngine 레시피
+    de_DE: CraftEngine-Rezepte
+    fr_FR: Recettes CraftEngine
+    es_ES: Recetas de CraftEngine
+    ru_RU: Рецепты CraftEngine
+  lore:
+    zh_CN:
+      - 浏览工作站
+    en_US:
+      - Browse workstations
+    zh_TW:
+      - 瀏覽工作站
+    ja_JP:
+      - 作業台を表示
+    ko_KR:
+      - 작업대 둘러보기
+    de_DE:
+      - Arbeitsstationen anzeigen
+    fr_FR:
+      - Voir les ateliers
+    es_ES:
+      - Ver estaciones
+    ru_RU:
+      - Показать рабочие станции
 navigation: []
 presentation:
   station-prefixes: []

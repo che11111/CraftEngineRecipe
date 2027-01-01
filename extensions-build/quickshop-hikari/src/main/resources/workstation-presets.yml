@@ -1,0 +1,37 @@
+schema: 2
+folder:
+  id: quickshop_hikari
+  icons:
+    - minecraft:chest
+  name:
+    zh_CN: "箱子商店"
+    en_US: "Chest Shops"
+    zh_TW: "箱子商店"
+    ja_JP: "チェストショップ"
+    ko_KR: "상자 상점"
+    de_DE: "Kistenshops"
+    fr_FR: "Boutiques en coffre"
+    es_ES: "Tiendas en cofres"
+    ru_RU: "Магазины в сундуках"
+  lore:
+    zh_CN:
+      - "浏览玩家商店的出售与收购"
+    en_US:
+      - "Browse player shop offers and requests"
+    zh_TW:
+      - "瀏覽玩家商店的出售與收購"
+    ja_JP:
+      - "プレイヤーショップの販売と買取を表示"
+    ko_KR:
+      - "플레이어 상점의 판매 및 구매 항목 둘러보기"
+    de_DE:
+      - "Angebote und Ankauf in Spielershops anzeigen"
+    fr_FR:
+      - "Voir les ventes et achats des boutiques de joueurs"
+    es_ES:
+      - "Ver ventas y compras de tiendas de jugadores"
+    ru_RU:
+      - "Просмотр предложений и запросов в магазинах игроков"
+navigation:
+  - id: quickshop_hikari:selling
+  - id: quickshop_hikari:buying

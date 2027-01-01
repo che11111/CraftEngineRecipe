@@ -1,0 +1,56 @@
+schema: 1
+id: customfishing
+version: "1.2.0.7"
+requires-cer: ">=1.2.0-alpha11"
+names:
+  en_US: CustomFishing
+  zh_CN: 星露谷钓鱼
+  zh_TW: 星露谷釣魚
+  ja_JP: CustomFishing
+  ko_KR: CustomFishing
+  de_DE: CustomFishing
+  fr_FR: CustomFishing
+  es_ES: CustomFishing
+  ru_RU: CustomFishing
+descriptions:
+  en_US: Imports CustomFishing loot pools, nested conditions and CraftEngine item icons.
+  zh_CN: 导入 CustomFishing 鱼获池、分层条件与 CraftEngine 物品图标。
+  zh_TW: 匯入 CustomFishing 魚獲池、分層條件與 CraftEngine 物品圖示。
+  ja_JP: CustomFishing の魚獲プール、階層条件、CraftEngine アイテムアイコンをインポートします。
+  ko_KR: CustomFishing 어획 풀, 계층 조건 및 CraftEngine 아이템 아이콘을 가져옵니다.
+  de_DE: Importiert CustomFishing-Beutepools, verschachtelte Bedingungen und CraftEngine-Gegenstandssymbole.
+  fr_FR: Importe les tables de prises, les conditions imbriquées et les icônes d'objets CraftEngine de CustomFishing.
+  es_ES: Importa tablas de capturas, condiciones anidadas e iconos de objetos de CraftEngine de CustomFishing.
+  ru_RU: Импортирует таблицы добычи CustomFishing, вложенные условия и значки предметов CraftEngine.
+author: che1s
+supported-languages:
+  - en_US
+  - zh_CN
+  - zh_TW
+  - ja_JP
+  - ko_KR
+  - de_DE
+  - fr_FR
+  - es_ES
+  - ru_RU
+language-source: customfishing
+resource-packs:
+  - cer_cf_gui
+dependencies:
+  plugins:
+    - name: CustomFishing
+      main-classes:
+        - net.momirealms.customfishing.bukkit.BukkitBootstrap
+      authors:
+        - XiaoMoMi
+      version: ">=2.3.20 <3.0.0"
+      primary: true
+integration-defaults:
+  mode: ask
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: true
+integration-button:
+  icons:
+    - customfishing:beginner_rod
+    - minecraft:fishing_rod

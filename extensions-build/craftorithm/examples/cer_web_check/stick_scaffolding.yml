@@ -1,0 +1,7 @@
+type: vanilla_shaped
+recipe_id: cer_web_check/stick_scaffolding
+shape: ["STS", "S S", "S S"]
+ingredients:
+  S: minecraft:stick
+  T: minecraft:string
+result: minecraft:scaffolding 3

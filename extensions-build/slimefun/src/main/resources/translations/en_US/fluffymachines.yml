@@ -1,0 +1,156 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/NCBPFluffyBear/FluffyMachines
+items:
+  ACB_UPGRADE_CARD:
+    source-name: 高级充电台升级卡
+    name: ACB Upgrade Card
+  ADVANCED_AUTO_DISENCHANTER:
+    source-name: 高级全自动祛魔机
+    name: Advanced Auto Disenchanter
+  ADVANCED_CHARGING_BENCH:
+    source-name: 高级充电台
+    name: Advanced Charging Bench
+  ALTERNATE_ELEVATOR_PLATE:
+    source-name: 备用电梯板
+    name: Alternate Elevator Plate
+  ANCIENT_BOOK:
+    source-name: 远古之书
+    name: Ancient Book
+  AUTO_ANCIENT_ALTAR:
+    source-name: 全自动远古祭坛
+    name: Auto Ancient Altar
+  AUTO_ARMOR_FORGE:
+    source-name: 全自动盔甲锻造机
+    name: Auto Armor Forge
+  AUTO_CRAFTING_TABLE:
+    source-name: 全自动工作台(原版)
+    name: Auto Crafting Table
+  AUTO_ENHANCED_CRAFTING_TABLE:
+    source-name: 自动增强型工作台
+    name: Auto Enhanced Crafting Table
+  AUTO_MAGIC_WORKBENCH:
+    source-name: 自动魔法工作台
+    name: Auto Magic Workbench
+  AUTO_TABLE_SAW:
+    source-name: 全自动台锯
+    name: Auto Table Saw
+  BACKPACK_LOADER:
+    source-name: 背包装载机
+    name: Backpack Loader
+  BACKPACK_UNLOADER:
+    source-name: 背包卸载机
+    name: Backpack Unloader
+  BIG_FLUFFY_BARREL:
+    source-name: 三阶蓬松箱子
+    name: Big Fluffy Barrel
+  BIG_PORTABLE_CHARGER:
+    source-name: 三阶便携充电器
+    name: Big Portable Charger
+  BOTTOMLESS_FLUFFY_BARREL:
+    source-name: 六阶蓬松箱子
+    name: Bottomless Fluffy Barrel
+  CARBONADO_FLUFFY_WRENCH:
+    source-name: 精制扳手
+    name: Carbonado Fluffy Wrench
+  CARBONADO_PORTABLE_CHARGER:
+    source-name: 五阶便携充电器
+    name: Carbonado Portable Charger
+  CARGO_MANIPULATOR:
+    source-name: 货运配置器
+    name: Cargo Manipulator
+  CRANK_GENERATOR:
+    source-name: 手摇发电机
+    name: Crank Generator
+  DOLLY:
+    source-name: 箱子搬运车
+    name: Dolly
+  ELECTRIC_DUST_FABRICATOR:
+    source-name: 粉尘制造机
+    name: Electric Dust Fabricator
+  ELECTRIC_DUST_RECYCLER:
+    source-name: 粉尘回收机
+    name: Electric Dust Recycler
+  ENDER_CHEST_EXTRACTION_NODE:
+    source-name: 末影货运节点(输出)
+    name: Ender Chest Extraction Node
+  ENDER_CHEST_INSERTION_NODE:
+    source-name: 末影货运节点(输入)
+    name: Ender Chest Insertion Node
+  EXP_DISPENSER:
+    source-name: 经验收集器
+    name: Exp Dispenser
+  FIREPROOF_RUNE:
+    source-name: 古代符文[防火]
+    name: Ancient Rune [Fireproof]
+  FLUFFY_WRENCH:
+    source-name: 扳手
+    name: Fluffy Wrench
+  FOUNDRY:
+    source-name: 铸造厂
+    name: Foundry
+  GENERATOR_CORE:
+    source-name: 发电机芯
+    name: Generator Core
+  HELICOPTER_HAT:
+    source-name: 直升机帽
+    name: Helicopter Hat
+  LARGE_FLUFFY_BARREL:
+    source-name: 四阶蓬松箱子
+    name: Large Fluffy Barrel
+  LARGE_PORTABLE_CHARGER:
+    source-name: 四阶便携充电器
+    name: Large Portable Charger
+  MASSIVE_FLUFFY_BARREL:
+    source-name: 五阶蓬松箱子
+    name: Massive Fluffy Barrel
+  MEDIUM_FLUFFY_BARREL:
+    source-name: 二阶蓬松箱子
+    name: Medium Fluffy Barrel
+  MEDIUM_PORTABLE_CHARGER:
+    source-name: 二阶便携充电器
+    name: Medium Portable Charger
+  MINI_FLUFFY_BARREL:
+    source-name: 迷你蓬松箱子
+    name: Mini Fluffy Barrel
+  PAXEL:
+    source-name: 多功能工具
+    name: Paxel
+  REINFORCED_FLUFFY_WRENCH:
+    source-name: 改进扳手
+    name: Reinforced Fluffy Wrench
+  SCYTHE:
+    source-name: 镰刀
+    name: Scythe
+  SMALL_FLUFFY_BARREL:
+    source-name: 一阶蓬松箱子
+    name: Small Fluffy Barrel
+  SMALL_PORTABLE_CHARGER:
+    source-name: 一阶便携充电器
+    name: Small Portable Charger
+  SMART_FACTORY:
+    source-name: 智能工厂
+    name: Smart Factory
+  SUPERHEATED_FURNACE:
+    source-name: 超热炉
+    name: Super Heated Furnace
+  UPGRADED_EXPLOSIVE_PICKAXE:
+    source-name: 改进爆破镐
+    name: Upgraded Explosive Pickaxe
+  UPGRADED_EXPLOSIVE_SHOVEL:
+    source-name: 改进爆破铲
+    name: Upgraded Explosive Shovel
+  UPGRADED_LUMBER_AXE:
+    source-name: 改进伐木斧
+    name: Upgraded Lumber Axe
+  WARP_PAD:
+    source-name: 传送装置
+    name: Warp Pad
+  WARP_PAD_CONFIGURATOR:
+    source-name: 传送装置配置器
+    name: Warp Pad Configurator
+  WATERING_CAN:
+    source-name: 喷壶
+    name: Watering Can
+  WATER_SPRINKLER:
+    source-name: 洒水机
+    name: Water Sprinkler

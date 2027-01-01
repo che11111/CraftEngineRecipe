@@ -1,0 +1,16 @@
+station.crafting: Ваниль·Верстак
+station.smelting: Ваниль·Печь
+station.blasting: Ваниль·Доменная печь
+station.smoking: Ваниль·Курильщик
+station.campfire_cooking: Ваниль·У костра
+station.stonecutting: Ваниль·Каменщик
+station.smithing: Ваниль·Кузнечный стол
+station.brewing: Ваниль·Подставка для заваривания
+station.anvil: "Наковальня"
+lore.shapeless: "Ингредиенты можно размещать в любом порядке."
+lore.cooking_time: "Время приготовления: {ticks} тактов"
+lore.experience: "Опыт: {experience}"
+lore.anvil_cost: "Стоимость в уровнях: {levels}"
+lore.trim: "Наносит отделку из выбранного материала на помещённые доспехи."
+lore.trim_pattern: "Узор отделки: {pattern}"
+item.trim_result: "Доспехи с отделкой"

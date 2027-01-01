@@ -1,8 +1,14 @@
-# Generated fr_FR translation from en_US.yml.
+# 依据 en_US.yml 生成 fr_FR 翻译。 / Generated fr_FR translation from en_US.yml.
 accurate.title: Cuisine Kaléidoscope·Traitement précis
 accurate.weight_note: Un résultat candidat est choisi selon son poids relatif ; les poids ne sont pas des pourcentages.
+cookbook.exact.title: Cuisine Kaléidoscope·Quantités fixes
+cookbook.exact.input: Choisissez un ingrédient par case et ajoutez la quantité indiquée.
+cookbook.proportional.title: Cuisine Kaléidoscope·Proportions
+cookbook.proportional.input: Choisissez un ingrédient différent par case. Les quantités idéales dépendent de la graine du monde.
+cookbook.proportional.yield: Le nombre de portions de base est affiché. Une meilleure qualité peut donner plus de portions.
 flex.title: Cuisine Kaléidoscope·Cuisine dynamique
 flex.ratio_note: Les quantités d'ingrédients représentent le rapport idéal ; les quantités réelles peuvent modifier la quantité et la qualité de la production.
+flex.seed_ratio: Les quantités affichées servent à identifier la recette. Les quantités idéales dépendent de la graine du monde.
 flex.output_note: La sortie de base est affichée ; les noms de qualité, les traditions et les effets des aliments sont déterminés par la cuisine réelle.
 flex.no_container: Recueillir à la main ; aucun conteneur requis.
 flex.container: Tenez un conteneur et cliquez avec le bouton droit sur le pot pour collecter la sortie.
@@ -10,9 +16,10 @@ flex.liquid_item: 'Type de bouillon autorisé : {liquid}'
 flex.equivalent_foods: Les ingrédients équivalents sont autorisés selon les groupes d'ingrédients actuels de Kaleidoscope.
 flex.allowed_foods: L’API publique de Kaleidoscope enregistre également {count} objets compatibles pour cette station.
 flex.registered_soup_bases: L’API publique de Kaleidoscope enregistre {count} bases de soupe disponibles.
-flex.seasonings: Les assaisonnements sont autorisés ; ils ne participent pas au calcul de la qualité du rapport idéal.
+flex.seasonings: Vous pouvez ajouter des assaisonnements. Ils n’influencent pas la qualité.
 flex.quality_ratio: Un rapport plus proche du rapport idéal produit une qualité supérieure.
 flex.extra_penalty: Ajouter trop d’ingrédients non liés réduit la qualité.
+flex.no_extras: Utilisez uniquement les ingrédients indiqués dans la recette.
 flex.any_liquid: N'importe quel bouillon est autorisé.
 flex.allowed_liquid: 'Liquide autorisé : {liquid}'
 flex.heat_oil: La chaleur et l'huile sont normalement nécessaires ; d'autres plugins peuvent modifier les conditions de cuisson.
@@ -37,6 +44,14 @@ unit.tick: ' tiques'
 unit.round: ' tours'
 unit.times: ' fois'
 station.prefix: 'Cuisine Kaléidoscope·'
+station.grill: Allumez le gril, badigeonnez d’huile, retournez les brochettes quatre fois, puis assaisonnez.
+station.oil_press: Pressez à l’aide d’une enclume. L’huile s’écoule dans les récipients à proximité.
+station.shaker: Secouez le shaker et relâchez le bouton entre les ticks {start} et {end}.
+station.threading: Tenez un bâton dans la main secondaire et enfilez les ingrédients dans l’ordre avec la main principale.
+station.pressing_tub: Foulez les ingrédients pour obtenir {amount} mB de jus par unité. Dès que vous avez 1000 mB, recueillez le jus avec un seau vide.
+station.barrel: Ajoutez {amount} mB de liquide et les ingrédients. Fermez le couvercle, laissez fermenter, puis servez au robinet. Le volume obtenu dépend de la quantité d’ingrédients.
+station.freezer: Versez {amount} mB de {fluid} et laissez congeler pendant {ticks} ticks.
+station.star_dust: Dans l’inventaire, prenez la poudre d’étoile du Nether et faites un clic droit sur l’objet à améliorer.
 processing.value: '{label} : {value}{unit}'
 processing.inherited: '{label} : hérite des valeurs par défaut de l''appliance (0 ne signifie pas instantané)'
 appliance.pot: Wok
@@ -46,3 +61,11 @@ appliance.shawarma: Shawarma Grill
 appliance.millstone: Meule
 appliance.chopping_board: Planche à découper
 appliance.teapot: Théière
+appliance.grill: Gril
+appliance.shaker: Shaker à cocktails
+appliance.oil_press: Presse à huile
+appliance.threading: Préparation de brochettes
+appliance.pressing_tub: Cuve de foulage
+appliance.barrel: Tonneau de fermentation
+appliance.freezer: Congélateur
+appliance.star_dust: Poudre d’étoile du Nether

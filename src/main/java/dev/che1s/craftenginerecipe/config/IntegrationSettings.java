@@ -5,7 +5,6 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.configuration.InvalidConfigurationException;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
@@ -28,78 +27,46 @@ public final class IntegrationSettings {
     }
 
     private final CraftEngineRecipePlugin plugin;
-    private final File file;
-    private final File legacyCategoryPresets;
-    private final File legacyCategoryPresetState;
     private FileConfiguration config = new YamlConfiguration();
-    private String persistedContent;
-    private static final Map<String, String> LEGACY_CORE_SOURCES = Map.of(
-            "craftengine", "sources.craftengine",
-            "minecraft_cultivation", "sources.minecraft-cultivation",
-            "craftengine_cultivation", "sources.craftengine-cultivation");
-
+    private ExtensionSettingsFiles settingsFiles;
     public IntegrationSettings(CraftEngineRecipePlugin plugin) {
         this.plugin = Objects.requireNonNull(plugin, "plugin");
-        this.file = new File(plugin.getDataFolder(), "integrations.yml");
-        this.legacyCategoryPresets = new File(
-                plugin.getDataFolder(), "navigation/category-presets.yml");
-        this.legacyCategoryPresetState = new File(
-                plugin.getDataFolder(), "navigation/category-presets-state.yml");
         this.reload();
     }
 
-    /** 重载独立的 integrations.yml，并迁移旧版 config.yml 中的 integrations 配置。 */
+    /** 从各扩展自己的目录重载设置。 */
     public void reload() {
-        if (!this.file.exists()) this.plugin.saveResource("integrations.yml", false);
+        YamlConfiguration loaded = new YamlConfiguration();
+        ExtensionSettingsFiles files = new ExtensionSettingsFiles(this.plugin.getDataFolder().toPath());
         try {
-            String content = Files.readString(this.file.toPath(), StandardCharsets.UTF_8);
-            YamlConfiguration loaded = new YamlConfiguration();
-            loaded.loadFromString(content);
-            this.config = loaded;
-            this.persistedContent = content;
+            files.load(loaded);
         } catch (IOException | InvalidConfigurationException error) {
-            this.plugin.getLogger().warning("Cannot load integrations.yml: " + error.getMessage());
+            this.plugin.getLogger().warning("Cannot load extension settings: " + error.getMessage());
             return;
         }
-        boolean migrateIntegrations = this.plugin.getConfig().isConfigurationSection("integrations");
-        boolean changed = this.migrateLegacyConfig();
-        boolean migrateSources = migrateLegacySources(this.plugin.getConfig(), this.config);
-        changed |= migrateSources;
-        boolean migratePresets = this.migrateLegacyCategoryPresets();
-        boolean migratePresetState = this.migrateLegacyCategoryPresetState();
-        changed |= migratePresets || migratePresetState;
-        if (changed && this.save()) {
-            if (migrateIntegrations || migrateSources) {
-                if (migrateIntegrations) this.plugin.getConfig().set("integrations", null);
-                if (migrateSources) LEGACY_CORE_SOURCES.values().forEach(
-                        key -> this.plugin.getConfig().set(key, null));
-                this.plugin.saveConfig();
-            }
-            if (migratePresets) this.archiveLegacyCategoryPresets();
-            if (migratePresetState) this.archiveLegacyCategoryPresetState();
+        this.config = loaded;
+        this.settingsFiles = files;
+        for (String id : this.plugin.extensions().ids()) {
+            var defaults = this.plugin.extensions().integrationDefaults(id);
+            applyMissingDefaults(this.config, id, this.plugin.extensions().defaultMode(id), defaults.options());
+            defaults.comments().forEach((key, lines) -> this.config.setComments(path(id) + "." + key, lines));
         }
+        this.save();
     }
 
-    /** 仅迁移明确配置的旧值；已持久化的适配选项始终优先。 */
-    static boolean migrateLegacySources(FileConfiguration main, FileConfiguration integrations) {
-        boolean found = false;
-        for (var legacy : LEGACY_CORE_SOURCES.entrySet()) {
-            if (!main.isSet(legacy.getValue())) continue;
-            found = true;
-            String modePath = path(legacy.getKey()) + ".mode";
-            if (!integrations.isSet(modePath)) {
-                integrations.set(modePath, main.getBoolean(legacy.getValue(), true)
-                        ? "enabled" : "disabled");
-            }
-        }
-        return found;
+    static void applyMissingDefaults(FileConfiguration config, String sourceId, Mode mode, Map<String, ?> options) {
+        String section = path(sourceId) + ".";
+        if (!config.isSet(section + "mode")) config.set(section + "mode", mode.name().toLowerCase(Locale.ROOT));
+        options.forEach((key, value) -> {
+            if (!config.isSet(section + key)) config.set(section + key, value);
+        });
     }
 
     /** 将配置编辑器中的三个开关保存到运行时实际使用的同一份状态。 */
     public boolean setCoreSources(PluginConfigEditor.DataSettings settings) {
         if (!PluginConfigEditor.valid(settings)) return false;
         Map<String, Object> previous = new java.util.LinkedHashMap<>();
-        LEGACY_CORE_SOURCES.keySet().forEach(source -> {
+        List.of("craftengine", "minecraft_cultivation", "craftengine_cultivation").forEach(source -> {
             String key = path(source) + ".mode";
             previous.put(key, this.config.get(key));
         });
@@ -156,7 +123,11 @@ public final class IntegrationSettings {
     }
 
     public boolean setCategoryPresetMode(String namespace, Mode mode) {
-        return setCategoryPresetMode(this.config, namespace, mode) && this.save();
+        Object old = this.config.get("category-presets");
+        if (!setCategoryPresetMode(this.config, namespace, mode)) return false;
+        if (this.save()) return true;
+        this.config.set("category-presets", old);
+        return false;
     }
 
     static boolean setCategoryPresetMode(FileConfiguration config, String namespace, Mode mode) {
@@ -236,6 +207,15 @@ public final class IntegrationSettings {
         return this.plugin.extensions().integrationOption(sourceId, option, fallback);
     }
 
+    public String option(String sourceId, String option, String fallback) {
+        if (sourceId == null || sourceId.isBlank() || option == null || option.isBlank()) return fallback;
+        String optionPath = path(sourceId) + "." + option;
+        if (this.config.isSet(optionPath)) {
+            return this.config.get(optionPath) instanceof String text ? text : fallback;
+        }
+        return this.plugin.extensions().integrationDefaults(sourceId).option(option, fallback);
+    }
+
     public List<String> enabledSources() {
         return configuredSources().stream().filter(this::enabled).toList();
     }
@@ -292,7 +272,14 @@ public final class IntegrationSettings {
 
     public boolean setModes(Map<String, Mode> modes, Collection<String> knownSources) {
         if (modes == null || modes.isEmpty()) return true;
-        return !setModes(this.config, modes, knownSources) || this.save();
+        Map<String, Object> old = new java.util.LinkedHashMap<>();
+        for (String id : modes.keySet()) for (String option : List.of(".mode", ".cultivation")) {
+            String key = path(id) + option;
+            old.put(key, this.config.get(key));
+        }
+        if (!setModes(this.config, modes, knownSources) || this.save()) return true;
+        old.forEach(this.config::set);
+        return false;
     }
 
     static boolean setModes(FileConfiguration config, Map<String, Mode> modes) {
@@ -328,83 +315,31 @@ public final class IntegrationSettings {
         return changed;
     }
 
-    private boolean migrateLegacyConfig() {
-        var legacy = this.plugin.getConfig().getConfigurationSection("integrations");
-        if (legacy == null) return false;
-        for (String source : legacy.getKeys(false)) {
-            var values = legacy.getConfigurationSection(source);
-            if (values == null) continue;
-            for (String key : values.getKeys(true)) {
-                if (values.isConfigurationSection(key)) continue;
-                this.config.set(path(source) + "." + key, values.get(key));
-            }
-        }
-        return true;
-    }
-
-    /** 兼容拆分试验版留下的独立预设文件，将内容并回 integrations.yml。 */
-    private boolean migrateLegacyCategoryPresets() {
-        if (!this.legacyCategoryPresets.isFile()) return false;
-        YamlConfiguration presets = YamlConfiguration.loadConfiguration(this.legacyCategoryPresets);
-        List<Map<?, ?>> entries = presets.getMapList("presets");
-        if (!entries.isEmpty()) this.config.set("category-presets", entries);
-        return true;
-    }
-
-    private void archiveLegacyCategoryPresets() {
-        try {
-            Files.move(this.legacyCategoryPresets.toPath(),
-                    this.legacyCategoryPresets.toPath().resolveSibling("category-presets.yml.migrated"),
-                    StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException error) {
-            this.plugin.getLogger().warning("Cannot archive legacy category-presets.yml: " + error.getMessage());
-        }
-    }
-
-    private boolean migrateLegacyCategoryPresetState() {
-        if (!this.legacyCategoryPresetState.isFile()) return false;
-        YamlConfiguration state = YamlConfiguration.loadConfiguration(this.legacyCategoryPresetState);
-        for (String namespace : state.getStringList("declined")) {
-            if (namespace != null && !namespace.isBlank()) {
-                setCategoryPresetMode(this.config, namespace, Mode.DISABLED);
-            }
-        }
-        return true;
-    }
-
-    private void archiveLegacyCategoryPresetState() {
-        try {
-            Files.move(this.legacyCategoryPresetState.toPath(),
-                    this.legacyCategoryPresetState.toPath()
-                            .resolveSibling("category-presets-state.yml.migrated"),
-                    StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException error) {
-            this.plugin.getLogger().warning(
-                    "Cannot archive legacy category-presets-state.yml: " + error.getMessage());
-        }
-    }
-
     private synchronized boolean save() {
         try {
-            String updated = this.config.saveToString();
-            this.persistedContent = writeIfUnchanged(this.file.toPath(), this.persistedContent, updated);
+            if (this.settingsFiles == null) throw new IOException("Extension settings have not loaded");
+            Map<String,String> owners = new java.util.LinkedHashMap<>();
+            for (var preset : this.plugin.extensions().bundledCategoryPresets()) {
+                if (preset.definition().get("id") instanceof String id) owners.putIfAbsent(id, preset.sourceId());
+            }
+            this.settingsFiles.save(this.config, this.plugin.extensions().ids(), owners);
             return true;
         } catch (IOException error) {
-            this.plugin.getLogger().warning("Cannot save integrations.yml: " + error.getMessage());
+            this.plugin.getLogger().warning("Cannot save extdata integration settings: " + error.getMessage());
             return false;
         }
     }
 
-    static String writeIfUnchanged(Path file, String expected, String updated) throws IOException {
+    static synchronized String writeIfUnchanged(Path file, String expected, String updated) throws IOException {
         Path target = file.toAbsolutePath().normalize();
         if (expected == null || !Files.readString(target, StandardCharsets.UTF_8).equals(expected)) {
-            throw new IOException("integrations.yml changed externally; reload before saving");
+            throw new IOException(target + " changed externally; reload before saving");
         }
         Path temporary = Files.createTempFile(target.getParent(), ".cer-integrations-", ".tmp");
         try {
             Files.writeString(temporary, updated, StandardCharsets.UTF_8);
             if (!Files.readString(target, StandardCharsets.UTF_8).equals(expected)) {
-                throw new IOException("integrations.yml changed while saving");
+                throw new IOException(target + " changed while saving");
             }
             try {
                 Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);

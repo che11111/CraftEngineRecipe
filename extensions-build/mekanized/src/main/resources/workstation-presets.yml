@@ -1,0 +1,65 @@
+schema: 2
+folder:
+  id: mekanized
+  icons:
+    - mekanized:crusher
+  name:
+    en_US: Mekanized Workstations
+    zh_CN: 通用机械工作站
+    zh_TW: 通用機械工作站
+    ja_JP: Mekanized の作業台
+    ko_KR: Mekanized 작업대
+    de_DE: Mekanized-Arbeitsstationen
+    fr_FR: Ateliers Mekanized
+    es_ES: Estaciones de Mekanized
+    ru_RU: Рабочие станции Mekanized
+  lore:
+    zh_CN:
+      - "浏览工作站"
+    en_US:
+      - "Browse workstations"
+    zh_TW:
+      - "瀏覽工作站"
+    ja_JP:
+      - "作業台を表示"
+    ko_KR:
+      - "작업대 둘러보기"
+    de_DE:
+      - "Arbeitsstationen anzeigen"
+    fr_FR:
+      - "Voir les ateliers"
+    es_ES:
+      - "Ver estaciones"
+    ru_RU:
+      - "Показать рабочие станции"
+navigation:
+  - id: mekanized:enrichment_chamber
+  - id: mekanized:crusher
+  - id: mekanized:energized_smelter
+  - id: mekanized:osmium_compressor
+  - id: mekanized:combiner
+  - id: mekanized:metallurgic_infuser
+  - id: mekanized:purification_chamber
+  - id: mekanized:precision_sawmill
+  - id: mekanized:resource_conversion
+  - id: mekanized:energy_conversion
+  - id: mekanized:chemical_oxidizer
+  - id: mekanized:chemical_infuser
+  - id: mekanized:chemical_injection_chamber
+  - id: mekanized:chemical_dissolution_chamber
+  - id: mekanized:chemical_washer
+  - id: mekanized:chemical_crystallizer
+  - id: mekanized:electrolytic_separator
+  - id: mekanized:rotary_condensentrator
+  - id: mekanized:pressurized_reaction_chamber
+  - id: mekanized:isotopic_centrifuge
+  - id: mekanized:solar_neutron_activator
+  - id: mekanized:antiprotonic_nucleosynthesizer
+  - id: mekanized:painting_machine
+  - id: mekanized:pigment_extractor
+  - id: mekanized:pigment_mixer
+  - id: mekanized:thermal_evaporation_controller
+  - id: mekanized:chemical_bucket_conversion
+presentation:
+  station-prefixes:
+    - "mekanized:"

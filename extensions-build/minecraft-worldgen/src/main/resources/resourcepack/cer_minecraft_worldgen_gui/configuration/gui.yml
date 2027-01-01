@@ -1,0 +1,6 @@
+images:
+  cer_minecraft_worldgen_gui:recipe_world:
+    file: cer_minecraft_worldgen_gui:gui/recipe_world.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

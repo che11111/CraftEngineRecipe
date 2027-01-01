@@ -1,0 +1,6 @@
+type: vanilla_smelting_furnace
+recipe_id: cer_web_check/fire_stone_slab
+ingredient: minecraft:stone_slab
+result: minecraft:smooth_stone_slab
+time: 100
+exp: 0.05

@@ -1,13 +1,11 @@
-# Generated es_ES translation from en_US.yml.
+# 依据 en_US.yml 生成 es_ES 翻译。 / Generated es_ES translation from en_US.yml.
 separator: ', '
 title.station: Cultivos personalizados·{pot}
 title.recipe: CustomCrops·{suffix}
 title.suffix.default: Maceta
-title.suffix.aquatic_crops: Maceta hidropónica
 title.suffix.nether: Maceta del Nether
 title.suffix.end: Maceta del End
 pot.default: olla
-pot.aquatic_crops: Olla hidropónica
 pot.nether: Olla inferior
 pot.end: Pote final
 season.spring: primavera

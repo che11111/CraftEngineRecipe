@@ -1,5 +1,6 @@
 package dev.che1s.craftenginerecipe.config;
 
+import dev.che1s.craftenginerecipe.api.CerAddress;
 import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
 import dev.che1s.craftenginerecipe.category.CategoryNamespaces;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -28,72 +29,67 @@ public final class WorkstationConfig {
             CraftEngineRecipe 合成器按钮配置 / Workstation button configuration
             合成器条目使用 id；自定义按钮使用 display + actions。
             Workstation entries use id; custom buttons use display + actions.
+            tree 中的目录用 folder 命名，在 children 下按显示顺序列出子目录、工作站或按钮。
+            In tree, name a folder with folder and list its folders, workstations or buttons under children.
             按钮支持 visibility、permission、hide-inaccessible 与 actions。
             Buttons support visibility, permission, hide-inaccessible and actions.
             未列出的新合成器会自动追加到末尾，已有条目顺序不会被覆盖。
             Newly discovered workstations are appended automatically without replacing existing entries.
             """;
 
-    private final Path targetFile;
-    private final Path legacyFile;
-    private Path file;
+    private final Path file;
     private final Logger logger;
-    private final NavigationPersistence persistence;
+    private final NavigationFolders folders;
     private volatile CompletableFuture<Void> pendingWrite = CompletableFuture.completedFuture(null);
     private volatile List<Entry> entries = List.of();
+    private volatile long revision;
+
+    public long revision() {
+        return this.revision;
+    }
+
+    private void replaceEntries(List<Entry> entries) {
+        this.entries = List.copyOf(entries);
+        this.revision++;
+    }
 
     public WorkstationConfig(Path dataFolder, Logger logger) {
         this(dataFolder, logger, NavigationPersistence.direct(logger));
     }
 
     public WorkstationConfig(Path dataFolder, Logger logger, NavigationPersistence persistence) {
-        this.targetFile = dataFolder.resolve("navigation/workstations.yml");
-        this.legacyFile = dataFolder.resolve("workstations.yml");
-        this.file = this.resolveSource();
+        this(dataFolder, logger, new NavigationFolders(dataFolder, persistence, null, logger));
+    }
+
+    public WorkstationConfig(Path dataFolder, Logger logger, NavigationFolders folders) {
+        this.file = dataFolder.resolve("navigation/workstations.yml");
         this.logger = logger;
-        this.persistence = persistence;
+        this.folders = folders;
     }
 
     public void load() {
-        this.file = this.resolveSource();
         if (!Files.isRegularFile(this.file)) {
-            this.entries = List.of();
+            this.replaceEntries(List.of());
             return;
         }
         YamlConfiguration yaml = new YamlConfiguration();
         try {
-            boolean legacySource = !this.file.equals(this.targetFile);
             yaml.load(this.file.toFile());
             List<Entry> parsed = new ArrayList<>();
-            List<?> configured = yaml.getList("entries");
-            boolean legacyOrder = configured == null;
-            if (configured != null) {
-                for (Object value : configured) {
-                    if (!(value instanceof Map<?, ?> map)) continue;
-                    if (map.get("display") instanceof Map<?, ?>) {
-                        parsed.add(new ButtonEntry(CategoryNamespaces.parseButtonEntry(map)));
-                        continue;
-                    }
-                    String id = text(map.get("id"));
-                    if (!id.isBlank()) parsed.add(new StationEntry(id, text(map.get("cer-managed-by"))));
+            int moves = yaml.getMapList("folder-moves").size();
+            for (var leaf : NavigationTree.read(yaml)) {
+                if (!(leaf.value() instanceof Map<?, ?> map)) continue;
+                if (map.get("display") instanceof Map<?, ?>) {
+                    parsed.add(new ButtonEntry(CategoryNamespaces.parseButtonEntry(map).withPlacement(leaf.placement(moves))));
+                    continue;
                 }
-            } else {
-                // 兼容最初版本的 order: 列表。
-                for (String id : yaml.getStringList("order")) {
-                    if (id != null && !id.isBlank()) parsed.add(new StationEntry(id.trim()));
-                }
+                String id = text(map.get("id"));
+                if (!id.isBlank()) parsed.add(new StationEntry(id, text(map.get("cer-managed-by"))));
             }
-            this.entries = deduplicateStations(parsed);
-            if (legacyOrder || legacySource) this.save();
+            this.replaceEntries(deduplicateStations(parsed));
         } catch (IOException | InvalidConfigurationException error) {
             this.logger.warning("Cannot load workstations.yml: " + error.getMessage());
         }
-    }
-
-    private Path resolveSource() {
-        // 优先使用 navigation/workstations.yml；仅在旧文件存在且新文件不存在时回退。
-        return Files.isRegularFile(this.targetFile) || !Files.isRegularFile(this.legacyFile)
-                ? this.targetFile : this.legacyFile;
     }
 
     /** 将已发现但尚未写入配置的合成器追加到末尾。 */
@@ -115,6 +111,11 @@ public final class WorkstationConfig {
         List<Entry> next = new ArrayList<>(this.entries.size());
         Set<String> removedStations = new LinkedHashSet<>();
         for (Entry entry : this.entries) {
+            if (entry instanceof StationEntry station && station.id().equals(CerAddress.WORLDGEN_STATION)
+                    && ownerResolver != null) {
+                String owner = ownerResolver.apply(station.id());
+                if (active.contains(owner)) entry = new StationEntry(station.id(), owner);
+            }
             if (entry instanceof StationEntry station && !station.managedBy().isBlank()
                     && !active.contains(station.managedBy())) {
                 removed++;
@@ -168,7 +169,7 @@ public final class WorkstationConfig {
 
         boolean changed = added > 0 || removed > 0 || !next.equals(this.entries);
         if (changed) {
-            this.entries = List.copyOf(next);
+            this.replaceEntries(next);
             this.save();
         }
         return new Reconciliation(added, removed);
@@ -197,7 +198,7 @@ public final class WorkstationConfig {
             added++;
         }
         if (added > 0) {
-            this.entries = List.copyOf(next);
+            this.replaceEntries(next);
             this.save();
         }
         return added;
@@ -230,7 +231,33 @@ public final class WorkstationConfig {
         List<Entry> next = new ArrayList<>(this.entries);
         Entry entry = next.remove(index);
         next.add(target, entry);
-        this.entries = List.copyOf(next);
+        this.replaceEntries(next);
+        return this.save();
+    }
+
+    /** 顶层目录按首个成员出现的位置排列。整组移动以保留子目录和合成器的相对顺序。 */
+    public synchronized boolean moveRootFolder(String folder, int offset, Function<Entry, String> folderOf) {
+        if (folder.isEmpty() || folder.contains("/") || Math.abs(offset) != 1) return false;
+        List<List<Entry>> roots = new ArrayList<>();
+        Map<String, List<Entry>> folders = new LinkedHashMap<>();
+        for (Entry entry : this.entries) {
+            String path = folderOf.apply(entry);
+            if (path.isEmpty()) {
+                roots.add(List.of(entry));
+                continue;
+            }
+            String root = path.split("/", 2)[0];
+            folders.computeIfAbsent(root, key -> {
+                List<Entry> group = new ArrayList<>();
+                roots.add(group);
+                return group;
+            }).add(entry);
+        }
+        int index = roots.indexOf(folders.get(folder));
+        int target = index + offset;
+        if (index < 0 || target < 0 || target >= roots.size()) return false;
+        java.util.Collections.swap(roots, index, target);
+        this.replaceEntries(roots.stream().flatMap(List::stream).toList());
         return this.save();
     }
 
@@ -240,7 +267,17 @@ public final class WorkstationConfig {
                 || !(this.entries.get(index) instanceof ButtonEntry)) return false;
         List<Entry> next = new ArrayList<>(this.entries);
         next.set(index, new ButtonEntry(button));
-        this.entries = List.copyOf(next);
+        this.replaceEntries(next);
+        return this.save();
+    }
+
+    /** 交换同一目录下的两个可见条目，保留其他目录的条目位置。 */
+    public synchronized boolean swapEntries(int first, Entry expectedFirst, int second, Entry expectedSecond) {
+        if (first < 0 || second < 0 || first >= this.entries.size() || second >= this.entries.size()
+                || this.entries.get(first) != expectedFirst || this.entries.get(second) != expectedSecond) return false;
+        List<Entry> next = new ArrayList<>(this.entries);
+        java.util.Collections.swap(next, first, second);
+        this.replaceEntries(next);
         return this.save();
     }
 
@@ -260,18 +297,15 @@ public final class WorkstationConfig {
         return this.pendingWrite;
     }
 
-    public boolean usesLegacyFile() {
-        return !this.file.equals(this.targetFile);
-    }
-
     private boolean save() {
         List<Entry> snapshot = this.entries;
-        this.pendingWrite = this.persistence.write(this.targetFile, () -> yaml(snapshot));
-        this.file = this.targetFile;
+        List<String> ids = snapshot.stream().filter(StationEntry.class::isInstance)
+                .map(StationEntry.class::cast).map(StationEntry::id).toList();
+        this.pendingWrite = this.folders.writeEntries(NavigationFolders.Kind.WORKSTATION, ids, location -> yaml(snapshot, location));
         return !this.pendingWrite.isCompletedExceptionally();
     }
 
-    private static YamlConfiguration yaml(List<Entry> snapshot) {
+    private static YamlConfiguration yaml(List<Entry> snapshot, Function<NavigationFolders.Placement, String> location) {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.options().header(HEADER);
         List<Map<String, Object>> list = new ArrayList<>();
@@ -284,10 +318,10 @@ public final class WorkstationConfig {
                 }
                 list.add(map);
             } else if (entry instanceof ButtonEntry button) {
-                list.add(CategoryNamespaces.buttonMap(button.button()));
+                list.add(CategoryNamespaces.buttonMap(button.button(), location));
             }
         }
-        yaml.set("entries", list);
+        yaml.set("tree", list);
         return yaml;
     }
 

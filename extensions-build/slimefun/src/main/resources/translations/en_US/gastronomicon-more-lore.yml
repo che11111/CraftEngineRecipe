@@ -1,0 +1,1272 @@
+# 仅当物品说明与来源原文匹配时应用。 / Apply only when the original item lore matches.
+items:
+  GN_APPLE_BUBBLE_TEA:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_APPLE_CIDER:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 反胃 III (60 秒)
+    - ‑ 力量 I (45 秒)
+    - ‑ 抗性提升 I (45 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Nausea III (60 seconds)
+    - ‑ Strength I (45 seconds)
+    - ‑ Resistance I (45 seconds)
+  GN_AVOCADO_TOAST:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 抗性提升 I (90 秒) (50.0%)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Resistance I (90 seconds) (50.0%)
+  GN_BACON_PIEROGIES:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    lore:
+    - Restores 5.0 hunger
+  GN_BAKED_BEANS_AND_TOAST:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 抗性提升 I (90 秒) (50.0%)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Resistance I (90 seconds) (50.0%)
+  GN_BANANA_SHAVED_ICE:
+    source-lore:
+    - 恢复 1.0 点饥饿值
+    lore:
+    - Restores 1.0 hunger
+  GN_BARLEY_PORRIDGE:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 中毒 药水效果
+    - ‑ 清除 饥饿 药水效果
+    lore:
+    - Restores 5.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Poison
+    - ‑ Removes Hunger
+  GN_BBQ_CHICKEN:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_BBQ_MUTTON:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_BBQ_PORK:
+    source-lore:
+    - 恢复 4.5 点饥饿值
+    lore:
+    - Restores 4.5 hunger
+  GN_BBQ_STEAK:
+    source-lore:
+    - 恢复 4.5 点饥饿值
+    lore:
+    - Restores 4.5 hunger
+  GN_BEEF_AND_LENTIL_SOUP:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 饱和 II (10 秒)
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Saturation II (10 seconds)
+  GN_BEEF_BARLEY_SOUP:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 温暖 +70
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Warmth +70
+  GN_BEEF_POTSTICKERS:
+    source-lore:
+    - 恢复 5.5 点饥饿值
+    lore:
+    - Restores 5.5 hunger
+  GN_BEEF_STEW:
+    source-lore:
+    - 恢复 8.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 温暖 +140
+    lore:
+    - Restores 8.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Warmth +140
+  GN_BEEF_UDON:
+    source-lore:
+    - 恢复 6.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +2
+    lore:
+    - Restores 6.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +2
+  GN_BEER:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 反胃 III (60 秒)
+    - ‑ 力量 I (45 秒)
+    - ‑ 抗性提升 I (45 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Nausea III (60 seconds)
+    - ‑ Strength I (45 seconds)
+    - ‑ Resistance I (45 seconds)
+  GN_BLUEBERRY_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_BREAKFAST_SANDWICH:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命恢复 I (90 秒) (50.0%)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Regeneration I (90 seconds) (50.0%)
+  GN_BROCCOLI_CHOWDER:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    lore:
+    - Restores 5.0 hunger
+  GN_BUBBLE_MILK_TEA:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_BUTTER_CHICKEN:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 力量 I (30 秒)
+    lore:
+    - Restores 3.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Strength I (30 seconds)
+  GN_BUTTER_CHICKEN_WITH_NAAN_BREAD:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 力量 II (30 秒)
+    lore:
+    - Restores 6.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Strength II (30 seconds)
+  GN_CAESAR_SALAD:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +1
+    - ‑ 伤害吸收 I (30 秒)
+    lore:
+    - Restores 3.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +1
+    - ‑ Absorption I (30 seconds)
+  GN_CALIFORNIA_ROLL:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_CANDY_APPLE:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_CANTALOUPE_BUBBLE_TEA:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_CARAMEL_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_CARROT_MUFFIN:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_CARROT_SOUP:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 失明 药水效果
+    lore:
+    - Restores 6.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Blindness
+  GN_CHERRY_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_CHICKEN_AND_QUINOA_SOUP:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 中毒 药水效果
+    - ‑ 清除 饥饿 药水效果
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Poison
+    - ‑ Removes Hunger
+  GN_CHICKEN_BARLEY_SOUP:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 温暖 +70
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Warmth +70
+  GN_CHICKEN_NOODLE_SOUP:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 中毒 药水效果
+    - ‑ 清除 凋零 药水效果
+    - ‑ 清除 饥饿 药水效果
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Poison
+    - ‑ Removes Wither
+    - ‑ Removes Hunger
+  GN_CHICKEN_NOODLE_SOUP_WITH_BOK_CHOY:
+    source-lore:
+    - 恢复 8.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 中毒 药水效果
+    - ‑ 清除 凋零 药水效果
+    - ‑ 清除 饥饿 药水效果
+    lore:
+    - Restores 8.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Poison
+    - ‑ Removes Wither
+    - ‑ Removes Hunger
+  GN_CHICKEN_PESTO_PASTA:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 虚弱 药水效果
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Weakness
+  GN_CHICKEN_POTSTICKERS:
+    source-lore:
+    - 恢复 4.5 点饥饿值
+    lore:
+    - Restores 4.5 hunger
+  GN_CHICKEN_RAVIOLI:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 虚弱 药水效果
+    lore:
+    - Restores 6.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Weakness
+  GN_CHICKEN_SOUP:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 中毒 药水效果
+    - ‑ 清除 饥饿 药水效果
+    lore:
+    - Restores 6.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Poison
+    - ‑ Removes Hunger
+  GN_CHICKEN_UDON:
+    source-lore:
+    - 恢复 5.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +2
+    lore:
+    - Restores 5.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +2
+  GN_CHOCOLATE_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_CHOCOLATE_TRUFFLE:
+    source-lore:
+    - 恢复 2.5 点饥饿值
+    lore:
+    - Restores 2.5 hunger
+  GN_CHORUS_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 在5格范围内将你随机传送
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Randomly teleports you within 5 blocks
+  GN_CHORUS_PIE:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 在5格范围内将你随机传送
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Randomly teleports you within 5 blocks
+  GN_CLAM_STEW:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 温暖 +50
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Warmth +50
+  GN_COCONUT_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_CONGEE:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 中毒 药水效果
+    - ‑ 清除 饥饿 药水效果
+    lore:
+    - Restores 5.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Poison
+    - ‑ Removes Hunger
+  GN_COOKIE_DOUGH_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_CORN_CHOWDER:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    lore:
+    - Restores 5.0 hunger
+  GN_COWBERRY_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_CRAB_HOTPOT:
+    source-lore:
+    - 恢复 8.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 温暖 +140
+    lore:
+    - Restores 8.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Warmth +140
+  GN_CRAB_TRAP:
+    source-lore:
+    - ''
+    - 用于捕捉螃蟹.
+    - 将其放置在地上,
+    - 等白色粒子出现时右键点击
+    lore:
+    - ''
+    - Used to catch crabs.
+    - Place it on the ground and
+    - right-click when white particles appear.
+  GN_CRANBERRY_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_CRANBERRY_MUFFIN:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_CREAM_OF_ASPARAGUS_SOUP:
+    source-lore:
+    - 恢复 4.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +2
+    lore:
+    - Restores 4.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +2
+  GN_CREAM_OF_BROCCOLI_SOUP:
+    source-lore:
+    - 恢复 4.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +2
+    lore:
+    - Restores 4.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +2
+  GN_CREAM_OF_CAULIFLOWER_SOUP:
+    source-lore:
+    - 恢复 4.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +2
+    lore:
+    - Restores 4.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +2
+  GN_CREAM_OF_MUSHROOM_SOUP:
+    source-lore:
+    - 恢复 4.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +2
+    lore:
+    - Restores 4.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +2
+  GN_CURRY_RICE:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 力量 I (30 秒)
+    lore:
+    - Restores 5.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Strength I (30 seconds)
+  GN_CUSTARD_BUNS:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_DONUT:
+    source-lore:
+    - 恢复 3.0 点饥饿值
+    lore:
+    - Restores 3.0 hunger
+  GN_DOUBLE_CHOCOLATE_MUFFIN:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_DYNAMITE_ROLL:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_EGG_SALAD_SANDWICH:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 迅捷 I (30 秒)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Speed I (30 seconds)
+  GN_ELECTRIC_KITCHEN_I:
+    source-lore:
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 256 J 可储存
+    - ⇨ ⚡ 16 J/s
+    - '⇨ ⚡ 速度: 1.0x'
+    lore:
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 256 J capacity
+    - ⇨ ⚡ 16 J/s
+    - '⇨ ⚡ Speed: 1.0x'
+  GN_ELECTRIC_KITCHEN_II:
+    source-lore:
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 1024 J 可储存
+    - ⇨ ⚡ 64 J/s
+    - '⇨ ⚡ 速度: 3.0x'
+    lore:
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 1024 J capacity
+    - ⇨ ⚡ 64 J/s
+    - '⇨ ⚡ Speed: 3.0x'
+  GN_ELECTRIC_KITCHEN_III:
+    source-lore:
+    - ''
+    - 终极 机器
+    - ⇨ ⚡ 4096 J 可储存
+    - ⇨ ⚡ 256 J/s
+    - '⇨ ⚡ 速度: 10.0x'
+    lore:
+    - ''
+    - End-Game Machine
+    - ⇨ ⚡ 4096 J capacity
+    - ⇨ ⚡ 256 J/s
+    - '⇨ ⚡ Speed: 10.0x'
+  GN_ENCHANTED_GLISTERING_MELON_SLICE:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 凋零 药水效果
+    - ‑ 清除 中毒 药水效果
+    - ‑ 生命恢复 I (120 秒)
+    lore:
+    - Restores 2.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Wither
+    - ‑ Removes Poison
+    - ‑ Regeneration I (120 seconds)
+  GN_ENCHANTED_GOLDEN_CARROT:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 黑暗 药水效果
+    - ‑ 清除 失明 药水效果
+    - ‑ 夜视 I (900 秒)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Darkness
+    - ‑ Removes Blindness
+    - ‑ Night Vision I (900 seconds)
+  GN_FERMENTER:
+    source-lore:
+    - ''
+    - 使用水桶或水瓶
+    - Shift + 右键点击
+    - 来填充
+    - ⇨ 🪣 2000 mB 可存储
+    - ⇨ 🪣 125 mB 每次合成
+    lore:
+    - ''
+    - Hold a water bucket or water bottle
+    - and sneak and right-click
+    - to fill it.
+    - ⇨ 🪣 2000 mB capacity
+    - ⇨ 🪣 125 mB per craft
+  GN_FIDDLEHEAD_SALAD:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +1
+    - ‑ 伤害吸收 I (30 秒)
+    lore:
+    - Restores 3.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +1
+    - ‑ Absorption I (30 seconds)
+  GN_FISHING_NET_I:
+    source-lore:
+    - ''
+    - '⇨ ⚡ 速度: 1.0x'
+    lore:
+    - ''
+    - '⇨ ⚡ Speed: 1.0x'
+  GN_FISHING_NET_II:
+    source-lore:
+    - ''
+    - '⇨ ⚡ 速度: 2.0x'
+    lore:
+    - ''
+    - '⇨ ⚡ Speed: 2.0x'
+  GN_FISHING_NET_III:
+    source-lore:
+    - ''
+    - '⇨ ⚡ 速度: 4.0x'
+    lore:
+    - ''
+    - '⇨ ⚡ Speed: 4.0x'
+  GN_FISH_AND_CHIPS:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    lore:
+    - Restores 5.0 hunger
+  GN_FRIED_SHRIMP:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 伤害吸收 I (30 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Absorption I (30 seconds)
+  GN_GLOWING_SQUID_INK_PASTA:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 发光 I (120 秒)
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Glowing I (120 seconds)
+  GN_GOLDEN_CHOCOLATE_DONUT:
+    source-lore:
+    - 恢复 3.0 点饥饿值
+    lore:
+    - Restores 3.0 hunger
+  GN_GREEK_SALAD:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +1
+    - ‑ 伤害吸收 I (30 秒)
+    lore:
+    - Restores 3.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +1
+    - ‑ Absorption I (30 seconds)
+  GN_GREEN_TEA_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_GUARDIAN_FIN_SOUP:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 温暖 +50
+    lore:
+    - Restores 6.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Warmth +50
+  GN_HAM_AND_SPLIT_PEA_SOUP:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 反胃 药水效果
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Nausea
+  GN_HAM_SANDWICH:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命恢复 I (30 秒)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Regeneration I (30 seconds)
+  GN_HONEYDEW_MELON_BUBBLE_TEA:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_HONEY_DIP_DONUT:
+    source-lore:
+    - 恢复 3.0 点饥饿值
+    lore:
+    - Restores 3.0 hunger
+  GN_HUNTING_TRAP:
+    source-lore:
+    - ''
+    - 用于捕捉指定的动物.
+    - 将其放置在地上,
+    - 等白色粒子出现时右键点击
+    lore:
+    - ''
+    - Used to catch the specified animal.
+    - Place it on the ground and
+    - right-click when white particles appear.
+  GN_KAPPA_ROLL:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_LARGE_FERMENTER:
+    source-lore:
+    - ''
+    - 使用水桶或水瓶
+    - Shift + 右键点击
+    - 来填充
+    - ⇨ 🪣 16000 mB 可存储
+    - ⇨ 🪣 125 mB 每次合成
+    lore:
+    - ''
+    - Hold a water bucket or water bottle
+    - and sneak and right-click
+    - to fill it.
+    - ⇨ 🪣 16000 mB capacity
+    - ⇨ 🪣 125 mB per craft
+  GN_LEMON_SHAVED_ICE:
+    source-lore:
+    - 恢复 1.0 点饥饿值
+    lore:
+    - Restores 1.0 hunger
+  GN_LEMON_TART:
+    source-lore:
+    - 恢复 3.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 迅捷 I (120 秒)
+    lore:
+    - Restores 3.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Speed I (120 seconds)
+  GN_LENTIL_SOUP:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 饱和 I (5 秒)
+    lore:
+    - Restores 5.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Saturation I (5 seconds)
+  GN_MARMALADE_SANDWICH:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 力量 I (30 秒)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Strength I (30 seconds)
+  GN_MASHED_POTATOES:
+    source-lore:
+    - 恢复 2.5 点饥饿值
+    lore:
+    - Restores 2.5 hunger
+  GN_MASHED_TURNIPS:
+    source-lore:
+    - 恢复 2.5 点饥饿值
+    lore:
+    - Restores 2.5 hunger
+  GN_MINT_CHOCOLATE_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_MISO_SOUP:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 温暖 +50
+    lore:
+    - Restores 3.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Warmth +50
+  GN_MULTI_STOVE:
+    source-lore:
+    - ''
+    - ⇨ ⚡ 1024 J 可储存
+    - ⇨ ⚡ 64 J 每次合成
+    lore:
+    - ''
+    - ⇨ ⚡ 1024 J capacity
+    - ⇨ ⚡ 64 J per craft
+  GN_MUSHROOM_BARLEY_SOUP:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 温暖 +70
+    lore:
+    - Restores 6.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Warmth +70
+  GN_MUSHROOM_RAVIOLI:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 虚弱 药水效果
+    lore:
+    - Restores 6.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Weakness
+  GN_OATMEAL:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 中毒 药水效果
+    - ‑ 清除 饥饿 药水效果
+    lore:
+    - Restores 5.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Poison
+    - ‑ Removes Hunger
+  GN_ORANGE_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_PAN_SEARED_SALMON:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_PBJ_SANDWICH:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 力量 I (90 秒) (50.0%)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Strength I (90 seconds) (50.0%)
+  GN_PEACH_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_PEANUT_BUTTER_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_PEANUT_GLUTINOUS_RICE_BALLS:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_PIEROGIES:
+    source-lore:
+    - 恢复 4.5 点饥饿值
+    lore:
+    - Restores 4.5 hunger
+  GN_PINEAPPLE_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_POPPED_SORGHUM:
+    source-lore:
+    - 恢复 1.0 点饥饿值
+    lore:
+    - Restores 1.0 hunger
+  GN_POTATO_CHOWDER:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    lore:
+    - Restores 5.0 hunger
+  GN_RAISIN_MUFFIN:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_RASPBERRY_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_RED_BEAN_BUNS:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_RED_BEAN_GLUTINOUS_RICE_BALLS:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_RED_BEAN_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_RED_WINE:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 反胃 III (60 秒)
+    - ‑ 力量 I (45 秒)
+    - ‑ 抗性提升 I (45 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Nausea III (60 seconds)
+    - ‑ Strength I (45 seconds)
+    - ‑ Resistance I (45 seconds)
+  GN_REFRIDGERATOR:
+    source-lore:
+    - ''
+    - ⇨ ⚡ 1024 J 可储存
+    - ⇨ ⚡ 64 J 每次合成
+    lore:
+    - ''
+    - ⇨ ⚡ 1024 J capacity
+    - ⇨ ⚡ 64 J per craft
+  GN_REINFORCED_SICKLE:
+    source-lore:
+    - ''
+    - 增加作物掉落
+    lore:
+    - ''
+    - Increases crop drops.
+  GN_RICE_BALL:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_RICE_OMELETTE:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +1
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +1
+  GN_RICE_WINE:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 反胃 III (60 秒)
+    - ‑ 力量 I (45 秒)
+    - ‑ 抗性提升 I (45 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Nausea III (60 seconds)
+    - ‑ Strength I (45 seconds)
+    - ‑ Resistance I (45 seconds)
+  GN_ROAST_BEEF_SANDWICH:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 迅捷 I (90 秒) (50.0%)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Speed I (90 seconds) (50.0%)
+  GN_RUM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 反胃 V (120 秒)
+    - ‑ 力量 I (45 秒)
+    - ‑ 抗性提升 I (45 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Nausea V (120 seconds)
+    - ‑ Strength I (45 seconds)
+    - ‑ Resistance I (45 seconds)
+  GN_SALMON_CHOWDER:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    lore:
+    - Restores 6.0 hunger
+  GN_SALMON_ROE_SUSHI_ROLL:
+    source-lore:
+    - 恢复 3.0 点饥饿值
+    lore:
+    - Restores 3.0 hunger
+  GN_SESAME_GLUTINOUS_RICE_BALLS:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_SHAVED_ICE:
+    source-lore:
+    - 恢复 1.0 点饥饿值
+    lore:
+    - Restores 1.0 hunger
+  GN_SHRIMP_DUMPLINGS:
+    source-lore:
+    - 恢复 2.5 点饥饿值
+    lore:
+    - Restores 2.5 hunger
+  GN_SHRIMP_FRIED_RICE:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    lore:
+    - Restores 5.0 hunger
+  GN_SPLIT_PEA_SOUP:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 清除 反胃 药水效果
+    lore:
+    - Restores 5.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Removes Nausea
+  GN_SQUID_INK_PASTA:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    lore:
+    - Restores 7.0 hunger
+  GN_STEEL_SICKLE:
+    source-lore:
+    - ''
+    - 增加作物掉落
+    lore:
+    - ''
+    - Increases crop drops.
+  GN_STIR_FRY_NOODLES:
+    source-lore:
+    - 恢复 5.0 点饥饿值
+    lore:
+    - Restores 5.0 hunger
+  GN_STRAWBERRY_CHEESECAKE:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    lore:
+    - Restores 4.0 hunger
+  GN_STRAWBERRY_CUPCAKE:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    lore:
+    - Restores 2.0 hunger
+  GN_STRAWBERRY_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_STRAWBERRY_SHAVED_ICE:
+    source-lore:
+    - 恢复 1.0 点饥饿值
+    lore:
+    - Restores 1.0 hunger
+  GN_TAIYAKI:
+    source-lore:
+    - 恢复 3.0 点饥饿值
+    lore:
+    - Restores 3.0 hunger
+  GN_TEMPURA_BROCCOLI:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 伤害吸收 I (30 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Absorption I (30 seconds)
+  GN_TEMPURA_SHRIMP:
+    source-lore:
+    - 恢复 2.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 伤害吸收 I (30 秒)
+    lore:
+    - Restores 2.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Absorption I (30 seconds)
+  GN_TEMPURA_SHRIMP_ROLL:
+    source-lore:
+    - 恢复 3.5 点饥饿值
+    lore:
+    - Restores 3.5 hunger
+  GN_TUNA_CASSEROLE:
+    source-lore:
+    - 恢复 7.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 抗性提升 II (20 秒)
+    lore:
+    - Restores 7.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Resistance II (20 seconds)
+  GN_TUNA_SANDWICH:
+    source-lore:
+    - 恢复 4.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 抗性提升 I (30 秒)
+    lore:
+    - Restores 4.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Resistance I (30 seconds)
+  GN_TURKEY_ROAST:
+    source-lore:
+    - 恢复 6.0 点饥饿值
+    lore:
+    - Restores 6.0 hunger
+  GN_V7:
+    source-lore:
+    - 恢复 3.0 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命恢复 I (20 秒)
+    lore:
+    - Restores 3.0 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Regeneration I (20 seconds)
+  GN_VANILLA_ICE_CREAM:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    lore:
+    - Restores 1.5 hunger
+  GN_VEGETABLE_UDON:
+    source-lore:
+    - 恢复 5.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 生命值 +2
+    lore:
+    - Restores 5.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Health +2
+  GN_VODKA:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 反胃 V (120 秒)
+    - ‑ 力量 I (45 秒)
+    - ‑ 抗性提升 I (45 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Nausea V (120 seconds)
+    - ‑ Strength I (45 seconds)
+    - ‑ Resistance I (45 seconds)
+  GN_WHISKEY:
+    source-lore:
+    - 恢复 1.5 点饥饿值
+    - ''
+    - '食用后获得:'
+    - ‑ 反胃 V (120 秒)
+    - ‑ 力量 I (45 秒)
+    - ‑ 抗性提升 I (45 秒)
+    lore:
+    - Restores 1.5 hunger
+    - ''
+    - 'When eaten:'
+    - ‑ Nausea V (120 seconds)
+    - ‑ Strength I (45 seconds)
+    - ‑ Resistance I (45 seconds)
+  GN_WOODEN_SICKLE:
+    source-lore:
+    - ''
+    - 增加作物掉落
+    lore:
+    - ''
+    - Increases crop drops.

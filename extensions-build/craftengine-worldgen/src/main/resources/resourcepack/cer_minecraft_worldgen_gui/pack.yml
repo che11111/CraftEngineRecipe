@@ -1,0 +1,5 @@
+author: CraftEngineRecipe,che1s
+version: 1.0.0
+description: CraftEngineRecipe world generation GUI
+namespace: cer_minecraft_worldgen_gui
+enable: true

@@ -1,0 +1,31 @@
+images:
+  cer_mekanized:recipe_machine_1x1:
+    file: cer_mekanized:gui/recipe_machine_1x1.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_mekanized:recipe_machine_1x2:
+    file: cer_mekanized:gui/recipe_machine_1x2.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_mekanized:recipe_machine_2x1:
+    file: cer_mekanized:gui/recipe_machine_2x1.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_mekanized:recipe_machine_2x2:
+    file: cer_mekanized:gui/recipe_machine_2x2.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_mekanized:recipe_machine_3x1:
+    file: cer_mekanized:gui/recipe_machine_3x1.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_mekanized:recipe_machine_3x2:
+    file: cer_mekanized:gui/recipe_machine_3x2.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

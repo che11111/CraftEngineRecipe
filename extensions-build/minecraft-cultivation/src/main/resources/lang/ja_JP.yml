@@ -1,4 +1,4 @@
-# Generated ja_JP translation from en_US.yml.
+# 依据 en_US.yml 生成 ja_JP 翻译。 / Generated ja_JP translation from en_US.yml.
 station: バニラ・栽培
 seed.lore: <#98C69A>植栽基材:</#98C69A><white>基材アイコンを参照</white>
 note.special_substrate: 特殊な基板または液体
@@ -27,3 +27,9 @@ note.cocoa: ジャングルの丸太の側面に植える
 note.nether_wart: ソウルサンドに植える
 note.chorus_flower: エンドストーンに植える
 note.lily_pad: 水面に置く
+tree.station: "バニラ・樹木"
+tree.outputs: "アイコンは木が成長すると生成されるブロックの種類を示します。個数は木の形によって変わります。"
+tree.note.square: "同じ種類の苗木を4本、同じ高さで2×2に並べて植えます。"
+tree.note.azalea: "ツツジに骨粉を使うと、一定の確率で木に成長します。幹の真下のブロックは根付いた土に変わります。"
+tree.note.propagule: "マングローブの芽を地面に植えます。水中でも成長します。マングローブの根が泥に伸びると、その部分は泥だらけのマングローブの根になります。"
+tree.note.poplar: "ポプラの葉は1本につき1色で、赤・橙・黄が同じ確率で選ばれます。"

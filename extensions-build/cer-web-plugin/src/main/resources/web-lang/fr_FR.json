@@ -1,0 +1,151 @@
+{
+  "copyright": "Certaines icônes d’objets proviennent de plugins tiers, et CraftEngineRecipe (CER) fournit certaines textures du site. Les droits d’auteur appartiennent à leurs créateurs respectifs. Le déploiement de CER-Web nécessite une autorisation. Les ressources de CER doivent être utilisées dans les limites de la licence applicable.",
+  "navigation": {
+    "browse": "Recettes",
+    "exhibition": "Galerie de recettes",
+    "settings": "Paramètres",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "back": "Retour",
+    "close": "Fermer"
+  },
+  "browser": {
+    "exportImage": "Exporter l’image de la recette",
+    "exportingImage": "Exportation…",
+    "exportImageFailed": "Impossible d’exporter l’image de la recette. Réessayez.",
+    "search": "Chercher un nom, objet ou recette",
+    "noMatches": "Aucune recette",
+    "recipeCount": "{count} recettes",
+    "showRecipes": "Fabrication",
+    "showUses": "Utilisations",
+    "recipeInfo": "Informations",
+    "preview": "Aperçu de la recette"
+  },
+  "stations": {
+    "directories": "Dossiers des ateliers",
+    "uncategorized": "Sans catégorie",
+    "heading": "Ateliers",
+    "all": "Tous les ateliers"
+  },
+  "settings": {
+    "stationLayout": "Disposition des ateliers sur ordinateur",
+    "stationLayoutHint": "La vue latérale affiche les dossiers des ateliers, les ateliers, les objets et les recettes en quatre colonnes. Sur écran étroit, la barre supérieure est utilisée.",
+    "stationLayoutOptions": {
+      "top": "Barre supérieure",
+      "sidebar": "Quatre colonnes"
+    },
+    "theme": "Thème",
+    "themeOptions": {
+      "system": "Système",
+      "light": "Mode clair",
+      "dark": "Mode sombre"
+    },
+    "language": "Langue",
+    "sounds": "Sons du jeu",
+    "fold": "Replier l’inventaire du joueur",
+    "foldHint": "Sur la texture de coffre de 256 × 256 pixels (Y=0 en haut), les lignes {from} à {to} incluses sont masquées ({height} px). Le bord inférieur reste visible.",
+    "loadFailed": "Impossible de charger la langue choisie."
+  },
+  "exhibition": {
+    "totals": {
+      "recipes": "Recettes",
+      "stations": "Ateliers",
+      "items": "Nombre total d’objets",
+      "ingredients": "Ingrédients distincts",
+      "products": "Produits distincts"
+    },
+    "highlights": {
+      "stations": "Ateliers avec le plus de recettes",
+      "ingredients": "Ingrédients les plus utilisés",
+      "products": "Produits avec le plus de recettes"
+    },
+    "rankings": {
+      "source": "Origine du produit",
+      "allSources": "Toutes les origines",
+      "showTopTen": "Afficher les 10 premiers",
+      "showTopThree": "Afficher seulement les 3 premiers",
+      "emptySource": "Aucun produit à classer pour cette origine.",
+      "title": "Classement des chaînes",
+      "sortBy": {
+        "overall": "Classement général",
+        "steps": "Le plus d’étapes",
+        "itemKinds": "Le plus d’objets distincts",
+        "itemQuantity": "Le plus d’objets au total",
+        "branches": "Le plus de branches"
+      },
+      "metrics": {
+        "overall": "Score global",
+        "steps": "Étapes au total",
+        "itemKinds": "Objets distincts",
+        "itemQuantity": "Total des objets",
+        "branches": "Branches",
+        "depth": "Branche la plus longue (étapes)"
+      },
+      "product": "Produit",
+      "loading": "Calcul du classement…"
+    }
+  },
+  "chain": {
+    "heading": "Chaîne de fabrication",
+    "view": "Voir la chaîne",
+    "canvas": "Voir le graphe",
+    "materials": "Matières premières",
+    "craftOrder": "Ordre de fabrication",
+    "batches": "{count} lots",
+    "externalInput": "Apport externe pour le cycle",
+    "noInputs": "Aucun ingrédient",
+    "expandAll": "Tout déplier",
+    "collapseAll": "Tout replier",
+    "workstations": "Recettes des postes",
+    "stationNotFound": "Aucune recette de fabrication n’est incluse pour ce poste."
+  },
+  "graph": {
+    "legend": {
+      "title": "Légende du graphe",
+      "ingredient": "Cadre pointillé · Ingrédient",
+      "station": "Cercle · Poste de travail",
+      "product": "Cadre continu · Étape de recette et produit cible",
+      "stationRecipe": "Cadre pointillé · Recette du poste",
+      "dependency": "Ligne pointillée · Poste utilisé par une recette",
+      "flow": "Trait plein · Ingrédient ou résultat de fabrication",
+      "selection": "Liens avec la sélection"
+    },
+    "heading": "Arbre de fabrication",
+    "cut": "Couper la branche",
+    "restore": "Restaurer le canevas",
+    "restoreConfirm": "Restaurer le canevas complet et annuler vos modifications ?",
+    "emptyCanvas": "La chaîne a été coupée. Sélectionnez « Restaurer le canevas » pour la revoir en entier.",
+    "zoomOut": "Réduire",
+    "zoomIn": "Agrandir",
+    "fit": "Vue globale",
+    "target": "Produit final",
+    "ingredient": "Ingrédient",
+    "step": "Étape",
+    "viewStep": "Voir la recette",
+    "focusTarget": "Centrer la cible",
+    "fullscreen": "Plein écran",
+    "exitFullscreen": "Quitter le plein écran",
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "copyManually": "Copiez ce lien manuellement",
+    "download": "Télécharger en HD",
+    "downloadFailed": "Impossible d’enregistrer l’image.",
+    "station": "Poste",
+    "stationRecipe": "Recette du poste",
+    "stationLink": "Ligne pointillée : poste utilisé par cette recette"
+  },
+  "itemData": {
+    "heading": "Données de l’objet",
+    "id": "Identifiant CER de l’objet",
+    "provider": "Fournisseur",
+    "material": "Matériau de base",
+    "model": "Modèle de l’objet",
+    "durability": "Durabilité restante",
+    "enchantments": "Enchantements",
+    "stored": "Enchantements stockés",
+    "potion": "Potion de base",
+    "decodedData": "Données brutes décodées de l’objet (Base64)",
+    "loadingData": "Chargement des données de l’objet…",
+    "unavailable": "Les données de l’objet sont indisponibles."
+  }
+}

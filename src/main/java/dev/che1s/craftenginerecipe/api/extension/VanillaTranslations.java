@@ -3,6 +3,8 @@ package dev.che1s.craftenginerecipe.api.extension;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.che1s.craftenginerecipe.api.VanillaEnchantedBook;
+import dev.che1s.craftenginerecipe.api.VanillaPotion;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -64,6 +66,10 @@ public final class VanillaTranslations {
 
     public static String itemName(Map<String, String> translations, String id) {
         if (translations == null || id == null || !id.startsWith("minecraft:")) return null;
+        var book = VanillaEnchantedBook.parse(id);
+        if (book != null) return book.name(translations);
+        VanillaPotion potion = VanillaPotion.parse(id);
+        if (potion != null) return translations.get(potion.translationKey());
         String path = id.substring("minecraft:".length());
         String value = translations.get("item.minecraft." + path);
         if (value == null) value = translations.get("block.minecraft." + path);

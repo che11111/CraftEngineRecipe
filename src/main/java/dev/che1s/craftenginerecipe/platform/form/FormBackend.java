@@ -10,6 +10,9 @@ public interface FormBackend {
 
     void close(Player player);
 
+    /** 聊天后端需要按客户端单条消息的容量分页。 */
+    default boolean textInChat() { return false; }
+
     /** 释放表单会话和事件监听；重复调用安全，后续仍可重新打开表单。 */
     default void shutdown() { }
 }

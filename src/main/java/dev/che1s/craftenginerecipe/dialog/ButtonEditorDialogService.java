@@ -163,7 +163,7 @@ public final class ButtonEditorDialogService {
         CategoryNamespaces.ButtonEntry updated = new CategoryNamespaces.ButtonEntry(
                 new CategoryNamespaces.ButtonDisplay(safe(view.getText(MATERIAL)).trim(),
                         safe(view.getText(NAME)), lines(view.getText(LORE))),
-                parseActions(view.getText(ACTIONS)), visibility, permission, hideInaccessible);
+                parseActions(view.getText(ACTIONS)), visibility, permission, hideInaccessible, expected.placement());
         this.schedule(player, generation, () -> {
             boolean saved = switch (source) {
                 case CATEGORIES -> this.plugin.data().namespaces().updateButton(index, updated, expected);

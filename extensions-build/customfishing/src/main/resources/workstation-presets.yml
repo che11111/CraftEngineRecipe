@@ -1,0 +1,51 @@
+schema: 2
+folder:
+  id: customfishing
+  icons:
+    - customfishing:beginner_rod
+    - minecraft:fishing_rod
+  name:
+    en_US: "CustomFishing"
+    zh_CN: "星露谷钓鱼"
+    zh_TW: "星露谷釣魚"
+    ja_JP: "CustomFishing"
+    ko_KR: "CustomFishing"
+    de_DE: "CustomFishing"
+    fr_FR: "CustomFishing"
+    es_ES: "CustomFishing"
+    ru_RU: "CustomFishing"
+  lore:
+    zh_CN:
+      - "浏览工作站"
+    en_US:
+      - "Browse workstations"
+    zh_TW:
+      - "瀏覽工作站"
+    ja_JP:
+      - "作業台を表示"
+    ko_KR:
+      - "작업대 둘러보기"
+    de_DE:
+      - "Arbeitsstationen anzeigen"
+    fr_FR:
+      - "Voir les ateliers"
+    es_ES:
+      - "Ver estaciones"
+    ru_RU:
+      - "Показать рабочие станции"
+navigation:
+  - id: "customfishing:fishing"
+presentation:
+  station-prefixes:
+    - "customfishing:"
+  styles:
+    default:
+      remove-spaces: false
+      bold: false
+    en_US:
+      remove-spaces: true
+      bold: false
+    zh_CN:
+      bold: true
+    zh_TW:
+      bold: true

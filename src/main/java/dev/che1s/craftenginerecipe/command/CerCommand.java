@@ -3,6 +3,10 @@ package dev.che1s.craftenginerecipe.command;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.gui.GuiSession;
 import dev.che1s.craftenginerecipe.i18n.LanguageManager;
+import dev.che1s.craftenginerecipe.api.CerItemId;
+import dev.che1s.craftenginerecipe.recipe.ExternalRecipeSnapshot;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -38,6 +42,10 @@ public final class CerCommand implements CommandExecutor, TabCompleter {
         if (sender instanceof Player player && !Bukkit.isOwnedByCurrentRegion(player)) {
             String[] copy = args.clone();
             this.plugin.tasks().player(player, () -> this.onCommand(player, command, label, copy));
+            return true;
+        }
+        if (args.length > 0 && (args[0].equalsIgnoreCase("itemid") || args[0].equalsIgnoreCase("openrecipe"))) {
+            this.itemCommand(sender, args);
             return true;
         }
         if (args.length > 0 && args[0].equalsIgnoreCase("debug")) {
@@ -244,8 +252,7 @@ public final class CerCommand implements CommandExecutor, TabCompleter {
             this.plugin.browser(player).openWorkstationBrowser(player);
             return true;
         }
-        if (args.length > 0 && (args[0].equalsIgnoreCase("items")
-                || args[0].equalsIgnoreCase("item"))) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("items")) {
             this.plugin.browser(player).openNamespaceBrowser(player);
             return true;
         }
@@ -253,8 +260,68 @@ public final class CerCommand implements CommandExecutor, TabCompleter {
             this.plugin.dialogs().search().open(player);
             return true;
         }
+        if (args.length != 0) return false;
         this.plugin.browser(player).openApplied(player);
         return true;
+    }
+
+    private void itemCommand(CommandSender sender, String[] args) {
+        if (!sender.hasPermission("craftenginerecipe.admin")) {
+            sender.sendMessage(this.lang(sender).message("messages.no-permission"));
+            return;
+        }
+        if (args[0].equalsIgnoreCase("itemid")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage(this.lang(sender).message("messages.player-only"));
+                return;
+            }
+            var key = this.plugin.browser(player).inventoryItemKey(player.getInventory().getItemInMainHand());
+            if (key == null) {
+                player.sendMessage(this.lang(sender).message("messages.hand-empty"));
+                return;
+            }
+            var catalogItem = this.plugin.externalRecipes().snapshot().items().get(key);
+            String id = CerItemId.format(catalogItem == null ? ExternalRecipeSnapshot.identity(key) : catalogItem);
+            player.sendMessage(itemIdMessage(this.lang(player), player.getName(), id));
+            return;
+        }
+        if (args.length != 3) {
+            sender.sendMessage("/cer openrecipe <player> cer-item:<provider>/<item-id>");
+            return;
+        }
+        Player target = Bukkit.getPlayerExact(args[1]);
+        if (target == null) {
+            sender.sendMessage(this.lang(sender).message("messages.recipe-book-player-not-found", "player", args[1]));
+            return;
+        }
+        net.momirealms.craftengine.core.util.Key key;
+        try {
+            key = this.plugin.externalRecipes().resolveItemAddress(args[2]);
+        } catch (IllegalArgumentException error) {
+            sender.sendMessage("/cer openrecipe <player> cer-item:<provider>/<item-id>");
+            return;
+        }
+        this.plugin.tasks().player(target, () -> {
+            boolean opened = this.plugin.browser(target).openRecipeById(target, key);
+            Runnable reply = () -> sender.sendMessage(this.lang(sender).message(
+                    opened ? "item-command.opened" : "item-command.failed", "player", args[1], "id", args[2]));
+            if (sender instanceof Player player) this.plugin.tasks().player(player, reply);
+            else reply.run();
+        });
+    }
+
+    static Component itemIdMessage(LanguageManager.Localized lang, String playerName, String id) {
+        String command = "/cer openrecipe " + playerName + " " + id;
+        return lang.message("item-command.id", "id", id)
+                .appendNewline()
+                .append(lang.component("item-command.copy-id").hoverEvent(lang.component("item-command.copy-id-hover"))
+                        .clickEvent(ClickEvent.copyToClipboard(id)))
+                .appendSpace()
+                .append(lang.component("item-command.copy-open").hoverEvent(lang.component("item-command.copy-open-hover", "command", command))
+                        .clickEvent(ClickEvent.copyToClipboard(command)))
+                .appendSpace()
+                .append(lang.component("item-command.open").hoverEvent(lang.component("item-command.open-hover"))
+                        .clickEvent(ClickEvent.runCommand(command)));
     }
 
     private void handleMenuPackCommand(CommandSender sender, String[] args, int offset) {
@@ -301,6 +368,9 @@ public final class CerCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             String prefix = args[0].toLowerCase(Locale.ROOT);
             List<String> out = new ArrayList<>();
+            if (sender.hasPermission("craftenginerecipe.admin")) {
+                for (String option : List.of("itemid", "openrecipe")) if (option.startsWith(prefix)) out.add(option);
+            }
             if ("search".startsWith(prefix)) {
                 out.add("search");
             }
@@ -321,9 +391,6 @@ public final class CerCommand implements CommandExecutor, TabCompleter {
             }
             if ("items".startsWith(prefix)) {
                 out.add("items");
-            }
-            if ("item".startsWith(prefix)) {
-                out.add("item");
             }
             if (this.plugin.recipeBook().enabled() && "getbook".startsWith(prefix)) {
                 out.add("getbook");
@@ -388,7 +455,7 @@ public final class CerCommand implements CommandExecutor, TabCompleter {
                     .filter(option -> option.startsWith(prefix)).toList();
         }
         if (sender.hasPermission("craftenginerecipe.admin")
-                && args.length == 2 && args[0].equalsIgnoreCase("givebook")) {
+                && args.length == 2 && (args[0].equalsIgnoreCase("givebook") || args[0].equalsIgnoreCase("openrecipe"))) {
             String prefix = args[1].toLowerCase(Locale.ROOT);
             return Bukkit.getOnlinePlayers().stream().map(Player::getName)
                     .filter(name -> name.toLowerCase(Locale.ROOT).startsWith(prefix))

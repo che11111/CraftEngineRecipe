@@ -1,0 +1,8 @@
+source-label: "{zh_CN}"
+station.name: "粘液科技 · {station}"
+recipe.title: "<white>粘液科技·{station}</white>"
+recipe.station-title: "<white>粘液科技·{station}</white>"
+note.type: "<gray>配方类型：{type}</gray>"
+note.group: "<gray>物品分类：{group}</gray>"
+note.research: "<gray>研究：{research}</gray>"
+note.amount: "<gray>总需求：{amount}</gray>"

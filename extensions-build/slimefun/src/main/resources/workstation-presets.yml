@@ -1,0 +1,61 @@
+schema: 2
+folder:
+  id: slimefun
+  icons:
+    - minecraft:slime_block
+  name:
+    en_US: "Slimefun"
+    zh_CN: "粘液科技工作站"
+    zh_TW: "黏液科技"
+    ja_JP: "Slimefun"
+    ko_KR: "Slimefun"
+    de_DE: "Slimefun"
+    fr_FR: "Slimefun"
+    es_ES: "Slimefun"
+    ru_RU: "Slimefun"
+  lore:
+    zh_CN:
+      - "浏览工作站"
+    en_US:
+      - "Browse workstations"
+    zh_TW:
+      - "瀏覽工作站"
+    ja_JP:
+      - "作業台を表示"
+    ko_KR:
+      - "작업대 둘러보기"
+    de_DE:
+      - "Arbeitsstationen anzeigen"
+    fr_FR:
+      - "Voir les ateliers"
+    es_ES:
+      - "Ver estaciones"
+    ru_RU:
+      - "Показать рабочие станции"
+navigation:
+  - id: "slimefun:enhanced_crafting_table"
+  - id: "slimefun:armor_forge"
+  - id: "slimefun:grind_stone"
+  - id: "slimefun:smeltery"
+  - id: "slimefun:ore_crusher"
+  - id: "slimefun:gold_pan"
+  - id: "slimefun:compressor"
+  - id: "slimefun:pressure_chamber"
+  - id: "slimefun:magic_workbench"
+  - id: "slimefun:ore_washer"
+  - id: "slimefun:juicer"
+  - id: "slimefun:ancient_altar"
+presentation:
+  station-prefixes:
+    - "slimefun:"
+  styles:
+    default:
+      remove-spaces: false
+      bold: false
+    en_US:
+      remove-spaces: false
+      bold: false
+    zh_CN:
+      bold: true
+    zh_TW:
+      bold: true

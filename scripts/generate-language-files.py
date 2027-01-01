@@ -204,7 +204,7 @@ def load_yaml(path: Path) -> Any:
 def save_yaml(path: Path, data: Any, locale: str, source: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as stream:
-        stream.write(f"# Generated {locale} translation from {source.name}.\n")
+        stream.write(f"# 依据 {source.name} 生成 {locale} 翻译。 / Generated {locale} translation from {source.name}.\n")
         yaml.safe_dump(data, stream, allow_unicode=True, sort_keys=False, width=4096)
 
 

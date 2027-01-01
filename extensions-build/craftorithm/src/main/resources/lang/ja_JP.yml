@@ -1,0 +1,16 @@
+station.crafting: バニラ・作業台
+station.smelting: バニラ・かまど
+station.blasting: バニラ・高炉
+station.smoking: バニラ・スモーカー
+station.campfire_cooking: バニラ・キャンプファイヤー
+station.stonecutting: バニラ・ストーンカッター
+station.smithing: バニラ・鍛冶台
+station.brewing: バニラ・醸造スタンド
+station.anvil: "金床"
+lore.shapeless: "材料はどの順番でも配置できます。"
+lore.cooking_time: "精錬時間 {ticks} ティック"
+lore.experience: "経験値 {experience}"
+lore.anvil_cost: "必要レベル {levels}"
+lore.trim: "選択した素材で防具に装飾を施します。"
+lore.trim_pattern: "装飾の模様 {pattern}"
+item.trim_result: "装飾された防具"

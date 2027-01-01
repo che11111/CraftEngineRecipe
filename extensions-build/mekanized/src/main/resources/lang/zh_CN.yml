@@ -1,0 +1,33 @@
+station.enriching: 通用机械·富集仓
+station.crushing: 通用机械·粉碎机
+station.smelting: 通用机械·能量冶炼炉
+station.compressing: 通用机械·锇压缩机
+station.combining: 通用机械·组合机
+station.metallurgic_infusing: 通用机械·冶金灌注机
+station.purifying: 通用机械·净化仓
+station.sawing: 通用机械·精准锯木机
+station.chemical_conversion: 通用机械·资源转换
+station.energy_conversion: 通用机械·能量转换
+station.oxidizing: 通用机械·化学氧化机
+station.chemical_infusing: 通用机械·化学灌注机
+station.injecting: 通用机械·化学注入室
+station.dissolution: 通用机械·化学溶解室
+station.washing: 通用机械·化学清洗机
+station.crystallizing: 通用机械·化学结晶机
+station.separating: 通用机械·电解分离机
+station.condensing: 通用机械·旋转冷凝机
+station.decondensing: 通用机械·旋转冷凝机
+station.chemical_buckets: 通用机械·化学品桶转换
+station.reaction: 通用机械·加压反应室
+station.centrifuging: 通用机械·同位素离心机
+station.activating: 通用机械·太阳中子活化器
+station.nucleosynthesizing: 通用机械·反质子核合成器
+station.painting: 通用机械·染色机
+station.pigment_extracting: 通用机械·颜料提取机
+station.pigment_mixing: 通用机械·颜料混合机
+station.evaporating: 通用机械·热蒸发塔
+note.duration: 耗时 {ticks} 游戏刻。
+note.energy: 每刻消耗能量 {amount} J。
+note.resource_cost: 每刻消耗 {amount} {resource}。
+note.extra_output: 额外产物。
+energy: 能量

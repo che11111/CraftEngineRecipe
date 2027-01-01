@@ -1,9 +1,15 @@
-schema: 1
+schema: 2
+folder:
+  id: minecraft
+  icons:
+    - minecraft:crafting_table
 navigation:
   - id: "minecraft:cultivation"
+  - id: "minecraft:tree_growth"
 presentation:
   station-prefixes:
     - "minecraft:cultivation"
+    - "minecraft:tree_growth"
   styles:
     default:
       remove-spaces: false

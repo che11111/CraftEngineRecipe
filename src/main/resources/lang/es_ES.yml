@@ -1,4 +1,4 @@
-# Generated es_ES translation.
+# 自动生成的 es_ES 翻译。 / Generated es_ES translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
   debug-usage: '<#E4D397>Uso: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
@@ -34,9 +34,10 @@ messages:
   player-only: <#E58B8B>Este comando sólo puede ser utilizado por un jugador.</#E58B8B>
   recipe-book-disabled: <#E58B8B>La función del libro de recetas CER está desactivada.</#E58B8B>
   recipe-book-not-ready: <#E4D397>El objeto del libro aún no está listo; inténtalo después de que CraftEngine termine de cargar.</#E4D397>
+  recipes-loading: <#E4D397>El índice de recetas se está creando por primera vez. Espera antes de abrirlo; usa /cer debug status para comprobar el progreso.</#E4D397>
   recipe-book-given: <#98C69A>Has recibido el libro de recetas CER.</#98C69A>
   recipe-book-given-other: <#98C69A>Se ha entregado el libro de recetas CER a {player}.</#98C69A>
-  recipe-book-give-usage: '<#E4D397>Uso: /cer givebook &lt;jugador&gt;</#E4D397>'
+  recipe-book-give-usage: '<#E4D397>Uso: /cer givebook \<jugador></#E4D397>'
   recipe-book-player-not-found: '<#E58B8B>Jugador no encontrado o desconectado: {player}</#E58B8B>'
   offhand-empty: <#E58B8B>Tu mano secundaria está vacía.</#E58B8B>
   offhand-item-unavailable: <#E58B8B>El objeto de la mano secundaria no está disponible en el índice de recetas.</#E58B8B>
@@ -104,14 +105,14 @@ messages:
   api-integration-ready: <#98C69A>Se agregaron recetas {recipes}; el índice está listo.</#98C69A>
   api-integration-updated: 'Fuente de receta <#79CFC9>API {plugin} ({namespace}) actualizada: {previous} -> recetas {current}; el índice ha sido actualizado.</#79CFC9>'
   api-integration-unregistered: Fuente de receta <#E58B8B>API {plugin} ({namespace}) no registrada; Se eliminaron las recetas {recipes} y se actualizó el índice.</#E58B8B>
-  recipe-export-usage: '<#E4D397>Usage: /cer exportación &lt;ID de fuente de extensión|todos></#E4D397>'
+  recipe-export-usage: '<#E4D397>Usage: /cer exportación \<ID de fuente de extensión|todos></#E4D397>'
   recipe-export-started: <#E4D397>Leyendo complementos fuente y regenerando archivos de recetas, espere.</#E4D397>
   recipe-export-complete: '<#98C69A>Rexportación de recetas completa: fuentes {sources}, archivos {files} y recetas {recipes}. Fallos: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>Ninguna fuente de receta se exportó correctamente: {failures}</#E58B8B>'
   reload-start: <#E4D397>Recarga iniciada. Se le notificará cuando termine.</#E4D397>
   reload-success: <#98C69A>Recarga completada.</#98C69A>
   reload-failed: <#E58B8B>La reconstrucción falló o una recarga más reciente reemplazó esta solicitud. Verifique la consola.</#E58B8B>
-  reload-usage: '<#E4D397>Uso: /cer reload &lt;all|config|recipe></#E4D397>'
+  reload-usage: '<#E4D397>Uso: /cer reload \<all|config|recipe></#E4D397>'
   manage-usage: '<#E4D397>Uso: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>Los datos no están listos: {reason}</#E4D397>'
   not-ready-reason: Los datos se están inicializando, reconstruyendo o la última reconstrucción falló. Espere por favor; si es necesario, ejecute /cer reload all y verifique la consola.
@@ -127,6 +128,24 @@ messages:
 command:
   description: Abra el menú de categoría de elementos de CraftEngineRecipe
 ui:
+  folders:
+    browse: "Clic izquierdo · Abrir carpeta"
+    move-tree: "Cambiar de mano · Mover la carpeta y su contenido"
+    confirm: "Mover aquí"
+    create: "Nueva subcarpeta"
+    name: "Nombre de la subcarpeta"
+    collision: "Aquí ya existe una carpeta con ese nombre"
+    invalid: "Introduce un nombre válido"
+    back: "Volver"
+    manage-tooltip: "Volver a /cer manage"
+    subtree: "Mueve la carpeta con todo su contenido. Escribe la carpeta superior o deja el campo vacío para la raíz."
+    vanilla: "Vanilla"
+    stations: "Estaciones de {name}"
+    up: "Carpeta superior"
+    move: "Cambiar de mano · Mover {path}"
+    edit: "Mover a una carpeta"
+    help: "Separa los niveles con /. Deja el campo vacío para mover la entrada a la raíz."
+    path: "Carpeta de destino"
   legacy-form:
     edit-hint: 'Haz clic para editar; clic derecho para cambiar en sentido inverso.'
     enter-text: 'Escribe el nuevo valor en el chat; /clear borra y /cancel cancela.'
@@ -294,7 +313,7 @@ ui:
     integrations-name: '<#D8B278>Fuentes de recetas</#D8B278>'
     integrations-unsupported-name: <#D8B278>Unextensiones no compatibles</#D8B278>
     integrations-lore: '<#B8C0CC>Activar fuentes de recetas y categorías de paquetes de recursos</#B8C0CC>'
-    integrations-file: '<#8793A5>Configuración: integrations.yml</#8793A5>'
+    integrations-file: '<#8793A5>Configuración: extdata/{id}/integration.yml</#8793A5>'
     integrations-summary: Se detectaron complementos compatibles con <#8793A5>{plugins} y ajustes preestablecidos del paquete de recursos {presets}</#8793A5>
     menu-packs-name: '<#D8B278>Estilos del menú</#D8B278>'
     menu-packs-lore: '<#B8C0CC>Activar, desactivar y previsualizar estilos del menú</#B8C0CC>'
@@ -351,8 +370,17 @@ ui:
     item-id: <#8793A5>{id}</#8793A5>
     item-toggle: <#79CFC9>Haga clic para alternar la visibilidad</#79CFC9>
     workstation-id: <#8793A5>{id}</#8793A5>
-    workstation-use: '<#79CFC9>Clic izquierdo: abrir esta página de estación de trabajo</#79CFC9>'
     workstation-order: '<#E4D397>Shift+Izquierda: subir / Shift+Derecha: bajar</#E4D397>'
+  extension-editor:
+    chat-help: "Pulsa el número de página en el chat para insertar el texto. Conserva las comillas y usa \\n para los saltos de línea. Guardar aplica todo el archivo. Mantén los marcadores protegidos."
+    title: "Configuración de extensiones"
+    page: "Página {page} de {total}"
+    empty: "Esta extensión no tiene archivos de configuración editables."
+    help: "Edita el YAML y los comentarios. Al cambiar de página se conserva el borrador. Guardar aplica todo el archivo. Mantén los marcadores de los campos sensibles."
+    conflict: "El archivo ha cambiado. Vuelve y ábrelo de nuevo antes de guardar."
+    protected: "Conserva los campos sensibles y sus marcadores en su sitio. Modifica las credenciales en el servidor."
+    invalid: "YAML no válido. Revisa la sangría, las comillas y las claves duplicadas."
+    failed: "No se pudo leer o escribir el archivo de configuración."
   config-editor:
     home-title: <bold><#D8B278>config.yml · Inicio de ajustes</#D8B278></bold>
     home-description: <#B8C0CC>Elige una categoría de ajustes.</#B8C0CC>
@@ -367,6 +395,7 @@ ui:
     cancel: <#E58B8B>Cancelar</#E58B8B>
     cancel-tooltip: <#B8C0CC>Descartar estos cambios y volver a administración</#B8C0CC>
     open-data: <#79CFC9>Ajustes de recetas</#79CFC9>
+    open-extension: "<#79CFC9>Configuración de extensiones</#79CFC9>"
     open-general: <#79CFC9>Configuración del plugin</#79CFC9>
     open-page-tooltip: <#B8C0CC>Cambiar a la otra página de configuración sin guardar este cuadro de diálogo</#B8C0CC>
     open-recipe-book: <#79CFC9>Ajustes del libro de recetas</#79CFC9>
@@ -480,6 +509,7 @@ ui:
       stonecutting: Vainilla·Cantero
       smithing: Vainilla·Mesa de herrería
       brewing: Vainilla·Soporte de elaboración de cerveza
+      anvil: Vainilla·Yunque
       cultivation: Cultivo
     category-lore:
     - <#B8C0CC>Haga clic para ver los resultados de recetas para esta estación de trabajo</#B8C0CC>
@@ -496,6 +526,8 @@ ui:
     title-stonecutting: <#292D35>Vainilla·Cantero</#292D35>
     title-smithing: <#292D35>Vainilla·Mesa de herrería</#292D35>
     title-brewing: <#292D35>Vainilla·Soporte de preparación</#292D35>
+    title-anvil: <#292D35>Vainilla·Yunque</#292D35>
+    title-tree: <#292D35>Vainilla·Árboles</#292D35>
     title-none: <#292D35>Sin receta</#292D35>
   search:
     dialog-title: <bold><#D8B278>Buscar artículos</#D8B278></bold>
@@ -518,6 +550,8 @@ ui:
   vanilla-items:
     name: Artículos de vainilla
 logs:
+  recipe-layout-overflow: 'La receta {recipe} supera la capacidad del diseño ({inputs} entradas, {outputs} resultados). Se muestra con el diseño predeterminado {layout}.'
+  recipe-source-export-skipped: "Se omitió la exportación de {source}. Se leerán los archivos de recetas existentes. {reason}"
   debug-export-failed: No se pudo exportar el archivo de diagnóstico de recetas
   debug-report-failed: No se pudo escribir el informe de diagnóstico CER
   recipe-source-ready: 'Fuente de receta {source} actualizada: {count} muestra recetas; archivos: {files}'
@@ -580,3 +614,46 @@ headers:
     已应用的条目在重载后移除,其他条目保留原有属性
 
     Las entradas aplicadas se eliminan al recargar; otras entradas conservan sus propiedades'
+
+progress:
+  web-reload: "Recarga de CERWeb"
+  web-export: "Actualización del sitio CERWeb"
+  web-ftp: "Publicación FTP de CERWeb"
+  web-wait: "Esperando el índice de recetas"
+  web-collect: "Recopilando recetas"
+  web-icons: "Generando iconos"
+  web-pages: "Generando páginas de recetas"
+  web-write: "Escribiendo los datos del sitio"
+  web-queued: "Esperando la subida"
+  web-compare: "Comparando archivos remotos"
+  web-upload: "Subiendo archivos"
+  web-activate: "Publicando la página de inicio"
+  web-retry: "Esperando para reintentar"
+  config: "Configuración"
+  recipes: "Recetas"
+  catalog: "Catálogo"
+  prepare: "Preparación"
+  resources: "Recursos"
+  menus: "Menús"
+  read: "Leyendo archivos"
+  names: "Recopilando nombres"
+  index: "Indexando recetas"
+  compile: "Compilando búsqueda"
+  done: "Listo"
+  failed: "Falló"
+  export: "Exportación"
+  sources: "Exportando fuentes"
+item-command:
+  id: "<#E4D397>{id}</#E4D397>"
+  copy-id: "<#79CFC9><bold>[</bold>Copiar ID de CER<bold>]</bold></#79CFC9>"
+  copy-open: "<#79CFC9><bold>[</bold>Copiar comando de la receta<bold>]</bold></#79CFC9>"
+  open: "<#98C69A><bold>[</bold>Abrir receta<bold>]</bold></#98C69A>"
+  opened: "Se abrió {id} para {player}"
+  failed: "No se pudo abrir {id} para {player}"
+  copy-id-hover: "Haz clic para copiar el ID de CER"
+  copy-open-hover: "Haz clic para copiar {command}"
+  open-hover: "Haz clic para ver las recetas del objeto"
+item-pick:
+  success: "Se añadió un objeto a tu inventario"
+  full: "Tu inventario está lleno"
+  unavailable: "Esta entrada no tiene un objeto que puedas obtener"

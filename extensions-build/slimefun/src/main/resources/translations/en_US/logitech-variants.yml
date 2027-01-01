@@ -1,0 +1,67 @@
+# 同一注册 ID 的物品与指南变体。 / Alternate item and guide descriptions sharing one registered ID.
+items:
+  LOGITECH_BUG_CRAFTER:
+    source-lore:
+    - 虽然他是由bug制成
+    - 但他不仅仅能制造bug...
+    - ''
+    - 逻辑工艺 机器
+    - '机器合成进程数: 7'
+    - ⇨ ⚡ 10000 J 可储存
+    - ⇨ ⚡ 100 J 每次合成
+    lore:
+    - It may be made of bugs,
+    - but it can make more than just bugs...
+    - ''
+    - LogiTech Machine
+    - 'Crafting processes: 7'
+    - ⇨ ⚡ 10000 J capacity
+    - ⇨ ⚡ 100 J per craft
+  LOGITECH_CHIP:
+    source-lore:
+    - 可存储32位数据的芯片
+    - '芯片内存: '
+    - '⇨ Code: 00000000000000000000000000000000'
+    lore:
+    - A chip that stores 32 bits of data.
+    - 'Chip memory:'
+    - '⇨ Code: 00000000000000000000000000000000'
+  LOGITECH_END_MINER:
+    source-lore:
+    - 似乎还有额外产出?
+    - ''
+    - 逻辑工艺 生成器
+    lore:
+    - Could it produce something extra?
+    - ''
+    - LogiTech Generator
+  LOGITECH_ATTR_OP:
+    source-lore:
+    - 置于结构中任意"工坊接口"的位置即可工作
+    - ⇨ 在物品之间转移附魔/属性增幅符
+    - ⇨ 支持自动运行
+    - ''
+    - 逻辑工艺 机器
+    lore:
+    - Place in any Workshop Interface position in the structure.
+    - ⇨ Transfers enchantments and attribute modifiers between items.
+    - ⇨ Supports automatic operation.
+    - ''
+    - LogiTech Machine
+  LOGITECH_STAR_SMELTERY:
+    source-lore:
+    - 铸造稀有的合金
+    - ''
+    - 逻辑工艺 机器
+    - ⇨ 并行处理机器
+    - ⇨ ⚡ 180000 J 可储存
+    - ⇨ ⚡ 36,000 J/s
+    - 插入[智能控制核心]增加并行处理数
+    lore:
+    - Forges rare alloys.
+    - ''
+    - LogiTech Machine
+    - ⇨ Parallel processing
+    - ⇨ ⚡ 180000 J capacity
+    - ⇨ ⚡ 36,000 J/s
+    - Insert a Smart Control Core to increase the number of parallel processes.

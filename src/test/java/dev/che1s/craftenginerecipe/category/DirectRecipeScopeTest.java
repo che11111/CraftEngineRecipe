@@ -31,8 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class DirectRecipeScopeTest {
     private static final Key DIAMOND = Key.of("minecraft:diamond");
     private static final Key CUSTOM = Key.of("test:custom");
-    private static final String PUBLIC_TEST = """
-            entries:
+    private static final String PUBLIC_TEST_ENTRIES = """
               - id: test
                 visibility: player
             """;
@@ -52,7 +51,7 @@ class DirectRecipeScopeTest {
 
     @Test
     void unclassifiedVanillaItemIsQueryableWithoutAnyCraftEngineCategories() throws IOException {
-        Scope scope = this.scope(List.of(), List.of(), "entries: []", "entries: []");
+        Scope scope = this.scope(List.of(), List.of(), "tree: []", "entries: []");
 
         assertTrue(scope.allows(DIAMOND, Set.of(), player()));
     }
@@ -60,14 +59,14 @@ class DirectRecipeScopeTest {
     @Test
     void unrelatedCraftEngineCategoriesDoNotRestrictUnclassifiedVanillaItems() throws IOException {
         Category category = category("test:main", "test:custom");
-        Scope scope = this.scope(List.of(category), List.of(category), PUBLIC_TEST, "entries: []");
+        Scope scope = this.scope(List.of(category), List.of(category), "tree:\n" + PUBLIC_TEST_ENTRIES, "entries: []");
 
         assertTrue(scope.allows(DIAMOND, Set.of(CUSTOM), player()));
     }
 
     @Test
     void unclassifiedForeignIdsAndCraftEngineItemsUsingMinecraftNamespaceAreRejected() throws IOException {
-        Scope scope = this.scope(List.of(), List.of(), "entries: []", "entries: []");
+        Scope scope = this.scope(List.of(), List.of(), "tree: []", "entries: []");
 
         assertFalse(scope.allows(CUSTOM, Set.of(), player()));
         assertFalse(scope.allows(DIAMOND, Set.of(DIAMOND), player()));
@@ -78,7 +77,7 @@ class DirectRecipeScopeTest {
         Category itemHidden = category("test:item_hidden", "minecraft:diamond");
         Category allHidden = category("test:all_hidden", "minecraft:emerald");
         Scope scope = this.scope(List.of(itemHidden, allHidden), List.of(itemHidden, allHidden), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                     hidden-items:
@@ -93,11 +92,28 @@ class DirectRecipeScopeTest {
     }
 
     @Test
+    void potionVariantsRespectConfiguredBottleVisibilityAndExplicitVariantEntries() throws IOException {
+        Key swiftness = Key.of("minecraft:potion/potion/minecraft/swiftness");
+        Key extended = Key.of("minecraft:potion/potion/minecraft/long_swiftness");
+        Category category = category("test:main", "minecraft:potion", extended.toString());
+        Scope scope = this.scope(List.of(category), List.of(category), """
+                tree:
+                  - id: test
+                    visibility: player
+                    hidden-items:
+                      - category: test:main
+                        items: ['minecraft:potion']
+                """, "entries: []");
+        assertFalse(scope.allows(swiftness, Set.of(), player()));
+        assertTrue(scope.allows(extended, Set.of(), player()));
+    }
+
+    @Test
     void hiddenAndUnreachableCategoryMembersCannotUseTheVanillaFallback() throws IOException {
         Category hidden = category("test:hidden", "minecraft:diamond");
         Category unreachable = category("test:unreachable", "minecraft:emerald");
         Scope scope = this.scope(List.of(hidden), List.of(hidden, unreachable), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                     hidden-categories: ['test:hidden']
@@ -111,7 +127,7 @@ class DirectRecipeScopeTest {
     void categoryPermissionStillControlsReferencedVanillaItems() throws IOException {
         Category category = category("test:main", "minecraft:diamond");
         Scope scope = this.scope(List.of(category), List.of(category), """
-                entries:
+                tree:
                   - id: test
                     visibility: permission
                     permission: test.private
@@ -124,7 +140,7 @@ class DirectRecipeScopeTest {
     @Test
     void unappliedCategoryMembersRemainUnavailableEvenWhenTheirNamespaceIsPublic() throws IOException {
         Category category = category("test:main", "minecraft:diamond");
-        Scope scope = this.scope(List.of(category), List.of(category), "entries: []", PUBLIC_TEST);
+        Scope scope = this.scope(List.of(category), List.of(category), "tree: []", "entries:\n" + PUBLIC_TEST_ENTRIES);
 
         assertFalse(scope.allows(DIAMOND, Set.of(), player()));
     }
@@ -134,7 +150,7 @@ class DirectRecipeScopeTest {
         Category hidden = category("test:hidden", "minecraft:diamond");
         Category visible = category("test:visible", "minecraft:diamond");
         Scope scope = this.scope(List.of(hidden, visible), List.of(hidden, visible), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                     hidden-items:
@@ -148,7 +164,7 @@ class DirectRecipeScopeTest {
     @Test
     void hiddenRulesAffectWorkstationPagesByDefault() throws IOException {
         Scope scope = this.scope(List.of(), List.of(), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                     hidden-items:
@@ -166,7 +182,7 @@ class DirectRecipeScopeTest {
     @Test
     void hiddenRulesCanOptOutOfAffectingWorkstationPages() throws IOException {
         Scope scope = this.scope(List.of(), List.of(), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                     hidden-rules-affect-workstations: false
@@ -183,7 +199,7 @@ class DirectRecipeScopeTest {
     @Test
     void explicitlyAppliedMinecraftNamespaceControlsUnclassifiedVanillaQueries() throws IOException {
         Scope scope = this.scope(List.of(), List.of(), """
-                entries:
+                tree:
                   - id: minecraft
                     visibility: permission
                     permission: test.vanilla
@@ -195,7 +211,7 @@ class DirectRecipeScopeTest {
 
     @Test
     void unappliedMinecraftNamespaceDoesNotPermitUnclassifiedVanillaQueries() throws IOException {
-        Scope scope = this.scope(List.of(), List.of(), "entries: []", """
+        Scope scope = this.scope(List.of(), List.of(), "tree: []", """
                 entries:
                   - id: minecraft
                     visibility: player
@@ -207,7 +223,7 @@ class DirectRecipeScopeTest {
     @Test
     void visibleAppliedCraftEngineItemsRemainQueryable() throws IOException {
         Category category = category("test:main", "test:custom");
-        Scope scope = this.scope(List.of(category), List.of(category), PUBLIC_TEST, "entries: []");
+        Scope scope = this.scope(List.of(category), List.of(category), "tree:\n" + PUBLIC_TEST_ENTRIES, "entries: []");
 
         assertTrue(scope.allows(CUSTOM, Set.of(CUSTOM), player()));
     }
@@ -216,7 +232,7 @@ class DirectRecipeScopeTest {
     void recipeOnlyNamespaceSkipsCategoryEntryButKeepsItemsQueryable() throws IOException {
         Category category = category("test:items", "test:custom");
         Scope scope = this.scope(List.of(), List.of(category), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                     category-entry: false
@@ -230,7 +246,7 @@ class DirectRecipeScopeTest {
     void recipeOnlyNamespaceStillHonorsPermissions() throws IOException {
         Category category = category("test:items", "test:custom");
         Scope scope = this.scope(List.of(), List.of(category), """
-                entries:
+                tree:
                   - id: test
                     visibility: permission
                     permission: test.recipe
@@ -244,7 +260,7 @@ class DirectRecipeScopeTest {
     @Test
     void filteredCategoryIdsIncludeOnlyNamespaceScopedFilters() throws IOException {
         Scope scope = this.scope(List.of(), List.of(), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                     hidden-items:
@@ -275,7 +291,7 @@ class DirectRecipeScopeTest {
     void administratorCanUpdateAndPersistUnappliedNamespaceFields() throws IOException {
         Path navigation = this.dataFolder.resolve("navigation");
         Files.createDirectories(navigation);
-        Files.writeString(navigation.resolve("categories.yml"), "entries: []");
+        Files.writeString(navigation.resolve("categories.yml"), "tree: []");
         Files.writeString(navigation.resolve("categories-unapplied.yml"), """
                 entries:
                   - id: pending
@@ -307,7 +323,7 @@ class DirectRecipeScopeTest {
         Path navigation = this.dataFolder.resolve("navigation");
         Files.createDirectories(navigation);
         Files.writeString(navigation.resolve("categories.yml"), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                     hidden-items:
@@ -343,7 +359,7 @@ class DirectRecipeScopeTest {
         Path navigation = this.dataFolder.resolve("navigation");
         Files.createDirectories(navigation);
         Files.writeString(navigation.resolve("categories.yml"), """
-                entries:
+                tree:
                   - id: first
                     visibility: player
                   - id: second
@@ -373,7 +389,7 @@ class DirectRecipeScopeTest {
     void cleanupKeepsUnappliedNamespacesAddressableForManagementActions() throws IOException {
         Path navigation = this.dataFolder.resolve("navigation");
         Files.createDirectories(navigation);
-        Files.writeString(navigation.resolve("categories.yml"), "entries: []");
+        Files.writeString(navigation.resolve("categories.yml"), "tree: []");
         Files.writeString(navigation.resolve("categories-unapplied.yml"), """
                 entries:
                   - id: pending
@@ -395,7 +411,7 @@ class DirectRecipeScopeTest {
     void namespacePresetIsAppliedWithItsPluginSpecificHidingRules() throws IOException {
         Path navigation = this.dataFolder.resolve("navigation");
         Files.createDirectories(navigation);
-        Files.writeString(navigation.resolve("categories.yml"), "entries: []");
+        Files.writeString(navigation.resolve("categories.yml"), "tree: []");
         Files.writeString(navigation.resolve("categories-unapplied.yml"), """
                 entries:
                   - id: farmersdelight
@@ -423,7 +439,7 @@ class DirectRecipeScopeTest {
         Path navigation = this.dataFolder.resolve("navigation");
         Files.createDirectories(navigation);
         Files.writeString(navigation.resolve("categories.yml"), """
-                entries:
+                tree:
                   - id: applied
                     visibility: permission
                     permission: test.view
@@ -447,7 +463,8 @@ class DirectRecipeScopeTest {
         assertFalse(moved.categoryEntry());
         assertEquals("<gold>Applied", moved.iconName().yamlValue());
         assertFalse(moved.hiddenRulesAffectWorkstations());
-        assertFalse(Files.readString(navigation.resolve("categories.yml")).contains("id: applied"));
+        assertTrue(org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
+                navigation.resolve("categories.yml").toFile()).getMapList("tree").isEmpty());
         assertTrue(Files.readString(navigation.resolve("categories-unapplied.yml")).contains("id: applied"));
     }
 
@@ -456,7 +473,7 @@ class DirectRecipeScopeTest {
         Path navigation = this.dataFolder.resolve("navigation");
         Files.createDirectories(navigation);
         Files.writeString(navigation.resolve("categories.yml"), """
-                entries:
+                tree:
                   - display:
                       material: minecraft:compass
                       name: Navigation
@@ -487,7 +504,7 @@ class DirectRecipeScopeTest {
     @Test
     void itemAndCategoryVisibilityCanBeToggledInGame() throws IOException {
         Scope scope = this.scope(List.of(), List.of(), """
-                entries:
+                tree:
                   - id: test
                     visibility: player
                 """, "entries: []");
@@ -511,7 +528,7 @@ class DirectRecipeScopeTest {
     @Test
     void oldManagementCallbacksCannotEditOrMoveAnEntryAfterAnotherAdministratorReordersIt() throws IOException {
         CategoryNamespaces namespaces = this.scope(List.of(), List.of(), """
-                entries:
+                tree:
                   - display:
                       material: minecraft:book
                       name: First
@@ -530,7 +547,7 @@ class DirectRecipeScopeTest {
 
     @Test
     void oldUnappliedCallbackCannotApplyTheNextEntryAtTheSameIndex() throws IOException {
-        CategoryNamespaces namespaces = this.scope(List.of(), List.of(), "entries: []", """
+        CategoryNamespaces namespaces = this.scope(List.of(), List.of(), "tree: []", """
                 entries:
                   - id: first
                     visibility: player

@@ -1,0 +1,5 @@
+type: vanilla_shapeless
+recipe_id: cer_web_check/unravel_white_carpet
+ingredients:
+  - minecraft:white_carpet
+result: minecraft:string

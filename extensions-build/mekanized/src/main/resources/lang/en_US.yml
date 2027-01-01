@@ -1,0 +1,33 @@
+station.enriching: Mekanized·Enrichment Chamber
+station.crushing: Mekanized·Crusher
+station.smelting: Mekanized·Energized Smelter
+station.compressing: Mekanized·Osmium Compressor
+station.combining: Mekanized·Combiner
+station.metallurgic_infusing: Mekanized·Metallurgic Infuser
+station.purifying: Mekanized·Purification Chamber
+station.sawing: Mekanized·Precision Sawmill
+station.chemical_conversion: Mekanized·Resource Conversion
+station.energy_conversion: Mekanized·Energy Conversion
+station.oxidizing: Mekanized·Chemical Oxidizer
+station.chemical_infusing: Mekanized·Chemical Infuser
+station.injecting: Mekanized·Chemical Injection Chamber
+station.dissolution: Mekanized·Chemical Dissolution Chamber
+station.washing: Mekanized·Chemical Washer
+station.crystallizing: Mekanized·Chemical Crystallizer
+station.separating: Mekanized·Electrolytic Separator
+station.condensing: Mekanized·Rotary Condensentrator
+station.decondensing: Mekanized·Rotary Condensentrator
+station.chemical_buckets: Mekanized·Chemical Bucket Conversion
+station.reaction: Mekanized·Pressurized Reaction Chamber
+station.centrifuging: Mekanized·Isotopic Centrifuge
+station.activating: Mekanized·Solar Neutron Activator
+station.nucleosynthesizing: Mekanized·Antiprotonic Nucleosynthesizer
+station.painting: Mekanized·Painting Machine
+station.pigment_extracting: Mekanized·Pigment Extractor
+station.pigment_mixing: Mekanized·Pigment Mixer
+station.evaporating: Mekanized·Thermal Evaporation Tower
+note.duration: Takes {ticks} game ticks.
+note.energy: Uses {amount} J of energy per tick.
+note.resource_cost: Uses {amount} {resource} per tick.
+note.extra_output: Additional output.
+energy: Energy

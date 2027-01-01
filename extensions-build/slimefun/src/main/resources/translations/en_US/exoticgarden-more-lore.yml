@@ -1,0 +1,1068 @@
+# 仅当物品说明与来源原文匹配时应用。 / Apply only when the original item lore matches.
+items:
+  APPLE_PEAR_CAKE:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  BACON:
+    source-lore:
+    - ''
+    - 恢复 1.5 点饥饿值
+    lore:
+    - ''
+    - Restores 1.5 hunger
+  BACON_BURGER:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  BACON_CHEESEBURGER:
+    source-lore:
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - ''
+    - Restores 8.5 hunger
+  BACON_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 9.5 点饥饿值
+    lore:
+    - ''
+    - Restores 9.5 hunger
+  BACON_WRAPPED_CHEESE_FILLED_HOT_DOG:
+    source-lore:
+    - '"当我下厨时" - @Eyamaz'
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - '"When I chef" - @Eyamaz'
+    - ''
+    - Restores 8.5 hunger
+  BAGEL:
+    source-lore:
+    - ''
+    - 恢复 2.0 点饥饿值
+    lore:
+    - ''
+    - Restores 2.0 hunger
+  BBQ_BACON_WRAPPED_HOT_DOG:
+    source-lore:
+    - '"想聊聊热狗吗?" - @Pahimar'
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - '"wanna talk about hot dogs?" - @Pahimar'
+    - ''
+    - Restores 8.5 hunger
+  BBQ_DOUBLE_BACON_WRAPPED_HOT_DOG_IN_A_TORTILLA_WITH_CHEESE:
+    source-lore:
+    - '"当我下厨时" - @Eyamaz'
+    - ''
+    - 恢复 10.0 点饥饿值
+    lore:
+    - '"When I chef" - @Eyamaz'
+    - ''
+    - Restores 10.0 hunger
+  BISCUIT:
+    source-lore:
+    - ''
+    - 恢复 2.0 点饥饿值
+    lore:
+    - ''
+    - Restores 2.0 hunger
+  BISCUITS_GRAVY:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  BLACKBERRY_COBBLER:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  BLACKBERRY_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  BLACKBERRY_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  BLACKBERRY_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  BLACKBERRY_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  BLT:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  BLUEBERRY_CHEESECAKE:
+    source-lore:
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - ''
+    - Restores 8.5 hunger
+  BLUEBERRY_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  BLUEBERRY_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  BLUEBERRY_MUFFIN:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  BLUEBERRY_PANCAKES:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  BLUEBERRY_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  BLUEBERRY_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  BOSTON_CREAM_PIE:
+    source-lore:
+    - ''
+    - 恢复 4.5 点饥饿值
+    lore:
+    - ''
+    - Restores 4.5 hunger
+  BURRITO:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  CARROT_CAKE:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  CHEESEBURGER:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  CHEESECAKE:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  CHERRY_CHEESECAKE:
+    source-lore:
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - ''
+    - Restores 8.5 hunger
+  CHERRY_ICED_TEA:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  CHERRY_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  CHERRY_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  CHICKEN_BURGER:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  CHICKEN_BURRITO:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  CHICKEN_CHEESEBURGER:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  CHICKEN_CURRY:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  CHICKEN_POT_PIE:
+    source-lore:
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - ''
+    - Restores 8.5 hunger
+  CHICKEN_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 5.5 点饥饿值
+    lore:
+    - ''
+    - Restores 5.5 hunger
+  CHOCOLATE_BAR:
+    source-lore:
+    - ''
+    - 恢复 1.5 点饥饿值
+    lore:
+    - ''
+    - Restores 1.5 hunger
+  CHOCOLATE_CAKE:
+    source-lore:
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - ''
+    - Restores 8.5 hunger
+  CHOCOLATE_CHIP_MUFFIN:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  CHOCOLATE_PEAR_CAKE:
+    source-lore:
+    - ''
+    - 恢复 9.5 点饥饿值
+    lore:
+    - ''
+    - Restores 9.5 hunger
+  CHOCOLATE_STRAWBERRY:
+    source-lore:
+    - ''
+    - 恢复 2.5 点饥饿值
+    lore:
+    - ''
+    - Restores 2.5 hunger
+  CLUB_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 9.5 点饥饿值
+    lore:
+    - ''
+    - Restores 9.5 hunger
+  COCONUT_CHICKEN_CURRY:
+    source-lore:
+    - ''
+    - 恢复 9.5 点饥饿值
+    lore:
+    - ''
+    - Restores 9.5 hunger
+  COCONUT_MILK:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  CORN_ON_THE_COB:
+    source-lore:
+    - ''
+    - 恢复 4.5 点饥饿值
+    lore:
+    - ''
+    - Restores 4.5 hunger
+  COWBERRY_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  COWBERRY_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  COWBERRY_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  COWBERRY_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  CRANBERRY_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  CRANBERRY_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  CRANBERRY_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  CRANBERRY_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  CREAMED_CORN:
+    source-lore:
+    - ''
+    - 恢复 4.0 点饥饿值
+    lore:
+    - ''
+    - Restores 4.0 hunger
+  CREAM_COOKIE:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  CROOK:
+    source-lore:
+    - ''
+    - + 25% 树苗掉落概率
+    lore:
+    - ''
+    - +25% sapling drop chance
+  DELUXE_CHEESEBURGER:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  DRAGON_FRUIT_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  DRAGON_FRUIT_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  EGG_SALAD:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  ELDERBERRY_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  ELDERBERRY_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  ELDERBERRY_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  ELDERBERRY_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  FISH_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 5.5 点饥饿值
+    lore:
+    - ''
+    - Restores 5.5 hunger
+  FISH_TACO:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  FRIES:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  GARLIC_BREAD:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  GARLIC_CHEESE_BREAD:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  GRAPE_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  GRAPE_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  GRAPE_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  GRAPE_SALAD:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  GRAPE_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  GRASS_SEEDS:
+    source-lore:
+    - ''
+    - 可以种在泥土上
+    - 让泥土变成草方块
+    lore:
+    - ''
+    - Plant on dirt
+    - to turn it into a grass block.
+  GRILLED_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 5.5 点饥饿值
+    lore:
+    - ''
+    - Restores 5.5 hunger
+  HAMBURGER:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  HOT_CHOCOLATE:
+    source-lore:
+    - ''
+    - 恢复 4.0 点饥饿值
+    lore:
+    - ''
+    - Restores 4.0 hunger
+  HOT_DOG:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  ICE_COLA:
+    source-lore:
+    - ''
+    - + 速度加成
+    - ''
+    - 上面贴着可口可乐的字样
+    - 撕开后发现是百事
+    - 这到底是什么可乐呢...
+    lore:
+    - ''
+    - + Speed bonus
+    - ''
+    - The label says Coca-Cola.
+    - Peel it off and it says Pepsi.
+    - What kind of cola is this, anyway?
+  ICE_CREAM:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  JAMMY_DODGER:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  KITCHEN:
+    source-lore:
+    - ''
+    - 这个物品必须要在厨房里制作
+    lore:
+    - ''
+    - This item must be made in a Kitchen.
+  LAMINGTON:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  LASAGNA:
+    source-lore:
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - ''
+    - Restores 8.5 hunger
+  LEAFY_CHICKEN_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  LEAFY_FISH_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  LEMONADE:
+    source-lore:
+    - ''
+    - 恢复 4.0 点饥饿值
+    lore:
+    - ''
+    - Restores 4.0 hunger
+  LEMON_ICED_TEA:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  LEMON_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  LEMON_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  LIME_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  LIME_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  OAK_APPLE_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  OAK_APPLE_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  ORANGE_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  ORANGE_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  PANCAKES:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  PAVLOVA:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  PEACH_ICED_TEA:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  PEACH_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  PEACH_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  PEAR_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  PEAR_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  PINACOLADA:
+    source-lore:
+    - ''
+    - 恢复 7.0 点饥饿值
+    lore:
+    - ''
+    - Restores 7.0 hunger
+  PINEAPPLE_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  PINEAPPLE_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  PLUM_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  PLUM_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  POMEGRANATE_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  POMEGRANATE_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  POPCORN:
+    source-lore:
+    - ''
+    - 恢复 4.0 点饥饿值
+    lore:
+    - ''
+    - Restores 4.0 hunger
+  POTATO_SALAD:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  PUMPKIN_BREAD:
+    source-lore:
+    - ''
+    - 恢复 4.0 点饥饿值
+    lore:
+    - ''
+    - Restores 4.0 hunger
+  PUMPKIN_CHEESECAKE:
+    source-lore:
+    - ''
+    - 恢复 8.5 点饥饿值
+    lore:
+    - ''
+    - Restores 8.5 hunger
+  PUMPKIN_MUFFIN:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  RASPBERRY_ICED_TEA:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  RASPBERRY_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  RASPBERRY_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  RASPBERRY_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  RASPBERRY_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  SALTY_POPCORN:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 9.5 点饥饿值
+    lore:
+    - ''
+    - Restores 9.5 hunger
+  SHEPARDS_PIE:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  STRAWBERRY_ICED_TEA:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  STRAWBERRY_JELLY_SANDWICH:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  STRAWBERRY_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  STRAWBERRY_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  STRAWBERRY_SALAD:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  STRAWBERRY_SMOOTHIE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger
+  STREET_TACO:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  STUFFED_RED_BELL_PEPPER:
+    source-lore:
+    - ''
+    - 恢复 7.0 点饥饿值
+    lore:
+    - ''
+    - Restores 7.0 hunger
+  SWEETENED_PEAR_CHEESECAKE:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  SWEETENED_TEA:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  SWEET_BERRY_PANCAKES:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  SWEET_POPCORN:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  SWEET_POTATO_PIE:
+    source-lore:
+    - ''
+    - 恢复 6.5 点饥饿值
+    lore:
+    - ''
+    - Restores 6.5 hunger
+  TACO:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  THAI_TEA:
+    source-lore:
+    - ''
+    - 恢复 7.0 点饥饿值
+    lore:
+    - ''
+    - Restores 7.0 hunger
+  TIRAMISU:
+    source-lore:
+    - ''
+    - 恢复 8.0 点饥饿值
+    lore:
+    - ''
+    - Restores 8.0 hunger
+  TIRAMISU_WITH_BLACKBERRIES:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  TIRAMISU_WITH_RASPBERRIES:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  TIRAMISU_WITH_STRAWBERRIES:
+    source-lore:
+    - ''
+    - 恢复 9.0 点饥饿值
+    lore:
+    - ''
+    - Restores 9.0 hunger
+  TOMATO_JUICE:
+    source-lore:
+    - ''
+    - 恢复 3.0 点饥饿值
+    lore:
+    - ''
+    - Restores 3.0 hunger
+  TOMATO_SOUP:
+    source-lore:
+    - ''
+    - 恢复 5.5 点饥饿值
+    lore:
+    - ''
+    - Restores 5.5 hunger
+  WAFFLES:
+    source-lore:
+    - ''
+    - 恢复 6.0 点饥饿值
+    lore:
+    - ''
+    - Restores 6.0 hunger
+  WINE:
+    source-lore:
+    - ''
+    - 恢复 5.0 点饥饿值
+    lore:
+    - ''
+    - Restores 5.0 hunger

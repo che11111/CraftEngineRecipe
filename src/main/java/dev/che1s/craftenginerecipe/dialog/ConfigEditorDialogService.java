@@ -57,9 +57,11 @@ public final class ConfigEditorDialogService {
             SEARCH_MAX_RESULTS, new ConfigEditorDraft.NumberRange(1, 1000));
 
     private final CraftEngineRecipePlugin plugin;
+    private final ExtensionConfigDialogService extensions;
 
     public ConfigEditorDialogService(CraftEngineRecipePlugin plugin) {
         this.plugin = plugin;
+        this.extensions = new ExtensionConfigDialogService(plugin, this::open);
     }
 
     public boolean open(Player player) {
@@ -91,12 +93,16 @@ public final class ConfigEditorDialogService {
                 DialogAction.customClick((view, audience) -> this.save(player, page, inputs, view, generation),
                         ClickCallback.Options.builder().uses(1)
                                 .lifetime(Duration.ofMinutes(10L)).build()));
-        ActionButton cancel = ActionButton.create(
-                language.component("ui.config-editor.cancel"),
-                language.component("ui.config-editor.cancel-tooltip"),
+        boolean home = page == Page.HOME;
+        ActionButton exit = ActionButton.create(
+                language.component(home ? "ui.folders.back" : "ui.config-editor.cancel"),
+                language.component(home ? "ui.folders.manage-tooltip" : "ui.config-editor.cancel-tooltip"),
                 100,
                 DialogAction.customClick((view, audience) -> this.schedule(
-                                player, generation, () -> this.plugin.browser(player).reopenManagement(player)),
+                                player, generation, () -> {
+                                    if (home) this.plugin.browser(player).openManagement(player);
+                                    else this.plugin.browser(player).reopenManagement(player);
+                                }),
                         ClickCallback.Options.builder().uses(1)
                                 .lifetime(Duration.ofMinutes(10L)).build()));
         List<ActionButton> actions = new ArrayList<>();
@@ -111,6 +117,11 @@ public final class ConfigEditorDialogService {
                                 ClickCallback.Options.builder().uses(1)
                                         .lifetime(Duration.ofMinutes(10L)).build())));
             }
+            actions.add(ActionButton.create(language.component("ui.config-editor.open-extension"), null, 100,
+                    DialogAction.customClick((view, audience) -> {
+                        if (audience instanceof Player sender && sender.getUniqueId().equals(player.getUniqueId()))
+                            this.schedule(player, generation, () -> this.extensions.open(player));
+                    }, ClickCallback.Options.builder().uses(1).lifetime(Duration.ofMinutes(10)).build())));
         } else {
             actions.add(save);
             actions.add(ActionButton.create(
@@ -128,9 +139,7 @@ public final class ConfigEditorDialogService {
             body.add(DialogBody.plainMessage(language.component("messages.config-draft-retained")));
             for (var error : errors) body.add(DialogBody.plainMessage(this.validationMessage(player, inputs, error, false)));
         }
-        DialogType dialogType = page == Page.HOME
-                ? DialogType.multiAction(actions).columns(actions.size()).build()
-                : DialogType.multiAction(actions).exitAction(cancel).columns(actions.size()).build();
+        DialogType dialogType = DialogType.multiAction(actions).exitAction(exit).columns(2).build();
         Dialog dialog = Dialog.create(factory -> factory.empty()
                 .base(DialogBase.builder(language.component(
                                 this.pageTitle(page)))

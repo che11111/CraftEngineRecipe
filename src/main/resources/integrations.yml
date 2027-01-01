@@ -17,8 +17,8 @@
 
 # 扩展 JAR 提供完整分类预设；本文件只保存运行时 mode，或管理员添加的本地覆盖项。
 # Extension JARs provide complete presets. This file stores runtime modes and optional local overrides.
-# mode：ask 询问 / enabled 自动应用 / disabled 不自动询问或应用。
-# authors 可选；只要 pack.yml 中任意一个作者匹配即可，省略时仅按 namespace 匹配。
+# mode：ask 询问 / enabled 自动应用 / disabled 不自动询问或应用。 / Preset mode: ask for confirmation, enable automatic application, or disable prompts and automatic application.
+# authors 可选；只要 pack.yml 中任意一个作者匹配即可，省略时仅按 namespace 匹配。 / The optional authors list matches any author in pack.yml. Omit it to match the namespace alone.
 # 示例 / Example:
 # category-presets:
 # - id: customcrops

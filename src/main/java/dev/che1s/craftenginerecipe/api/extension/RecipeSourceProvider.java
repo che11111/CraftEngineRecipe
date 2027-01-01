@@ -1,5 +1,7 @@
 package dev.che1s.craftenginerecipe.api.extension;
 
+import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+
 /**
  * 每个 CraftEngineRecipe 扩展 JAR 都需要实现的入口。
  *
@@ -46,7 +48,7 @@ public interface RecipeSourceProvider {
         return id();
     }
 
-    /** 新发现的提供器在 integrations.yml 中使用的初始模式。 */
+    /** 新发现的提供器在自己的 integration.yml 中使用的初始模式。 */
     default String defaultMode() {
         return "ask";
     }
@@ -54,6 +56,12 @@ public interface RecipeSourceProvider {
     /** 此提供器是否提供核心默认内容，并应从适配提示中隐藏。 */
     default boolean promptable() {
         return !defaultMode().equalsIgnoreCase("enabled");
+    }
+
+    /** 为展示配方选择箱子布局，也适用于由其他来源展示的已保存配方。返回 null 将沿用现有布局。玩家打开配方时调用，来源插件可以离线。配方数据仍取自索引及已保存的文件。 */
+    default ChestPresentation chestPresentation(DisplayRecipe recipe,
+                                                SourceContext context) {
+        return null;
     }
 
     RecipeSource create(SourceContext context);

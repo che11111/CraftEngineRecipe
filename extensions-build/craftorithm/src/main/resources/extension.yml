@@ -1,0 +1,41 @@
+schema: 1
+id: craftorithm
+version: "1.2.0.1"
+requires-cer: ">=1.2.0-alpha11"
+names:
+  en_US: Craftorithm
+  zh_CN: Craftorithm
+  zh_TW: Craftorithm
+  ja_JP: Craftorithm
+  ko_KR: Craftorithm
+  de_DE: Craftorithm
+  fr_FR: Craftorithm
+  es_ES: Craftorithm
+  ru_RU: Craftorithm
+descriptions:
+  en_US: "Browse recipes registered by Craftorithm."
+  zh_CN: "查询 Craftorithm 注册的配方。"
+  zh_TW: "查詢 Craftorithm 註冊的配方。"
+  ja_JP: "Craftorithm が登録したレシピを表示します。"
+  ko_KR: "Craftorithm에 등록된 조합법을 확인합니다."
+  de_DE: "Zeigt die von Craftorithm registrierten Rezepte."
+  fr_FR: "Affiche les recettes enregistrées par Craftorithm."
+  es_ES: "Muestra las recetas registradas por Craftorithm."
+  ru_RU: "Показывает рецепты, зарегистрированные в Craftorithm."
+author: che1s
+supported-languages: [en_US, zh_CN, zh_TW, ja_JP, ko_KR, de_DE, fr_FR, es_ES, ru_RU]
+language-source: craftorithm
+dependencies:
+  plugins:
+    - name: Craftorithm
+      main-classes: [pers.yufiria.craftorithm.Craftorithm]
+      # The upstream release embeds a Git hash after the four-part version.
+      version: ">=1.16.7.0-0"
+      primary: true
+integration-defaults:
+  mode: enabled
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: false
+integration-button:
+  icons: [minecraft:crafting_table]

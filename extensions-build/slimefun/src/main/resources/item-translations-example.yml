@@ -1,0 +1,9 @@
+# 可在 lang/<语言>/<附属>.yml 中按 Slimefun 注册 ID 填写名称或说明，执行 /cer export slimefun 后生效。
+# Set names or lore by registered Slimefun ID in lang/<locale>/<addon>.yml, then run /cer export slimefun.
+# 已填写的字段优先于内置词典。可选 source-name 和 source-lore 只匹配指定的物品原文（纯文本）。
+# Each specified field overrides its bundled translation. Optional source-name and source-lore match the original plain text.
+items: {}
+# 填写示例 / Example
+# items:
+#   GRANDMAS_WALKING_STICK:
+#     name: "<gold>Grandma's Walking Stick</gold>"

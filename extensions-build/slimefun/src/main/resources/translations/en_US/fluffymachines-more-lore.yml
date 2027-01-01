@@ -1,0 +1,630 @@
+# 英文说明仅在来源物品的原始 Lore 完全匹配时生效。
+# English descriptions apply only when the full original item Lore matches.
+items:
+  ACB_UPGRADE_CARD:
+    source-lore:
+      - ""
+      - "右键点击高级充电台以进行升级"
+      - ""
+      - "充电速度+5J"
+      - "容量+128J"
+      - "能源消耗+10J"
+    lore:
+      - ""
+      - "<yellow>Right-click an Advanced Charging Bench to upgrade it."
+      - ""
+      - "<gold>Charging speed +5 J"
+      - "<gold>Capacity +128 J"
+      - "<gold>Energy consumption +10 J"
+  ADVANCED_AUTO_DISENCHANTER:
+    source-lore:
+      - ""
+      - "从一个物品中移除一个指定附魔"
+      - "需要一本远古之书来操作"
+      - ""
+      - "⇨ ⚡ 4,096 J 可存储"
+      - "⇨ ⚡ 2,048 J/s"
+    lore:
+      - ""
+      - "<gray>Removes a selected enchantment from an item."
+      - "<gray>Requires an Ancient Book to operate."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 4,096 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,048 J/s"
+  ADVANCED_CHARGING_BENCH:
+    source-lore:
+      - ""
+      - "给物品充电"
+      - "可以使用高级充电台升级卡升级"
+    lore:
+      - ""
+      - "<gray>Charges items."
+      - "<gray>Upgrade with an ACB Upgrade Card."
+  ALTERNATE_ELEVATOR_PLATE:
+    source-lore:
+      - ""
+      - "每层需要放置一个"
+      - "电梯都要在同一条垂直线."
+      - ""
+      - "右键单击来命名"
+      - ""
+    lore:
+      - ""
+      - "<white>Place one elevator plate on each floor."
+      - "<white>Align all plates vertically."
+      - ""
+      - "<yellow>Right-click to name the plate."
+      - ""
+  ANCIENT_BOOK:
+    source-lore:
+      - ""
+      - "在高级全自动驱魔机中应用"
+      - ""
+      - "凝聚千年精华"
+    lore:
+      - ""
+      - "<gray>Used in the Advanced Auto Disenchanter."
+      - ""
+      - "<gold><italic>Holds the essence of a thousand years."
+  AUTO_ANCIENT_ALTAR:
+    source-lore:
+      - ""
+      - "全自动制造远古祭坛物品"
+      - ""
+      - "⇨ ⚡ 384 J 可存储"
+      - "⇨ ⚡ 256 J/s"
+    lore:
+      - ""
+      - "<gray>Automatically crafts Ancient Altar recipes."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 384 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>256 J/s"
+  AUTO_ARMOR_FORGE:
+    source-lore:
+      - ""
+      - "全自动制造盔甲锻造机物品"
+      - ""
+      - "⇨ ⚡ 384 J 可存储"
+      - "⇨ ⚡ 256 J/s"
+    lore:
+      - ""
+      - "<gray>Automatically crafts Armor Forge recipes."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 384 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>256 J/s"
+  AUTO_CRAFTING_TABLE:
+    source-lore:
+      - ""
+      - "全自动制造原版物品"
+      - ""
+      - "⇨ ⚡ 384 J 可存储"
+      - "⇨ ⚡ 256 J/s"
+    lore:
+      - ""
+      - "<gray>Automatically crafts vanilla recipes."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 384 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>256 J/s"
+  AUTO_ENHANCED_CRAFTING_TABLE:
+    source-lore:
+      - ""
+      - "全自动制造增强型工作台物品"
+      - ""
+      - "⇨ ⚡ 384 J 可存储"
+      - "⇨ ⚡ 256 J/s"
+    lore:
+      - ""
+      - "<gray>Automatically crafts Enhanced Crafting Table recipes."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 384 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>256 J/s"
+  AUTO_MAGIC_WORKBENCH:
+    source-lore:
+      - ""
+      - "全自动制造魔法工作台物品"
+      - ""
+      - "⇨ ⚡ 384 J 可存储"
+      - "⇨ ⚡ 256 J/s"
+    lore:
+      - ""
+      - "<gray>Automatically crafts Magic Workbench recipes."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 384 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>256 J/s"
+  AUTO_TABLE_SAW:
+    source-lore:
+      - ""
+      - "全自动制造台锯物品"
+      - ""
+      - "⇨ ⚡ 384 J 可存储"
+      - "⇨ ⚡ 256 J/s"
+    lore:
+      - ""
+      - "<gray>Automatically crafts Table Saw recipes."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 384 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>256 J/s"
+  BACKPACK_LOADER:
+    source-lore:
+      - ""
+      - "从背包里装载物品"
+      - ""
+      - "⇨ ⚡ 48 J 可存储"
+      - "⇨ ⚡ 32 J/s"
+    lore:
+      - ""
+      - "<gray>Loads items into a backpack."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 48 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>32 J/s"
+  BACKPACK_UNLOADER:
+    source-lore:
+      - ""
+      - "从背包里卸载物品"
+      - ""
+      - "⇨ ⚡ 48 J 可存储"
+      - "⇨ ⚡ 32 J/s"
+    lore:
+      - ""
+      - "<gray>Unloads items from a backpack."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 48 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>32 J/s"
+  BIG_FLUFFY_BARREL:
+    source-lore:
+      - ""
+      - "可以储存大量物品"
+      - ""
+      - "容量: 可储存 69120000 个物品"
+    lore:
+      - ""
+      - "<gray>Stores large quantities of items."
+      - ""
+      - "<aqua>Capacity: 69120000 items"
+  BIG_PORTABLE_CHARGER:
+    source-lore:
+      - ""
+      - "可以给手中物品/装备充电"
+      - ""
+      - "充电速度: 64 J/s"
+      - "⇨ ⚡ 0 / 1024 J"
+    lore:
+      - ""
+      - "<gray>Charges held items and equipped gear."
+      - ""
+      - "<yellow>Charging speed: 64 J/s"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0 / 1024 J"
+  BOTTOMLESS_FLUFFY_BARREL:
+    source-lore:
+      - ""
+      - "可以储存大量物品"
+      - ""
+      - "容量: 可储存 1728000000 个物品"
+    lore:
+      - ""
+      - "<gray>Stores large quantities of items."
+      - ""
+      - "<aqua>Capacity: 1728000000 items"
+  CARBONADO_FLUFFY_WRENCH:
+    source-lore:
+      - ""
+      - "快速拆除Slimefun的网络元件和机器（每次使用消耗 1J 电力）"
+      - ""
+      - "左键点击/右键点击进行拆除"
+      - ""
+      - "⇨ ⚡ 0 / 5000 J"
+    lore:
+      - ""
+      - "<gray>Quickly dismantles Slimefun network components and machines for 1 J per use."
+      - ""
+      - "<yellow>Left- or right-click a compatible block to dismantle it."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0 / 5000 J"
+  CARBONADO_PORTABLE_CHARGER:
+    source-lore:
+      - ""
+      - "可以给手中物品/装备充电"
+      - ""
+      - "充电速度: 4096 J/s"
+      - "⇨ ⚡ 0 / 65526 J"
+    lore:
+      - ""
+      - "<gray>Charges held items and equipped gear."
+      - ""
+      - "<yellow>Charging speed: 4096 J/s"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0 / 65526 J"
+  CARGO_MANIPULATOR:
+    source-lore:
+      - ""
+      - "右键点击复制货运节点配置"
+      - "左键点击应用货运节点配置"
+      - "Shift+右键点击清除货运节点配置"
+    lore:
+      - ""
+      - "<yellow>Right-click to copy a cargo node's configuration."
+      - "<yellow>Left-click to apply the configuration to a cargo node."
+      - "<yellow>Shift-right-click to clear the cargo node configuration."
+  CRANK_GENERATOR:
+    source-lore:
+      - ""
+      - "右键单击拉杆发电"
+      - ""
+      - "⇨ ⚡ 16 J 每次使用"
+      - "⇨ ⚡ 64 J 可存储"
+      - ""
+      - "这是个多方块结构!"
+    lore:
+      - ""
+      - "<yellow>Right-click the lever to generate power."
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>16 J per use"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 64 J"
+      - ""
+      - "<red>This is a multiblock structure!"
+  DOLLY:
+    source-lore:
+      - ""
+      - "右键拾起箱子"
+      - ""
+      - "所有者: "
+    lore:
+      - ""
+      - "<gray>Right-click to pick up a chest."
+      - ""
+      - "<gray>Owner:"
+  ELECTRIC_DUST_FABRICATOR:
+    source-lore:
+      - ""
+      - "一台磨石,筛粉和洗矿三合一的机器"
+      - "终极 机器"
+      - "⇨ ⚡ 速度: 10.0x"
+      - "⇨ ⚡ 768 J 可存储"
+      - "⇨ ⚡ 512 J/s"
+    lore:
+      - ""
+      - "<gray>Combines a Grind Stone, an Automated Panning Machine, and an Ore Washer."
+      - "<dark_red>End-Game Machine"
+      - "<dark_gray>⇨ ⚡ Speed: 10.0x"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 768 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>512 J/s"
+  ELECTRIC_DUST_RECYCLER:
+    source-lore:
+      - ""
+      - "将粉尘回收为筛矿"
+      - "终极 机器"
+      - "⇨ ⚡ 速度: 1.0x"
+      - "⇨ ⚡ 96 J 可存储"
+      - "⇨ ⚡ 64 J/s"
+    lore:
+      - ""
+      - "<gray>Recycles dust into sifted ore."
+      - "<dark_red>End-Game Machine"
+      - "<dark_gray>⇨ ⚡ Speed: 1.0x"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 96 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>64 J/s"
+  ENDER_CHEST_EXTRACTION_NODE:
+    source-lore:
+      - ""
+      - "请把这个机器放在末影箱的一侧"
+      - ""
+      - "会从末影箱输入物品"
+      - "从相邻的箱子放入物品"
+    lore:
+      - ""
+      - "<gray>Place on the side of an Ender Chest to bind it."
+      - ""
+      - "<gray>Moves items from the facing Ender Chest"
+      - "<gray>to the container behind the node."
+  ENDER_CHEST_INSERTION_NODE:
+    source-lore:
+      - ""
+      - "请把这个机器放在末影箱的一侧"
+      - ""
+      - "会从末影箱输出物品"
+      - "从相邻的箱子吸取物品"
+    lore:
+      - ""
+      - "<gray>Place on the side of an Ender Chest to bind it."
+      - ""
+      - "<gray>Moves items to the facing Ender Chest"
+      - "<gray>from the container behind the node."
+  EXP_DISPENSER:
+    source-lore:
+      - ""
+      - "右键点击以收集发射器中"
+      - "以及发射器面对的蓬松箱子中"
+      - "所有经验瓶中的经验"
+      - ""
+      - "这是个多方块结构!"
+    lore:
+      - ""
+      - "<gray>Right-click to collect experience from every Bottle o' Enchanting"
+      - "<gray>in the dispenser and in the Fluffy Barrel"
+      - "<gray>that the dispenser faces."
+      - ""
+      - "<red>This is a multiblock structure!"
+  FIREPROOF_RUNE:
+    source-lore:
+      - ""
+      - "此物品与其他物品丢在地上"
+      - "物品将会防火"
+      - ""
+      - "防火"
+    lore:
+      - ""
+      - "<yellow>Drop this rune and an item on the ground together"
+      - "<yellow>to make the item fireproof."
+      - ""
+      - "<red>Fireproof"
+  FLUFFY_WRENCH:
+    source-lore:
+      - ""
+      - "快速拆除Slimefun的网络元件和机器（消耗耐久）"
+      - ""
+      - "左键点击/右键点击进行拆除"
+    lore:
+      - ""
+      - "<gray>Quickly dismantles Slimefun network components and machines, consuming durability."
+      - ""
+      - "<yellow>Left- or right-click a compatible block to dismantle it."
+  FOUNDRY:
+    source-lore:
+      - ""
+      - "储存矿粉和锭"
+      - "可储存138,240个锭"
+      - ""
+      - "这是个多方块结构!"
+    lore:
+      - ""
+      - "<yellow>Stores ore dusts and ingots."
+      - "<gray>Holds 138,240 ingots."
+      - ""
+      - "<red>This is a multiblock structure!"
+  GENERATOR_CORE:
+    source-lore:
+      - ""
+      - "发电机的组件"
+    lore:
+      - ""
+      - "<gray>A generator component."
+  HELICOPTER_HAT:
+    source-lore:
+      - ""
+      - "brrrrrrrrRRRRRRRR"
+      - ""
+      - "蹲下使用"
+    lore:
+      - ""
+      - "<gray>brrrrrrrrRRRRRRRR"
+      - ""
+      - "<yellow>Sneak to activate."
+  LARGE_FLUFFY_BARREL:
+    source-lore:
+      - ""
+      - "可以储存大量物品"
+      - ""
+      - "容量: 可储存 138240000 个物品"
+    lore:
+      - ""
+      - "<gray>Stores large quantities of items."
+      - ""
+      - "<aqua>Capacity: 138240000 items"
+  LARGE_PORTABLE_CHARGER:
+    source-lore:
+      - ""
+      - "可以给手中物品/装备充电"
+      - ""
+      - "充电速度: 512 J/s"
+      - "⇨ ⚡ 0 / 8192 J"
+    lore:
+      - ""
+      - "<gray>Charges held items and equipped gear."
+      - ""
+      - "<yellow>Charging speed: 512 J/s"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0 / 8192 J"
+  MASSIVE_FLUFFY_BARREL:
+    source-lore:
+      - ""
+      - "可以储存大量物品"
+      - ""
+      - "容量: 可储存 276480000 个物品"
+    lore:
+      - ""
+      - "<gray>Stores large quantities of items."
+      - ""
+      - "<aqua>Capacity: 276480000 items"
+  MEDIUM_FLUFFY_BARREL:
+    source-lore:
+      - ""
+      - "可以储存大量物品"
+      - ""
+      - "容量: 可储存 34560000 个物品"
+    lore:
+      - ""
+      - "<gray>Stores large quantities of items."
+      - ""
+      - "<aqua>Capacity: 34560000 items"
+  MEDIUM_PORTABLE_CHARGER:
+    source-lore:
+      - ""
+      - "可以给手中物品/装备充电"
+      - ""
+      - "充电速度: 32 J/s"
+      - "⇨ ⚡ 0 / 512 J"
+    lore:
+      - ""
+      - "<gray>Charges held items and equipped gear."
+      - ""
+      - "<yellow>Charging speed: 32 J/s"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0 / 512 J"
+  MINI_FLUFFY_BARREL:
+    source-lore:
+      - ""
+      - "可以储存大量物品"
+      - "可以更改容量"
+      - ""
+      - "最大容量: 172800 个物品"
+    lore:
+      - ""
+      - "<gray>Stores large quantities of items."
+      - "<gray>Adjustable capacity."
+      - ""
+      - "<aqua>Maximum capacity: 172800 items"
+  PAXEL:
+    source-lore:
+      - ""
+      - "镐子,斧头,铲子随意切换!"
+    lore:
+      - ""
+      - "<gray>Switch between pickaxe, axe, and shovel!"
+  REINFORCED_FLUFFY_WRENCH:
+    source-lore:
+      - ""
+      - "快速拆除Slimefun的网络元件和机器（消耗耐久）"
+      - ""
+      - "左键点击/右键点击进行拆除"
+    lore:
+      - ""
+      - "<gray>Quickly dismantles Slimefun network components and machines, consuming durability."
+      - ""
+      - "<yellow>Left- or right-click a compatible block to dismantle it."
+  SCYTHE:
+    source-lore:
+      - ""
+      - "一次性打破5个农作物"
+    lore:
+      - ""
+      - "<gray>Harvests 5 crops at once."
+  SMALL_FLUFFY_BARREL:
+    source-lore:
+      - ""
+      - "可以储存大量物品"
+      - ""
+      - "容量: 可储存 17280000 个物品"
+    lore:
+      - ""
+      - "<gray>Stores large quantities of items."
+      - ""
+      - "<aqua>Capacity: 17280000 items"
+  SMALL_PORTABLE_CHARGER:
+    source-lore:
+      - ""
+      - "可以给手中物品/装备充电"
+      - ""
+      - "充电速度: 8 J/s"
+      - "⇨ ⚡ 0 / 128 J"
+    lore:
+      - ""
+      - "<gray>Charges held items and equipped gear."
+      - ""
+      - "<yellow>Charging speed: 8 J/s"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0 / 128 J"
+  SMART_FACTORY:
+    source-lore:
+      - ""
+      - "多合一机器"
+      - "可以从原材料直接合成指定资源"
+      - ""
+      - "终极 机器"
+      - "⇨ ⚡ 速度: 1.0x"
+      - "⇨ ⚡ 3,072 J 可存储"
+      - "⇨ ⚡ 2,048 J/s"
+    lore:
+      - ""
+      - "<gray>An all-in-one machine."
+      - "<gray>Crafts the selected resource directly from raw materials."
+      - ""
+      - "<dark_red>End-Game Machine"
+      - "<dark_gray>⇨ ⚡ Speed: 1.0x"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 3,072 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,048 J/s"
+  SUPERHEATED_FURNACE:
+    source-lore:
+      - ""
+      - "铸造厂部件"
+      - "请不要用爆炸工具打破!"
+    lore:
+      - ""
+      - "<gray>Foundry component"
+      - "<red>Do not break with explosive tools!"
+  UPGRADED_EXPLOSIVE_PICKAXE:
+    source-lore:
+      - ""
+      - "挖掘5x5范围"
+    lore:
+      - ""
+      - "<gray>Mines a 5x5 area."
+  UPGRADED_EXPLOSIVE_SHOVEL:
+    source-lore:
+      - ""
+      - "挖掘5x5范围"
+    lore:
+      - ""
+      - "<gray>Mines a 5x5 area."
+  UPGRADED_LUMBER_AXE:
+    source-lore:
+      - ""
+      - "一次砍下整棵树。"
+      - "右键给树削皮。"
+    lore:
+      - ""
+      - "<gray>Fells an entire tree at once."
+      - "<gray>Right-click to strip bark."
+  WARP_PAD:
+    source-lore:
+      - ""
+      - "用此物品传送到另一个传送装置"
+      - "需要传送装置配置器来配置"
+      - ""
+      - "在传送装置上蹲下来进行传送"
+    lore:
+      - ""
+      - "<gray>Teleports you to another Warp Pad."
+      - "<gray>Configure it using a Warp Pad Configurator."
+      - ""
+      - "<gray>Sneak on the pad to teleport."
+  WARP_PAD_CONFIGURATOR:
+    source-lore:
+      - ""
+      - "蹲下右键来设置终点"
+      - "右键来设置起点"
+      - ""
+      - "传送坐标:无"
+    lore:
+      - ""
+      - "<yellow>Shift-right-click to set the destination."
+      - "<yellow>Right-click to set the starting point."
+      - ""
+      - "<yellow>Destination: None"
+  WATERING_CAN:
+    source-lore:
+      - ""
+      - "给植物浇水"
+      - ""
+      - "> 右键单击灌满喷壶"
+      - "> 右键单击加速植物生长."
+      - "> 右键单击生长慢些"
+      - ""
+      - "剩余水量: 0"
+    lore:
+      - ""
+      - "<white>Waters plants."
+      - ""
+      - "<gray>> Right-click water to fill the can."
+      - "<gray>> Right-click a plant to speed up its growth."
+      - "<gray>> Right-click a player to slow them down."
+      - ""
+      - "<green>Uses left: 0"
+  WATER_SPRINKLER:
+    source-lore:
+      - ""
+      - "biu~"
+      - ""
+      - "⇨ ⚡ 128 J 可存储"
+      - "⇨ ⚡ 32 J/s 每个作物"
+    lore:
+      - ""
+      - "<gray>biu~"
+      - ""
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 128 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>32 J/s per crop"

@@ -1,8 +1,14 @@
-# Generated es_ES translation from en_US.yml.
+# 依据 en_US.yml 生成 es_ES 翻译。 / Generated es_ES translation from en_US.yml.
 accurate.title: Cocina caleidoscópica·Procesamiento preciso
 accurate.weight_note: Un resultado candidato se elige por peso relativo; Los pesos no son porcentajes.
+cookbook.exact.title: Cocina Caleidoscopio·Cantidades fijas
+cookbook.exact.input: Elige un ingrediente por casilla y añade la cantidad indicada.
+cookbook.proportional.title: Cocina Caleidoscopio·Proporciones
+cookbook.proportional.input: Elige un ingrediente distinto para cada casilla. Las cantidades ideales dependen de la semilla del mundo.
+cookbook.proportional.yield: Se muestran las raciones básicas. Una mayor calidad puede dar más raciones.
 flex.title: Cocina Caleidoscopio·Cocina Dinámica
 flex.ratio_note: Las cantidades de ingredientes representan la proporción ideal; Las cantidades reales pueden cambiar la cantidad y calidad de la producción.
+flex.seed_ratio: Las cantidades indicadas sirven para identificar la receta. Las ideales dependen de la semilla del mundo.
 flex.output_note: Se muestra la salida base; Los nombres de calidad, la tradición y los efectos de los alimentos están determinados por la cocina real.
 flex.no_container: Recoger a mano; no se requiere contenedor.
 flex.container: Sostenga un contenedor y haga clic derecho en el bote para recolectar la salida.
@@ -10,9 +16,10 @@ flex.liquid_item: 'Tipo de caldo permitido: {liquid}'
 flex.equivalent_foods: Se permiten ingredientes equivalentes según los grupos de ingredientes actuales de Kaleidoscope.
 flex.allowed_foods: La API pública de Kaleidoscope también registra {count} objetos compatibles para esta estación.
 flex.registered_soup_bases: La API pública de Kaleidoscope registra {count} bases de sopa disponibles.
-flex.seasonings: Se permiten condimentos; no participan en el cálculo de la calidad de la relación ideal.
+flex.seasonings: Puedes añadir condimentos. No afectan a la calidad.
 flex.quality_ratio: Una relación más cercana a la ideal produce una mayor calidad.
 flex.extra_penalty: Agregar demasiados ingredientes no relacionados reduce la calidad.
+flex.no_extras: Usa solo los ingredientes indicados en la receta.
 flex.any_liquid: Se permite cualquier caldo.
 flex.allowed_liquid: 'Líquido permitido: {liquid}'
 flex.heat_oil: Normalmente se requiere calor y aceite; Otros complementos pueden modificar las condiciones de cocción.
@@ -37,6 +44,14 @@ unit.tick: ' garrapatas'
 unit.round: ' rondas'
 unit.times: ' veces'
 station.prefix: 'Cocina Caleidoscopio·'
+station.grill: Enciende la parrilla, aplica aceite, da cuatro vueltas a las brochetas y sazónalas.
+station.oil_press: Prensa con un yunque. El aceite caerá en los recipientes cercanos.
+station.shaker: Agita la coctelera y suelta el botón entre los ticks {start} y {end}.
+station.threading: Sostén un palo en la mano secundaria y ensarta los ingredientes en orden con la mano principal.
+station.pressing_tub: Pisa los ingredientes para obtener {amount} mB de zumo por unidad. Cuando haya 1000 mB, recógelos con un cubo vacío.
+station.barrel: Añade {amount} mB de líquido y los ingredientes. Cierra la tapa para que fermente y luego abre el grifo. El rendimiento depende de la cantidad de ingredientes.
+station.freezer: Vierte {amount} mB de {fluid} y congela durante {ticks} ticks.
+station.star_dust: En el inventario, recoge el polvo de estrella del Nether y haz clic derecho en el objeto que quieres mejorar.
 processing.value: '{label}: {value}{unit}'
 processing.inherited: '{label}: hereda el valor predeterminado del dispositivo (0 no significa instantáneo)'
 appliance.pot: wok
@@ -46,3 +61,11 @@ appliance.shawarma: Parrilla Shawarma
 appliance.millstone: piedra de molino
 appliance.chopping_board: Tabla de cortar
 appliance.teapot: Tetera
+appliance.grill: Parrilla
+appliance.shaker: Coctelera
+appliance.oil_press: Prensa de aceite
+appliance.threading: Preparación de brochetas
+appliance.pressing_tub: Cuba de prensado
+appliance.barrel: Barril de fermentación
+appliance.freezer: Congelador
+appliance.star_dust: Polvo de estrella del Nether

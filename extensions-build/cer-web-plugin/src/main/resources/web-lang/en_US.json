@@ -1,0 +1,151 @@
+{
+  "copyright": "Some item icons come from third-party plugins, and some page textures are provided by CraftEngineRecipe (CER). Copyright belongs to the respective original creators. You must obtain permission to deploy CER-Web and use CER assets within the scope of the applicable license.",
+  "navigation": {
+    "browse": "Recipe browser",
+    "exhibition": "Recipe exhibition",
+    "settings": "Settings",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "Back",
+    "close": "Close"
+  },
+  "browser": {
+    "exportImage": "Export recipe image",
+    "exportingImage": "Exporting…",
+    "exportImageFailed": "Could not export the recipe image. Please try again.",
+    "search": "Search name, item ID or recipe",
+    "noMatches": "No matching recipes",
+    "recipeCount": "{count} recipes",
+    "showRecipes": "Show recipes",
+    "showUses": "Show uses",
+    "recipeInfo": "Information",
+    "preview": "Recipe preview"
+  },
+  "stations": {
+    "directories": "Workstation folders",
+    "uncategorized": "Uncategorized",
+    "heading": "Workstations",
+    "all": "All workstations"
+  },
+  "settings": {
+    "stationLayout": "Desktop workstation layout",
+    "stationLayoutHint": "The sidebar has four columns for workstation folders, workstations, items and recipes. Narrow screens use the top bar.",
+    "stationLayoutOptions": {
+      "top": "Top bar",
+      "sidebar": "Four columns"
+    },
+    "theme": "Theme",
+    "themeOptions": {
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark mode"
+    },
+    "language": "Language",
+    "sounds": "Game sounds",
+    "fold": "Collapse player inventory",
+    "foldHint": "On the 256 × 256 chest texture (Y=0 at the top), hide rows {from}–{to} inclusive ({height} px), keeping the bottom edge.",
+    "loadFailed": "Could not load the selected language."
+  },
+  "exhibition": {
+    "totals": {
+      "recipes": "Recipes",
+      "stations": "Workstations",
+      "items": "Total items",
+      "ingredients": "Distinct ingredients",
+      "products": "Distinct products"
+    },
+    "highlights": {
+      "stations": "Workstations with the most recipes",
+      "ingredients": "Most widely used ingredients",
+      "products": "Products with the most recipes"
+    },
+    "rankings": {
+      "source": "Product source",
+      "allSources": "All sources",
+      "showTopTen": "Show top 10",
+      "showTopThree": "Show only the top 3",
+      "emptySource": "No products to rank for this source.",
+      "title": "Crafting chain rankings",
+      "sortBy": {
+        "overall": "Overall ranking",
+        "steps": "Most crafting steps",
+        "itemKinds": "Most distinct items",
+        "itemQuantity": "Most items in total",
+        "branches": "Most branches"
+      },
+      "metrics": {
+        "overall": "Overall score",
+        "steps": "Total crafting steps",
+        "itemKinds": "Distinct items",
+        "itemQuantity": "Total items",
+        "branches": "Branches",
+        "depth": "Longest branch (steps)"
+      },
+      "product": "Product",
+      "loading": "Calculating rankings…"
+    }
+  },
+  "chain": {
+    "heading": "Crafting chain",
+    "view": "View chain",
+    "canvas": "View chain canvas",
+    "materials": "Base materials",
+    "craftOrder": "Craft in order",
+    "batches": "{count} batches",
+    "externalInput": "External input for cycle",
+    "noInputs": "No material inputs",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "workstations": "Workstation recipes",
+    "stationNotFound": "No crafting recipe is included for this workstation."
+  },
+  "graph": {
+    "legend": {
+      "title": "Graph legend",
+      "ingredient": "Dashed box · Ingredient",
+      "station": "Circle · Workstation",
+      "product": "Solid box · Recipe step and target product",
+      "stationRecipe": "Dashed box · Workstation recipe",
+      "dependency": "Dashed line · Workstation used by a recipe",
+      "flow": "Solid line · Ingredient or crafted output",
+      "selection": "Links to the selection"
+    },
+    "heading": "Crafting graph",
+    "cut": "Cut branch",
+    "restore": "Restore canvas",
+    "restoreConfirm": "Restore the full canvas and discard your changes?",
+    "emptyCanvas": "The chain has been cut. Select Restore canvas to show the full chain.",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fit": "Fit diagram",
+    "target": "Target",
+    "ingredient": "Ingredient",
+    "step": "Crafting step",
+    "viewStep": "View step recipe",
+    "focusTarget": "Focus target",
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "copyManually": "Copy this link manually",
+    "download": "Download HD image",
+    "downloadFailed": "Could not save the image.",
+    "station": "Workstation",
+    "stationRecipe": "Workstation recipe",
+    "stationLink": "Dashed line: workstation used by this recipe"
+  },
+  "itemData": {
+    "heading": "Item data",
+    "id": "CER item ID",
+    "provider": "Provider",
+    "material": "Base material",
+    "model": "Item model",
+    "durability": "Durability left",
+    "enchantments": "Enchantments",
+    "stored": "Stored enchantments",
+    "potion": "Base potion",
+    "decodedData": "Decoded raw item data (Base64)",
+    "loadingData": "Loading item data…",
+    "unavailable": "Item data is unavailable."
+  }
+}

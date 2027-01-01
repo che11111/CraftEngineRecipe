@@ -1,0 +1,183 @@
+:root {
+  color-scheme: light;
+  --page: #f7f6f3;
+  --paper: #fffefd;
+  --field: #f9f8f6;
+  --line: #dbd8d2;
+  --ink: #272522;
+  --muted: #68645e;
+  --emphasis: #262522;
+  --reverse: #fffefa;
+  --canvas: #efede8;
+  --dots: #dbd8d1;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+:root[data-theme="dark"], :root[data-system-dark]:not([data-theme="light"]) {
+  color-scheme: dark;
+  --page: #191919;
+  --paper: #202020;
+  --field: #2a2928;
+  --line: #41403e;
+  --ink: #eeeae4;
+  --muted: #b5afa6;
+  --emphasis: #e8e4dc;
+  --reverse: #211f1c;
+  --canvas: #292827;
+  --dots: #383735;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
+  max-width: 1400px; margin: 0 auto; padding-inline: clamp(16px, 4.2vw, 68px) }
+body > main { margin-bottom: 32px }
+.brand, .preferences, .detail-heading, .pager { display: flex; align-items: center }
+header { display: grid; grid-template: "brand views prefs" auto / minmax(0,1fr) auto auto; align-items: center;
+  gap: 10px clamp(12px,2.2vw,32px); min-height: 82px; padding-block: 12px; border-bottom: 1px solid var(--line) }
+.brand { grid-area: brand; min-width: 0; gap: clamp(8px,1.4vw,20px) }
+.brand h1 { overflow-wrap: anywhere }
+#site-copyright { margin-top: auto; padding-block: 16px max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted);
+  font-size: 13px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere }
+h1, h2 { margin: 0; line-height: 1.2; letter-spacing: -.04em; font-weight: 620 }
+h1 { font-size: clamp(18px, 2vw, 24px) }
+h2 { font-size: clamp(24px, 2.8vw, 38px); overflow-wrap: anywhere }
+.preferences { grid-area: prefs; gap: 6px; justify-self: end }
+button, input, select { font: inherit; color: inherit }
+button, select { cursor: pointer }
+input, select, .pager button, #back, #theme, .item-actions button {
+  min-height: 36px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px;
+}
+select { max-width: 100%; font-size: 14px }
+.preferences select { max-width: 160px }
+#theme { width: 36px; display: grid; place-items: center; padding: 0 }
+#theme i { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%) }
+main { display: grid; grid-template-columns: clamp(200px, 24%, 300px) minmax(0, 1fr); align-items: start; gap: clamp(18px, 2.9vw, 42px); margin-top: clamp(20px, 3vw, 40px) }
+.navigation, .detail { min-width: 0 }
+.filters { display: grid; gap: 8px }
+.filters select, .search input { width: 100%; height: 40px }
+.search { position: relative }
+.search::before, .search::after { content: ""; position: absolute; pointer-events: none; color: var(--muted) }
+.search::before { left: 13px; top: 12px; border: 1.6px solid; border-radius: 50%; width: 9px; height: 9px }
+.search::after { left: 23px; top: 23px; width: 6px; border-top: 1.6px solid; transform: rotate(45deg) }
+.search input { padding-inline-start: 37px }
+input::placeholder { color: var(--muted); opacity: 1 }
+#count, code, .pager output { color: var(--muted); font: 12px/1.55 var(--mono) }
+#count { margin: 20px 0 8px }
+#list { display: grid; gap: 2px }
+.row { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 6px 10px; border: 0; border-radius: 5px; background: transparent; text-align: start }
+.row > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.row .item-summary { display: block; overflow: hidden; text-overflow: ellipsis; opacity: .8; font-size: .78em }
+.row img, .row .placeholder { flex: none; width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated }
+.placeholder { display: inline-grid; place-items: center; color: var(--muted); background: var(--field); font: 14px var(--mono) }
+.row:hover, .pager button:enabled:hover, #back:hover, #theme:hover, .item-actions button:hover { background-color: var(--canvas) }
+.row[aria-current="true"] { background: var(--emphasis); color: var(--reverse) }
+.detail { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); overflow: hidden }
+.detail-heading { gap: 12px; padding: clamp(16px, 2vw, 28px) }
+.detail-heading > div { min-width: 0 }
+#address { display: block; margin-top: 6px; overflow-wrap: anywhere }
+#address:empty { display: none }
+#viewer { display: grid; place-items: center; min-height: 150px; padding: clamp(16px, 2vw, 28px) 10px; border-block: 1px solid var(--line); background-color: var(--canvas); background-image: radial-gradient(var(--dots) 1px, transparent 1px); background-size: 8px 8px }
+.gui { position: relative; width: min(100%, 400px); container-type: inline-size;
+  --visible-height: var(--panel-height); background-image: var(--panel-image);
+  background-size: 100% 100%; image-rendering: pixelated }
+:root[data-fold-inventory="true"] .gui {
+  --visible-height: var(--folded-height, var(--panel-height));
+  background-image: var(--folded-image, var(--panel-image));
+}
+.gui::before { display:block; content:""; padding-bottom:calc(100% * var(--visible-height) / 176) }
+.slot { position: absolute; border: 0; padding: 0; border-radius: 0; background: transparent; display: grid; place-items: center }
+.slot:hover, .slot:focus-visible { background-color: #ffffff54 }
+.slot img, .slot .placeholder { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated }
+.slot .amount { position: absolute; bottom: -1%; right: 0; font: 400 14px/1 "CER Game", var(--mono); font-size: 4.55cqw;
+  font-synthesis: none; text-shadow: 1px 1px 0 #3f3f3f; text-shadow: .57cqw .57cqw 0 #3f3f3f; color: white; pointer-events: none }
+.gui-title { position: absolute; white-space: nowrap; font: 16px/1 monospace; font-size: 4.65cqw; color: #393633; pointer-events: none; max-width: 96%; overflow: hidden }
+.pager { justify-content: center; gap: 14px; padding: 14px 0 }
+.pager button, #back { min-width: 36px; font: 17px/1 var(--mono) }
+.viewer-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; padding: 12px 8px }
+.viewer-controls .pager { padding: 0 }
+#export-recipe-image, #view-item-data { min-height: 36px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: 14px }
+#export-recipe-image:enabled:hover, #view-item-data:hover { background: var(--canvas) }
+#recipe-image-error { margin: 0 12px 10px; text-align: center; color: var(--muted) }
+#export-recipe-image:disabled, .pager button:disabled { opacity: .38; cursor: default }
+#details { color: var(--muted); font-size: 14px; overflow-wrap: anywhere }
+#details:not(:empty) { border-top: 1px solid var(--line); padding: 14px clamp(16px, 2vw, 28px) }
+#details p { margin: 0; white-space: pre-line }
+.item-tip, .item-description {
+  color-scheme: dark; color: #fff; background: #17121e; border: 2px solid #362546; outline: 1px solid #130f17;
+  box-shadow: 0 5px 16px #0004, inset 0 0 0 1px #231a2e; padding: 8px 11px;
+  font: 14px/1.52 var(--mono), "PingFang SC", sans-serif; text-shadow: 1px 1px #0009;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.item-tip { position: fixed; z-index: 5; width: max-content; max-width: min(440px, calc(100vw - 20px)); max-height: calc(100dvh - 20px); overflow: auto; pointer-events: none }
+.item-description { width: fit-content; max-width: 100%; margin: 2px 0 }
+.item-lore { color: #c9b2dc; min-height: 1.52em }
+.item-name + .item-lore { margin-top: 3px }
+.item-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.item-actions button { font-size: 14px; color: var(--ink) }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.slot:focus-visible { outline: 2px solid #fff; outline-offset: -2px }
+@media (max-width: 980px) {
+  header { grid-template: "brand prefs" auto "views views" auto / minmax(0,1fr) auto }
+}
+@media (max-width: 720px) {
+  body { padding-inline: 12px }
+  header { min-height: 62px }
+  .preferences select { max-width: 108px }
+  main { grid-template-columns: 1fr; margin-top: 16px; gap: 12px }
+  #count { margin-top: 12px }
+  #list { max-height: 160px; overflow-y: auto; scrollbar-width: thin }
+  .navigation .pager { padding: 8px 0 0 }
+  .detail-heading { padding: 14px }
+}
+
+[data-icon-index], .brand img { cursor:zoom-in }
+#viewer [data-icon-index] { cursor:pointer }
+#icon-dialog { border:1px solid var(--line); padding:0; border-radius:14px; color:var(--ink); background:var(--paper); width:min(680px, calc(100vw - 32px)); max-height:90dvh; box-shadow:0 18px 65px #0004 }
+#icon-dialog::backdrop { background:#17161596 }
+.icon-sheet { padding:18px; text-align:center }
+#icon-close {
+  --close-size:36px;
+  position:absolute; top:12px; right:12px; width:var(--close-size); height:var(--close-size);
+  -webkit-appearance:none; appearance:none; padding:0; border:1px solid var(--line); border-radius:50%;
+  background:var(--paper); color:var(--ink); font-size:0;
+}
+#icon-close::before, #icon-close::after {
+  content:""; position:absolute; left:50%; top:50%; width:16px; border-top:2px solid currentColor;
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+#icon-close::after { transform:translate(-50%,-50%) rotate(-45deg) }
+@media (pointer:coarse) {
+  #icon-close { --close-size:44px }
+}
+.icon-stage { display:grid; place-items:center; border-radius:8px; padding:24px; background-color:var(--canvas); background-image:radial-gradient(var(--dots) 1px,transparent 1px); background-size:8px 8px }
+#icon-enlarged { width:min(100%,184px); height:min(42vh,184px); object-fit:contain; image-rendering:pixelated }
+#icon-name { margin:16px 0 4px; font:600 20px/1.4 "CER Game",system-ui,sans-serif }
+#icon-id { overflow-wrap:anywhere }
+#icon-details { margin-top:16px; border-top:1px solid var(--line); text-align:start }
+#icon-details summary { padding:12px 0 0; cursor:pointer; font-weight:600; font-size:14px }
+#item-data-fields { display:grid; grid-template-columns:minmax(70px, auto) minmax(0,1fr); gap:8px 12px; margin:12px 0 0; font-size:12px }
+#item-data-fields dt { color:var(--muted); overflow-wrap:anywhere }
+#item-data-fields dd { min-width:0; margin:0; font:12px/1.5 var(--mono); white-space:pre-line; overflow-wrap:anywhere }
+#item-data-fields dd.item-data-decoded { grid-column:1 / -1; min-width:0 }
+.item-data-raw { max-height:min(34dvh,360px); margin:0; padding:12px; overflow:auto; border:1px solid var(--line); border-radius:7px; background:var(--canvas); text-align:left; white-space:pre; overflow-wrap:normal }
+.icon-stage[hidden] ~ #icon-name { margin-inline:32px }
+
+
+#settings { display:block; max-width:700px }
+.settings-panel { padding-inline:clamp(16px,2.5vw,32px); border:1px solid var(--line); border-radius:12px; background:var(--paper) }
+.settings-row { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:72px; padding-block:14px }
+.settings-row + .settings-row { border-top:1px solid var(--line) }
+.settings-row label { font-weight:540; cursor:pointer }
+.setting-description { min-width:0 }
+.setting-description small { display:block; margin-top:4px; color:var(--muted); font-size:12px; line-height:1.5; overflow-wrap:anywhere }
+.settings-row select { max-width:55%; min-width:min(12em,45%) }
+.settings-row input[role="switch"] { appearance:none; flex:none; width:40px; min-height:24px; border-radius:20px; padding:3px; background:var(--field); cursor:pointer }
+.settings-row input[role="switch"]::before { display:block; content:""; width:16px; height:16px; border-radius:50%; background:var(--muted) }
+.settings-row input[role="switch"]:checked { background:var(--emphasis); border-color:var(--emphasis) }
+.settings-row input[role="switch"]:checked::before { margin-inline-start:auto; background:var(--reverse) }
+@media (forced-colors: active) {
+  .settings-row input[role="switch"] { appearance:auto }
+  .settings-row input[role="switch"]::before { display:none }
+}

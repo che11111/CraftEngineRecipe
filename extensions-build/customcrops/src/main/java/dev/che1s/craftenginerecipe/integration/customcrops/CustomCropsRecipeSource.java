@@ -42,9 +42,9 @@ public final class CustomCropsRecipeSource implements RecipeSource {
     public static final String PLUGIN_NAME = "CustomCrops";
     public static final String SOURCE_ID = "customcrops";
 
-    private static final int SEED_SLOT = 10;
-    private static final int PLANT_BLOCK_SLOT = 12;
-    private static final List<Integer> RESULT_SLOTS = List.of(14, 15, 23, 24);
+    private static final int SEED_SLOT = 13;
+    private static final int PLANT_BLOCK_SLOT = 22;
+    private static final List<Integer> RESULT_SLOTS = List.of(15, 16, 24, 25);
     private static final int WATER_SLOT = 36;
     private static final int SPRINKLER_SLOT = 38;
     private static final int FERTILIZER_SLOT = 40;
@@ -66,12 +66,10 @@ public final class CustomCropsRecipeSource implements RecipeSource {
             "end", "末地");
     private static final Map<String, String> POT_NAMES = Map.of(
             "default", "种植盆",
-            "aquatic_crops", "水生盆栽",
             "nether", "下界种植盆",
             "end", "末地种植盆");
     private static final Map<String, String> POT_NAMES_EN = Map.of(
             "default", "Pot",
-            "aquatic_crops", "Hydroponic Pot",
             "nether", "Nether Pot",
             "end", "End Pot");
     private static final Map<String, String> FERTILIZER_NAMES = Map.of(
@@ -221,7 +219,7 @@ public final class CustomCropsRecipeSource implements RecipeSource {
                 "<#B8C0CC>种植方块：</#B8C0CC><white>{pot}</white>", "pot", potName));
         plantBlockLore.addAll(potWaterLore(pot, wateringTiming));
         ingredients.add(new RecipeIngredient(
-                List.of(item(potIcon(pot), plantBlockLore)), 1, PLANT_BLOCK_SLOT,
+                List.of(item(pot.dryIcon(), plantBlockLore)), 1, PLANT_BLOCK_SLOT,
                 RecipeIngredient.Role.INFO));
 
         if (pot.maxFertilizers() > 0 && !fertilizers.isEmpty()) {
@@ -261,7 +259,7 @@ public final class CustomCropsRecipeSource implements RecipeSource {
         }
 
         RecipeWorkstation station = new RecipeWorkstation("customcrops:pot/" + pot.id(),
-                this.item(potIcon(pot), potWaterLore(pot, wateringTiming)), stationName);
+                this.item(pot.dryIcon(), potWaterLore(pot, wateringTiming)), stationName);
         String recipeId = "customcrops:pot/" + pot.id() + "/" + crop.id();
         return new DisplayRecipe(recipeId, station, layout, ingredients, output.results(),
                 List.of(), null, player -> true);
@@ -402,8 +400,7 @@ public final class CustomCropsRecipeSource implements RecipeSource {
         List<PotData> out = new ArrayList<>();
         definitions(this.dataFolder.resolve("contents/pots"), (id, raw, file) -> {
             String dryIcon = firstItem(path(raw, "base", "dry"), "minecraft:decorated_pot");
-            String wetIcon = firstItem(path(raw, "base", "wet"), dryIcon);
-            out.add(new PotData(id, dryIcon, wetIcon, integer(raw.get("max-fertilizers"), 0),
+            out.add(new PotData(id, dryIcon, integer(raw.get("max-fertilizers"), 0),
                     integer(raw.get("max-water-storage"), 0),
                     bool(raw.get("absorb-rainwater"), false),
                     bool(raw.get("absorb-nearby-water"), false),
@@ -598,8 +595,6 @@ public final class CustomCropsRecipeSource implements RecipeSource {
         String suffix = switch (pot.id().toLowerCase(Locale.ROOT)) {
             case "default" -> this.text.deferred("title.suffix.default",
                     this.chinese.getAsBoolean() ? "种植盆" : "Pot");
-            case "aquatic_crops" -> this.text.deferred("title.suffix.aquatic_crops",
-                    this.chinese.getAsBoolean() ? "水生盆栽" : "Hydroponic Pot");
             case "nether" -> this.text.deferred("title.suffix.nether",
                     this.chinese.getAsBoolean() ? "下界种植盆" : "Nether Pot");
             case "end" -> this.text.deferred("title.suffix.end",
@@ -619,10 +614,6 @@ public final class CustomCropsRecipeSource implements RecipeSource {
                     this.chinese.getAsBoolean() ? "空桶" : "Empty Bucket");
         }
         return this.displayName(itemId);
-    }
-
-    private static String potIcon(PotData pot) {
-        return pot.id().equalsIgnoreCase("aquatic_crops") ? pot.wetIcon() : pot.dryIcon();
     }
 
     private List<String> seedLore(CropData crop, MachineSettings mechanics) {
@@ -910,7 +901,7 @@ public final class CustomCropsRecipeSource implements RecipeSource {
         return name.endsWith(".yml") || name.endsWith(".yaml");
     }
 
-    private record PotData(String id, String dryIcon, String wetIcon, int maxFertilizers,
+    private record PotData(String id, String dryIcon, int maxFertilizers,
                            int storage, boolean absorbRain, boolean absorbNearbyWater,
                            List<FillMethodData> fillMethods) {}
 

@@ -1,8 +1,12 @@
 package dev.che1s.craftenginerecipe.recipe.io;
 
+import dev.che1s.craftenginerecipe.api.QueryPolicy;
 import dev.che1s.craftenginerecipe.platform.Platform;
 
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.DefaultRecipePage;
+import dev.che1s.craftenginerecipe.api.CerAddress;
+import dev.che1s.craftenginerecipe.api.CerItemId;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
@@ -49,7 +53,7 @@ public final class RecipeFileExporter {
     public static Result export(Path recipesDirectory, String source, String outputDirectory,
                                 List<DisplayRecipe> recipes) throws IOException {
         if (Files.exists(target(recipesDirectory, outputDirectory))) return new Result(false, 0, 0);
-        return install(recipesDirectory, outputDirectory, prepareAll(source, recipes), false, () -> true);
+        return install(recipesDirectory, outputDirectory, prepareAll(source, recipes), false, () -> true, false);
     }
 
     public static Result exportReplacing(Path recipesDirectory, String source,
@@ -69,7 +73,12 @@ public final class RecipeFileExporter {
 
     public static Preparation beginPrepare(String source, List<DisplayRecipe> recipes,
                                            Map<String, String> outputFileNames) {
-        return new Preparation(source, recipes, outputFileNames);
+        return beginPrepare(source, recipes, outputFileNames, Map.of());
+    }
+
+    public static Preparation beginPrepare(String source, List<DisplayRecipe> recipes,
+                                           Map<String, String> outputFileNames, Map<String, String> itemAliases) {
+        return new Preparation(source, recipes, outputFileNames, itemAliases);
     }
 
     private static Prepared prepareAll(String source, List<DisplayRecipe> recipes) {
@@ -81,15 +90,20 @@ public final class RecipeFileExporter {
     /** YAML 渲染和所有文件系统操作仅使用已脱离来源对象的准备文档。 */
     public static Result exportPreparedReplacing(Path recipesDirectory, String outputDirectory,
                                                  Prepared prepared, BooleanSupplier stillCurrent) throws IOException {
-        return install(recipesDirectory, outputDirectory, prepared, true, stillCurrent);
+        return exportPreparedReplacing(recipesDirectory, outputDirectory, prepared, stillCurrent, false);
+    }
+
+    public static Result exportPreparedReplacing(Path directory, String output, Prepared prepared,
+                                                 BooleanSupplier current, boolean split) throws IOException {
+        return install(directory, output, prepared, true, current, split);
     }
 
     private static Result install(Path recipesDirectory, String outputDirectory, Prepared prepared,
-                                   boolean replace, BooleanSupplier stillCurrent) throws IOException {
+                                   boolean replace, BooleanSupplier stillCurrent, boolean split) throws IOException {
         Path target = target(recipesDirectory, outputDirectory);
         if (!replace && Files.exists(target)) return new Result(false, 0, 0);
         checkCurrent(stillCurrent);
-        Map<String, String> files = render(prepared);
+        Map<String, String> files = render(prepared, split);
         checkCurrent(stillCurrent);
         Files.createDirectories(recipesDirectory);
         String prefix = prepared.source.replaceAll("[^a-z0-9_.-]+", "_");
@@ -99,7 +113,9 @@ public final class RecipeFileExporter {
         try {
             for (var entry : files.entrySet()) {
                 checkCurrent(stillCurrent);
-                Files.writeString(staging.resolve(entry.getKey()), entry.getValue(), StandardCharsets.UTF_8);
+                Path file = staging.resolve(entry.getKey());
+                Files.createDirectories(file.getParent());
+                Files.writeString(file, entry.getValue(), StandardCharsets.UTF_8);
             }
             checkCurrent(stillCurrent);
             if (!Files.exists(target)) {
@@ -138,6 +154,7 @@ public final class RecipeFileExporter {
     public static final class Preparation {
         private final String source;
         private final Map<String, String> outputFileNames;
+        private final Map<String, String> itemAliases;
         private final List<DisplayRecipe> recipes;
         private final List<RecipeItem> items = new ArrayList<>();
         private final Map<RecipeItem, Map<String, Object>> serialized = new IdentityHashMap<>();
@@ -149,16 +166,23 @@ public final class RecipeFileExporter {
         private Prepared result;
 
         private Preparation(String source, List<DisplayRecipe> recipes,
-                            Map<String, String> outputFileNames) {
+                            Map<String, String> outputFileNames, Map<String, String> itemAliases) {
+            this.itemAliases = Map.copyOf(itemAliases);
             this.source = java.util.Objects.requireNonNull(source);
             this.outputFileNames = outputFileNames == null ? Map.of() : Map.copyOf(outputFileNames);
             this.recipes = recipes.stream().sorted(Comparator.comparing(DisplayRecipe::id)).toList();
+            Set<String> recipeIds = new java.util.HashSet<>();
             Set<RecipeItem> seen = Collections.newSetFromMap(new IdentityHashMap<>());
             for (DisplayRecipe recipe : this.recipes) {
+                if (!recipeIds.add(recipe.id())) throw new IllegalArgumentException(
+                        "duplicate recipe id " + CerAddress.recipe(source, recipe.id()));
                 String station = recipe.workstation().id();
                 this.rows.merge(station, recipe.layout().rows(), Math::max);
                 this.remaining.merge(station, 1, Integer::sum);
                 this.addItem(recipe.workstation().icon(), seen);
+                if (recipe.workstation().displayIcon() != null) {
+                    this.addItem(recipe.workstation().displayIcon(), seen);
+                }
                 for (var ingredient : recipe.ingredients()) for (var item : ingredient.choices()) this.addItem(item, seen);
                 for (var output : recipe.results()) this.addItem(output.item(), seen);
             }
@@ -182,22 +206,22 @@ public final class RecipeFileExporter {
                     DisplayRecipe recipe = this.recipes.get(this.recipeIndex++);
                     String id = recipe.workstation().id();
                     Map<String, Object> document = this.documents.computeIfAbsent(id,
-                            ignored -> document(recipe, this.rows.get(id), this.serialized::get));
+                            ignored -> document(this.source, recipe, this.rows.get(id), this.serialized::get));
                     @SuppressWarnings("unchecked")
                     Map<String, Object> menus = (Map<String, Object>) document.get("Recipes");
-                    menus.put(recipe.id(), immutable(menu(recipe, this.serialized::get)));
+                    menus.put(CerAddress.recipe(this.source, recipe.id()).toString(), immutable(menu(recipe, this.serialized::get)));
                     if (this.remaining.merge(id, -1, Integer::sum) == 0) {
                         document.put("Recipes", Collections.unmodifiableMap(new LinkedHashMap<>(menus)));
                         this.documents.put(id, Collections.unmodifiableMap(document));
                     }
                 } else {
-                    this.result = new Prepared(this.source, this.outputFileNames,
+                    this.result = new Prepared(this.source, this.outputFileNames, this.itemAliases,
                             Collections.unmodifiableMap(new LinkedHashMap<>(this.documents)), this.recipes.size());
                     return true;
                 }
             } while (++steps < maxItems && System.nanoTime() - started < budgetNanos);
             if (this.itemIndex == this.items.size() && this.recipeIndex == this.recipes.size()) {
-                this.result = new Prepared(this.source, this.outputFileNames,
+                this.result = new Prepared(this.source, this.outputFileNames, this.itemAliases,
                         Collections.unmodifiableMap(new LinkedHashMap<>(this.documents)), this.recipes.size());
             }
             return this.isComplete();
@@ -215,12 +239,14 @@ public final class RecipeFileExporter {
     public static final class Prepared {
         private final String source;
         private final Map<String, String> outputFileNames;
+        private final Map<String, String> itemAliases;
         private final Map<String, Map<String, Object>> documents;
         private final int recipes;
-        private Prepared(String source, Map<String, String> outputFileNames,
+        private Prepared(String source, Map<String, String> outputFileNames, Map<String, String> itemAliases,
                          Map<String, Map<String, Object>> documents, int recipes) {
             this.source = source;
             this.outputFileNames = Map.copyOf(outputFileNames);
+            this.itemAliases = itemAliases;
             this.documents = documents;
             this.recipes = recipes;
         }
@@ -260,10 +286,23 @@ public final class RecipeFileExporter {
         return target;
     }
 
-    private static Map<String, String> render(Prepared prepared) {
+    private static Map<String, String> render(Prepared prepared, boolean split) {
         Map<String, String> files = new LinkedHashMap<>();
-        prepared.documents.forEach((station, document) ->
-                files.put(uniqueFile(station, prepared.outputFileNames, files), dump(prepared.source, document)));
+        Map<String, String> names = new LinkedHashMap<>();
+        if (!prepared.itemAliases.isEmpty()) {
+            String name = "item-aliases.yml";
+            names.put(name, "item-aliases");
+            files.put(name, dump(prepared.source, Map.of("item-aliases", new java.util.TreeMap<>(prepared.itemAliases))));
+        }
+        prepared.documents.forEach((station, document) -> {
+            String name = uniqueFile(station, prepared.outputFileNames, names);
+            names.put(name, station);
+            if (split) {
+                String scope = prepared.source + "/" + name.substring(0, name.length() - 4);
+                new SplitRecipeExporter(scope).documents(name, document)
+                        .forEach((key, value) -> files.put(key, dump(prepared.source, value)));
+            } else files.put(name, dump(prepared.source, document));
+        });
         return files;
     }
 
@@ -295,6 +334,11 @@ public final class RecipeFileExporter {
         return base.endsWith(".yml") ? base.substring(0, base.length() - 4) : base;
     }
 
+    private static void writeQuery(Map<String, Object> fields, QueryPolicy policy) {
+        fields.put("Query-Recipe", policy.recipe());
+        fields.put("Query-Usage", policy.usage());
+    }
+
     private static String sanitize(String workstation) {
         String path = workstation;
         int separator = path.indexOf(':');
@@ -303,18 +347,27 @@ public final class RecipeFileExporter {
         return sanitized.isBlank() ? "workstation" : sanitized;
     }
 
-    private static Map<String, Object> document(DisplayRecipe first, int rows,
+    private static Map<String, Object> document(String source, DisplayRecipe first, int rows,
                                                  Function<RecipeItem, Map<String, Object>> items) {
         Map<String, Object> root = new LinkedHashMap<>();
-        putTitle(root, first.layout().title() == null ? first.workstation().name() : first.layout().title());
+        if (first.layout().titleTranslations() != null) {
+            root.put("Title", first.layout().titleTranslations().translations());
+        } else {
+            putTitle(root, first.layout().title() == null
+                    ? first.workstation().name() : first.layout().title());
+        }
         root.put("Layout", List.copyOf(transparentLayout(rows)));
         Map<String, Object> station = new LinkedHashMap<>();
-        station.put("id", first.workstation().id());
+        String id = first.workstation().id();
+        station.put("id", CerAddress.station(CerAddress.stationOwner(source, id), id).toString());
         if (first.workstation().name() != null) station.put("name", first.workstation().name());
         if (first.workstation().localizedText() != null) {
             station.put("Name-Translations", first.workstation().localizedText().translations());
         }
         station.put("icon", items.apply(first.workstation().icon()));
+        if (first.workstation().displayIcon() != null) {
+            station.put("display-icon", items.apply(first.workstation().displayIcon()));
+        }
         root.put("Workstation", immutable(station));
         root.put("Recipes", new LinkedHashMap<String, Object>());
         return root;
@@ -329,8 +382,10 @@ public final class RecipeFileExporter {
         options.setAllowUnicode(true);
         options.setSplitLines(false);
         String body = new Yaml(options).dump(root);
-        return "# Generated once from " + source + ". After generation CER reads this file directly.\n"
-                + "# Syntax follows TrMenu's Title/Layout/Icons model; Recipe markers define CER content.\n" + body;
+        return "# CER exported these recipes from " + source + ". CER reads this file directly after export.\n"
+                + "# 此文件由 CER 从来源一次性生成；生成后，CER 直接读取此文件。\n"
+                + "# 使用 Title/Layout/Icons 结构，每个图标通过 Usage 声明用途。\n"
+                + "# The menu uses Title/Layout/Icons. Each icon declares its role with Usage.\n" + body;
     }
 
     private static List<String> transparentLayout(int rows) {
@@ -341,25 +396,35 @@ public final class RecipeFileExporter {
 
     private static Map<String, Object> menu(DisplayRecipe recipe, Function<RecipeItem, Map<String, Object>> items) {
         Map<String, Object> menu = new LinkedHashMap<>();
-        if (recipe.layout().title() != null) putTitle(menu, recipe.layout().title());
+        if (recipe.layout().titleTranslations() != null) menu.put("Title", recipe.layout().titleTranslations().translations());
+        else if (recipe.layout().title() != null) putTitle(menu, recipe.layout().title());
         if (!recipe.description().isEmpty()) menu.put("Description", recipe.description());
         if (recipe.permission() != null) menu.put("Permission", recipe.permission());
-        if (recipe.layout().page() != null) {
-            menu.put("Options", Map.of("Page", recipe.layout().page()));
-        } else if (recipe.layout().nativeUi()) {
-            menu.put("Options", Map.of("Native-UI", true));
-        }
-
         RecipeLayout layout = recipe.layout();
+        Map<String, Object> options = new LinkedHashMap<>();
+        if (layout.page() != null) options.put("Page", layout.page());
+        else if (layout.nativeUi()) options.put("Native-UI", true);
+        DefaultRecipePage preset = DefaultRecipePage.fromLayout(layout);
+        if (preset != null || layout.automatic()) {
+            options.put("Default-Layout", layout.automatic() ? "auto" : preset.id());
+        } else if (!layout.pattern().isEmpty() || recipe.ingredients().stream().anyMatch(i -> i.slot() < 0)
+                || recipe.results().stream().anyMatch(r -> r.slot() < 0)) {
+            // Layout 绑定固定图标；Content-Slots 保留自动槽位，包括无图案页面的自由分配。
+            options.put("Content-Slots", layout.pattern());
+        }
+        if (!options.isEmpty()) menu.put("Options", options);
+
         List<String> rows = transparentLayout(layout.rows());
         Map<String, Object> icons = new LinkedHashMap<>();
         int nextSymbol = 0;
         if (layout.workstationSlot() >= 0) {
             String symbol = nextSymbol(nextSymbol++);
             putControl(rows, layout.workstationSlot(), symbol.charAt(0));
-            Map<String, Object> icon = new LinkedHashMap<>(Map.of("Display", items.apply(recipe.workstation().icon())));
+            Map<String, Object> icon = new LinkedHashMap<>(Map.of("Display",
+                    items.apply(recipe.workstation().recipeIcon())));
             icon.put("Usage", "button");
             icon.put("Button", "workstation");
+            writeQuery(icon, recipe.workstation().query());
             icons.put(symbol, icon);
         }
         if (layout.informationSlot() >= 0) {
@@ -399,10 +464,11 @@ public final class RecipeFileExporter {
         for (int index = 0; index < recipe.ingredients().size(); index++) {
             RecipeIngredient ingredient = recipe.ingredients().get(index);
             String symbol = nextSymbol(nextSymbol++);
-            if (ingredient.slot() >= 0) putControl(rows, ingredient.slot(), symbol.charAt(0));
             Map<String, Object> icon = new LinkedHashMap<>();
+            positionIcon(rows, ingredient.slot(), symbol, icon);
             icon.put("Usage", ingredient.role() == RecipeIngredient.Role.INFO ? "decoration" : "ingredient");
             icon.put("Amount", ingredient.amount());
+            writeQuery(icon, ingredient.query());
             boolean transparentDescription = (recipe.id().startsWith("farmersdelight:special/")
                     || recipe.id().startsWith("farmersdelightpro:special/"))
                     && ingredient.slot() == 4 && ingredient.role() == RecipeIngredient.Role.INFO;
@@ -426,11 +492,12 @@ public final class RecipeFileExporter {
         for (int index = 0; index < recipe.results().size(); index++) {
             RecipeResult result = recipe.results().get(index);
             String symbol = nextSymbol(nextSymbol++);
-            if (result.slot() >= 0) putControl(rows, result.slot(), symbol.charAt(0));
             Map<String, Object> icon = new LinkedHashMap<>();
+            positionIcon(rows, result.slot(), symbol, icon);
             icon.put("Display", items.apply(result.item()));
             icon.put("Usage", "result");
             icon.put("Amount", result.amount());
+            writeQuery(icon, result.query());
             if (result.note() != null && !result.note().isBlank()) icon.put("Note", result.note());
             icons.put(symbol, icon);
         }
@@ -440,8 +507,13 @@ public final class RecipeFileExporter {
     }
 
     private static String nextSymbol(int index) {
-        if (index >= SYMBOLS.length()) throw new IllegalStateException("Recipe has too many icons");
-        return String.valueOf(SYMBOLS.charAt(index));
+        return index < SYMBOLS.length() ? String.valueOf(SYMBOLS.charAt(index)) : "item-" + (index + 1);
+    }
+
+    private static void positionIcon(List<String> rows, int slot, String symbol, Map<String, Object> icon) {
+        if (slot < 0) return;
+        if (symbol.length() == 1) putControl(rows, slot, symbol.charAt(0));
+        else icon.put("Slot", slot);
     }
 
     private static void putControl(List<String> rows, int slot, char symbol) {
@@ -474,7 +546,7 @@ public final class RecipeFileExporter {
 
     private static Map<String, Object> display(String material, String name, List<String> lore, byte[] data) {
         Map<String, Object> display = new LinkedHashMap<>();
-        display.put("Material", material);
+        display.put("Material", CerItemId.format(RecipeItem.of(material)));
         if (name != null) display.put("Name", name);
         if (lore != null) display.put("Lore", lore);
         if (data != null) display.put("Data", data);
@@ -483,9 +555,7 @@ public final class RecipeFileExporter {
 
     private static Map<String, Object> item(RecipeItem item) {
         Map<String, Object> display = new LinkedHashMap<>();
-        display.put("Material", item.id());
-        String inferred = item.id().startsWith("minecraft:") ? "minecraft" : "craftengine";
-        if (!item.provider().equals(inferred)) display.put("Provider", item.provider());
+        display.put("Material", CerItemId.format(item));
         putName(display, item);
         if (item.lore() != null) display.put("Lore", item.lore());
         if (!item.localizedLore().isEmpty()) {
@@ -516,7 +586,7 @@ public final class RecipeFileExporter {
 
     private static Map<String, Object> transparentItem(RecipeItem item) {
         Map<String, Object> display = new LinkedHashMap<>();
-        display.put("Material", "minecraft:air");
+        display.put("Material", CerItemId.format(RecipeItem.of("minecraft:air")));
         putName(display, item);
         if (item.lore() != null) display.put("Lore", item.lore());
         if (!item.localizedLore().isEmpty()) {

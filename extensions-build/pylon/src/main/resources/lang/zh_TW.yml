@@ -1,0 +1,76 @@
+station:
+  prefix: "索塔科技·"
+  crafting: "原版·工作台"
+  smelting: "原版·熔爐"
+  blasting: "原版·高爐"
+  smoking: "原版·煙燻爐"
+  campfire_cooking: "原版·營火"
+  stonecutting: "原版·切石機"
+  smithing: "原版·鍛造台"
+  brewing: "原版·釀造台"
+  biorefinery: 生物精煉廠
+  collimator: 準直器
+  combustion_tower: 燃燒塔
+  condensation_separator: 冷凝分離器
+  fermenter: 發酵槽
+  hydraulic_fracture: 液壓壓裂
+  hydraulic_purification: 液壓淨化
+  oil: 原油抽取
+  crafting_shaped: 工作台（有序合成）
+  crafting_shapeless: 工作台（無序合成）
+  assembling: 裝配台
+  casting: 鑄造台
+  drilling_display: 鑽探
+  forging_display: 鍛造台
+  bloomery_display: 坩堝爐
+  grindstone: 砂輪
+  hammer: 鍛造錘
+  shimmer_altar: 閃耀祭壇
+  melting: 熔化
+  mixing_pot: 混合鍋
+  crucible: 坩堝
+  molding: 模具
+  pipe_bending: 彎管機
+  press: 壓力機
+  smeltery: 冶煉爐
+  kiln: 窯爐
+  fluid_strainer: 流體過濾器
+  table_saw: 臺鋸
+  silo_converter: 筒倉轉換器
+  hydraulic_purifier: 液壓淨化器
+  crude_alloy_furnace: 粗合金爐
+  forming: 成型機
+  boiler_display: 鍋爐
+  gas_turbine: 燃氣渦輪機
+  heat_exchanger: 熱交換器
+note:
+  fluid-units: 流體數量以毫桶（mB）計。
+process:
+  chance: 隨機產出機率 {value}%
+  fluid-batch: 流體按 {value} 倍配比顯示，數量單位為 mB。
+  condensation: 需另供蒸汽和冷卻劑，冷卻劑種類影響分離速度。
+  steam: 基準蒸汽消耗量為 {value} mB/秒
+  coolant: 基準冷卻劑消耗量為 {value} mB/秒
+  oil: 顯示的是每秒最大產油量，實際產量隨開採遞減。
+  energy: 每消耗 1 mB 輸入流體產生 {value} J 能量
+  duration: 加工耗時 {value} 秒
+  rotations: 砂輪需轉動 {value} 圈
+  temperature: 所需溫度為 {value} °C
+  strikes: 需要錘擊 {value} 次
+  minimum-tier: 最低錘具等級為{tier}
+  molding: 需要 {value} 個成型週期
+  enriched-fire: 混合鍋下方需要富集靈魂火。
+  experience: 獲得 {value} 點經驗
+  step: 第 {number} 步，使用{tool} {clicks} 次
+  tool:
+    hammer: 錘子
+    redstone_soldering_iron: 紅石烙鐵
+    screwdriver: 螺絲起子
+  tier:
+    any: 任意
+    wood: 木
+    gold: 金
+    stone: 石
+    iron: 鐵
+    diamond: 鑽石
+    netherite: 獄髓

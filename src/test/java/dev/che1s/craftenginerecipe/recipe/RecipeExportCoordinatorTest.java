@@ -31,9 +31,11 @@ class RecipeExportCoordinatorTest {
         Files.writeString(this.directory.resolve("source/existing.yml"), "preserved");
         List<ExternalRecipeService.ExportReport> results = new ArrayList<>();
         harness.coordinator.export(List.of("source"), true, results::add);
+        assertTrue(harness.coordinator.inProgress(), "file polling must wait for all export checks");
         assertEquals(0, harness.sources.captures);
         assertEquals(1, harness.writer.pending.size());
         harness.pump();
+        assertFalse(harness.coordinator.inProgress());
         assertEquals(0, harness.sources.captures);
         assertEquals(1, results.size());
         assertTrue(results.getFirst().failures().isEmpty());

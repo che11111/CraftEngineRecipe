@@ -1,0 +1,309 @@
+source-label: "{en_US}"
+station.name: "Slimefun · {station}"
+recipe.title: "<white>Slimefun·{station}</white>"
+recipe.station-title: "<white>Slimefun·{station}</white>"
+note.type: "<gray>Recipe type: {type}</gray>"
+note.group: "<gray>Item group: {group}</gray>"
+note.research: "<gray>Research: {research}</gray>"
+note.amount: "<gray>Total required: {amount}</gray>"
+
+workstations:
+  cringlebosses:
+    cringle_summoning_altar: Summoning Altar
+    realix_drop: Mob Drop
+  cultivation:
+    bush_harvest: Bush Harvesting
+    tree_harvest: Tree Harvesting
+    trading_farmer: Villager Trading
+    trading_fletcher: Villager Trading
+    mob: Mob Drop
+    plant_breeding: Plant Breeding
+    vanilla_block_drop: World Drop
+    bucketing: World Drop
+    chopped: Chopped
+    mashed: Mashed
+    blended: Blended
+    sliced: Sliced
+    ground: Ground
+    boiled: Boiled
+    fried: Fried
+    grilled: Grilled
+    finishing: Finishing
+    baking: Baking
+  dynatech:
+    block_drop: Block Drops
+    orechid: Orechid
+    ovening: Coal Coke Oven
+    scooping: Scooping
+  exoticgarden:
+    breaking_grass: Breaking Grass
+    harvest_bush: Harvesting a Bush
+    harvest_tree: Harvesting a Tree
+    kitchen: Kitchen
+  gastronomicon:
+    break: Breaking Blocks
+    culinary_workbench: Culinary Workbench
+    fermenter: Fermenter
+    harvest: Harvesting Crops
+    kill: Mob Drops
+    mill: Mill
+    multi_stove: Multi-Stove
+    refrigerator: Refrigerator
+    trap: Trapping
+  infinityexpansion:
+    infinity_forge: Infinity Workbench
+    mob_data_infuser: Mob Data Infuser
+    singularity_constructor: Singularity Constructor
+    storage_forge: Storage Forge
+  logitech:
+    bug_crafter: Bug Crafter
+    interfaced-craft-table: Forge Workshop
+    interfaced-gride: Forge Workshop
+    interfaced-smith-icon-trim: Forge Workshop
+    interfaced-smith-icon-update: Forge Workshop
+    star_smeltery: Stellar Gold Smeltery
+    vanilla_crafttable: Crafting Table
+  networks:
+    quantum-workbench: Network Quantum Workbench
+  slimetinker:
+    dummy-smeltery-alloy: Tinker's Smeltery
+    dummy-smeltery-molten: Tinker's Smeltery
+    dummy-smeltery: Tinker's Smeltery
+    dummy-table: Tinker's Armour Table
+    dummy-workbench: Tinker's Workbench
+    tinkers-workbench: Tinker's Workbench
+
+# 原生语言包缺少条目时按登记 ID 或原文查找。 / Use registered IDs or original labels for missing native translations.
+supplemental-notes:
+  by-id:
+    researches:
+      extragear:
+        damascus_steel_sword:
+          大马士革钢剑: Damascus Steel Sword
+        reinforced_sword:
+          强化合金剑: Reinforced Alloy Sword
+        solder_sword:
+          焊锡剑: Solder Sword
+        ferrosilicon_sword:
+          硅铁剑: Ferrosilicon Sword
+        hardened_sword:
+          硬化金属剑: Hardened Metal Sword
+        duralumin_sword:
+          硬铝剑: Duralumin Sword
+        corinthian_bronze_sword:
+          科林斯青铜剑: Corinthian Bronze Sword
+        steel_sword:
+          钢剑: Steel Sword
+        steel_armor:
+          钢防具: Steel Armor
+        cobalt_sword:
+          钴剑: Cobalt Sword
+        cobalt_armor:
+          钴防具: Cobalt Armor
+        lead_sword:
+          铅剑: Lead Sword
+        lead_armor:
+          铅防具: Lead Armor
+        copper_sword:
+          铜剑: Copper Sword
+        copper_armor:
+          铜防具: Copper Armor
+        aluminum_sword:
+          铝剑: Aluminum Sword
+        aluminum_armor:
+          铝防具: Aluminum Armor
+        aluminum_bronze_sword:
+          铝青铜剑: Aluminum Bronze Sword
+        aluminum_brass_sword:
+          铝黄铜剑: Aluminum Brass Sword
+        silver_sword:
+          银剑: Silver Sword
+        billon_sword:
+          银铜合金剑: Billon Sword
+        silver_armor:
+          银防具: Silver Armor
+        zinc_sword:
+          锌剑: Zinc Sword
+        zinc_armor:
+          锌防具: Zinc Armor
+        tin_sword:
+          锡剑: Tin Sword
+        tin_armor:
+          锡防具: Tin Armor
+        gilded_iron_sword:
+          镀金铁剑: Gilded Iron Sword
+        magnesium_sword:
+          镁剑: Magnesium Sword
+        magnesium_armor:
+          镁防具: Magnesium Armor
+        nickel_sword:
+          镍剑: Nickel Sword
+        bronze_sword:
+          青铜剑: Bronze Sword
+        brass_sword:
+          黄铜剑: Brass Sword
+      gastronomicon:
+        refridgerator:
+          冰箱: Refrigerator
+        processed_ingredients:
+          加工原材料: Processed Ingredients
+        chefs_hat:
+          厨师帽: Chef's Hat
+        chef_android:
+          厨师机器人: Chef Android
+        fermenter:
+          发酵罐: Fermenter
+        wooden_tools:
+          基础工具: Basic Tools
+        multi_stove:
+          多用炉: Multi-Stove
+        fishing_nets:
+          捕鱼网: Fishing Nets
+        electric_kitchen:
+          电动厨房: Electric Kitchen
+        culinary_workbench:
+          第一步: The First Step
+        grain_mill:
+          谷物磨坊: Grain Mill
+        sickles:
+          采集工具: Gathering Tools
+        steel_tools:
+          钢制工具: Steel Tools
+        traps:
+          陷阱: Traps
+        food:
+          高端美食: Haute Cuisine
+      exoticgarden:
+        kitchen:
+          厨房: Kitchen
+      moretools:
+        crescent_hammer:
+          是个锤子: Not a Hammer
+      cringlebosses:
+        chaos_bosses_research:
+          上帝的言语: Words of God
+          古老的故事: Ancient Tales
+          混沌的脚步声: Footsteps of Chaos
+          灵魂的真理: The Truth of Souls
+          知识的禁果: Forbidden Fruit of Knowledge
+          祖上的手稿: Ancestral Manuscripts
+          遗忘在世间: Forgotten in the World
+    groups:
+      fluffymachines:
+        portable_chargers:
+          便携式充电器: Portable Chargers
+        generators:
+          发电机: Generators
+        multiblocks:
+          多方块结构: Multiblocks
+        tools:
+          工具: Tools
+        wrenches:
+          扳手: Wrenches
+        machines:
+          机器: Machines
+        misc:
+          杂项: Miscellaneous
+        barrels:
+          蓬松箱子: Fluffy Barrels
+        cargo:
+          货运: Cargo
+      dynatech:
+        generators:
+          动力科技   发电机: DynaTech — Generators
+        experimental:
+          动力科技   实验性物品: DynaTech — Experimental Items
+        tools:
+          动力科技   工具: DynaTech — Tools
+        machines:
+          动力科技   机器: DynaTech — Machines
+        apiaries:
+          动力科技   蜂巢: DynaTech — Apiaries
+        resources:
+          动力科技   资源: DynaTech — Resources
+      extragear:
+        items:
+          更多装备: Extra Gear
+      exoticgarden:
+        plants_and_fruits:
+          异域花园   植物与水果: Exotic Garden — Plants and Fruits
+        misc:
+          异域花园   配料与工具: Exotic Garden — Ingredients and Tools
+        food:
+          异域花园   食物: Exotic Garden — Food
+        drinks:
+          异域花园   饮料: Exotic Garden — Drinks
+        magical_crops:
+          异域花园   魔法植物: Exotic Garden — Magical Plants
+      moretools:
+        more_tools_category:
+          更多工具: More Tools
+      hotbarpets:
+        pets:
+          背包宠物: Hotbar Pets
+      networks:
+        materials:
+          合成材料: Crafting Materials
+        network_items:
+          网络物品: Network Items
+        tools:
+          网络管理工具: Network Management Tools
+        network_quantums:
+          量子存储设备: Quantum Storage Devices
+  by-source:
+    groups:
+      cringlebosses:
+        古迹: Relics
+        合成配方: Crafting Recipes
+        寒武: Cambrian
+        混沌: Chaos
+        神圣: Holy
+        罪恶: Sin
+        腐化: Corruption
+      logitech:
+        终章 超越领域: Final Chapter — Beyond the Realm
+        逻辑工艺 基础机器: LogiTech — Basic Machines
+        逻辑工艺 基础材料: LogiTech — Basic Materials
+        逻辑工艺 工具与锻造: LogiTech — Tools and Forging
+        逻辑工艺 快捷机器: LogiTech — Fast Machines
+        逻辑工艺 材料生成与转化: LogiTech — Material Generation and Conversion
+        逻辑工艺 概念奇点工艺: LogiTech — Conceptual Singularities
+        逻辑工艺 电力与能源拓展: LogiTech — Power and Energy
+        逻辑工艺 空间技艺: LogiTech — Spatial Engineering
+        逻辑工艺 谜之领域: LogiTech — Realm of Mysteries
+        逻辑工艺 货运机器: LogiTech — Cargo Machines
+        逻辑工艺 赤石科技: LogiTech — Redstone Technology
+        逻辑工艺 进阶机器: LogiTech — Advanced Machines
+        锻铸工坊 功能单元: Forge Workshop — Functional Units
+        锻铸工坊 增幅组件: Forge Workshop — Amplifier Modules
+      gastronomicon:
+        原料: Raw Ingredients
+        基础机器: Basic Machines
+        工具: Tools
+        电力机器: Electric Machines
+        食物: Food
+      cultivation:
+        副产品: By-Products
+        工具: Tools
+        机器: Machines
+        植物: Plants
+        食物: Food
+      infinityexpansion:
+        无尽基础机器: Basic Machines
+        无尽基础材料: Basic Materials
+        无尽存储: Infinity Storage
+        无尽材料: Infinity Materials
+        无尽高级机器: Advanced Machines
+        生物模拟: Mob Simulation
+      slimetinker:
+        SlimeTinker 占位符: SlimeTinker Placeholders
+        工作站: Workstations
+        工具制作指南: Tool Crafting Guide
+        所有部件: All Parts
+        材料: Materials
+        熔融合金: Molten Alloys
+        熔融金属: Molten Metals
+        特性: Traits
+        部件制作指南: Part Crafting Guide
+        铸件: Casts
+        防具制作指南: Armour Crafting Guide

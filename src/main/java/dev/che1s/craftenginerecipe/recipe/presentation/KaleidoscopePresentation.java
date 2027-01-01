@@ -1,7 +1,11 @@
 package dev.che1s.craftenginerecipe.recipe.presentation;
 
+import dev.che1s.craftenginerecipe.api.DisplayRecipe;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** 与可选 Kaleidoscope 来源扩展共享的核心渲染规则。 */
 public final class KaleidoscopePresentation {
@@ -21,6 +25,37 @@ public final class KaleidoscopePresentation {
                 || ingredient.choices().size() != 1) return false;
         RecipeItem item = ingredient.choices().getFirst();
         return item.provider().equals(INFORMATION_PROVIDER) && item.id().equals("minecraft:paper");
+    }
+
+    /** 仅在高汤锅模板的两个说明槽均为空时填入注意事项。 */
+    public static DisplayRecipe withStockpotInformation(DisplayRecipe recipe) {
+        var layout = recipe.layout();
+        if (!recipe.id().startsWith("kc:fd-stockpot/") || !"kc:stockpot".equals(recipe.workstation().id())
+                || recipe.description().isEmpty() || layout.rows() != 6 || layout.nativeUi()
+                || layout.pattern().isEmpty() || layout.informationSlot() >= 0
+                || layout.symbolAt(INFORMATION_SLOT_LEFT) != ' ' || layout.symbolAt(INFORMATION_SLOT_RIGHT) != ' ') {
+            return recipe;
+        }
+        for (var ingredient : recipe.ingredients()) {
+            if (isNoteSlot(ingredient.slot())) return recipe;
+        }
+        for (var result : recipe.results()) {
+            if (isNoteSlot(result.slot())) return recipe;
+        }
+        for (int control : new int[]{layout.workstationSlot(), layout.previousSlot(), layout.backSlot(), layout.nextSlot()}) {
+            if (isNoteSlot(control)) return recipe;
+        }
+        var ingredients = new ArrayList<>(recipe.ingredients());
+        var marker = List.of(RecipeItem.of(INFORMATION_PROVIDER, "minecraft:paper"));
+        for (int slot : List.of(INFORMATION_SLOT_LEFT, INFORMATION_SLOT_RIGHT)) {
+            ingredients.add(new RecipeIngredient(marker, 1, slot, RecipeIngredient.Role.INFO));
+        }
+        return new DisplayRecipe(recipe.id(), recipe.workstation(), layout, ingredients, recipe.results(),
+                recipe.description(), recipe.permission(), recipe.visibility());
+    }
+
+    private static boolean isNoteSlot(int slot) {
+        return slot == INFORMATION_SLOT_LEFT || slot == INFORMATION_SLOT_RIGHT;
     }
 
     public static String itemNoteKey(String recipeId, RecipeIngredient.Role role) {

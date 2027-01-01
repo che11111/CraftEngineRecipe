@@ -18,30 +18,36 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class RecipeGuiPackTest {
     @Test
     void recipeGuiPacksUseTheSharedFontCanvasAndPreserveSourcePixels() throws Exception {
-        List<Pack> packs = List.of(
-                new Pack("cer_cultivation_gui", "cultivation_gui", new Rectangle(6, 17, 164, 108)),
-                new Pack("cer_api_gui", "default_recipe_gui", new Rectangle(0, 0, 176, 134)));
+        String cultivation = "cer_cultivation_gui";
+        assertEquals(cultivation, this.yaml("resources/" + cultivation + "/pack.yml").getString("namespace"));
+        assertGuiImage(cultivation, this.yaml("resources/" + cultivation + "/configuration/gui.yml"),
+                "cultivation_gui", new Rectangle(6, 17, 164, 108));
 
-        for (Pack pack : packs) {
-            YamlConfiguration metadata = this.yaml("resources/" + pack.id() + "/pack.yml");
-            YamlConfiguration gui = this.yaml("resources/" + pack.id() + "/configuration/gui.yml");
-            String imageId = pack.id() + ":" + pack.image();
-            String texture = "resources/" + pack.id() + "/resourcepack/assets/" + pack.id()
-                    + "/textures/gui/" + pack.image() + ".png";
+        String api = "cer_api_gui";
+        assertEquals(api, this.yaml("resources/" + api + "/pack.yml").getString("namespace"));
+        YamlConfiguration gui = this.yaml("resources/" + api + "/configuration/default_layouts.yml");
+        List<String> shapes = List.of("3x3_1x1", "1x1_3x3", "2x2_2x2", "3x3_3x3",
+                "4x4_4x2", "6x6_1x1", "6x6_2x4");
+        assertEquals(shapes.size(), gui.getConfigurationSection("images").getKeys(false).size());
+        for (String shape : shapes) {
+            assertGuiImage(api, gui, "recipe_default_" + shape, new Rectangle(0, 0, 176, 138));
+        }
+    }
 
-            assertEquals(pack.id(), metadata.getString("namespace"));
-            assertEquals(256, gui.getInt("images." + imageId + ".height"));
-            assertEquals(13, gui.getInt("images." + imageId + ".ascent"));
-            assertEquals(pack.id() + ":gui/" + pack.image() + ".png",
-                    gui.getString("images." + imageId + ".file"));
-
-            try (InputStream input = getClass().getClassLoader().getResourceAsStream(texture)) {
-                assertNotNull(input, texture);
-                BufferedImage image = ImageIO.read(input);
-                assertEquals(256, image.getWidth());
-                assertEquals(256, image.getHeight());
-                assertEquals(pack.visibleBounds(), this.alphaBounds(image));
-            }
+    private void assertGuiImage(String pack, YamlConfiguration gui, String image, Rectangle visibleBounds)
+            throws Exception {
+        String id = "images." + pack + ":" + image;
+        assertEquals(256, gui.getInt(id + ".height"));
+        assertEquals(13, gui.getInt(id + ".ascent"));
+        assertEquals("minecraft:gui", gui.getString(id + ".font"));
+        assertEquals(pack + ":gui/" + image + ".png", gui.getString(id + ".file"));
+        String texture = "resources/" + pack + "/resourcepack/assets/" + pack + "/textures/gui/" + image + ".png";
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream(texture)) {
+            assertNotNull(input, texture);
+            BufferedImage png = ImageIO.read(input);
+            assertEquals(256, png.getWidth());
+            assertEquals(256, png.getHeight());
+            assertEquals(visibleBounds, this.alphaBounds(png), texture);
         }
     }
 
@@ -121,6 +127,25 @@ class RecipeGuiPackTest {
         }
     }
 
+    @Test
+    void defaultRecipeInfoCarrierUsesATransparentSixteenPixelItemModel() throws Exception {
+        YamlConfiguration items = this.yaml("resources/cer_api_gui/configuration/items.yml");
+        String item = "items.cer_api_gui:recipe_info";
+        assertEquals("paper", items.getString(item + ".material"));
+        assertEquals("cer_api_gui:item/recipe_info", items.getString(item + ".model.path"));
+        assertEquals("cer_api_gui:item/recipe_info",
+                items.getString(item + ".model.generation.textures.layer0"));
+
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream(
+                "resources/cer_api_gui/resourcepack/assets/cer_api_gui/textures/item/recipe_info.png")) {
+            assertNotNull(input);
+            BufferedImage image = ImageIO.read(input);
+            assertEquals(16, image.getWidth());
+            assertEquals(16, image.getHeight());
+            assertEquals(new Rectangle(), this.alphaBounds(image));
+        }
+    }
+
     private Rectangle alphaBounds(BufferedImage image) {
         int minX = image.getWidth();
         int minY = image.getHeight();
@@ -146,5 +171,4 @@ class RecipeGuiPackTest {
         }
     }
 
-    private record Pack(String id, String image, Rectangle visibleBounds) {}
 }

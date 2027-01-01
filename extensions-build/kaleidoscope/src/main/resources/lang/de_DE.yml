@@ -1,8 +1,14 @@
-# Generated de_DE translation from en_US.yml.
+# 依据 en_US.yml 生成 de_DE 翻译。 / Generated de_DE translation from en_US.yml.
 accurate.title: Kaleidoskop-Kochen·Präzise Verarbeitung
 accurate.weight_note: Eine Kandidatenausgabe wird nach relativer Gewichtung ausgewählt; Gewichte sind keine Prozentangaben.
+cookbook.exact.title: Kaleidoskop-Kochen·Feste Mengen
+cookbook.exact.input: Wähle pro Feld eine Zutat und gib die angezeigte Menge hinzu.
+cookbook.proportional.title: Kaleidoskop-Kochen·Mischverhältnis
+cookbook.proportional.input: Wähle für jedes Feld eine andere Zutat. Die idealen Mengen hängen vom Startwert der Welt ab.
+cookbook.proportional.yield: Angezeigt wird die Grundmenge. Höhere Qualität kann mehr Portionen ergeben.
 flex.title: Kaleidoskop-Kochen·Dynamisches Kochen
 flex.ratio_note: Die Zutatenmengen stellen das ideale Verhältnis dar; Tatsächliche Mengen können die Ausgabemenge und -qualität verändern.
+flex.seed_ratio: Die angezeigten Mengen dienen zur Rezeptzuordnung. Die idealen Mengen hängen vom Startwert der Welt ab.
 flex.output_note: Die Basisausgabe wird angezeigt; Qualitätsnamen, Überlieferungen und Lebensmitteleffekte werden durch das tatsächliche Kochen bestimmt.
 flex.no_container: Von Hand sammeln; kein Behälter erforderlich.
 flex.container: Halten Sie einen Behälter und klicken Sie mit der rechten Maustaste auf den Topf, um die Ausgabe einzusammeln.
@@ -10,9 +16,10 @@ flex.liquid_item: 'Zulässiger Brühentyp: {liquid}'
 flex.equivalent_foods: Entsprechend den aktuellen Zutatengruppen von Kaleidoskop sind gleichwertige Zutaten zulässig.
 flex.allowed_foods: Die öffentliche Kaleidoskop-API registriert zusätzlich {count} kompatible Gegenstände für diese Station.
 flex.registered_soup_bases: Die öffentliche Kaleidoskop-API registriert {count} verfügbare Suppenbasen.
-flex.seasonings: Gewürze sind erlaubt; Sie nehmen nicht an der Idealverhältnis-Qualitätsberechnung teil.
+flex.seasonings: Du kannst Gewürze hinzufügen. Sie haben keinen Einfluss auf die Qualität.
 flex.quality_ratio: Je näher man dem idealen Verhältnis kommt, desto höher ist die Qualität.
 flex.extra_penalty: Die Zugabe zu vieler nicht verwandter Zutaten verringert die Qualität.
+flex.no_extras: Verwende nur die im Rezept angegebenen Zutaten.
 flex.any_liquid: Jede Brühe ist erlaubt.
 flex.allowed_liquid: 'Zulässige Flüssigkeit: {liquid}'
 flex.heat_oil: Normalerweise sind Hitze und Öl erforderlich; Andere Plugins können die Kochbedingungen ändern.
@@ -37,6 +44,14 @@ unit.tick: ' Zecken'
 unit.round: ' Runden'
 unit.times: ' Zeiten'
 station.prefix: 'Kaleidoskop-Kochen·'
+station.grill: Zünde den Grill an, trage Öl auf und wende die Spieße viermal. Würze sie anschließend.
+station.oil_press: Presse mit einem Amboss. Das Öl fließt in Behälter in der Nähe.
+station.shaker: Schüttle den Cocktailshaker und lass zwischen Tick {start} und Tick {end} los.
+station.threading: Halte einen Stock in der Nebenhand und spieße die Zutaten mit der Haupthand der Reihe nach auf.
+station.pressing_tub: Zertritt die Zutaten. Jede ergibt {amount} mB Saft. Ab 1000 mB kannst du einen leeren Eimer füllen.
+station.barrel: Gib {amount} mB Flüssigkeit und die Zutaten hinein. Schließe den Deckel zum Gären und zapfe danach das Getränk ab. Die Zutatenmenge bestimmt die Ausbeute.
+station.freezer: Fülle {amount} mB {fluid} ein und lasse die Flüssigkeit {ticks} Ticks lang gefrieren.
+station.star_dust: Nimm das Nethersternpulver im Inventar auf und klicke mit der rechten Maustaste auf den Gegenstand, den du aufwerten möchtest.
 processing.value: '{label}: {value}{unit}'
 processing.inherited: '{label}: übernimmt den Standardwert der Appliance (0 bedeutet nicht sofort)'
 appliance.pot: Wok
@@ -46,3 +61,11 @@ appliance.shawarma: Shawarma-Grill
 appliance.millstone: Mühlstein
 appliance.chopping_board: Schneidebrett
 appliance.teapot: Teekanne
+appliance.grill: Grill
+appliance.shaker: Cocktailshaker
+appliance.oil_press: Ölpresse
+appliance.threading: Aufspießen
+appliance.pressing_tub: Kelterbottich
+appliance.barrel: Gärfass
+appliance.freezer: Gefriertruhe
+appliance.star_dust: Nethersternpulver

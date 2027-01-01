@@ -1,5 +1,6 @@
 package dev.che1s.craftenginerecipe.config;
 
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.IOException;
@@ -14,6 +15,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -46,11 +48,19 @@ public final class NavigationPersistence implements AutoCloseable {
     }
 
     public synchronized CompletableFuture<Void> write(Path target, Supplier<YamlConfiguration> snapshot) {
+        return this.enqueue(target, false, ignored -> snapshot.get());
+    }
+
+    synchronized CompletableFuture<Void> update(Path target, UnaryOperator<YamlConfiguration> edit) {
+        return this.enqueue(target, true, edit);
+    }
+
+    private CompletableFuture<Void> enqueue(Path target, boolean loadCurrent, UnaryOperator<YamlConfiguration> edit) {
         if (this.closed) return CompletableFuture.failedFuture(new IllegalStateException("Navigation persistence is closed"));
         CompletableFuture<Void> result = this.tail.handle((ignored, error) -> null).thenRunAsync(() -> {
             try {
-                writeYaml(snapshot.get(), target);
-            } catch (IOException | RuntimeException error) {
+                writeYaml(edit.apply(loadCurrent ? readYaml(target) : null), target);
+            } catch (IOException | InvalidConfigurationException | RuntimeException error) {
                 this.logger.log(Level.SEVERE, "Cannot save navigation configuration " + target, error);
                 throw new CompletionException(error);
             }
@@ -83,7 +93,13 @@ public final class NavigationPersistence implements AutoCloseable {
         }
     }
 
-    private static void writeYaml(YamlConfiguration yaml, Path target) throws IOException {
+    static YamlConfiguration readYaml(Path target) throws IOException, InvalidConfigurationException {
+        YamlConfiguration yaml = new YamlConfiguration();
+        if (Files.isRegularFile(target)) yaml.load(target.toFile());
+        return yaml;
+    }
+
+    static void writeYaml(YamlConfiguration yaml, Path target) throws IOException {
         Path parent = target.toAbsolutePath().getParent();
         Files.createDirectories(parent);
         if (Files.isRegularFile(target)) {

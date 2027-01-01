@@ -1,0 +1,6 @@
+images:
+  cer_trade_gui:recipe_villager_trade:
+    file: cer_trade_gui:gui/recipe_villager_trade.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

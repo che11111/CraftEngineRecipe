@@ -1,0 +1,5 @@
+author: CraftEngineRecipe,che1s
+version: 1.0.4
+description: Mekanized recipe displays for CraftEngineRecipe
+namespace: cer_mekanized
+enable: true

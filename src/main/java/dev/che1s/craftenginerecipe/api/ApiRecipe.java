@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
  * 不会注册可执行合成逻辑。</p>
  */
 public record ApiRecipe(String id, ApiItem workstation, List<ApiItem> ingredients,
-                        List<ApiItem> results, ApiNote note) {
+                        List<ApiItem> results, ApiNote note, RecipeLayout layout) {
     private static final Pattern RECIPE_ID = Pattern.compile("[a-z0-9/._-]+");
 
     public ApiRecipe {
@@ -32,6 +32,18 @@ public record ApiRecipe(String id, ApiItem workstation, List<ApiItem> ingredient
         if (results.stream().anyMatch(Objects::isNull)) {
             throw new IllegalArgumentException("results must not contain null");
         }
+    }
+
+    public ApiRecipe(String id, ApiItem workstation, List<ApiItem> ingredients, List<ApiItem> results, ApiNote note) {
+        this(id, workstation, ingredients, results, note, null);
+    }
+
+    public ApiRecipe withLayout(RecipeLayout layout) {
+        return new ApiRecipe(id, workstation, ingredients, results, note, layout);
+    }
+
+    public ApiRecipe withTemplate(DefaultRecipePage template) {
+        return withLayout(template == null ? null : template.layout(null, null, false));
     }
 
     public ApiRecipe(String id, ApiItem workstation, List<ApiItem> ingredients, List<ApiItem> results) {

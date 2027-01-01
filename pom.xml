@@ -6,7 +6,7 @@
 
     <groupId>dev.che1s</groupId>
     <artifactId>craftenginerecipe</artifactId>
-    <version>1.2.0-alpha6</version>
+    <version>1.2.0-alpha17</version>
     <packaging>jar</packaging>
     <name>CraftEngineRecipe</name>
     <description>基于 CraftEngine 物品的高级配方浏览器（常驻分类栏 + 搜索）</description>
@@ -15,13 +15,13 @@
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <!-- The default build targets Minecraft 26.2. Select exactly one mc-* profile for other versions. -->
-        <mc.label>26.2</mc.label>
-        <!-- The real minimum API, also used by Modrinth to infer Minecraft versions. -->
-        <mc.api.version>26.2</mc.api.version>
-        <paper.version>26.2.build.132-stable</paper.version>
-        <craftengine.version>26.8.1</craftengine.version>
-        <invui.version>2.3.2</invui.version>
+        <!-- 默认构建面向 Minecraft 26.4.1。其他版本应选择一个对应的 mc-* 配置。 / The default build targets Minecraft 26.4.1. Select exactly one mc-* profile for other versions. -->
+        <mc.label>26.4.1</mc.label>
+        <!-- 实际支持的最低 API 版本，也供 Modrinth 推断 Minecraft 兼容版本。 / The real minimum API, also used by Modrinth to infer Minecraft versions. -->
+        <mc.api.version>26.4.1</mc.api.version>
+        <paper.version>26.4.1.build.90-beta</paper.version>
+        <craftengine.version>26.12.1</craftengine.version>
+        <invui.version>2.6.0</invui.version>
         <invui.artifact>invui</invui.artifact>
         <inventoryframework.version>0.12.2</inventoryframework.version>
         <platform.menuLibrary>InvUI ${invui.version}</platform.menuLibrary>
@@ -204,6 +204,28 @@
                 </dependency>
             </dependencies>
         </profile>
+        <profile>
+            <id>mc-26.4.1</id>
+            <properties>
+                <mc.label>26.4.1</mc.label>
+                <mc.api.version>26.4.1</mc.api.version>
+                <paper.version>26.4.1.build.90-beta</paper.version>
+                <invui.version>2.6.0</invui.version>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>xyz.xenondevs.invui</groupId>
+                    <artifactId>${invui.artifact}</artifactId>
+                    <version>${invui.version}</version>
+                    <exclusions>
+                        <exclusion>
+                            <groupId>org.jetbrains</groupId>
+                            <artifactId>annotations</artifactId>
+                        </exclusion>
+                    </exclusions>
+                </dependency>
+            </dependencies>
+        </profile>
     </profiles>
 
     <build>
@@ -276,7 +298,7 @@
                         </goals>
                         <configuration>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
-                            <!-- 版本桥通过运行时选择，不能按静态引用裁剪。 -->
+                            <!-- 版本桥通过运行时选择，不能按静态引用裁剪。 / Version bridges are selected at runtime and must survive static dependency minimization. -->
                             <minimizeJar>false</minimizeJar>
                             <artifactSet>
                                 <excludes>

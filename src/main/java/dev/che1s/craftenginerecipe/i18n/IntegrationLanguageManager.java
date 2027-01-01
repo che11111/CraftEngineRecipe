@@ -14,7 +14,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
-import java.util.function.Function;
 import java.util.logging.Logger;
 
 /**
@@ -27,18 +26,16 @@ public final class IntegrationLanguageManager {
     private static final List<String> LOCALES = LanguageManager.supportedLocales();
     private static final List<String> SOURCES = List.of(
             "craftengine", "farmersdelight", "trailandtalesdelight", "kaleidoscope",
-            "customcrops", "cultivation", "minecraft", "private_alchemy");
+            "customcrops", "cultivation", "minecraft");
     private final Path directory;
-    private final Function<String, InputStream> resources;
     private final Logger logger;
     private volatile BiFunction<String, String, InputStream> extensionResources = (source, locale) -> null;
     private volatile Map<String, Map<String, Map<String, Object>>> activeByLocale = Map.of();
     private volatile String locale = "en_US";
     private volatile List<String> sources = SOURCES;
 
-    public IntegrationLanguageManager(Path dataFolder, Function<String, InputStream> resources, Logger logger) {
-        this.directory = dataFolder.resolve("lang/integrations");
-        this.resources = resources;
+    public IntegrationLanguageManager(Path dataFolder, Logger logger) {
+        this.directory = dataFolder;
         this.logger = logger;
     }
 
@@ -110,13 +107,11 @@ public final class IntegrationLanguageManager {
     }
 
     private Path prepare(String source, String locale) {
-        String relative = "lang/integrations/" + source + "/" + locale + ".yml";
-        Path file = this.directory.resolve(source).resolve(locale + ".yml");
-        InputStream bundled = this.resources.apply(relative);
-        if (bundled == null) bundled = this.extensionResources.apply(source, locale);
-        try (InputStream input = bundled) {
-            if (input == null) return null;
+        Path file = this.directory.resolve("extdata").resolve(source).resolve("lang").resolve(locale + ".yml");
+        try (InputStream input = this.extensionResources.apply(source, locale)) {
+            if (input == null && !Files.isRegularFile(file)) return null;
             Files.createDirectories(file.getParent());
+            if (input == null) return file;
             // 与主语言文件相同：升级时补齐新键，但保留服主已经修改的文本。
             YamlDefaultsUpdater.update(file, input);
             return file;

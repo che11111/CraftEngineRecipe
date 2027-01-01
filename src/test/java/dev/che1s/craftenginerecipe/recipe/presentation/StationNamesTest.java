@@ -19,8 +19,9 @@ class StationNamesTest {
     @Test
     void resolvesKnownWorkstationsInBothSupportedLanguages() {
         LanguageManager language = new LanguageManager(this.root,
-                this::resource,
+                getClass().getClassLoader()::getResourceAsStream,
                 Logger.getAnonymousLogger());
+        language.setExtensionLanguageResources(this::resource);
         language.load("zh_CN");
         var chinese = language.view("zh_CN");
         var english = language.view("en_US");
@@ -35,30 +36,15 @@ class StationNamesTest {
                 "farmersdelight:addon/barbequesdelight_3agrilling", english, ""));
     }
 
-    private InputStream resource(String resource) {
-        Map<String, String> extensionModules = Map.of(
-                "cultivation", "minecraft-cultivation",
-                "kaleidoscope", "kaleidoscope",
-                "farmersdelight", "farmersdelight");
-        String prefix = "lang/integrations/";
-        if (resource.startsWith(prefix)) {
-            String remainder = resource.substring(prefix.length());
-            int separator = remainder.indexOf('/');
-            if (separator > 0) {
-                String module = extensionModules.get(remainder.substring(0, separator));
-                if (module != null) {
-                    Path file = Path.of("extensions-build", module, "src/main/resources/lang",
-                            remainder.substring(separator + 1));
-                    if (java.nio.file.Files.isRegularFile(file)) {
-                        try {
-                            return java.nio.file.Files.newInputStream(file);
-                        } catch (IOException error) {
-                            throw new UncheckedIOException(error);
-                        }
-                    }
-                }
-            }
+    private InputStream resource(String source, String locale) {
+        String module = Map.of("cultivation", "minecraft-cultivation", "kaleidoscope", "kaleidoscope",
+                "farmersdelight", "farmersdelight").get(source);
+        if (module == null) return null;
+        Path file = Path.of("extensions-build", module, "src/main/resources/lang", locale + ".yml");
+        try {
+            return java.nio.file.Files.newInputStream(file);
+        } catch (IOException error) {
+            throw new UncheckedIOException(error);
         }
-        return getClass().getClassLoader().getResourceAsStream(resource);
     }
 }

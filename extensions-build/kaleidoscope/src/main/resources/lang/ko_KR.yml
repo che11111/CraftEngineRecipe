@@ -1,8 +1,14 @@
-# Generated ko_KR translation from en_US.yml.
+# 依据 en_US.yml 生成 ko_KR 翻译。 / Generated ko_KR translation from en_US.yml.
 accurate.title: 만화경 요리·정밀 가공
 accurate.weight_note: 하나의 후보 출력은 상대적 가중치에 따라 선택됩니다. 가중치는 백분율이 아닙니다.
+cookbook.exact.title: 만화경 요리·정량 요리
+cookbook.exact.input: 칸마다 재료를 하나씩 골라 표시된 양만큼 넣으세요.
+cookbook.proportional.title: 만화경 요리·비율 요리
+cookbook.proportional.input: 칸마다 서로 다른 재료를 고르세요. 최적의 분량은 월드 시드에 따라 달라집니다.
+cookbook.proportional.yield: 기본 분량입니다. 품질이 높으면 더 많이 만들 수 있습니다.
 flex.title: 만화경 요리·다이나믹 요리
 flex.ratio_note: 성분의 양은 이상적인 비율을 나타냅니다. 실제 금액은 출력 수량과 품질을 변경할 수 있습니다.
+flex.seed_ratio: 표시된 양은 레시피를 판별하는 데 쓰입니다. 최적의 분량은 월드 시드에 따라 달라집니다.
 flex.output_note: 기본 출력이 표시됩니다. 품질 이름, 지식, 음식 효과는 실제 요리에 따라 결정됩니다.
 flex.no_container: 손으로 모으십시오. 컨테이너가 필요하지 않습니다.
 flex.container: 용기를 잡고 냄비를 마우스 오른쪽 버튼으로 클릭하여 결과물을 수집합니다.
@@ -10,9 +16,10 @@ flex.liquid_item: '허용되는 국물 유형: {liquid}'
 flex.equivalent_foods: 만화경의 현재 성분 그룹에 따라 동등한 성분이 허용됩니다.
 flex.allowed_foods: Kaleidoscope 공개 API에는 이 작업대에서 호환되는 아이템이 {count}개 더 등록되어 있습니다.
 flex.registered_soup_bases: Kaleidoscope 공개 API에는 사용 가능한 수프 베이스가 {count}개 등록되어 있습니다.
-flex.seasonings: 조미료는 허용됩니다. 그들은 이상 비율 품질 계산에 참여하지 않습니다.
+flex.seasonings: 양념을 넣을 수 있습니다. 양념은 품질 계산에 포함되지 않습니다.
 flex.quality_ratio: 이상적인 비율에 가까울수록 품질이 높아집니다.
 flex.extra_penalty: 관련 없는 재료를 너무 많이 첨가하면 품질이 저하됩니다.
+flex.no_extras: 레시피에 지정된 재료만 사용할 수 있습니다.
 flex.any_liquid: 어떤 국물이라도 허용됩니다.
 flex.allowed_liquid: '허용되는 액체: {liquid}'
 flex.heat_oil: 일반적으로 열과 오일이 필요합니다. 다른 플러그인은 요리 조건을 수정할 수 있습니다.
@@ -37,6 +44,14 @@ unit.tick: ' 진드기'
 unit.round: ' 라운드'
 unit.times: ' 배'
 station.prefix: '만화경 요리·'
+station.grill: 불을 붙이고 기름을 바른 뒤 꼬치를 네 번 뒤집고 양념하세요.
+station.oil_press: 모루로 누르면 기름이 근처 용기로 흘러 들어갑니다.
+station.shaker: 셰이커를 흔들다가 {start}틱에서 {end}틱 사이에 버튼을 놓으세요.
+station.threading: 보조 손에 막대기를 들고 주로 쓰는 손으로 재료를 순서대로 꿰세요.
+station.pressing_tub: 재료를 밟으면 한 개당 과즙 {amount} mB가 나옵니다. 1000 mB가 모이면 빈 양동이로 퍼내세요.
+station.barrel: 액체 {amount} mB와 재료를 넣고 뚜껑을 닫아 발효시킨 뒤 꼭지를 열어 술을 받으세요. 술의 양은 재료 수에 따라 달라집니다.
+station.freezer: "{fluid} {amount} mB를 넣고 {ticks}틱 동안 얼리세요."
+station.star_dust: 보관함에서 네더의 별 가루를 집어 강화할 아이템을 우클릭하세요.
 processing.value: '{label}: {value}{unit}'
 processing.inherited: '{label}: 어플라이언스 기본값을 상속합니다(0은 즉시를 의미하지 않음).'
 appliance.pot: 웍
@@ -46,3 +61,11 @@ appliance.shawarma: 샤와마 그릴
 appliance.millstone: 맷돌
 appliance.chopping_board: 도마
 appliance.teapot: 찻주전자
+appliance.grill: 바비큐 그릴
+appliance.shaker: 칵테일 셰이커
+appliance.oil_press: 착유기
+appliance.threading: 꼬치 꿰기
+appliance.pressing_tub: 착즙통
+appliance.barrel: 발효통
+appliance.freezer: 냉동고
+appliance.star_dust: 네더의 별 가루

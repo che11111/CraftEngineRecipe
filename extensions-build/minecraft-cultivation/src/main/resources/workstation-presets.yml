@@ -1,9 +1,44 @@
-schema: 1
+schema: 2
+folder:
+  id: minecraft
+  icons:
+    - minecraft:crafting_table
+  name:
+    zh_CN: "原版工作站"
+    en_US: "Vanilla Workstations"
+    zh_TW: "原版工作站"
+    ja_JP: "バニラの作業台"
+    ko_KR: "바닐라 작업대"
+    de_DE: "Vanilla-Arbeitsstationen"
+    fr_FR: "Ateliers vanilla"
+    es_ES: "Estaciones vanilla"
+    ru_RU: "Ванильные рабочие станции"
+  lore:
+    zh_CN:
+      - "浏览工作站"
+    en_US:
+      - "Browse workstations"
+    zh_TW:
+      - "瀏覽工作站"
+    ja_JP:
+      - "作業台を表示"
+    ko_KR:
+      - "작업대 둘러보기"
+    de_DE:
+      - "Arbeitsstationen anzeigen"
+    fr_FR:
+      - "Voir les ateliers"
+    es_ES:
+      - "Ver estaciones"
+    ru_RU:
+      - "Показать рабочие станции"
 navigation:
   - id: "minecraft:cultivation"
+  - id: "minecraft:tree_growth"
 presentation:
   station-prefixes:
     - "minecraft:cultivation"
+    - "minecraft:tree_growth"
   styles:
     default:
       remove-spaces: false

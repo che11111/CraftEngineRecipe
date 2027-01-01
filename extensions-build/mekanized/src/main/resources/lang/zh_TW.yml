@@ -1,0 +1,33 @@
+station.enriching: 通用機械·富集倉
+station.crushing: 通用機械·粉碎機
+station.smelting: 通用機械·充能冶煉爐
+station.compressing: 通用機械·鋨壓縮機
+station.combining: 通用機械·融合機
+station.metallurgic_infusing: 通用機械·冶金灌注機
+station.purifying: 通用機械·淨化倉
+station.sawing: 通用機械·精密鋸木機
+station.chemical_conversion: 通用機械·資源轉換
+station.energy_conversion: 通用機械·能量轉換
+station.oxidizing: 通用機械·化學氧化機
+station.chemical_infusing: 通用機械·化學灌注器
+station.injecting: 通用機械·化學壓射室
+station.dissolution: 通用機械·化學溶解室
+station.washing: 通用機械·化學清洗機
+station.crystallizing: 通用機械·化學結晶器
+station.separating: 通用機械·電解分離器
+station.condensing: 通用機械·回旋式氣液轉換機
+station.decondensing: 通用機械·回旋式氣液轉換機
+station.reaction: 通用機械·加壓反應室
+station.centrifuging: 通用機械·同位素離心機
+station.activating: 通用機械·太陽能中子活化器
+station.nucleosynthesizing: 通用機械·反質子核合成器
+station.painting: 通用機械·噴塗機
+station.pigment_extracting: 通用機械·顏料提取機
+station.pigment_mixing: 通用機械·顏料混合機
+station.evaporating: 通用機械·熱力蒸餾控制器
+station.chemical_buckets: 通用機械·化學品桶轉換
+note.duration: 耗時 {ticks} 遊戲刻。
+note.energy: 每刻消耗能量 {amount} J。
+note.resource_cost: 每刻消耗 {amount} {resource}。
+note.extra_output: 額外產物。
+energy: 能量

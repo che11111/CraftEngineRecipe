@@ -1,0 +1,151 @@
+{
+  "copyright": "一部のアイテムアイコンはサードパーティ製プラグインのもので、ページで使用しているテクスチャの一部は CraftEngineRecipe（CER）が提供しています。著作権はそれぞれの原作者に帰属します。CER-Web を設置するには許可が必要です。CER の素材は該当するライセンスの範囲内で使用してください。",
+  "navigation": {
+    "browse": "レシピ一覧",
+    "exhibition": "レシピ展示",
+    "settings": "設定",
+    "previous": "前へ",
+    "next": "次へ",
+    "back": "戻る",
+    "close": "閉じる"
+  },
+  "browser": {
+    "exportImage": "レシピ画像を保存",
+    "exportingImage": "書き出し中…",
+    "exportImageFailed": "レシピ画像を保存できませんでした。もう一度お試しください。",
+    "search": "名前・アイテム ID・レシピで検索",
+    "noMatches": "該当するレシピなし",
+    "recipeCount": "{count} レシピ",
+    "showRecipes": "レシピ",
+    "showUses": "用途",
+    "recipeInfo": "レシピの説明",
+    "preview": "レシピのプレビュー"
+  },
+  "stations": {
+    "directories": "作業台フォルダー",
+    "uncategorized": "未分類",
+    "heading": "作業台",
+    "all": "すべての作業台"
+  },
+  "settings": {
+    "stationLayout": "デスクトップの作業台レイアウト",
+    "stationLayoutHint": "左側レイアウトでは作業台フォルダー・作業台・アイテム・レシピを4列で表示します。画面が狭い場合は上部に横並びで表示します。",
+    "stationLayoutOptions": {
+      "top": "上部に横並び",
+      "sidebar": "左側4列"
+    },
+    "theme": "テーマ",
+    "themeOptions": {
+      "system": "システム設定",
+      "light": "ライトモード",
+      "dark": "ダークモード"
+    },
+    "language": "言語",
+    "sounds": "ゲームの効果音",
+    "fold": "プレイヤーのインベントリを折りたたむ",
+    "foldHint": "256 × 256 のチェスト画像は上端が Y=0 です。Y={from}～{to} の各行（両端を含む {height} px）を折りたたみ、下枠を残します。",
+    "loadFailed": "選択した言語を読み込めませんでした。"
+  },
+  "exhibition": {
+    "totals": {
+      "recipes": "レシピ総数",
+      "stations": "作業台総数",
+      "items": "アイテム総数",
+      "ingredients": "材料の種類",
+      "products": "完成品の種類"
+    },
+    "highlights": {
+      "stations": "レシピの多い作業台",
+      "ingredients": "多くのレシピで使う材料",
+      "products": "作り方の多いアイテム"
+    },
+    "rankings": {
+      "source": "完成品の提供元",
+      "allSources": "すべての提供元",
+      "showTopTen": "上位10件を表示",
+      "showTopThree": "上位3件に戻す",
+      "emptySource": "この提供元には順位付けできる完成品がありません。",
+      "title": "クラフト経路ランキング",
+      "sortBy": {
+        "overall": "総合ランキング",
+        "steps": "全体の製作工程数順",
+        "itemKinds": "アイテムの種類数順",
+        "itemQuantity": "アイテムの総数順",
+        "branches": "分岐数順"
+      },
+      "metrics": {
+        "overall": "総合スコア",
+        "steps": "全体の製作工程数",
+        "itemKinds": "アイテムの種類",
+        "itemQuantity": "アイテム総数",
+        "branches": "分岐数",
+        "depth": "最長経路の工程数"
+      },
+      "product": "完成品",
+      "loading": "集計中…"
+    }
+  },
+  "chain": {
+    "heading": "クラフト経路",
+    "view": "経路を見る",
+    "canvas": "クラフト経路図を開く",
+    "materials": "基本素材",
+    "craftOrder": "作成順",
+    "batches": "{count} 回",
+    "externalInput": "循環のため外部から入手",
+    "noInputs": "消費素材なし",
+    "expandAll": "すべて展開",
+    "collapseAll": "すべて閉じる",
+    "workstations": "作業台のレシピ",
+    "stationNotFound": "この作業台の製作レシピは収録されていません。"
+  },
+  "graph": {
+    "legend": {
+      "title": "グラフの凡例",
+      "ingredient": "破線枠 · 素材",
+      "station": "円形 · 作業台",
+      "product": "実線枠 · レシピ工程と目標アイテム",
+      "stationRecipe": "破線枠 · 作業台の製作レシピ",
+      "dependency": "破線 · レシピで使用する作業台",
+      "flow": "実線 · 素材の流れ・製作結果",
+      "selection": "選択したノードとの関係"
+    },
+    "heading": "合成ツリー",
+    "cut": "枝を切り取る",
+    "restore": "キャンバスを復元",
+    "restoreConfirm": "キャンバス全体を復元し、変更をリセットしますか？",
+    "emptyCanvas": "合成チェーンを切り取りました。「キャンバスを復元」を選ぶとチェーン全体を再表示できます。",
+    "zoomOut": "縮小",
+    "zoomIn": "拡大",
+    "fit": "全体表示",
+    "target": "完成品",
+    "ingredient": "材料",
+    "step": "工程",
+    "viewStep": "この工程のレシピ",
+    "focusTarget": "完成品へ",
+    "fullscreen": "全画面",
+    "exitFullscreen": "全画面を終了",
+    "copyLink": "リンクをコピー",
+    "linkCopied": "コピーしました",
+    "copyManually": "リンクを手動でコピーしてください",
+    "download": "高解像度画像を保存",
+    "downloadFailed": "画像を保存できませんでした。",
+    "station": "作業台",
+    "stationRecipe": "作業台の製作レシピ",
+    "stationLink": "破線：このレシピで使用する作業台"
+  },
+  "itemData": {
+    "heading": "アイテムデータ",
+    "id": "CER アイテム ID",
+    "provider": "提供元",
+    "material": "ベース素材",
+    "model": "アイテムモデル",
+    "durability": "残り耐久値",
+    "enchantments": "エンチャント",
+    "stored": "保存されたエンチャント",
+    "potion": "ベースポーション",
+    "decodedData": "デコード済みのアイテム生データ（Base64）",
+    "loadingData": "アイテムデータを読み込み中…",
+    "unavailable": "アイテムデータを利用できません。"
+  }
+}

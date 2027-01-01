@@ -1,0 +1,429 @@
+# 名称和说明根据指引图标快照的完整 ID 与原文匹配。
+# Match guide icons by their complete snapshot IDs and original text.
+items:
+  slimefun_item:minecraft_3aamethyst_5fshard/3a3487ef874d3b789b079d114b768bbd:
+    source-name: 需求的材料
+    name: <#eb33eb>Required Material
+    source-lore:
+      - 置于锻造台的材料槽位(第3个槽)
+      - 不同的功能单元需求不同的锻造材料
+    lore:
+      - <gray>Place in the smithing material slot (slot 3).
+      - <gray>Each functional unit requires its own smithing material.
+  slimefun_item:minecraft_3abarrel/d70a62969a7b3c21ab488f58d74da0db:
+    source-lore:
+      - 在发酵罐中
+      - 放入指定的工具与容器
+      - 来制作该物品
+    lore:
+      - <gray>In a Fermenter,
+      - <gray>add the specified tools and containers
+      - <gray>to make this item.
+  slimefun_item:minecraft_3ablack_5fconcrete/529c1445849d3d19821cbb2b2848bcb6:
+    source-lore:
+      - ''
+      - 完美的酥脆。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Perfectly crispy.
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3ablast_5ffurnace/df8cbdd7153e3f6baa306543dbdcd705:
+    source-lore:
+      - 在多用炉中
+      - 放入指定的工具与容器
+      - 来制作该物品
+    lore:
+      - <gray>at a Multi-Stove,
+      - <gray>add the specified tools and containers
+      - <gray>to make this item.
+  slimefun_item:minecraft_3abone/f0b844adfec732878dfd457b503f09e8:
+    source-lore:
+      - ''
+      - 精细处理。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Finely ground.
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3abook/1b689714d0be315588d61912bb05f5eb:
+    source-name: 获取方式
+    name: <white>How to Obtain
+    source-lore:
+      - 在末地大部分群系
+      - 或风袭沙丘或蘑菇岛开采
+      - 或者在本附属的矿机中获取
+    lore:
+      - <gray>Mine in most End biomes,
+      - windswept dunes or Mushroom Fields,
+      - <gray>or use this add-on's miner.
+  slimefun_item:minecraft_3abrain_5fcoral_5fblock/4d693ae425c635cb83cdae6616f385a0:
+    source-lore:
+      - ''
+      - 在量子工作台中制作
+      - ''
+      - 机器
+    lore:
+      - ''
+      - <gray>Craft this at a Network Quantum Workbench.
+      - ''
+      - <#e4ed32>Machine
+  slimefun_item:minecraft_3abrick_5fstairs/97cb340ca9c93ec9ac0b3ce9f361c27f:
+    source-name: 砖楼梯 (倒着放)
+    name: <italic>Brick Stairs (Upside Down)
+  slimefun_item:minecraft_3abrown_5fdye/9164a99d3e013b69b0af42c60b8e2816:
+    source-lore:
+      - ''
+      - 破坏方块时有几率掉落。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>May drop when the block is broken.
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3acauldron/51b980b829563e0b98883c3d1525849b:
+    source-lore:
+      - ''
+      - 烫烫烫！
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Hot, hot, hot!
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3acauldron/5d5101ff63453ab39e6d74fda96316d2:
+    source-lore:
+      - 在磨坊中
+      - 放入指定的工具与容器
+      - 来制作该物品
+    lore:
+      - <gray>At a Mill,
+      - <gray>add the specified tools and containers
+      - <gray>to make this item.
+  slimefun_item:minecraft_3acoal_5fore/4c3ea09b4e6839c8b256d1d750b5713d:
+    source-name: 从以下方块掉落：
+    name: '<#ffe89c>Drops from these blocks:'
+    source-lore:
+      - ''
+      - 煤矿石
+      - 铜矿石
+      - 深层煤矿石
+      - 深层铜矿石
+      - 深层钻石矿石
+      - 深层绿宝石矿石
+      - 深层金矿石
+      - 深层铁矿石
+      - 深层青金石矿石
+      - 深层红石矿石
+      - 钻石矿石
+      - 绿宝石矿石
+      - 金矿石
+      - 铁矿石
+      - 青金石矿石
+      - 下界金矿石
+      - 下界石英矿石
+      - 红石矿石
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <#e4ed32>Coal Ore
+      - <#e4ed32>Copper Ore
+      - <#e4ed32>Deepslate Coal Ore
+      - <#e4ed32>Deepslate Copper Ore
+      - <#e4ed32>Deepslate Diamond Ore
+      - <#e4ed32>Deepslate Emerald Ore
+      - <#e4ed32>Deepslate Gold Ore
+      - <#e4ed32>Deepslate Iron Ore
+      - <#e4ed32>Deepslate Lapis Lazuli Ore
+      - <#e4ed32>Deepslate Redstone Ore
+      - <#e4ed32>Diamond Ore
+      - <#e4ed32>Emerald Ore
+      - <#e4ed32>Gold Ore
+      - <#e4ed32>Iron Ore
+      - <#e4ed32>Lapis Lazuli Ore
+      - <#e4ed32>Nether Gold Ore
+      - <#e4ed32>Nether Quartz Ore
+      - <#e4ed32>Redstone Ore
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3acobweb/c22c91deebce39b79e8214e22cb08f67:
+    source-lore:
+      - 通过指定的陷阱抓捕
+      - 以获取该物品
+    lore:
+      - <gray>catch it using the designated trap
+      - <gray>to obtain this item.
+  slimefun_item:minecraft_3acomposter/a89a8430ec33349c95c022bc209b38e6:
+    source-lore:
+      - ''
+      - 捣！捣！捣！
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Mash! Mash! Mash!
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3acrafting_5ftable/038b6e1831c13360bcbe00d066872531:
+    source-lore:
+      - 在烹饪工作台中
+      - 放入指定的工具与容器
+      - 来制作该物品
+    lore:
+      - <gray>At a Culinary Workbench,
+      - <gray>add the specified tools and containers
+      - <gray>to make this item.
+  slimefun_item:minecraft_3acrafting_5ftable/376426fb2f713bcabb650a32d493803c:
+    source-lore:
+      - ''
+      - 万物起源 工作台
+    lore:
+      - ''
+      - '<gold>Where it all begins: the crafting table.'
+  slimefun_item:minecraft_3acrafting_5ftable/cb4f8cf2603937979d71c98d9345e3e5:
+    source-lore:
+      - 该配方需要在
+      - '"锻造合成端口"'
+      - 邻接的工作台中合成
+    lore:
+      - <gray>This recipe requires a station adjacent
+      - <yellow>to a Forging Workshop Crafting Port.
+      - <gray>Craft it in the adjacent crafting table.
+  slimefun_item:minecraft_3adispenser/12e51ecd780f3001b17a1f152263131e:
+    source-name: 发射器 (朝上)
+    name: Dispenser (Facing Up)
+  slimefun_item:minecraft_3adispenser/a5c3723960f03083bfd3c2a7a96a2576:
+    source-name: 发射器 (朝下)
+    name: Dispenser (Facing Down)
+  slimefun_item:minecraft_3afurnace/f44f5cf07fa43248963935336451df5a:
+    source-lore:
+      - ''
+      - 使用厨房的烘培柜台来制作该物品。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Use the kitchen's baking counter to make this item.
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3aglass/90c56a58d70030bab6068d8e47b170bb:
+    source-lore:
+      - ''
+      - 在搅拌机中制作。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Made in a blender.
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3agoat_5fspawn_5fegg/7497cc5aed0d3c5faa916f308633c68c:
+    source-name: 山羊
+    name: <white>Goat
+  slimefun_item:minecraft_3agrindstone/6334191f22cd3dafa60f06fa9871b09f:
+    source-lore:
+      - 该配方需要在
+      - '"锻造合成端口"'
+      - 邻接的砂轮中进行
+    lore:
+      - <gray>This recipe requires a station adjacent
+      - <yellow>to a Forging Workshop Crafting Port.
+      - <gray>Process it in the adjacent grindstone.
+  slimefun_item:minecraft_3aguardian_5fspawn_5fegg/3456dffdc19b37c6b5b26f987f9dbd5c:
+    source-name: 守卫者
+    name: <white>Guardian
+  slimefun_item:minecraft_3airon_5fbars/7b97f92429b03eb396e6dc27576ad30c:
+    source-name: 捕鱼网
+    name: <#aaaaff>Fishing Net
+  slimefun_item:minecraft_3airon_5fblock/8ab50d8cd9e4328daa928e1a051be070:
+    source-lore:
+      - 在冰箱中
+      - 放入指定的工具与容器
+      - 来制作该物品
+    lore:
+      - <gray>in a Refrigerator,
+      - <gray>add the specified tools and containers
+      - <gray>to make this item.
+  slimefun_item:minecraft_3airon_5fhoe/38b6574d8f9e31d2b1126100aff8f15b:
+    source-lore:
+      - 收获指定的作物
+      - 以获取该物品
+    lore:
+      - <gray>harvest the indicated crop
+      - <gray>to obtain this item.
+  slimefun_item:minecraft_3airon_5fpickaxe/e216b49160ab39738dc6cd8fe2781b95:
+    source-lore:
+      - 破坏指定的方块
+      - 以获取该物品
+    lore:
+      - <gray>Break the indicated block
+      - <gray>to obtain this item.
+  slimefun_item:minecraft_3airon_5fsword/7d76779d46c932faa9fb0bdf9351204b:
+    source-lore:
+      - 击杀指定的生物
+      - 有几率掉落该物品
+    lore:
+      - <gray>kill the indicated mob
+      - <gray>for a chance to obtain this item.
+  slimefun_item:minecraft_3airon_5fsword/f574d8b8ac5438eea1b124972754ea7c:
+    source-lore:
+      - ''
+      - 用刀来切碎！
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Chop it with a knife!
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3alily_5fof_5fthe_5fvalley/c59a1f18be4e3964ae1d3f47ec924579:
+    source-name: 杀死神圣生物
+    name: <dark_purple>Kill a Holy Mob
+  slimefun_item:minecraft_3anetherite_5fsword/32802e1466bd3fab8b15b35fab760b25:
+    source-name: 生物掉落物
+    name: <aqua>Mob Drops
+    source-lore:
+      - ''
+      - 杀死腐败生物
+    lore:
+      - ''
+      - <red>Kill a corrupted mob.
+  slimefun_item:minecraft_3anetherite_5fsword/9b09ce23cd6530dea24755239ed2571a:
+    source-name: 支持的工具
+    name: <#eb33eb>Compatible Tool
+    source-lore:
+      - 置于锻造台的工具槽位(第2个槽)
+      - 不同的功能单元有不同的支持工具范围
+    lore:
+      - <gray>Place in the smithing tool slot (slot 2).
+      - <gray>Each functional unit supports different tools.
+  slimefun_item:minecraft_3anetherite_5fsword/bebace3c80f031628638483ddc17e00b:
+    source-name: 装配了功能单元的工具
+    name: <#eb33eb>Tool with a Functional Unit Installed
+    source-lore:
+      - 置于砂轮的上方槽位
+    lore:
+      - <gray>Place in the upper slot of the grindstone.
+  slimefun_item:minecraft_3anetherite_5fupgrade_5fsmithing_5ftemplate/3435fdb99f773fa1a9d5943987924bc2:
+    source-name: 任一功能单元
+    name: <#eb33eb>Any Functional Unit
+    source-lore:
+      - 置于锻造台的模板槽位(第1个槽)
+    lore:
+      - <gray>Place in the smithing template slot (slot 1).
+  slimefun_item:minecraft_3anetherite_5fupgrade_5fsmithing_5ftemplate/9139fd20af063d38a2205a66d2dcb527:
+    source-name: 需要卸载的功能单元类型
+    name: <#eb33eb>Type of Functional Unit to Remove
+    source-lore:
+      - 置于砂轮的下方槽位
+    lore:
+      - <gray>Place in the lower slot of the grindstone.
+  slimefun_item:minecraft_3aoak_5fleaves/33ee1c796575310dadf0e6681814bf16:
+    source-lore:
+      - ''
+      - 通过种植特定树木获得
+    lore:
+      - ''
+      - Grow the indicated tree to obtain this item.
+  slimefun_item:minecraft_3aoak_5fleaves/9296fcc1d05a3250a5cef01715f2f60a:
+    source-lore:
+      - ''
+      - 通过种植特定灌木丛获得
+    lore:
+      - ''
+      - Grow the indicated bush to obtain this item.
+  slimefun_item:minecraft_3apiston/71e4b3647f203386b8c056438777b512:
+    source-name: 活塞 (朝上)
+    name: Piston (Facing Up)
+  slimefun_item:minecraft_3apolished_5fblackstone/0ee85a63f9f33a568d2fac1e7411cc59:
+    source-lore:
+      - ''
+      - 鲜嫩多汁。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Tender and juicy.
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3apolished_5fdiorite/8717743e3aa9363686e75d30fcaf537b:
+    source-lore:
+      - ''
+      - 使用厨房的上菜柜台来制作该物品。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Use the kitchen's serving counter to finish this item.
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3asalmon_5fspawn_5fegg/39ca1728137e32cda8bf3f7eb39cab25:
+    source-name: 鲑鱼
+    name: <white>Salmon
+  slimefun_item:minecraft_3ashears/f3caf7fec3933d559b69a438788b6735:
+    source-lore:
+      - ''
+      - 如此薄而细腻。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>Sliced thin and delicate.
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3askeleton_5fskull/9a34bc9abef1359c92e2e460f14c1b26:
+    source-name: 从以下生物掉落：
+    name: '<#ffe89c>Drops from these mobs:'
+    source-lore:
+      - ''
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - ''
+      - <#e4ed32>Crafting recipe
+  slimefun_item:minecraft_3asmithing_5ftable/c23e77ef92ca3e86b2afbb9df2af8f87:
+    source-lore:
+      - 该配方需要在
+      - '"锻造合成端口"'
+      - 邻接的锻造台中升级
+    lore:
+      - <gray>This recipe requires a station adjacent
+      - <yellow>to a Forging Workshop Crafting Port.
+      - <gray>Upgrade it at the adjacent smithing table.
+  slimefun_item:minecraft_3asmithing_5ftable/e7b42401291c3bb2a001dfdec14e8200:
+    source-lore:
+      - 该配方需要在
+      - '"锻造合成端口"'
+      - 邻接的锻造台中强化
+    lore:
+      - <gray>This recipe requires a station adjacent
+      - <yellow>to a Forging Workshop Crafting Port.
+      - <gray>Enhance it at the adjacent smithing table.
+  slimefun_item:minecraft_3asquid_5fspawn_5fegg/a3dbb60c683839cc95c8833ceb48027c:
+    source-name: 鱿鱼
+    name: <white>Squid
+  slimefun_item:minecraft_3atrident/ac5bcba5c56b3074b6a56476064b4bca:
+    source-name: 杀死寒武生物
+    name: <dark_purple>Kill a Cambrian Mob
+  slimefun_item:minecraft_3awither_5frose/de2dca6040c030cabb0e7ee9177fd9d1:
+    source-name: 杀死失魂生物
+    name: <dark_purple>Kill a Lost Soul Mob
+  slimefun_item:minecraft_3azombie_5fhead/4b50733dae013452bf4af8b2b299e35f:
+    source-lore:
+      - ''
+      - 该物品有几率从指定生物掉落。
+      - ''
+      - 合成配方
+    lore:
+      - ''
+      - <gray>This item may drop from the specified mob.
+      - ''
+      - <#e4ed32>Crafting recipe

@@ -1,4 +1,9 @@
-schema: 1
+schema: 2
+folder:
+  id: farmersdelight
+  icons:
+    - farmersdelight:cooking_pot
+    - minecraft:cauldron
 navigation:
   - id: "farmersdelight:cooking_pot"
   - id: "farmersdelight:cutting_board"

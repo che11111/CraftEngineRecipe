@@ -39,9 +39,23 @@ class TrailTalesDelightExtensionTest {
                         new InputStreamReader(input, StandardCharsets.UTF_8));
                 String title = yaml.getString("station.title");
                 assertNotNull(title, resource);
-                assertTrue(title.startsWith("Trail & Tales Delight·"), title);
+                switch (locale) {
+                    case "zh_CN" -> assertEquals("樱途旅事·陶锅", title);
+                    case "zh_TW" -> assertEquals("櫻途旅事·陶鍋", title);
+                    default -> assertTrue(title.startsWith("Trail & Tales Delight·"), title);
+                }
             }
         }
+    }
+
+    @Test
+    void replacesTheDetailTitleAndPreservesTheNativeArtwork() {
+        var background = Component.text("丞").font(net.kyori.adventure.key.Key.key("farmersdelight:custom"));
+        var original = Component.empty().append(background)
+                .append(Component.translatable("trailandtales_delight.recipe.detail_title"));
+        var result = TrailTalesDelightRecipeSource.withStationTitle(original, "樱途旅事·陶锅");
+        assertEquals(background, result.children().getFirst());
+        assertEquals(Component.text("樱途旅事·陶锅"), result.children().getLast());
     }
 
     @Test
@@ -96,6 +110,11 @@ class TrailTalesDelightExtensionTest {
                     categoryYaml.getMapList("presets").getFirst().get("id"));
             assertEquals("player",
                     categoryYaml.getMapList("presets").getFirst().get("visibility"));
+            assertEquals("farmersdelight", categoryYaml.getMapList("presets").getFirst().get("folder"));
+            assertEquals("farmersdelight", workstationYaml.getString("folder.id"));
+            assertEquals("farmersdelight:cooking_pot", workstationYaml.getStringList("folder.icons").getFirst());
+            assertEquals(List.of("trailandtalesdelight:"),
+                    workstationYaml.getStringList("presentation.station-prefixes"));
             assertEquals("trailandtalesdelight:pottery_cooking_pot",
                     workstationYaml.getMapList("navigation").getFirst().get("id"));
         }

@@ -1,0 +1,180 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/TheBusyBiscuit/ExtraGear
+items:
+  ALUMINUM_BOOTS:
+    source-name: 铝靴子
+    name: Aluminum Boots
+  ALUMINUM_BRASS_SWORD:
+    source-name: 铝黄铜剑
+    name: Aluminum Brass Sword
+  ALUMINUM_BRONZE_SWORD:
+    source-name: 铝青铜剑
+    name: Aluminum Bronze Sword
+  ALUMINUM_CHESTPLATE:
+    source-name: 铝胸甲
+    name: Aluminum Chestplate
+  ALUMINUM_HELMET:
+    source-name: 铝头盔
+    name: Aluminum Helmet
+  ALUMINUM_LEGGINGS:
+    source-name: 铝护腿
+    name: Aluminum Leggings
+  ALUMINUM_SWORD:
+    source-name: 铝剑
+    name: Aluminum Sword
+  BILLON_SWORD:
+    source-name: 银铜合金剑
+    name: Billon Sword
+  BRASS_SWORD:
+    source-name: 黄铜剑
+    name: Brass Sword
+  BRONZE_SWORD:
+    source-name: 青铜剑
+    name: Bronze Sword
+  COBALT_BOOTS:
+    source-name: 钴靴子
+    name: Cobalt Boots
+  COBALT_CHESTPLATE:
+    source-name: 钴胸甲
+    name: Cobalt Chestplate
+  COBALT_HELMET:
+    source-name: 钴头盔
+    name: Cobalt Helmet
+  COBALT_LEGGINGS:
+    source-name: 钴护腿
+    name: Cobalt Leggings
+  COBALT_SWORD:
+    source-name: 钴剑
+    name: Cobalt Sword
+  COPPER_BOOTS:
+    source-name: 铜靴子
+    name: Copper Boots
+  COPPER_CHESTPLATE:
+    source-name: 铜胸甲
+    name: Copper Chestplate
+  COPPER_HELMET:
+    source-name: 铜头盔
+    name: Copper Helmet
+  COPPER_LEGGINGS:
+    source-name: 铜护腿
+    name: Copper Leggings
+  COPPER_SWORD:
+    source-name: 铜剑
+    name: Copper Sword
+  CORINTHIAN_BRONZE_SWORD:
+    source-name: 科林斯青铜剑
+    name: Corinthian Bronze Sword
+  DAMASCUS_STEEL_SWORD:
+    source-name: 大马士革钢剑
+    name: Damascus Steel Sword
+  DURALUMIN_SWORD:
+    source-name: 硬铝剑
+    name: Duralumin Sword
+  FERROSILICON_SWORD:
+    source-name: 硅铁剑
+    name: Ferrosilicon Sword
+  GILDED_IRON_SWORD:
+    source-name: 镀金铁剑
+    name: Gilded Iron Sword
+  HARDENED_SWORD:
+    source-name: 硬化金属剑
+    name: Hardened Sword
+  LEAD_BOOTS:
+    source-name: 铅靴子
+    name: Lead Boots
+  LEAD_CHESTPLATE:
+    source-name: 铅胸甲
+    name: Lead Chestplate
+  LEAD_HELMET:
+    source-name: 铅头盔
+    name: Lead Helmet
+  LEAD_LEGGINGS:
+    source-name: 铅护腿
+    name: Lead Leggings
+  LEAD_SWORD:
+    source-name: 铅剑
+    name: Lead Sword
+  MAGNESIUM_BOOTS:
+    source-name: 镁靴子
+    name: Magnesium Boots
+  MAGNESIUM_CHESTPLATE:
+    source-name: 镁胸甲
+    name: Magnesium Chestplate
+  MAGNESIUM_HELMET:
+    source-name: 镁头盔
+    name: Magnesium Helmet
+  MAGNESIUM_LEGGINGS:
+    source-name: 镁护腿
+    name: Magnesium Leggings
+  MAGNESIUM_SWORD:
+    source-name: 镁剑
+    name: Magnesium Sword
+  NICKEL_SWORD:
+    source-name: 镍剑
+    name: Nickel Sword
+  REINFORCED_SWORD:
+    source-name: 强化合金剑
+    name: Reinforced Sword
+  SILVER_BOOTS:
+    source-name: 银靴子
+    name: Silver Boots
+  SILVER_CHESTPLATE:
+    source-name: 银胸甲
+    name: Silver Chestplate
+  SILVER_HELMET:
+    source-name: 银头盔
+    name: Silver Helmet
+  SILVER_LEGGINGS:
+    source-name: 银护腿
+    name: Silver Leggings
+  SILVER_SWORD:
+    source-name: 银剑
+    name: Silver Sword
+  SOLDER_SWORD:
+    source-name: 焊锡剑
+    name: Solder Sword
+  STEEL_BOOTS:
+    source-name: 钢靴子
+    name: Steel Boots
+  STEEL_CHESTPLATE:
+    source-name: 钢胸甲
+    name: Steel Chestplate
+  STEEL_HELMET:
+    source-name: 钢头盔
+    name: Steel Helmet
+  STEEL_LEGGINGS:
+    source-name: 钢护腿
+    name: Steel Leggings
+  STEEL_SWORD:
+    source-name: 钢剑
+    name: Steel Sword
+  TIN_BOOTS:
+    source-name: 锡靴子
+    name: Tin Boots
+  TIN_CHESTPLATE:
+    source-name: 锡胸甲
+    name: Tin Chestplate
+  TIN_HELMET:
+    source-name: 锡头盔
+    name: Tin Helmet
+  TIN_LEGGINGS:
+    source-name: 锡护腿
+    name: Tin Leggings
+  TIN_SWORD:
+    source-name: 锡剑
+    name: Tin Sword
+  ZINC_BOOTS:
+    source-name: 锌靴子
+    name: Zinc Boots
+  ZINC_CHESTPLATE:
+    source-name: 锌胸甲
+    name: Zinc Chestplate
+  ZINC_HELMET:
+    source-name: 锌头盔
+    name: Zinc Helmet
+  ZINC_LEGGINGS:
+    source-name: 锌护腿
+    name: Zinc Leggings
+  ZINC_SWORD:
+    source-name: 锌剑
+    name: Zinc Sword

@@ -1,8 +1,14 @@
-# Generated zh_TW translation from zh_CN.yml.
+# 依据 zh_CN.yml 生成 zh_TW 翻译。 / Generated zh_TW translation from zh_CN.yml.
 accurate.title: 森羅物語·精準加工
 accurate.weight_note: 候選成品以相對權重隨機選擇一個；權重不是百分比。
+cookbook.exact.title: 森羅物語·定量烹飪
+cookbook.exact.input: 依照顯示的數量放入食材，每格可選一種。
+cookbook.proportional.title: 森羅物語·比例烹飪
+cookbook.proportional.input: 每格選擇一種不同的食材，最佳用量因世界種子而異。
+cookbook.proportional.yield: 顯示的是基本份數，品質越高，份數可能越多。
 flex.title: 森羅物語·動態烹飪
 flex.ratio_note: 原料數量表示理想配比；實際投料可改變成品份數及品質。
+flex.seed_ratio: 顯示的數量用於比對配方，最佳用量因世界種子而異。
 flex.output_note: 展示基礎成品；品質名稱、Lore、食物屬性由實際烹飪決定。
 flex.no_container: 空手盛出，無需容器。
 flex.container: 手持盛裝容器右鍵鍋盛出。
@@ -10,9 +16,10 @@ flex.liquid_item: 允許湯底之一：{liquid}
 flex.equivalent_foods: 允許等效食材替代，以森羅目前食材分組為準。
 flex.allowed_foods: 森羅公共 API 另註冊了 {count} 種該合成站相容物品。
 flex.registered_soup_bases: 森羅公共 API 註冊了 {count} 種可用湯底。
-flex.seasonings: 允許調味品；調味品不參與理想配比的品質計算。
+flex.seasonings: 可以加入調味料，調味料不影響品質計算。
 flex.quality_ratio: 投料越接近理想配比，品質越高。
 flex.extra_penalty: 多放雜料會拉低品質。
+flex.no_extras: 只能使用配方指定的食材。
 flex.any_liquid: 不限湯底。
 flex.allowed_liquid: 允許湯底之一：{liquid}
 flex.heat_oil: 預設需要熱源與上油；其他外掛程式可動態修改烹飪條件。
@@ -37,6 +44,14 @@ unit.tick: ' tick'
 unit.round: ' 圈'
 unit.times: ' 次'
 station.prefix: 森羅物語·
+station.grill: 點火、刷油，將烤串翻面四次後再調味。
+station.oil_press: 用鐵砧壓榨，油會流入附近的容器。
+station.shaker: 搖晃雪克杯，在第 {start} 至 {end} 刻鬆手。
+station.threading: 副手拿木棒，主手依序串上食材。
+station.pressing_tub: 每份原料可踩出 {amount} mB 果汁，滿 1000 mB 後用空桶取出。
+station.barrel: 加入 {amount} mB 液體和配料，蓋上桶蓋發酵，再用龍頭取酒。出酒量取決於配料數量。
+station.freezer: 注入 {amount} mB 的 {fluid}，冷凍 {ticks} 刻。
+station.star_dust: 在背包中拿起地獄之星粉末，對要升級的物品按右鍵。
 processing.value: '{label}：{value}{unit}'
 processing.inherited: '{label}：繼承廚具預設值（0 不表示立即完成）'
 appliance.pot: 炒鍋
@@ -46,3 +61,11 @@ appliance.shawarma: 沙威瑪烤架
 appliance.millstone: 石磨
 appliance.chopping_board: 砧板
 appliance.teapot: 茶壺
+appliance.grill: 燒烤架
+appliance.shaker: 雪克杯
+appliance.oil_press: 榨油器
+appliance.threading: 穿串
+appliance.pressing_tub: 壓汁桶
+appliance.barrel: 發酵桶
+appliance.freezer: 冰櫃
+appliance.star_dust: 地獄之星粉末

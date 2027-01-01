@@ -1,0 +1,8 @@
+source-label: "{es_ES}"
+station.name: "Slimefun · {station}"
+recipe.title: "<white>Slimefun·{station}</white>"
+recipe.station-title: "<white>Slimefun·{station}</white>"
+note.type: "<gray>Tipo de receta: {type}</gray>"
+note.group: "<gray>Grupo de objetos: {group}</gray>"
+note.research: "<gray>Investigación: {research}</gray>"
+note.amount: "<gray>Total requerido: {amount}</gray>"

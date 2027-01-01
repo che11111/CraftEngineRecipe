@@ -1,0 +1,672 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/Mooy1/InfinityExpansion
+items:
+  ADAMANTITE:
+    source-name: 精金
+    name: Adamantite
+  ADVANCED_ANVIL:
+    source-name: 高级铁砧
+    name: Advanced Anvil
+  ADVANCED_CHARGER:
+    source-name: 高级充电台
+    name: Advanced Charger
+  ADVANCED_COBBLE_GEN:
+    source-name: 高级圆石生成器
+    name: Advanced Cobble Generator
+  ADVANCED_DISENCHANTER:
+    source-name: 高级自动祛魔机
+    name: Advanced Disenchanter
+  ADVANCED_ENCHANTER:
+    source-name: 高级自动附魔机
+    name: Advanced Enchanter
+  ADVANCED_GEO_MINER:
+    source-name: 高级GEO矿机
+    name: Advanced GeoMiner
+  ADVANCED_NETHER_STAR_REACTOR:
+    source-name: 高级下界之星反应堆
+    name: Advanced Nether Star Reactor
+  ADVANCED_PANEL:
+    source-name: 高级太阳能发电机
+    name: Advanced Solar Panel
+  ADVANCED_QUARRY:
+    source-name: 高级矿机
+    name: Advanced Quarry
+  ADVANCED_SMELTERY:
+    source-name: 高级冶炼炉
+    name: Advanced Smeltery
+  ADVANCED_STORAGE:
+    source-name: 高级存储单元
+    name: Advanced Storage Unit
+  ADVANCED_STRAINER:
+    source-name: 高级滤网
+    name: Advanced Strainer
+  ADVANCED_TREE_GROWER:
+    source-name: 高级自动植树机
+    name: Advanced Tree Grower
+  ADVANCED_VIRTUAL_FARM:
+    source-name: 高级自动农场
+    name: Advanced Virtual Farm
+  ALUMINUM_SINGULARITY:
+    source-name: 铝奇点
+    name: Aluminum Singularity
+  BASIC_COBBLE_GEN:
+    source-name: 基础圆石生成器
+    name: Basic Cobble Generator
+  BASIC_OBSIDIAN_GEN:
+    source-name: 黑曜石生成器
+    name: Obsidian Generator
+  BASIC_PANEL:
+    source-name: 基础太阳能发电机
+    name: Basic Solar Panel
+  BASIC_QUARRY:
+    source-name: 基础矿机
+    name: Basic Quarry
+  BASIC_STORAGE:
+    source-name: 基础存储单元
+    name: Basic Storage Unit
+  BASIC_STRAINER:
+    source-name: 基础滤网
+    name: Basic Strainer
+  BASIC_TREE_GROWER:
+    source-name: 基础自动植树机
+    name: Basic Tree Grower
+  BASIC_VIRTUAL_FARM:
+    source-name: 基础自动农场
+    name: Basic Virtual Farm
+  BEE_DATA_CARD:
+    source-name: 蜜蜂生物芯片
+    name: Bee Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 300 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 300 J/s
+  BLAZE_DATA_CARD:
+    source-name: 烈焰人生物芯片
+    name: Blaze Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+  CELESTIAL_PANEL:
+    source-name: 超级太阳能发电机
+    name: Celestial Panel
+  CHICKEN_DATA_CARD:
+    source-name: 鸡生物芯片
+    name: Chicken Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 150 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 150 J/s
+  COAL_SINGULARITY:
+    source-name: 煤炭奇点
+    name: Coal Singularity
+  COBBLE_PRESS:
+    source-name: 圆石压缩机
+    name: Cobble Press
+  COMPRESSED_COBBLESTONE_1:
+    source-name: 一重压缩圆石
+    name: Single Compressed Cobblestone
+  COMPRESSED_COBBLESTONE_2:
+    source-name: 双重压缩圆石
+    name: Double Compressed Cobblestone
+  COMPRESSED_COBBLESTONE_3:
+    source-name: 三重压缩圆石
+    name: Triple Compressed Cobblestone
+  COMPRESSED_COBBLESTONE_4:
+    source-name: 四重压缩圆石
+    name: Quadruple Compressed Cobblestone
+  COMPRESSED_COBBLESTONE_5:
+    source-name: 五重压缩圆石
+    name: Quintuple Compressed Cobblestone
+  CONCRETE_MOLDING_MACHINE:
+    source-name: 混凝土浇筑机
+    name: Concrete Molding Machine
+  COPPER_SINGULARITY:
+    source-name: 铜奇点
+    name: Copper Singularity
+  COW_DATA_CARD:
+    source-name: 牛生物芯片
+    name: Cow Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 150 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 150 J/s
+  CREEPER_DATA_CARD:
+    source-name: 苦力怕生物芯片
+    name: Creeper Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 600 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 600 J/s
+  DATA_INFUSER:
+    source-name: 生物芯片注入器
+    name: Mob Data Infuser
+  DECOMPRESSOR:
+    source-name: 分解机
+    name: Decompressor
+  DIAMOND_SINGULARITY:
+    source-name: 钻石奇点
+    name: Diamond Singularity
+  DUST_EXTRACTOR:
+    source-name: 磨粉机
+    name: Dust Extractor
+  EARTH_SINGULARITY:
+    source-name: 地球奇点
+    name: Earth Singularity
+  EMERALD_SINGULARITY:
+    source-name: 绿宝石奇点
+    name: Emerald Singularity
+  EMPTY_DATA_CARD:
+    source-name: 空生物芯片
+    name: Empty Data Card
+  ENDERMEN_DATA_CARD:
+    source-name: 末影人生物芯片
+    name: Endermen Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+  ENDER_DRAGON_DATA_CARD:
+    source-name: 末影龙生物芯片
+    name: Ender Dragon Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 18,000 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 18,000 J/s
+  ENDER_FLAME:
+    source-name: 末影之焰
+    name: Ender Flame
+  END_ESSENCE:
+    source-name: 末地精华
+    name: Ender Essence
+  EXTREME_FREEZER:
+    source-name: 极寒冰柜
+    name: Extreme Freezer
+  FORTUNE_SINGULARITY:
+    source-name: 时运奇点
+    name: Fortune Singularity
+  GEAR_TRANSFORMER:
+    source-name: 装备材质转换器
+    name: Gear Transformer
+  GEOTHERMAL_GENERATOR:
+    source-name: 地热发电机
+    name: Geothermal Generator
+  GEO_QUARRY:
+    source-name: 地理资源矿机
+    name: Geo Quarry
+  GOLD_SINGULARITY:
+    source-name: 金奇点
+    name: Gold Singularity
+  GUARDIAN_DATA_CARD:
+    source-name: 守卫者生物芯片
+    name: Guardian Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 600 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 600 J/s
+  HYDRO_GENERATOR:
+    source-name: 水力发电机
+    name: Hydro Generator
+  INFINITE_INGOT:
+    source-name: 无尽锭
+    name: Infinity Ingot
+  INFINITE_MACHINE_CIRCUIT:
+    source-name: 无尽晶格
+    name: Infinite Machine Circuit
+    source-lore:
+    - 机器组件
+    lore:
+    - Machine Component
+  INFINITE_MACHINE_CORE:
+    source-name: 无尽机械核心
+    name: Infinite Machine Core
+    source-lore:
+    - 机器组件
+    lore:
+    - Machine Component
+  INFINITE_PANEL:
+    source-name: 无尽发电机
+    name: Infinity Panel
+  INFINITE_VOID_HARVESTER:
+    source-name: 无尽虚空收集者
+    name: Infinite Void Harvester
+  INFINITY_AXE:
+    source-name: 自然荒芜之斧
+    name: Nature's Ruin
+  INFINITY_BLADE:
+    source-name: 寰宇支配之剑
+    name: Blade of the Cosmos
+  INFINITY_BOOTS:
+    source-name: 无尽靴子
+    name: Infinity Boots
+  INFINITY_BOW:
+    source-name: 天堂陨落长弓
+    name: Sky Piercer
+  INFINITY_CAPACITOR:
+    source-name: 无尽电容
+    name: Infinite Capacitor
+  INFINITY_CHARGER:
+    source-name: 无尽充电台
+    name: Infinity Charger
+  INFINITY_CHESTPLATE:
+    source-name: 无尽胸甲
+    name: Infinity Chestplate
+  INFINITY_COBBLE_GEN:
+    source-name: 无尽圆石生成器
+    name: Infinity Cobble Generator
+  INFINITY_CONSTRUCTOR:
+    source-name: 无尽奇点构造机
+    name: Infinity Constructor
+  INFINITY_CROWN:
+    source-name: 无尽头盔
+    name: Infinity Crown
+  INFINITY_DISENCHANTER:
+    source-name: 无尽自动祛魔机
+    name: Infinity Disenchanter
+  INFINITY_DUST_EXTRACTOR:
+    source-name: 无尽磨粉机
+    name: Infinity Dust Extractor
+  INFINITY_ENCHANTER:
+    source-name: 无尽自动附魔机
+    name: Infinity Enchanter
+  INFINITY_FORGE:
+    source-name: 无尽工作台
+    name: Infinity Workbench
+  INFINITY_INGOT_FORMER:
+    source-name: 无尽铸锭机
+    name: Infinity Ingot Former
+  INFINITY_LEGGINGS:
+    source-name: 无尽护腿
+    name: Infinity Leggings
+  INFINITY_MATRIX:
+    source-name: 无尽飞行器
+    name: Infinity Matrix
+  INFINITY_PICKAXE:
+    source-name: 世界崩解之镐
+    name: World Breaker
+  INFINITY_QUARRY:
+    source-name: 无尽矿机
+    name: Infinity Quarry
+  INFINITY_REACTOR:
+    source-name: 无尽反应堆
+    name: Infinity Reactor
+  INFINITY_SHIELD:
+    source-name: 宇宙神盾
+    name: Cosmic Aegis
+  INFINITY_SHOVEL:
+    source-name: 星球吞噬之铲
+    name: Mountain Eater
+  INFINITY_SINGULARITY:
+    source-name: 无尽奇点
+    name: Infinity Singularity
+  INFINITY_STORAGE:
+    source-name: 无尽存储单元
+    name: Infinity Storage Unit
+  INFINITY_TREE_GROWER:
+    source-name: 无尽自动植树机
+    name: Infinity Tree Grower
+  INFINITY_VIRTUAL_FARM:
+    source-name: 无尽自动农场
+    name: Infinity Virtual Farm
+  INGOT_FORMER:
+    source-name: 铸锭机
+    name: Ingot Former
+  IRON_GOLEM_DATA_CARD:
+    source-name: 铁傀儡生物芯片
+    name: Iron Golem Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+  IRON_SINGULARITY:
+    source-name: 铁奇点
+    name: Iron Singularity
+  LAPIS_SINGULARITY:
+    source-name: 青金石奇点
+    name: Lapis Singularity
+  LEAD_SINGULARITY:
+    source-name: 铅奇点
+    name: Lead Singularity
+  MACHINE_CIRCUIT:
+    source-name: 机器电路
+    name: Machine Circuit
+    source-lore:
+    - 机器组件
+    lore:
+    - Machine Component
+  MACHINE_CORE:
+    source-name: 机器核心
+    name: Machine Core
+    source-lore:
+    - 机器组件
+    lore:
+    - Machine Component
+  MACHINE_PLATE:
+    source-name: 机器板块
+    name: Machine Plate
+    source-lore:
+    - 机器组件
+    lore:
+    - Machine Component
+  MAGIC_SINGULARITY:
+    source-name: 魔法奇点
+    name: Magic Singularity
+  MAGMA_CUBE_DATA_CARD:
+    source-name: 岩浆怪生物芯片
+    name: Magma Cube Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 300 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 300 J/s
+  MAGNESIUM_SINGULARITY:
+    source-name: 镁奇点
+    name: Magnesium Singularity
+  MAGNONIUM:
+    source-name: 磁金
+    name: Magnonium
+  MAGSTEEL:
+    source-name: 磁钢
+    name: MagSteel
+  MAGSTEEL_PLATE:
+    source-name: 磁钢板
+    name: MagSteel Plate
+    source-lore:
+    - 机器组件
+    lore:
+    - Machine Component
+  METAL_SINGULARITY:
+    source-name: 金属奇点
+    name: Metal Singularity
+  MOB_SIMULATION_CHAMBER:
+    source-name: 生物模拟室
+    name: Mob Simulation Chamber
+  MYTHRIL:
+    source-name: 秘银
+    name: Mythril
+  NETHERITE_SINGULARITY:
+    source-name: 下界合金奇点
+    name: Netherite Singularity
+  PHANTOM_DATA_CARD:
+    source-name: 幻翼生物芯片
+    name: Phantom Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 600 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 600 J/s
+  POWERED_BEDROCK:
+    source-name: 充能基岩
+    name: Powered Bedrock
+  QUARRY_OSCILLATOR_DIAMOND:
+    source-name: 钻石 生产加速器
+    name: Diamond Oscillator
+    source-lore:
+    - 放置在矿机中
+    - 提高 50.0% 挖到此矿的几率
+    lore:
+    - Place in a quarry to increase the chance
+    - of mining this resource by 50.0%.
+  QUARRY_OSCILLATOR_EMERALD:
+    source-name: 绿宝石 生产加速器
+    name: Emerald Oscillator
+    source-lore:
+    - 放置在矿机中
+    - 提高 50.0% 挖到此矿的几率
+    lore:
+    - Place in a quarry to increase the chance
+    - of mining this resource by 50.0%.
+  QUARRY_OSCILLATOR_LAPIS_LAZULI:
+    source-name: 青金石 生产加速器
+    name: Lapis Lazuli Oscillator
+    source-lore:
+    - 放置在矿机中
+    - 提高 50.0% 挖到此矿的几率
+    lore:
+    - Place in a quarry to increase the chance
+    - of mining this resource by 50.0%.
+  QUARRY_OSCILLATOR_QUARTZ:
+    source-name: 下界石英 生产加速器
+    name: Nether Quartz Oscillator
+    source-lore:
+    - 放置在矿机中
+    - 提高 50.0% 挖到此矿的几率
+    lore:
+    - Place in a quarry to increase the chance
+    - of mining this resource by 50.0%.
+  QUARRY_OSCILLATOR_REDSTONE:
+    source-name: 红石粉 生产加速器
+    name: Redstone Dust Oscillator
+    source-lore:
+    - 放置在矿机中
+    - 提高 50.0% 挖到此矿的几率
+    lore:
+    - Place in a quarry to increase the chance
+    - of mining this resource by 50.0%.
+  QUARTZ_SINGULARITY:
+    source-name: 石英奇点
+    name: Quartz Singularity
+  REDSTONE_SINGULARITY:
+    source-name: 红石奇点
+    name: Redstone Singularity
+  REINFORCED_GEOTHERMAL_GENERATOR:
+    source-name: 高级地热发电机
+    name: Reinforced Geothermal Gen
+  REINFORCED_HYDRO_GENERATOR:
+    source-name: 高级水力发电机
+    name: Reinforced Hydro Gen
+  REINFORCED_STORAGE:
+    source-name: 超级存储单元
+    name: Reinforced Storage Unit
+  REINFORCED_STRAINER:
+    source-name: 强化合金滤网
+    name: Reinforced Strainer
+  RESOURCE_SYNTHESIZER:
+    source-name: 资源合成器
+    name: Resource Synthesizer
+  SHEEP_DATA_CARD:
+    source-name: 绵羊生物芯片
+    name: Sheep Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 150 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 150 J/s
+  SILVER_SINGULARITY:
+    source-name: 银奇点
+    name: Silver Singularity
+  SINGULARITY_CONSTRUCTOR:
+    source-name: 奇点构造机
+    name: Singularity Constructor
+  SKELETON_DATA_CARD:
+    source-name: 骷髅生物芯片
+    name: Skeleton Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 600 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 600 J/s
+  SLIME_DATA_CARD:
+    source-name: 史莱姆生物芯片
+    name: Slime Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 300 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 300 J/s
+  SPIDER_DATA_CARD:
+    source-name: 蜘蛛生物芯片
+    name: Spider Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 600 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 600 J/s
+  STONEWORKS_FACTORY:
+    source-name: 石材厂
+    name: Stoneworks Factory
+  STORAGE_FORGE:
+    source-name: 存储单元工作台
+    name: Storage Forge
+  STRAINER_BASE:
+    source-name: 滤网底座
+    name: Strainer Base
+  TIN_SINGULARITY:
+    source-name: 锡奇点
+    name: Tin Singularity
+  TITANIUM:
+    source-name: 钛
+    name: Titanium
+  URANIUM_EXTRACTOR:
+    source-name: 铀提取器
+    name: Uranium Extractor
+  VEIN_MINER_RUNE:
+    source-name: 矿脉符文
+    name: Vein Miner Rune
+  VEX_DATA_CARD:
+    source-name: 恼鬼生物芯片
+    name: Vex Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 600 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 600 J/s
+  VILLAGER_DATA_CARD:
+    source-name: 村民生物芯片
+    name: Villager Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 300 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 300 J/s
+  VOID_BIT:
+    source-name: 虚空粒
+    name: Void Bit
+  VOID_CAPACITOR:
+    source-name: 虚空电容
+    name: Void Capacitor
+  VOID_DUST:
+    source-name: 虚空粉尘
+    name: Void Dust
+  VOID_HARVESTER:
+    source-name: 虚空收集者
+    name: Void Harvester
+  VOID_INGOT:
+    source-name: 虚空锭
+    name: Void Ingot
+  VOID_PANEL:
+    source-name: 虚空发电机
+    name: Void Panel
+  VOID_QUARRY:
+    source-name: 虚空矿机
+    name: Void Quarry
+  VOID_STORAGE:
+    source-name: 虚空存储单元
+    name: Void Storage Unit
+  WITCH_DATA_CARD:
+    source-name: 女巫生物芯片
+    name: Witch Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+  WITHER_DATA_CARD:
+    source-name: 凋灵生物芯片
+    name: Wither Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 9,000 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 9,000 J/s
+  WITHER_SKELETON_DATA_CARD:
+    source-name: 凋灵骷髅生物芯片
+    name: Wither Skeleton Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 1,200 J/s
+  ZINC_SINGULARITY:
+    source-name: 锌奇点
+    name: Zinc Singularity
+  ZOMBIE_DATA_CARD:
+    source-name: 僵尸生物芯片
+    name: Zombie Data Card
+    source-lore:
+    - 插入生物模拟室中使用
+    - ''
+    - ⇨ ⚡ 600 J/s
+    lore:
+    - Insert into a Mob Simulation Chamber.
+    - ''
+    - ⇨ ⚡ 600 J/s

@@ -1,4 +1,38 @@
-schema: 1
+schema: 2
+folder:
+  id: kaleidoscope
+  icons:
+    - kaleidoscopecookery:pot
+    - minecraft:campfire
+  name:
+    en_US: "Kaleidoscope Cookery"
+    zh_CN: "森罗物语"
+    zh_TW: "森羅物語"
+    ja_JP: "Kaleidoscope Cookery"
+    ko_KR: "Kaleidoscope Cookery"
+    de_DE: "Kaleidoscope Cookery"
+    fr_FR: "Kaleidoscope Cookery"
+    es_ES: "Kaleidoscope Cookery"
+    ru_RU: "Kaleidoscope Cookery"
+  lore:
+    zh_CN:
+      - "浏览工作站"
+    en_US:
+      - "Browse workstations"
+    zh_TW:
+      - "瀏覽工作站"
+    ja_JP:
+      - "作業台を表示"
+    ko_KR:
+      - "작업대 둘러보기"
+    de_DE:
+      - "Arbeitsstationen anzeigen"
+    fr_FR:
+      - "Voir les ateliers"
+    es_ES:
+      - "Ver estaciones"
+    ru_RU:
+      - "Показать рабочие станции"
 navigation:
   - id: "kc:pot"
   - id: "kc:stockpot"
@@ -7,6 +41,14 @@ navigation:
   - id: "kc:millstone"
   - id: "kc:shawarma"
   - id: "kc:teapot"
+  - id: "kc:threading"
+  - id: "kc:grill"
+  - id: "kc:oil_press"
+  - id: "kc:shaker"
+  - id: "kc:pressing_tub"
+  - id: "kc:barrel"
+  - id: "kc:freezer"
+  - id: "kc:star_dust"
 presentation:
   station-prefixes:
     - "kc:"

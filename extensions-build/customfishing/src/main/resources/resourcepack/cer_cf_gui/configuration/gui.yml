@@ -1,0 +1,6 @@
+images:
+  cer_cf_gui:recipe_ocean_fishing:
+    file: cer_cf_gui:gui/recipe_ocean_fishing.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

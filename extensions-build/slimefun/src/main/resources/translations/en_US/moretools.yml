@@ -1,0 +1,6 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/LinoxGH/MoreTools
+items:
+  CRESCENT_HAMMER:
+    source-name: 新月锤
+    name: Crescent Hammer

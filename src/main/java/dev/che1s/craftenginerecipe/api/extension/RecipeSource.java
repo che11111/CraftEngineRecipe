@@ -8,9 +8,10 @@ import java.util.Map;
 /**
  * 可选来源扩展提供的完整只读配方快照。
  *
- * <p>实现由 {@link RecipeSourceProvider} 创建；来源报告就绪后，
- * 核心会在来源插件要求的调度器上调用数据采集方法，
- * 以遵守来源插件的线程约束。</p>
+ * <p>实现由 {@link RecipeSourceProvider} 创建。核心始终在 Paper/Folia
+ * 的全局区域线程上调用 {@link #ready()}、{@link #revision()} 和
+ * {@link #capture()}；实现不得把这些方法切换到其他线程后异步返回结果。
+ * 需要稍后在全局线程继续处理时，使用 {@link SourceContext#runOnGlobalThread(Runnable)}。</p>
  */
 public interface RecipeSource {
     String id();
@@ -31,9 +32,16 @@ public interface RecipeSource {
         return Map.of();
     }
 
+    /** 记录来源提供的物品别名及其对应的规范物品地址。 */
+    default Map<String, String> itemAliases() {
+        return Map.of();
+    }
+
     boolean ready();
 
+    /** 来源数据修订号；在同一次全局线程采集期间应保持稳定。 */
     long revision();
 
+    /** 在全局区域线程上同步返回完整只读配方列表。 */
     List<DisplayRecipe> capture();
 }

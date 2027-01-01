@@ -1,0 +1,76 @@
+images:
+  cer_redstone_machines_gui:recipe_tnt_tree_farm:
+    file: cer_redstone_machines_gui:gui/recipe_tnt_tree_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_tnt_cobblestone_generator:
+    file: cer_redstone_machines_gui:gui/recipe_tnt_cobblestone_generator.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_iron_farm:
+    file: cer_redstone_machines_gui:gui/recipe_iron_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_slime_farm:
+    file: cer_redstone_machines_gui:gui/recipe_slime_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_carpet_duplicator:
+    file: cer_redstone_machines_gui:gui/recipe_carpet_duplicator.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_guardian_farm:
+    file: cer_redstone_machines_gui:gui/recipe_guardian_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_enderman_farm:
+    file: cer_redstone_machines_gui:gui/recipe_enderman_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_sand_duplicator:
+    file: cer_redstone_machines_gui:gui/recipe_sand_duplicator.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_concrete_converter:
+    file: cer_redstone_machines_gui:gui/recipe_concrete_converter.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_swamp_mob_farm:
+    file: cer_redstone_machines_gui:gui/recipe_swamp_mob_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_shulker_farm:
+    file: cer_redstone_machines_gui:gui/recipe_shulker_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_gold_farm:
+    file: cer_redstone_machines_gui:gui/recipe_gold_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_moss_bonemeal_farm:
+    file: cer_redstone_machines_gui:gui/recipe_moss_bonemeal_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_raid_farm:
+    file: cer_redstone_machines_gui:gui/recipe_raid_farm.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_redstone_machines_gui:recipe_rail_duplicator:
+    file: cer_redstone_machines_gui:gui/recipe_rail_duplicator.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

@@ -1,0 +1,849 @@
+# 中文原文匹配后采用下列译文。 / Translations apply when the original text matches.
+# 英文名称参考原插件。 / English item names from https://github.com/SchnTgaiSpock/Gastronomicon
+items:
+  GN_APPLE_BUBBLE_TEA:
+    source-name: 苹果珍珠奶茶
+    name: Apple Bubble Tea
+  GN_APPLE_CIDER:
+    source-name: 苹果酒
+    name: Apple Cider
+  GN_ASPARAGUS:
+    source-name: 芦笋
+    name: Asparagus
+  GN_ASPARAGUS_SEEDS:
+    source-name: 芦笋种子
+    name: Asparagus Seeds
+  GN_AVOCADO:
+    source-name: 牛油果
+    name: Avocado
+  GN_AVOCADO_PIT:
+    source-name: 牛油果核
+    name: Avocado Pit
+  GN_AVOCADO_TOAST:
+    source-name: 牛油果吐司
+    name: Avocado Toast
+  GN_BACON_PIEROGIES:
+    source-name: 培根波兰饺子
+    name: Bacon Pierogies
+  GN_BAKED_BEANS:
+    source-name: 焗豆
+    name: Baked Beans
+  GN_BAKED_BEANS_AND_TOAST:
+    source-name: 烤豆吐司
+    name: Baked Beans and Toast
+  GN_BAKING_TRAY:
+    source-name: 烘焙盘
+    name: Baking Tray
+  GN_BANANA:
+    source-name: 香蕉
+    name: Banana
+  GN_BANANA_SAPLING:
+    source-name: 香蕉树苗
+    name: Banana Sapling
+  GN_BANANA_SHAVED_ICE:
+    source-name: 香蕉刨冰
+    name: Banana Shaved Ice
+  GN_BARLEY:
+    source-name: 大麦
+    name: Barley
+  GN_BARLEY_FLOUR:
+    source-name: 大麦粉
+    name: Barley Flour
+  GN_BARLEY_PORRIDGE:
+    source-name: 大麦粥
+    name: Barley Porridge
+  GN_BARLEY_SEEDS:
+    source-name: 大麦种子
+    name: Barley Seeds
+  GN_BASIL:
+    source-name: 罗勒
+    name: Basil
+  GN_BASIL_SEEDS:
+    source-name: 罗勒种子
+    name: Basil Seeds
+  GN_BBQ_CHICKEN:
+    source-name: 烤鸡排
+    name: BBQ Chicken
+  GN_BBQ_MUTTON:
+    source-name: 烤羊排
+    name: BBQ Mutton
+  GN_BBQ_PORK:
+    source-name: 烤猪排
+    name: BBQ Pork
+  GN_BBQ_STEAK:
+    source-name: 烤牛排
+    name: BBQ Steak
+  GN_BEANS:
+    source-name: 豆子
+    name: Beans
+  GN_BEEF_AND_LENTIL_SOUP:
+    source-name: 牛肉扁豆汤
+    name: Beef and Lentil Soup
+  GN_BEEF_BARLEY_SOUP:
+    source-name: 牛肉大麦汤
+    name: Beef Barley Soup
+  GN_BEEF_POTSTICKERS:
+    source-name: 牛肉锅贴
+    name: Beef Potstickers
+  GN_BEEF_STEW:
+    source-name: 炖牛肉
+    name: Beef Stew
+  GN_BEEF_UDON:
+    source-name: 牛肉乌冬面
+    name: Beef Udon
+  GN_BEER:
+    source-name: 啤酒
+    name: Beer
+  GN_BLENDER:
+    source-name: 搅拌机
+    name: Blender
+  GN_BLUEBERRY_ICE_CREAM:
+    source-name: 蓝莓冰淇淋
+    name: Blueberry Ice Cream
+  GN_BOK_CHOY:
+    source-name: 小白菜
+    name: Bok Choy
+  GN_BOK_CHOY_SEEDS:
+    source-name: 白菜种子
+    name: Bok Choy Seeds
+  GN_BREAKFAST_SANDWICH:
+    source-name: 早餐三明治
+    name: Breakfast Sandwich
+  GN_BROCCOLI:
+    source-name: 西兰花
+    name: Broccoli
+  GN_BROCCOLI_CHOWDER:
+    source-name: 西兰花浓汤
+    name: Broccoli Chowder
+  GN_BROCCOLI_SEEDS:
+    source-name: 西兰花种子
+    name: Broccoli Seeds
+  GN_BRUSSLES_SPROUTS:
+    source-name: 球子甘蓝
+    name: Brussles Sprouts
+  GN_BUBBLE_MILK_TEA:
+    source-name: 珍珠奶茶
+    name: Bubble Milk Tea
+  GN_BUTTER_CHICKEN:
+    source-name: 印度牛油鸡
+    name: Butter Chicken
+  GN_BUTTER_CHICKEN_WITH_NAAN_BREAD:
+    source-name: 印度牛油鸡配大蒜烤饼
+    name: Butter Chicken with Naan Bread
+  GN_BUTTON_MUSHROOM:
+    source-name: 纽扣蘑菇
+    name: Button Mushroom
+  GN_CAESAR_SALAD:
+    source-name: 凯撒沙拉
+    name: Caesar Salad
+  GN_CALIFORNIA_ROLL:
+    source-name: 加州卷
+    name: California Roll
+  GN_CANDY_APPLE:
+    source-name: 苹果糖
+    name: Candy Apple
+  GN_CANTALOUPE:
+    source-name: 哈密瓜
+    name: Cantaloupe
+  GN_CANTALOUPE_BUBBLE_TEA:
+    source-name: 哈密瓜珍珠奶茶
+    name: Cantaloupe Bubble Tea
+  GN_CANTALOUPE_SEEDS:
+    source-name: 哈密瓜种子
+    name: Cantaloupe Seeds
+  GN_CARAMEL:
+    source-name: 焦糖
+    name: Caramel
+  GN_CARAMEL_ICE_CREAM:
+    source-name: 焦糖冰淇淋
+    name: Caramel Ice Cream
+  GN_CARROT_MUFFIN:
+    source-name: 胡萝卜松饼
+    name: Carrot Muffin
+  GN_CARROT_SOUP:
+    source-name: 胡萝卜汤
+    name: Carrot Soup
+  GN_CASSAVA:
+    source-name: 木薯
+    name: Cassava
+  GN_CAULIFLOWER:
+    source-name: 花椰菜
+    name: Cauliflower
+  GN_CAULIFLOWER_SEEDS:
+    source-name: 花椰菜种子
+    name: Cauliflower Seeds
+  GN_CELERY:
+    source-name: 芹菜
+    name: Celery
+  GN_CHEFS_HAT:
+    source-name: 厨师帽
+    name: Chef's Hat
+  GN_CHEF_ANDROID:
+    source-name: 厨师机器人
+    name: Chef Android
+  GN_CHEF_ANDROID_TRAINER:
+    source-name: 厨师机器人训练装置
+    name: Chef Android Trainer
+  GN_CHERRY_ICE_CREAM:
+    source-name: 樱桃冰淇淋
+    name: Cherry Ice Cream
+  GN_CHICKEN_AND_QUINOA_SOUP:
+    source-name: 鸡肉和藜麦汤
+    name: Chicken and Quinoa Soup
+  GN_CHICKEN_BARLEY_SOUP:
+    source-name: 鸡肉大麦汤
+    name: Chicken Barley Soup
+  GN_CHICKEN_NOODLE_SOUP:
+    source-name: 鸡肉面汤
+    name: Chicken Noodle Soup
+  GN_CHICKEN_NOODLE_SOUP_WITH_BOK_CHOY:
+    source-name: 白菜鸡肉面汤
+    name: Chicken Noodle Soup w/ Bok Choy
+  GN_CHICKEN_PESTO_PASTA:
+    source-name: 鸡肉香蒜酱意面
+    name: Chicken Pesto Pasta
+  GN_CHICKEN_POTSTICKERS:
+    source-name: 鸡肉锅贴
+    name: Chicken Potstickers
+  GN_CHICKEN_RAVIOLI:
+    source-name: 鸡肉馅意大利饺子
+    name: Chicken Ravioli
+  GN_CHICKEN_SOUP:
+    source-name: 鸡汤
+    name: Chicken Soup
+  GN_CHICKEN_UDON:
+    source-name: 鸡肉乌冬面
+    name: Chicken Udon
+  GN_CHILI_PEPPER:
+    source-name: 辣椒
+    name: Chili Pepper
+  GN_CHILI_PEPPER_SEEDS:
+    source-name: 辣椒种子
+    name: Chili Pepper Seeds
+  GN_CHOCOLATE_ICE_CREAM:
+    source-name: 巧克力冰淇淋
+    name: Chocolate Ice Cream
+  GN_CHOCOLATE_TRUFFLE:
+    source-name: 松露巧克力
+    name: Chocolate Truffle
+  GN_CHORUS_ICE_CREAM:
+    source-name: 紫颂果冰淇淋
+    name: Chorus Ice Cream
+  GN_CHORUS_PIE:
+    source-name: 紫颂果派
+    name: Chorus Pie
+  GN_CLAM:
+    source-name: 蛤
+    name: Clam
+  GN_CLAM_STEW:
+    source-name: 炖蛤蜊
+    name: Clam Stew
+  GN_COCONUT_ICE_CREAM:
+    source-name: 椰子冰淇淋
+    name: Coconut Ice Cream
+  GN_CONGEE:
+    source-name: 粥
+    name: Congee
+  GN_COOKED_BASS:
+    source-name: 熟鲈鱼
+    name: Cooked Bass
+  GN_COOKED_CARP:
+    source-name: 熟鲤鱼
+    name: Cooked Carp
+  GN_COOKED_CHEVON:
+    source-name: 熟山羊肉
+    name: Cooked Chevon
+  GN_COOKED_EEL:
+    source-name: 熟鳗鱼
+    name: Cooked Eel
+  GN_COOKED_MACKEREL:
+    source-name: 熟鲭鱼
+    name: Cooked Mackerel
+  GN_COOKED_PIKE:
+    source-name: 熟梭鱼
+    name: Cooked Pike
+  GN_COOKED_RICE:
+    source-name: 米饭
+    name: Cooked Rice
+  GN_COOKED_SQUID:
+    source-name: 熟鱿鱼
+    name: Cooked Squid
+  GN_COOKED_TROUT:
+    source-name: 熟鳟鱼
+    name: Cooked Trout
+  GN_COOKED_TUNA:
+    source-name: 熟金枪鱼
+    name: Cooked Tuna
+  GN_COOKED_TURKEY:
+    source-name: 熟火鸡
+    name: Cooked Turkey
+  GN_COOKIE_DOUGH_ICE_CREAM:
+    source-name: 曲奇冰淇淋
+    name: Cookie Dough Ice Cream
+  GN_CORN_CHOWDER:
+    source-name: 玉米浓汤
+    name: Corn Chowder
+  GN_COWBERRY_ICE_CREAM:
+    source-name: 越橘冰淇淋
+    name: Cowberry Ice Cream
+  GN_CRAB:
+    source-name: 螃蟹
+    name: Crab
+  GN_CRAB_HOTPOT:
+    source-name: 蟹肉火锅
+    name: Crab Hotpot
+  GN_CRAB_TRAP:
+    source-name: 捕蟹器
+    name: Crab Trap
+  GN_CRANBERRY_ICE_CREAM:
+    source-name: 蔓越莓冰淇淋
+    name: Cranberry Ice Cream
+  GN_CRANBERRY_MUFFIN:
+    source-name: 蔓越莓松饼
+    name: Cranberry Muffin
+  GN_CREAM_OF_ASPARAGUS_SOUP:
+    source-name: 奶油芦笋汤
+    name: Cream of Asparagus Soup
+  GN_CREAM_OF_BROCCOLI_SOUP:
+    source-name: 奶油西兰花汤
+    name: Cream of Broccoli Soup
+  GN_CREAM_OF_CAULIFLOWER_SOUP:
+    source-name: 奶油花椰菜汤
+    name: Cream of Cauliflower Soup
+  GN_CREAM_OF_MUSHROOM_SOUP:
+    source-name: 奶油蘑菇汤
+    name: Cream of Mushroom Soup
+  GN_CUCUMBER:
+    source-name: 黄瓜
+    name: Cucumber
+  GN_CUCUMBER_SEEDS:
+    source-name: 黄瓜种子
+    name: Cucumber Seeds
+  GN_CULINARY_WORKBENCH:
+    source-name: 烹饪工作台
+    name: Culinary Workbench
+  GN_CUMIN_SEEDS:
+    source-name: 孜然籽
+    name: Cumin Seeds
+  GN_CURRY_RICE:
+    source-name: 咖哩饭
+    name: Curry Rice
+  GN_CUSTARD:
+    source-name: 蛋奶冻
+    name: Custard
+  GN_CUSTARD_BUNS:
+    source-name: 奶黄包
+    name: Custard Buns
+  GN_DISTILLATION_CHAMBER:
+    source-name: 蒸馏仓
+    name: Distillation Chamber
+  GN_DONUT:
+    source-name: 甜甜圈
+    name: Donut
+  GN_DOUBLE_CHOCOLATE_MUFFIN:
+    source-name: 双层巧克力松饼
+    name: Double Chocolate Muffin
+  GN_DOUGH:
+    source-name: 面团
+    name: Dough
+  GN_DYNAMITE_ROLL:
+    source-name: 世纪卷
+    name: Dynamite Roll
+  GN_EGG_SALAD_SANDWICH:
+    source-name: 鸡蛋沙拉三明治
+    name: Egg Salad Sandwich
+  GN_ELECTRIC_KITCHEN_I:
+    source-name: 电动厨房
+    name: Electric Kitchen
+  GN_ELECTRIC_KITCHEN_II:
+    source-name: 电动厨房 - II
+    name: Electric Kitchen - II
+  GN_ELECTRIC_KITCHEN_III:
+    source-name: 电动厨房 - III
+    name: Electric Kitchen - III
+  GN_ENCHANTED_GLISTERING_MELON_SLICE:
+    source-name: 附魔闪烁的西瓜片
+    name: Enchanted Glistering Melon Slice
+  GN_ENCHANTED_GOLDEN_CARROT:
+    source-name: 附魔金萝卜
+    name: Enchanted Golden Carrot
+  GN_ENOKI_MUSHROOMS:
+    source-name: 金针菇
+    name: Enoki Mushrooms
+  GN_FERMENTER:
+    source-name: 发酵罐
+    name: Fermenter
+  GN_FIDDLEHEADS:
+    source-name: 蕨菜
+    name: Fiddleheads
+  GN_FIDDLEHEAD_SALAD:
+    source-name: 蕨菜沙拉
+    name: Fiddlehead Salad
+  GN_FISHING_NET_I:
+    source-name: 捕鱼网
+    name: Fishing Net
+  GN_FISHING_NET_II:
+    source-name: 捕鱼网 - II
+    name: Fishing Net - II
+  GN_FISHING_NET_III:
+    source-name: 捕鱼网 - III
+    name: Fishing Net - III
+  GN_FISH_AND_CHIPS:
+    source-name: 炸鱼薯条
+    name: Fish and Chips
+  GN_FRIED_EGG:
+    source-name: 煎蛋
+    name: Fried Egg
+  GN_FRIED_SHRIMP:
+    source-name: 炸虾
+    name: Fried Shrimp
+  GN_FRYING_PAN:
+    source-name: 煎锅
+    name: Frying Pan
+  GN_GLOWING_SQUID_INK_PASTA:
+    source-name: 发光鱿鱼汁意面
+    name: Glowing Squid Ink Pasta
+  GN_GOLDEN_CHOCOLATE_DONUT:
+    source-name: 黄金巧克力甜甜圈
+    name: Golden Chocolate Donut
+  GN_GREEK_SALAD:
+    source-name: 希腊沙拉
+    name: Greek Salad
+  GN_GREEN_ONION:
+    source-name: 葱
+    name: Green Onion
+  GN_GREEN_ONION_SEEDS:
+    source-name: 葱种子
+    name: Green Onion Seeds
+  GN_GREEN_TEA_ICE_CREAM:
+    source-name: 绿茶冰淇淋
+    name: Green Tea Ice Cream
+  GN_GROUND_BEEF:
+    source-name: 碎牛肉
+    name: Ground Beef
+  GN_GUARDIAN_FIN:
+    source-name: 守护者鳍
+    name: Guardian Fin
+  GN_GUARDIAN_FIN_SOUP:
+    source-name: 守护者翅汤
+    name: Guardian Fin Soup
+  GN_HAM_AND_SPLIT_PEA_SOUP:
+    source-name: 火腿豌豆汤
+    name: Ham and Split Pea Soup
+  GN_HAM_SANDWICH:
+    source-name: 火腿三明治
+    name: Ham Sandwich
+  GN_HARD_BOILED_EGG:
+    source-name: 水煮蛋
+    name: Hard-boiled Egg
+  GN_HONEYDEW_MELON:
+    source-name: 香瓜
+    name: Honeydew Melon
+  GN_HONEYDEW_MELON_BUBBLE_TEA:
+    source-name: 蜜瓜珍珠奶茶
+    name: Honeydew Melon Bubble Tea
+  GN_HONEYDEW_MELON_SEEDS:
+    source-name: 香瓜种子
+    name: Honeydew Melon Seeds
+  GN_HONEY_DIP_DONUT:
+    source-name: 蜂蜜甜甜圈
+    name: Honey Dip Donut
+  GN_HUNTING_TRAP:
+    source-name: 捕猎器
+    name: Hunting Trap
+  GN_KAPPA_ROLL:
+    source-name: 黄瓜卷
+    name: Kappa Roll
+  GN_KETCHUP:
+    source-name: 蕃茄酱
+    name: Ketchup
+  GN_KING_OYSTER_MUSHROOM:
+    source-name: 杏鮑菇
+    name: King Oyster Mushroom
+  GN_KITCHEN_KNIFE:
+    source-name: 厨房刀
+    name: Kitchen Knife
+  GN_LARGE_FERMENTER:
+    source-name: 大发酵罐
+    name: Large Fermenter
+  GN_LEMON_SHAVED_ICE:
+    source-name: 柠檬刨冰
+    name: Lemon Shaved Ice
+  GN_LEMON_TART:
+    source-name: 柠檬蛋挞
+    name: Lemon Tart
+  GN_LENTILS:
+    source-name: 小扁豆
+    name: Lentils
+  GN_LENTIL_SOUP:
+    source-name: 扁豆汤
+    name: Lentil Soup
+  GN_LYCHEE:
+    source-name: 荔枝
+    name: Lychee
+  GN_LYCHEE_SAPLING:
+    source-name: 荔枝树苗
+    name: Lychee Sapling
+  GN_MARMALADE:
+    source-name: 柑橘酱
+    name: Marmalade
+  GN_MARMALADE_SANDWICH:
+    source-name: 果酱三明治
+    name: Marmalade Sandwich
+  GN_MASHED_POTATOES:
+    source-name: 土豆泥
+    name: Mashed Potatoes
+  GN_MASHED_TURNIPS:
+    source-name: 芜菁泥
+    name: Mashed Turnips
+  GN_MILL:
+    source-name: 磨坊
+    name: Grain Mill
+  GN_MINT:
+    source-name: 薄荷
+    name: Mint
+  GN_MINT_CHOCOLATE_ICE_CREAM:
+    source-name: 薄荷冰淇淋
+    name: Mint Ice Cream
+  GN_MINT_SEEDS:
+    source-name: 薄荷种子
+    name: Mint Seeds
+  GN_MISO:
+    source-name: 味噌
+    name: Miso
+  GN_MISO_SOUP:
+    source-name: 味噌汤
+    name: Miso Soup
+  GN_MORTAR_AND_PESTLE:
+    source-name: 研磨研钵
+    name: Mortar and Pestle
+  GN_MULTI_STOVE:
+    source-name: 多用炉
+    name: Multi-Stove
+  GN_MUSHROOM_BARLEY_SOUP:
+    source-name: 蘑菇大麦汤
+    name: Mushroom Barley Soup
+  GN_MUSHROOM_RAVIOLI:
+    source-name: 蘑菇馅意大利饺子
+    name: Mushroom Ravioli
+  GN_NAAN_BREAD:
+    source-name: 印度烤饼
+    name: Naan Bread
+  GN_OATMEAL:
+    source-name: 燕麦片
+    name: Oatmeal
+  GN_OATS:
+    source-name: 燕麦
+    name: Oats
+  GN_ORANGE_ICE_CREAM:
+    source-name: 橙子冰淇淋
+    name: Orange Ice Cream
+  GN_PAN_SEARED_SALMON:
+    source-name: 奶油香煎鲑鱼
+    name: Pan-seared Salmon
+  GN_PARSLEY:
+    source-name: 欧芹
+    name: Parsley
+  GN_PARSLEY_SEEDS:
+    source-name: 欧芹种子
+    name: Parsley Seeds
+  GN_PBJ_SANDWICH:
+    source-name: 花生果酱三明治
+    name: PB&J Sandwich
+  GN_PEACH_ICE_CREAM:
+    source-name: 蜜桃冰淇淋
+    name: Peach Ice Cream
+  GN_PEANUTS:
+    source-name: 花生
+    name: Peanuts
+  GN_PEANUT_BUTTER:
+    source-name: 花生酱
+    name: Peanut Butter
+  GN_PEANUT_BUTTER_ICE_CREAM:
+    source-name: 花生酱冰淇淋
+    name: Peanut Butter Ice Cream
+  GN_PEANUT_GLUTINOUS_RICE_BALLS:
+    source-name: 花生汤圆
+    name: Peanut Glutinous Rice Balls
+  GN_PEAS:
+    source-name: 豌豆
+    name: Peas
+  GN_PEELER:
+    source-name: 剥皮器
+    name: Peeler
+  GN_PIEROGIES:
+    source-name: 波兰饺子
+    name: Pierogies
+  GN_PINEAPPLE_ICE_CREAM:
+    source-name: 菠萝冰淇淋
+    name: Pineapple Ice Cream
+  GN_POPPED_SORGHUM:
+    source-name: 爆高粱
+    name: Popped Sorghum
+  GN_POTATO_CHOWDER:
+    source-name: 土豆浓汤
+    name: Potato Chowder
+  GN_PULLED_PORK:
+    source-name: 撕猪肉
+    name: Pulled Pork
+  GN_QUINOA:
+    source-name: 藜麦
+    name: Quinoa
+  GN_RAISIN_MUFFIN:
+    source-name: 葡萄干松饼
+    name: Raisin Muffin
+  GN_RASPBERRY_ICE_CREAM:
+    source-name: 覆盆子冰淇淋
+    name: Raspberry Ice Cream
+  GN_RAW_BASS:
+    source-name: 生鲈鱼
+    name: Raw Bass
+  GN_RAW_CARP:
+    source-name: 生鲤鱼
+    name: Raw Carp
+  GN_RAW_CHEVON:
+    source-name: 生山羊肉
+    name: Raw Chevon
+  GN_RAW_EEL:
+    source-name: 生鳗鱼
+    name: Raw Eel
+  GN_RAW_MACKEREL:
+    source-name: 生鲭鱼
+    name: Raw Mackerel
+  GN_RAW_PIKE:
+    source-name: 生梭鱼
+    name: Raw Pike
+  GN_RAW_SQUID:
+    source-name: 生鱿鱼
+    name: Raw Squid
+  GN_RAW_TROUT:
+    source-name: 生鳟鱼
+    name: Raw Trout
+  GN_RAW_TUNA:
+    source-name: 生金枪鱼
+    name: Raw Tuna
+  GN_RAW_TURKEY:
+    source-name: 生火鸡
+    name: Raw Turkey
+  GN_RED_BEANS:
+    source-name: 红腰豆
+    name: Red Beans
+  GN_RED_BEAN_BUNS:
+    source-name: 豆沙包
+    name: Red Bean Buns
+  GN_RED_BEAN_GLUTINOUS_RICE_BALLS:
+    source-name: 红豆沙汤圆
+    name: Red Bean Glutinous Rice Balls
+  GN_RED_BEAN_ICE_CREAM:
+    source-name: 红豆冰淇淋
+    name: Red Bean Ice Cream
+  GN_RED_BEAN_PASTE:
+    source-name: 红豆沙
+    name: Red Bean Paste
+  GN_RED_WINE:
+    source-name: 红酒
+    name: Red Wine
+  GN_REFRIDGERATOR:
+    source-name: 冰箱
+    name: Refrigerator
+  GN_REINFORCED_SICKLE:
+    source-name: 强化合金镰刀
+    name: Reinforced Sickle
+  GN_RICE:
+    source-name: 大米
+    name: Rice
+  GN_RICE_BALL:
+    source-name: 饭团
+    name: Rice Ball
+  GN_RICE_OMELETTE:
+    source-name: 蛋包饭
+    name: Rice Omelette
+  GN_RICE_WINE:
+    source-name: 米酒
+    name: Rice Wine
+  GN_ROAST_BEEF_SANDWICH:
+    source-name: 烤牛肉三明治
+    name: Roast Beef Sandwich
+  GN_ROLLING_PIN:
+    source-name: 擀面杖
+    name: Rolling Pin
+  GN_RUM:
+    source-name: 朗姆酒
+    name: Rum
+  GN_RYE:
+    source-name: 黑麦
+    name: Rye
+  GN_RYE_FLOUR:
+    source-name: 黑麦面粉
+    name: Rye Flour
+  GN_RYE_SEEDS:
+    source-name: 黑麦种子
+    name: Rye Seeds
+  GN_SALMON_CHOWDER:
+    source-name: 鲑鱼浓汤
+    name: Salmon Chowder
+  GN_SALMON_ROE:
+    source-name: 鲑鱼子
+    name: Salmon Roe
+  GN_SALMON_ROE_SUSHI_ROLL:
+    source-name: 鲑鱼籽寿司卷
+    name: Salmon Roe Sushi Roll
+  GN_SCRAMBLED_EGGS:
+    source-name: 炒滑蛋
+    name: Scrambled Eggs
+  GN_SESAME_GLUTINOUS_RICE_BALLS:
+    source-name: 黑芝麻汤圆
+    name: Sesame Glutinous Rice Balls
+  GN_SESAME_SEEDS:
+    source-name: 芝麻籽
+    name: Sesame Seeds
+  GN_SHAVED_ICE:
+    source-name: 刨冰
+    name: Shaved Ice
+  GN_SHRIMP:
+    source-name: 虾
+    name: Shrimp
+  GN_SHRIMP_DUMPLINGS:
+    source-name: 虾饺
+    name: Shrimp Dumplings
+  GN_SHRIMP_FRIED_RICE:
+    source-name: 虾炒饭
+    name: Shrimp Fried Rice
+  GN_SORGHUM:
+    source-name: 高粱
+    name: Sorghum
+  GN_SORGHUM_FLOUR:
+    source-name: 高粱粉
+    name: Sorghum Flour
+  GN_SORGHUM_SEEDS:
+    source-name: 高粱种子
+    name: Sorghum Seeds
+  GN_SOYBEANS:
+    source-name: 大豆
+    name: Soybeans
+  GN_SOY_SAUCE:
+    source-name: 酱油
+    name: Soy Sauce
+  GN_SPINACH:
+    source-name: 菠菜
+    name: Spinach
+  GN_SPINACH_SEEDS:
+    source-name: 菠菜种子
+    name: Spinach Seeds
+  GN_SPLIT_PEA_SOUP:
+    source-name: 豌豆汤
+    name: Split Pea Soup
+  GN_SQUASH:
+    source-name: 倭瓜
+    name: Squash
+  GN_SQUASH_SEEDS:
+    source-name: 倭瓜种子
+    name: Squash Seeds
+  GN_SQUID_INK_PASTA:
+    source-name: 鱿鱼汁意面
+    name: Squid Ink Pasta
+  GN_STEEL_BOWL:
+    source-name: 钢碗
+    name: Steel Bowl
+  GN_STEEL_POT:
+    source-name: 钢锅
+    name: Steel Pot
+  GN_STEEL_SICKLE:
+    source-name: 钢镰刀
+    name: Steel Sickle
+  GN_STEEL_SPRING:
+    source-name: 钢制弹簧
+    name: Steel Spring
+  GN_STEEL_WIRE:
+    source-name: 钢丝
+    name: Steel Wire
+  GN_STIR_FRY_NOODLES:
+    source-name: 炒面
+    name: Stir-fry Noodles
+  GN_STRAWBERRY_CHEESECAKE:
+    source-name: 草莓芝士蛋糕
+    name: Strawberry Cheesecake
+  GN_STRAWBERRY_CUPCAKE:
+    source-name: 草莓杯蛋糕
+    name: Strawberry Cupcake
+  GN_STRAWBERRY_ICE_CREAM:
+    source-name: 草莓冰淇淋
+    name: Strawberry Ice Cream
+  GN_STRAWBERRY_SHAVED_ICE:
+    source-name: 草莓刨冰
+    name: Strawberry Shaved Ice
+  GN_TAIYAKI:
+    source-name: 鲷鱼烧
+    name: Taiyaki
+  GN_TAPIOCA_PEARLS:
+    source-name: 珍珠粉圆
+    name: Tapioca Pearls
+  GN_TAPIOCA_STARCH:
+    source-name: 木薯淀粉
+    name: Tapioca Starch
+  GN_TEMPURA_BROCCOLI:
+    source-name: 天妇罗西兰花
+    name: Tempura Broccoli
+  GN_TEMPURA_SHRIMP:
+    source-name: 天妇罗虾
+    name: Tempura Shrimp
+  GN_TEMPURA_SHRIMP_ROLL:
+    source-name: 天妇罗虾卷
+    name: Tempura Shrimp Roll
+  GN_TOAST:
+    source-name: 吐司
+    name: Toast
+  GN_TOFU:
+    source-name: 豆腐
+    name: Tofu
+  GN_TRUFFLE:
+    source-name: 松露
+    name: Truffle
+  GN_TUNA_CASSEROLE:
+    source-name: 金枪鱼砂锅
+    name: Tuna Casserole
+  GN_TUNA_SANDWICH:
+    source-name: 金枪鱼三明治
+    name: Tuna Sandwich
+  GN_TURKEY_ROAST:
+    source-name: 烤火鸡
+    name: Turkey Roast
+  GN_TURMERIC:
+    source-name: 姜黄
+    name: Turmeric
+  GN_TURMERIC_POWDER:
+    source-name: 姜黄粉
+    name: Turmeric Powder
+  GN_TURNIP:
+    source-name: 芜菁
+    name: Turnip
+  GN_TURNIP_SEEDS:
+    source-name: 芜菁种子
+    name: Turnip Seeds
+  GN_V7:
+    source-name: 蔬菜7件套
+    name: V7
+  GN_VANILLA_BEANS:
+    source-name: 香草豆
+    name: Vanilla Beans
+  GN_VANILLA_ICE_CREAM:
+    source-name: 香草冰淇淋
+    name: Vanilla Ice Cream
+  GN_VANILLA_PLANT:
+    source-name: 香草种子
+    name: Vanilla Plant
+  GN_VEGETABLE_UDON:
+    source-name: 蔬菜乌冬面
+    name: Vegetable Udon
+  GN_VODKA:
+    source-name: 伏特加
+    name: Vodka
+  GN_WHISK:
+    source-name: 打蛋器
+    name: Whisk
+  GN_WHISKEY:
+    source-name: 威士忌
+    name: Whiskey
+  GN_WOODEN_SICKLE:
+    source-name: 木镰刀
+    name: Wooden Sickle

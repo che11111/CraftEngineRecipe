@@ -1,14 +1,20 @@
 schema: 1
 presets:
   - id: american_chinese
+    folder: craftengine
+    icons: [american_chinese:general_tso_chicken, minecraft:cooked_chicken]
     authors:
       - ydxc2009
     visibility: player
   - id: internet_banquet
+    folder: craftengine
+    icons: [internet_banquet:braised_beef_strips, minecraft:cooked_beef]
     authors:
       - ydxc2009
     visibility: player
   - id: ultramarine
+    folder: craftengine
+    icons: [ultramarine:cyan_brick, minecraft:prismarine_bricks]
     authors:
       - 未雨屏
     visibility: player

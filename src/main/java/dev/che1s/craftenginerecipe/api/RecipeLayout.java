@@ -10,7 +10,28 @@ import java.util.Set;
 /** 箱子布局。槽位从 0 开始；-1 表示禁用控件或使用自动内容布局。 */
 public record RecipeLayout(int rows, String title, int workstationSlot, int informationSlot,
                            int previousSlot, int backSlot, int nextSlot, List<String> pattern, boolean nativeUi,
-                           String page) {
+                           String page, LocalizedText titleTranslations, boolean automatic) {
+    public RecipeLayout(int rows, String title, int workstationSlot, int informationSlot, int previousSlot,
+                        int backSlot, int nextSlot, List<String> pattern, boolean nativeUi, String page,
+                        LocalizedText titleTranslations) {
+        this(rows, title, workstationSlot, informationSlot, previousSlot, backSlot, nextSlot, pattern,
+                nativeUi, page, titleTranslations, false);
+    }
+
+    public RecipeLayout asAutomatic() {
+        return automatic ? this : new RecipeLayout(rows, title, workstationSlot, informationSlot, previousSlot,
+                backSlot, nextSlot, pattern, nativeUi, page, titleTranslations, true);
+    }
+
+    public RecipeLayout(int rows, String title, int workstationSlot, int informationSlot, int previousSlot,
+                        int backSlot, int nextSlot, List<String> pattern, boolean nativeUi, String page) {
+        this(rows, title, workstationSlot, informationSlot, previousSlot, backSlot, nextSlot, pattern, nativeUi, page, null);
+    }
+
+    public String localizedTitle(String locale) {
+        return titleTranslations == null ? title : titleTranslations.resolve(locale);
+    }
+
     /** 图案标记：按顺序放置尚未指定槽位的原料。 */
     public static final char INGREDIENT_MARKER = '\u25c0';
     /** 图案标记：按顺序放置尚未指定槽位的产物。 */
@@ -62,7 +83,7 @@ public record RecipeLayout(int rows, String title, int workstationSlot, int info
     }
 
     public static RecipeLayout defaults() {
-        return new RecipeLayout(6, null, 4, 49, 45, 48, 53);
+        return new RecipeLayout(6, null, 4, 49, 45, 48, 53).asAutomatic();
     }
 
     public static RecipeLayout nativeUi(String title) {

@@ -1,4 +1,4 @@
-# Generated de_DE translation from en_US.yml.
+# 依据 en_US.yml 生成 de_DE 翻译。 / Generated de_DE translation from en_US.yml.
 title.cooking_pot: Farmer'sDelight·Kochtopf
 title.cooking_pot_group: Farmer'sDelight·Kochtopf·{group}
 title.cutting_board: Farmer'sDelight·Schneidebrett
@@ -6,6 +6,7 @@ title.special: Farmer'sDelight·Spezielle Rezepte
 title.skillet: Farmer'sDelight·Pfanne
 title.unknown_addon: Farmer'sDelight·Zusätzliche Rezepte
 title.addon_prefix: 'Bauernfreude·'
+title.kaleidoscope_stockpot: "Kaleidoskop-Kochen·Suppentopf"
 addon.keg: Gärfass
 addon.grill: Grillen
 addon.skewer: Spießbecken

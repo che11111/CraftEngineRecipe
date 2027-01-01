@@ -1,0 +1,20 @@
+{
+  "entity.minecraft.villager.armorer": "盔甲匠",
+  "entity.minecraft.villager.butcher": "屠夫",
+  "entity.minecraft.villager.cartographer": "制图师",
+  "entity.minecraft.villager.cleric": "牧师",
+  "entity.minecraft.villager.farmer": "农民",
+  "entity.minecraft.villager.fisherman": "渔夫",
+  "entity.minecraft.villager.fletcher": "制箭师",
+  "entity.minecraft.villager.leatherworker": "皮匠",
+  "entity.minecraft.villager.librarian": "图书管理员",
+  "entity.minecraft.villager.mason": "石匠",
+  "entity.minecraft.villager.shepherd": "牧羊人",
+  "entity.minecraft.villager.toolsmith": "工具匠",
+  "entity.minecraft.villager.weaponsmith": "武器匠",
+  "merchant.level.1": "新手",
+  "merchant.level.2": "学徒",
+  "merchant.level.3": "老手",
+  "merchant.level.4": "专家",
+  "merchant.level.5": "大师"
+}

@@ -1,6 +1,12 @@
 package dev.che1s.craftenginerecipe.debug;
 
+import dev.che1s.craftenginerecipe.api.RecipeItem;
+import dev.che1s.craftenginerecipe.recipe.ExternalRecipeSnapshot;
+import net.momirealms.craftengine.core.util.Key;
 import org.junit.jupiter.api.Test;
+
+import java.util.Map;
+import java.util.Set;
 
 import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
@@ -8,6 +14,18 @@ import java.util.stream.IntStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DiagnosticsTest {
+    @Test void recognizesAliasesWithoutMaskingBrokenCatalogLinks() {
+        var base = ExternalRecipeSnapshot.EMPTY;
+        Key item = Key.of("minecraft:diamond");
+        Key alias = Key.of("example:diamond");
+        Key missing = Key.of("example:missing");
+        var snapshot = new ExternalRecipeSnapshot(Map.of(item, RecipeItem.of(item.toString())),
+                base.results(), base.usages(), base.stations(), base.workstations(), base.entries(),
+                base.search(), base.identities(), Map.of(alias, item));
+        assertEquals(0, DebugService.missingCatalogKeys(snapshot, Set.of(item, alias)));
+        assertEquals(1, DebugService.missingCatalogKeys(snapshot, Set.of(alias, missing)));
+    }
+
     @Test void aggregatesConcurrentWorkWithBoundedMetrics() throws Exception {
         Diagnostics diagnostics = new Diagnostics();
         try (var workers = Executors.newFixedThreadPool(4)) {

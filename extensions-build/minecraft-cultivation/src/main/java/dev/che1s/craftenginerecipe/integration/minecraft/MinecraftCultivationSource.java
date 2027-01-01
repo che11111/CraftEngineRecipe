@@ -9,6 +9,7 @@ import dev.che1s.craftenginerecipe.api.extension.CultivationRecipeConverter;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
 import java.util.List;
 
 /** 为当前运行的 Minecraft 版本提供随包附带的默认原版栽培数据。 */
@@ -48,7 +49,9 @@ public final class MinecraftCultivationSource implements RecipeSource {
             if (input == null) return List.of();
             JsonObject root = JsonParser.parseReader(
                     new InputStreamReader(input, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
-            return CultivationRecipeConverter.convert(root, "minecraft", this.context);
+            var recipes = new ArrayList<>(CultivationRecipeConverter.convert(root, "minecraft", this.context));
+            recipes.addAll(VanillaTreeGrowth.capture(root.getAsJsonArray("trees"), this.context));
+            return List.copyOf(recipes);
         } catch (IOException | RuntimeException error) {
             throw new IllegalStateException("Cannot read Minecraft cultivation defaults", error);
         }

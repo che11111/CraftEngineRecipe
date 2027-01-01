@@ -1,0 +1,11 @@
+images:
+  cer_slimefun_gui:recipe_gui_3x3:
+    file: cer_slimefun_gui:gui/recipe_slimefun_3x3.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_slimefun_gui:recipe_gui_6x6:
+    file: cer_slimefun_gui:gui/recipe_slimefun_6x6.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

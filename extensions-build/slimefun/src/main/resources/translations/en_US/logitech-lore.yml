@@ -1,0 +1,2409 @@
+# 依照已核对的逻辑工艺 1.0.3 物品说明翻译，匹配整段原文后生效。
+# English Lore for verified LogiTech 1.0.3 item descriptions. Each entry requires an exact source match.
+items:
+  LOGITECH_ABSTRACT_INGOT:
+    source-lore:
+      - "仅仅是个开始..."
+    lore:
+      - "<gray>Just the beginning..."
+  LOGITECH_ADJ_CHARGER:
+    source-lore:
+      - "使用自身电力充能"
+      - "选择’无方向‘以充能所有邻接机器"
+      - "或选择某一个方向邻接的机器充能"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 1000000 J 可储存"
+    lore:
+      - "<gray>Uses its own power to charge machines."
+      - "<gray>Select “None” to charge all adjacent machines,"
+      - "<gray>or select a direction to charge the machine on that side."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000000 J"
+  LOGITECH_ADJ_CHARGER_PLUS:
+    source-lore:
+      - "使用自身电力充能"
+      - "选择’无方向‘以充能所有邻接机器"
+      - "或选择某一个方向邻接的机器充能"
+      - "拥有更大的电力缓存"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 1000000000 J 可储存"
+    lore:
+      - "<gray>Uses its own power to charge machines."
+      - "<gray>Select “None” to charge all adjacent machines,"
+      - "<gray>or select a direction to charge the machine on that side."
+      - "<gray>Has a larger energy buffer."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000000000 J"
+  LOGITECH_ADJ_COLLECTOR:
+    source-lore:
+      - "选择’无方向‘使所有邻接的发电机工作"
+      - "或选择某一个方向邻接的发电机工作"
+      - "并在自身收集产生的电力"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 1000000 J 可储存"
+    lore:
+      - "<gray>Select “None” to activate all adjacent generators,"
+      - "<gray>or select a direction to activate the generator on that side."
+      - "<gray>Collects the power they generate."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000000 J"
+  LOGITECH_ADJ_COLLECTOR_PLUS:
+    source-lore:
+      - "选择’无方向‘使所有邻接的发电机工作"
+      - "或选择某一个方向邻接的发电机工作"
+      - "并在自身收集产生的电力"
+      - "拥有更大的电力缓存"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 1000000000 J 可储存"
+    lore:
+      - "<gray>Select “None” to activate all adjacent generators,"
+      - "<gray>or select a direction to activate the generator on that side."
+      - "<gray>Collects the power they generate."
+      - "<gray>Has a larger energy buffer."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000000000 J"
+  LOGITECH_ADVANCED_CHIP_MAKER:
+    source-lore:
+      - "拥有复刻二进制位的能力"
+      - "周期性的选择01数据的位"
+      - "从样本芯片复制此位数据到目标芯片"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>Can replicate binary bits."
+      - "<gray>Periodically selects a bit of binary data,"
+      - "<gray>then copies that bit from the sample chip to the target chip."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_ADV_ADJACENT_CARGO:
+    source-lore:
+      - "与普通货运机器机制相同"
+      - "会接受目标机器的输入槽位限制,因此开销也会增大"
+      - "不过传输数量将被限制至min(576,配置卡数据)"
+      - "⇨ 支持与原版容器的货运"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Works like a standard cargo machine."
+      - "<gray>Respects the target machine's input slot restrictions, increasing overhead."
+      - "<gray>The transfer amount is capped at min(576, configuration card value)."
+      - "<gray>⇨ Supports cargo transfers with vanilla containers"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_ADV_LINE_CARGO:
+    source-lore:
+      - "与普通货运机器机制相同"
+      - "会接受目标机器的输入槽位限制,因此开销也会增大"
+      - "不过传输数量将被限制至min(576,配置卡数据)"
+      - "最大传输长度64格"
+      - "⇨ 不支持与原版容器的货运"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Works like a standard cargo machine."
+      - "<gray>Respects the target machine's input slot restrictions, increasing overhead."
+      - "<gray>The transfer amount is capped at min(576, configuration card value)."
+      - "<gray>Maximum transfer distance: 64 blocks."
+      - "<gray>⇨ Cannot transfer cargo to or from vanilla containers."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_ADV_MANUAL:
+    source-lore:
+      - "新概念一键合成!"
+      - "直接在玩家背包中进行合成"
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - "<gray>One-click crafting, reimagined!"
+      - "<gray>Crafts directly in the player's inventory."
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_ADV_REMOTE_CARGO:
+    source-lore:
+      - "与普通货运机器机制相同"
+      - "会接受目标机器的输入槽位限制,因此开销也会增大"
+      - "所以传输数量将被限制至min(576,配置卡数据)"
+      - "⇨ 支持与原版容器的货运"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Works like a standard cargo machine."
+      - "<gray>Respects the target machine's input slot restrictions, increasing overhead."
+      - "<gray>The transfer amount is capped at min(576, configuration card value)."
+      - "<gray>⇨ Supports cargo transfers with vanilla containers"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_ADV_TRASH:
+    source-lore:
+      - "一次性焚烧54组物品"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Incinerates 54 stacks of items at once."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_AMPLIFY_BASE:
+    source-lore:
+      - "增幅组件的模板"
+    lore:
+      - "<gray>A template for augmentation components."
+  LOGITECH_ANCIENT_ALTAR_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_ANTIGRAVITY:
+    source-lore:
+      - "似乎有些后遗症..?"
+      - "右键 获取反重力效果8秒"
+      - "⇨ ⚡ 0.0 / 1296000.0 J"
+    lore:
+      - "<gray>Could there be side effects...?"
+      - "<gray>Right-click to gain antigravity for 8 seconds."
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0.0 / 1296000.0 J"
+  LOGITECH_ANTIMASS:
+    source-lore:
+      - "反逻辑而存在的物质"
+      - "会同化其余物质,小心放置!"
+    lore:
+      - "<gray>Matter that defies logic."
+      - "<gray>It assimilates other matter. Place it with care!"
+  LOGITECH_ARC_REACTOR:
+    source-lore:
+      - "IronMan 同款~"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 2500000 J 可储存"
+      - "⇨ ⚡ 666,666 J/s"
+    lore:
+      - "<gray>Just like Iron Man's!"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2500000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>666,666 J/s"
+  LOGITECH_ARMOR_FORGE_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_ATTR_OP:
+    source-lore:
+      - "置于结构中任意\"工坊接口\"的位置即可工作"
+      - "⇨ 在物品之间转移附魔/属性增幅符"
+      - "⇨ 支持自动运行"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 1200 J 可储存"
+      - "⇨ ⚡ 120 J 每次合成"
+    lore:
+      - "<gray>Place it in any Workshop Interface position in the structure."
+      - "<gray>⇨ Transfers enchantments and attribute modifiers between items."
+      - "<gray>⇨ Supports automatic operation."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1200 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>120 J per craft"
+  LOGITECH_BEDROCK_BREAKER:
+    source-lore:
+      - "赤石科技的基础道具"
+      - "右键破坏任何原版方块/本附属无法破坏方块"
+      - "每方块仅消耗 1 活塞"
+    lore:
+      - "<gray>A basic Redstone Tech tool."
+      - "<gray>Right-click to break vanilla blocks, including blocks this addon normally treats as unbreakable."
+      - "<gray>Consumes 1 piston per block."
+  LOGITECH_BIFILTER:
+    source-lore:
+      - "将物品输入分类至指定槽位"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Sorts incoming items into designated slots."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_BISILVER:
+    source-lore:
+      - "介于真实和虚幻的材料"
+    lore:
+      - "<gray>A material somewhere between reality and illusion."
+  LOGITECH_BISORTER:
+    source-lore:
+      - "使用芯片编码以调控物流合并任务"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Uses the chip's code to control cargo merging."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_BNOISE_MAKER:
+    source-lore:
+      - "制造B动静"
+      - "配音指导: 大香蕉"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ ⚡ 2500 J 可储存"
+      - "⇨ ⚡ 200 J/s"
+    lore:
+      - "<gray>Makes quite a racket."
+      - "<gray>Sound direction: Big Banana"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2500 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>200 J/s"
+  LOGITECH_BOOL_GENERATOR:
+    source-lore:
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 100 J 可储存"
+      - "⇨ ⚡ 10 J/s"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 100 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>10 J/s"
+  LOGITECH_BOOL_MG:
+    source-lore:
+      - "这产量一辈子都花不光了!"
+      - "...真的吗"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 6 粘液刻生成一次"
+      - "⇨ ⚡ 1919 J 可储存"
+      - "⇨ ⚡ 512 J/s"
+    lore:
+      - "<gray>I'll never use all of this in a lifetime!"
+      - "<gray>...Or will I?"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 6 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1919 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>512 J/s"
+  LOGITECH_BORON:
+    source-lore:
+      - "用于芯片制造"
+    lore:
+      - "<gray>Used to manufacture chips."
+  LOGITECH_BUG:
+    source-lore:
+      - "经常出现在意想不到的地方..."
+    lore:
+      - "<gray>Often turns up in unexpected places..."
+  LOGITECH_BUG_CRAFTER:
+    source-lore:
+      - ""
+      - "配方显示不完整，请从BUG工作台查看正确的配方!"
+    lore:
+      - ""
+      - "<red>This recipe is incomplete here. Open the BUG Workbench to see the full recipe!"
+  LOGITECH_CARD_MAKER:
+    source-lore:
+      - "制造不可堆叠物品的替代卡片"
+      - "善哉"
+      - ""
+      - "逻辑工艺 机器"
+      - "机器合成进程数: 64"
+    lore:
+      - "<gray>Creates substitute cards for unstackable items."
+      - "<gray>A blessing indeed."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<gray>Parallel crafting processes: 64"
+  LOGITECH_CARGO_CONFIG:
+    source-lore:
+      - "插入机器以载入货运配置"
+    lore:
+      - "<gray>Insert into a machine to load the cargo configuration."
+  LOGITECH_CARGO_CONFIGURATOR:
+    source-lore:
+      - "用于编辑通用货运配置卡"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Edits universal cargo configuration cards."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_CARGO_PART:
+    source-lore:
+      - "用于配置货运运输数量"
+    lore:
+      - "<gray>Configures the amount of cargo to transfer."
+  LOGITECH_CARGO_PIP:
+    source-lore:
+      - "尝试向顶头方向的方块为目标传物品"
+      - "当顶头方块为同种管道时"
+      - "继承该管道的输送目标"
+      - "⇨ 使用扳手不可改变传输方向"
+      - "⇨ 支持与原版容器的货运"
+      - "运输配置: 默认,传输量=64"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Sends items to the block at the end it points to."
+      - "<gray>If that block is a pipe of the same type,"
+      - "<gray>the pipe inherits its target."
+      - "<gray>⇨ A wrench cannot change the transfer direction."
+      - "<gray>⇨ Supports cargo transfers with vanilla containers"
+      - "<gray>Cargo configuration: Default, transfer amount = 64"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_CHIP:
+    source-lore:
+      - "可存储32位数据的芯片"
+      - "芯片内存: "
+      - "⇨ Code: 10000000000000000000000000000000"
+    lore:
+      - "<gray>A chip that stores 32 bits of data."
+      - "<#eb33eb>Chip memory:"
+      - "<dark_gray>⇨ Code: 10000000000000000000000000000000"
+  LOGITECH_CHIP_ADJ_CARGO:
+    source-lore:
+      - "使用芯片信息调控货运任务"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Uses chip data to control cargo transfers."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_CHIP_BICONSUMER:
+    source-lore:
+      - "对芯片上的数据进行位运算"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 8000 J 可储存"
+      - "⇨ ⚡ 2,000 J/s"
+    lore:
+      - "<gray>Performs bitwise operations on chip data."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 8000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,000 J/s"
+  LOGITECH_CHIP_CONSUMER:
+    source-lore:
+      - "对芯片上的数据进行位运算"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 4000 J 可储存"
+      - "⇨ ⚡ 1,000 J/s"
+    lore:
+      - "<gray>Performs bitwise operations on chip data."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 4000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>1,000 J/s"
+  LOGITECH_CHIP_CORE:
+    source-lore:
+      - "内部编码了复杂的代码.."
+      - "用于控制复杂机器运行"
+    lore:
+      - "<gray>Contains complex code..."
+      - "<gray>Used to control advanced machines."
+  LOGITECH_CHIP_INGOT:
+    source-lore:
+      - "真是亿个冷笑话.."
+    lore:
+      - "<gray>Now that's a chip joke..."
+  LOGITECH_CHIP_MAKER:
+    source-lore:
+      - "迈向高科技的第一步..."
+      - "制造可以存储信息的芯片"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>The first step toward high technology..."
+      - "<gray>Makes chips that store information."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_CHIP_REACTOR:
+    source-lore:
+      - "终极发电机"
+      - "燃烧芯片存储的数据发电"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 200000000 J 可储存"
+    lore:
+      - "<gray>Ultimate generator"
+      - "<gray>Generates power by burning the data stored on chips."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 200000000 J"
+  LOGITECH_CHUNK_CHARGER:
+    source-lore:
+      - "使用自身电力给区块内的机器充电"
+      - "⇨ 不会对本附属的其他电力机器充电"
+      - "⇨ 每个区块仅限一个"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 2000000000 J 可储存"
+    lore:
+      - "<gray>Uses its own power to charge machines in the chunk."
+      - "<gray>⇨ Does not charge this addon's other power machines."
+      - "<gray>⇨ Limited to one per chunk."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2000000000 J"
+  LOGITECH_COMPOSTER:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_COMPRESSOR_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_CONFIGURE:
+    source-lore:
+      - "拷贝/粘贴本附属的部分机器配置"
+      - "可存储的配置"
+      - "⇨ 方向配置"
+      - "⇨ 特殊选项"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Copies and pastes settings for certain LogiTech machines."
+      - "<gray>Supported settings:"
+      - "<gray>⇨ Direction settings"
+      - "<gray>⇨ Special options"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_CONVERTOR:
+    source-lore:
+      - "仅能转换一小部分物质"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 24000 J 可储存"
+      - "⇨ ⚡ 1,000 J/s"
+    lore:
+      - "<gray>Can only convert a small amount of matter."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 24000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>1,000 J/s"
+  LOGITECH_CRAFTER:
+    source-lore:
+      - "在逻辑空间中执行合成任务"
+      - "插入对应快捷机器,数量越多,进程数越多"
+      - "无序输入,立刻合成"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ 并行处理机器"
+      - "⇨ ⚡ 7200 J 可储存"
+      - "⇨ ⚡ 360 J/s"
+    lore:
+      - "<gray>Runs crafting tasks in logical space."
+      - "<gray>Insert the matching quick machines. More machines mean more parallel processes."
+      - "<gray>Accepts inputs in any order and crafts instantly."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ Parallel processing machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 7200 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>360 J/s"
+  LOGITECH_CRAFT_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_CRUCIBLE_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_CUSTOM_CHARGER:
+    source-lore:
+      - "置于结构中任意\"工坊接口\"的位置即可工作"
+      - "⇨ 给可充电物品充电且支持本附属自定义可充电物品"
+      - "⇨ 支持远程对玩家进行充电"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 640000000 J 可储存"
+      - "⇨ ⚡ 20000 J/次 基础充电速率"
+      - "⇨ ⚡ 200 J/次 远程充电速率"
+      - "⇨ ⚡ 3.0 速度增幅量"
+    lore:
+      - "<gray>Place it in any Workshop Interface position in the structure."
+      - "<gray>⇨ Charges rechargeable items, including LogiTech's own rechargeable items."
+      - "<gray>⇨ Can charge players' equipment remotely."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 640000000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Base charging rate: 20000 J/operation"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Remote charging rate: 200 J/operation"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Speed increase: 3.0"
+  LOGITECH_DIMENSIONAL_SHARD:
+    source-lore:
+      - "蕴含着跨越维度的力量"
+    lore:
+      - "<gray>Holds the power to cross dimensions."
+  LOGITECH_DIMENSIONAL_SINGULARITY:
+    source-lore:
+      - "浓缩维度之力,可以轻而易举的跨越空间"
+    lore:
+      - "<gray>Condensed dimensional power makes crossing space effortless."
+  LOGITECH_DIMENSION_MINER:
+    source-lore:
+      - "在维度的裂隙中开采"
+      - "或许能开采到什么稀有玩意"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 6 粘液刻生成一次"
+      - "⇨ ⚡ 18000 J 可储存"
+      - "⇨ ⚡ 3,600 J/s"
+    lore:
+      - "<gray>Mines inside a dimensional rift."
+      - "<gray>You might find something rare."
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 6 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 18000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>3,600 J/s"
+  LOGITECH_DISPLAY_FU_USE:
+    source-lore:
+      - "功能单元可以在接入锻造工坊的锻造台中"
+      - "装配于装备之上"
+      - "不同的功能单元拥有不同的效果,最高等级以及额外材料"
+      - "功能单元置于模板槽位,工具置于工具槽位,额外材料置于锻造材料位"
+      - "即可进行锻造! 结果将输出到附近的锻造合成接口中"
+      - "⇨ 点击查看示意图"
+      - "逻辑工艺 装备"
+    lore:
+      - "<gray>Use a smithing table connected to the Smithing Workshop"
+      - "<gray>to install functional units on equipment."
+      - "<gray>Each unit has its own effect, maximum level, and additional materials."
+      - "<gray>Put the unit in the template slot, the tool in the equipment slot, and the extra material in the material slot."
+      - "<gray>Start smithing! The result goes to a nearby Smithing Crafting Interface."
+      - "<gray>⇨ Click to view the diagram."
+      - "<dark_aqua>LogiTech Equipment"
+  LOGITECH_DISPLAY_REMOVE_FU:
+    source-lore:
+      - "功能单元可以在接入锻造工坊的砂轮中"
+      - "从装备中卸载"
+      - "卸载不会返还锻造材料,只会返还功能单元自身"
+      - "将需要卸载的装备置于砂轮上方槽位"
+      - "将需要卸载的功能单元置于砂轮下方槽位"
+      - "即可卸载掉装备上的功能单元并返还物品于锻造合成接口"
+      - "卸载掉的等级=下方槽位的功能单元数量"
+      - "⇨ 点击查看示意图"
+      - "逻辑工艺 装备"
+    lore:
+      - "<gray>Use a grindstone connected to the Smithing Workshop"
+      - "<gray>to remove functional units from equipment."
+      - "<gray>Only the unit itself is returned. The smithing materials are consumed."
+      - "<gray>Place the equipment in the top grindstone slot."
+      - "<gray>Put the functional units to remove in the bottom slot."
+      - "<gray>The removed units are returned to the Smithing Crafting Interface."
+      - "<gray>The number of units in the bottom slot determines how many levels are removed."
+      - "<gray>⇨ Click to view the diagram."
+      - "<dark_aqua>LogiTech Equipment"
+  LOGITECH_DUPE_MG:
+    source-lore:
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 1 粘液刻生成一次"
+      - "⇨ ⚡ 1000 J 可储存"
+      - "⇨ ⚡ 232 J/s"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 1 Slimefun tick"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>232 J/s"
+  LOGITECH_DUST_EXTRACTOR:
+    source-lore:
+      - "一次处理全部输入的圆石"
+      - "处理器数量 9x"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 86400 J 可储存"
+      - "⇨ ⚡ 3,600 J/s"
+    lore:
+      - "<gray>Processes all input cobblestone at once."
+      - "<gray>Processors: 9x"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 86400 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>3,600 J/s"
+  LOGITECH_ENDDUPE_MG:
+    source-lore:
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 3 粘液刻生成一次"
+      - "⇨ ⚡ 1000 J 可储存"
+      - "⇨ ⚡ 232 J/s"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 3 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>232 J/s"
+  LOGITECH_ENDFRAME_MACHINE:
+    source-lore:
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 2000 J 可储存"
+      - "⇨ ⚡ 648 J/s"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>648 J/s"
+  LOGITECH_END_FEAT:
+    source-lore:
+      - "代表着末地特征的世界碎片"
+    lore:
+      - "<gray>A world fragment bearing the characteristics of the End."
+  LOGITECH_END_MINER:
+    source-lore:
+      - "似乎还有额外产出?"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 8 粘液刻生成一次"
+      - "⇨ ⚡ 6000 J 可储存"
+      - "⇨ ⚡ 2,000 J/s"
+    lore:
+      - "<gray>Could there be a bonus drop?"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 8 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 6000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,000 J/s"
+  LOGITECH_END_PLANT:
+    source-lore:
+      - "种植作物"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 9 粘液刻生成一次"
+      - "⇨ ⚡ 6000 J 可储存"
+      - "⇨ ⚡ 2,000 J/s"
+    lore:
+      - "<gray>Grows crops."
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 9 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 6000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,000 J/s"
+  LOGITECH_ENERGY_PIPE:
+    source-lore:
+      - "尝试向顶头方向的方块为目标输电"
+      - "当顶头方块为同种电线时"
+      - "继承该电线的输送目标"
+      - "⇨ 使用扳手不可改变传输方向"
+      - ""
+      - "逻辑工艺 机器"
+      - "最大电力传输速率: 100,000J/t"
+      - "能量传输损耗率: 10%"
+    lore:
+      - "<gray>Sends power to the block at the end it points to."
+      - "<gray>If that block is a wire of the same type,"
+      - "<gray>the wire inherits its target."
+      - "<gray>⇨ A wrench cannot change the transfer direction."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<gray>Maximum transfer rate: 100,000 J/t"
+      - "<gray>Energy lost in transit: 10%"
+  LOGITECH_ENERGY_PIPE_PLUS:
+    source-lore:
+      - "薯片科技~"
+      - "尝试向顶头方向的方块为目标输电"
+      - "当顶头方块为同种电线时"
+      - "继承该电线的输送目标"
+      - "⇨ 使用扳手不可改变传输方向"
+      - ""
+      - "逻辑工艺 机器"
+      - "最大电力传输速率: 2,000,000,000J/t"
+      - "能量传输损耗率: 0%"
+    lore:
+      - "<gray>Potato chip technology!"
+      - "<gray>Sends power to the block at the end it points to."
+      - "<gray>If that block is a wire of the same type,"
+      - "<gray>the wire inherits its target."
+      - "<gray>⇨ A wrench cannot change the transfer direction."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<gray>Maximum transfer rate: 2,000,000,000 J/t"
+      - "<gray>Energy lost in transit: 0%"
+  LOGITECH_ENERGY_STORAGE_IN:
+    source-lore:
+      - "可以储存一定的电力"
+      - "⇨ 可以从能源网络输入电力"
+      - "⇨ 不能向能源网络输出电力"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 1000000000 J 可储存"
+    lore:
+      - "<gray>Stores electrical energy."
+      - "<gray>⇨ Can draw power from an energy network."
+      - "<gray>⇨ Cannot supply power to an energy network."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000000000 J"
+  LOGITECH_ENERGY_STORAGE_IO:
+    source-lore:
+      - "可以储存一定的电力"
+      - "⇨ 可以从能源网络输入电力"
+      - "⇨ 可以向能源网络输出电力"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 1000000000 J 可储存"
+    lore:
+      - "<gray>Stores electrical energy."
+      - "<gray>⇨ Can draw power from an energy network."
+      - "<gray>⇨ Can supply power to an energy network."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000000000 J"
+  LOGITECH_ENERGY_STORAGE_NONE:
+    source-lore:
+      - "可以储存一定的电力"
+      - "⇨ 不能从能源网络输入电力"
+      - "⇨ 不能向能源网络输出电力"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 2000000000 J 可储存"
+    lore:
+      - "<gray>Stores electrical energy."
+      - "<gray>⇨ Cannot draw power from an energy network."
+      - "<gray>⇨ Cannot supply power to an energy network."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2000000000 J"
+  LOGITECH_ENERGY_TRASH:
+    source-lore:
+      - "将电网中多余的电销毁"
+      - "会优先保证用电器的供需"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 100000000 J 可储存"
+    lore:
+      - "<gray>Discards surplus power from the network."
+      - "<gray>Supplies consumers first."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 100000000 J"
+  LOGITECH_ENHANCED_CRAFT_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_FINAL_ALTAR:
+    source-lore:
+      - "激活某些终极机器的钥匙"
+      - "需要组件终极祭坛多方块结构以运行"
+      - "⇨ 本多方块机器包含两等级"
+      - "⇨ 第一等级仅能激活宏激光发射器等简单机器"
+      - "⇨ 第二等级可以激活所有可激活的机器"
+      - "⇨ 在界面中切换全息投影以知晓具体构造"
+      - "⇨ 切换等级需要重新构建多方块机器"
+      - ""
+      - "逻辑工艺 多方块部件"
+    lore:
+      - "<gray>The key to activating certain ultimate machines."
+      - "<gray>Build the Ultimate Altar multiblock to operate it."
+      - "<gray>⇨ This multiblock has two tiers."
+      - "<gray>⇨ Tier I activates simple machines such as the Macro Laser Emitter."
+      - "<gray>⇨ Tier II activates all machines that support activation."
+      - "<gray>⇨ Switch the hologram in the interface to view the structure."
+      - "<gray>⇨ Rebuild the multiblock when changing tiers."
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Component"
+  LOGITECH_FINAL_BASE:
+    source-lore:
+      - "仿佛蕴含了整个世界"
+      - ""
+      - "逻辑工艺 多方块核心"
+    lore:
+      - "<gray>It seems to contain an entire world."
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Core"
+  LOGITECH_FINAL_CONVERTOR:
+    source-lore:
+      - "\"物质在它看来不过是一串数字\""
+      - "随机波动输入物的材质ID以重塑材质"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 840000000 J 可储存"
+      - "⇨ ⚡ 200,000,000 J/s"
+    lore:
+      - "<gray>“To this machine, matter is just a string of numbers.”"
+      - "<gray>Randomly shifts the input's material ID to change its material."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 840000000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>200,000,000 J/s"
+  LOGITECH_FINAL_CRAFT:
+    source-lore:
+      - "在虚拟世界中执行海量合成任务"
+      - "插入对应快捷机器,进程数=插入数量*4"
+      - "无序输入,立刻合成"
+      - "所有槽位支持\"终极合成\"的特性"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ 并行处理机器"
+      - "⇨ ⚡ 7200000 J 可储存"
+      - "⇨ ⚡ 36,000 J/s"
+    lore:
+      - "<gray>Performs vast numbers of crafting tasks in a virtual world."
+      - "<gray>Insert matching quick machines. Parallel processes = number inserted × 4."
+      - "<gray>Accepts inputs in any order and crafts instantly."
+      - "<gray>All slots support Ultimate Crafting."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ Parallel processing machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 7200000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>36,000 J/s"
+  LOGITECH_FINAL_FRAME:
+    source-lore:
+      - "终极之基"
+      - ""
+      - "逻辑工艺 多方块核心"
+    lore:
+      - "<gray>The foundation of the ultimate."
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Core"
+  LOGITECH_FINAL_LASER:
+    source-lore:
+      - "使用红石激发,或置于终极祭坛上激活"
+      - "用于激活终极机器"
+      - "⇨ 二级终极祭坛的构成部分"
+      - "小心激光!"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 8000000 J 可储存"
+      - "⇨ ⚡ 2,400,000 J/s"
+    lore:
+      - "<gray>Activate with redstone or place it on an Ultimate Altar."
+      - "<gray>Activates ultimate machines."
+      - "<gray>⇨ Part of the tier II Ultimate Altar."
+      - "<yellow>Watch out for the laser!"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 8000000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,400,000 J/s"
+  LOGITECH_FINAL_MANUAL:
+    source-lore:
+      - "一键合成的尽头"
+      - "终极机器"
+      - "所有槽位支持\"终极合成\"的特性"
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - "<gray>The pinnacle of one-click crafting."
+      - "<gray>Ultimate Machine"
+      - "<gray>All slots support Ultimate Crafting."
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_FINAL_SEQUENTIAL:
+    source-lore:
+      - "凝聚终极概念"
+      - "序列进度机器"
+      - "终极机器"
+      - "输入槽位支持\"终极合成\"的特性"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 114514 J 可储存"
+      - "⇨ ⚡ 20,480 J/s"
+    lore:
+      - "<gray>Condenses the ultimate concept."
+      - "<gray>Sequential processing machine"
+      - "<gray>Ultimate Machine"
+      - "<gray>Input slots support Ultimate Crafting."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 114514 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>20,480 J/s"
+  LOGITECH_FINAL_STONE_MG:
+    source-lore:
+      - "终极机器"
+      - "输出槽位支持\"终极合成\"的特性"
+      - "或许你会在哪里用到这么多石头呢"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 1 粘液刻生成一次"
+      - "⇨ ⚡ 1440000 J 可储存"
+      - "⇨ ⚡ 115,200 J/s"
+    lore:
+      - "<gray>Ultimate Machine"
+      - "<gray>Output slots support Ultimate Crafting."
+      - "<gray>What could you possibly do with this much stone?"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 1 Slimefun tick"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1440000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>115,200 J/s"
+  LOGITECH_FURNACE_FACTORY:
+    source-lore:
+      - "一次性可以冶炼9种配方"
+      - "处理器数量 9x"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 6400 J 可储存"
+      - "⇨ ⚡ 120 J/s"
+    lore:
+      - "<gray>Smelts 9 different recipes at once."
+      - "<gray>Processors: 9x"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 6400 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>120 J/s"
+  LOGITECH_FURNACE_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_FU_BASE:
+    source-lore:
+      - "一个空白的单元"
+      - "一个船新的开始"
+    lore:
+      - "<gray>A blank unit."
+      - "<gray>A shiny new beginning."
+  LOGITECH_GOLD_PAN_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_GRIND_FACTORY:
+    source-lore:
+      - "一次性碎矿9种配方"
+      - "处理器数量 9x"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 6400 J 可储存"
+      - "⇨ ⚡ 250 J/s"
+    lore:
+      - "<gray>Crushes ores for 9 different recipes at once."
+      - "<gray>Processors: 9x"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 6400 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>250 J/s"
+  LOGITECH_GRIND_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_HEAD_ANALYZER:
+    source-lore:
+      - "支持解码头颅hash"
+      - "支持通过hash获取头颅纹理"
+      - "支持修改头颅物品的纹理"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>Can decode player head hashes."
+      - "<gray>Can retrieve head textures by hash."
+      - "<gray>Can change a head item's texture."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_HGTLPBBI:
+    source-lore:
+      - "“不知道为什么熔点超高的合金”"
+    lore:
+      - "<gray>“No one knows why this alloy melts at such a high temperature.”"
+  LOGITECH_HOLOGRAM_REMOVER:
+    source-lore:
+      - "用来清除因错误而未正确移除的展示实体"
+      - "你或许会在崩服之后使用他"
+      - "右键清除附近10格的错误展示实体"
+    lore:
+      - "<gray>Clears display entities left behind after an error."
+      - "<gray>You might need it after a server crash."
+      - "<gray>Right-click to clear stray display entities within 10 blocks."
+  LOGITECH_HYPER_LINK:
+    source-lore:
+      - "和目标方块建立逻辑链接"
+      - "右键打开目标粘液容器或原版容器"
+      - "shift+右键绑定目标方块位置"
+    lore:
+      - "<gray>Establishes a logical link with the target block."
+      - "<gray>Right-click to open the linked Slimefun or vanilla container."
+      - "<gray>Shift-right-click to bind the target block's location."
+  LOGITECH_INFINITY_AUTOCRAFT:
+    source-lore:
+      - "消耗大量电力自动化合成无尽配方"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ 并行处理机器"
+      - "⇨ ⚡ 1500000 J 可储存"
+      - "⇨ ⚡ 200,000 J/s"
+    lore:
+      - "<gray>Uses large amounts of power to automate Infinity recipes."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ Parallel processing machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1500000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>200,000 J/s"
+  LOGITECH_INFINITY_MANUAL:
+    source-lore:
+      - "一键合成! ...但是注意电力"
+      - ""
+      - "逻辑工艺 快捷机器"
+      - "⇨ ⚡ 100000000 J 可储存"
+      - "⇨ ⚡ 2,500,000 J 每次合成"
+    lore:
+      - "<gray>One-click crafting! Just keep an eye on the power supply."
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 100000000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,500,000 J per craft"
+  LOGITECH_INF_GEOQUARRY:
+    source-lore:
+      - "利用电力缓慢获取地理资源"
+      - "不受剩余地理资源数量影响"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 速度: 64x"
+      - "⇨ ⚡ 9,000 J/s"
+    lore:
+      - "<gray>Uses power to slowly extract GEO resources."
+      - "<gray>Works regardless of the remaining GEO resource count."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Speed: 64x"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>9,000 J/s"
+  LOGITECH_INF_MOBSIMULATION:
+    source-lore:
+      - "使用生物芯片激活"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 速度: 64x"
+      - "⇨ ⚡ 1,600 J/s"
+    lore:
+      - "<gray>Activate with a mob chip."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Speed: 64x"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>1,600 J/s"
+  LOGITECH_INGOT_CONVERTOR:
+    source-lore:
+      - "转换某些矿锭..."
+      - "处理器数量 9x"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 129600 J 可储存"
+      - "⇨ ⚡ 4,800 J/s"
+    lore:
+      - "<gray>Converts certain ingots..."
+      - "<gray>Processors: 9x"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 129600 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>4,800 J/s"
+  LOGITECH_INGOT_FACTORY:
+    source-lore:
+      - "一次性处理全部输入的矿粉"
+      - "处理器数量 9x"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 129600 J 可储存"
+      - "⇨ ⚡ 4,800 J/s"
+    lore:
+      - "<gray>Processes all input ore dust at once."
+      - "<gray>Processors: 9x"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 129600 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>4,800 J/s"
+  LOGITECH_INPORT:
+    source-lore:
+      - "承载存储性物品的存储类方块"
+      - "较快的从存储中取出物品..."
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>A storage block that holds portable storage items."
+      - "<gray>Withdraws items from storage faster..."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_IOPORT:
+    source-lore:
+      - "承载存储性物品的存储类方块"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>A storage block that holds portable storage items."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_ITEM_OP:
+    source-lore:
+      - "对物品进行一系列的操作"
+      - "如命名,染色.无法破坏等"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>Performs various operations on items,"
+      - "<gray>including naming, dyeing, and making them unbreakable."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_LASER:
+    source-lore:
+      - "用于芯片制造"
+    lore:
+      - "<gray>Used to manufacture chips."
+  LOGITECH_LASER_GUN:
+    source-lore:
+      - "发射宏激光"
+      - "手持右键发射"
+      - "或置于头部 并按F使用"
+      - "手持shift+右键切换功率档位,共5档"
+      - "耗电: 64*10^<功率档>"
+      - "射程: 100m"
+      - "伤害: 100*<功率档>(对怪物) 或 4*<功率档>级激光伤害(对玩家)"
+      - "小心激光!"
+      - "发射器功率: 第1档/共5档"
+      - "逻辑工艺 装备"
+      - "⇨ ⚡ 0.0 / 9999999.0 J"
+    lore:
+      - "<gray>Fires a macro laser."
+      - "<gray>Hold it and right-click to fire."
+      - "<gray>Or equip it in your head slot and press F."
+      - "<gray>Hold it and shift-right-click to switch between 5 power levels."
+      - "<gray>Power use: 64 × 10^(power level)"
+      - "<gray>Range: 100 m"
+      - "<gray>Damage: 100 × power level against mobs, or laser damage level 4 × power level against players."
+      - "<yellow>Watch out for the laser!"
+      - "<#eb33eb>Emitter power: level 1 of 5"
+      - "<dark_aqua>LogiTech Equipment"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0.0 / 9999999.0 J"
+  LOGITECH_LBOOLIZER:
+    source-lore:
+      - "0与1的世界..."
+    lore:
+      - "<gray>A world of ones and zeroes..."
+  LOGITECH_LCRAFT:
+    source-lore:
+      - "负责复杂的合成任务"
+    lore:
+      - "<gray>Handles complex crafting tasks."
+  LOGITECH_LINE_CARGO:
+    source-lore:
+      - "经典永流传..."
+      - "按指定方向顺序执行传输任务"
+      - "每个方块向下一个方块进行传输"
+      - "最大传输长度64格"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>The classics live on..."
+      - "<gray>Performs transfers in the specified sequence of directions."
+      - "<gray>Each block transfers to the next one."
+      - "<gray>Maximum transfer distance: 64 blocks."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_LINE_CHARGER:
+    source-lore:
+      - "使用自身电力给一个方向上的机器充电"
+      - "⇨ 最大射电距离: 64"
+      - "⇨ 当遇到非电力机器,跳过并继续搜索"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 1000000 J 可储存"
+    lore:
+      - "<gray>Uses its own power to charge machines in one direction."
+      - "<gray>⇨ Maximum wireless power range: 64"
+      - "<gray>⇨ Skips machines that do not use power and continues searching."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000000 J"
+  LOGITECH_LINE_CHARGER_PLUS:
+    source-lore:
+      - "使用自身电力给一个方向上的一链机器充电"
+      - "拥有更大的电力缓存"
+      - "⇨ 最大射电距离: 64"
+      - "⇨ 当遇到非电力机器,跳过并继续搜索"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 2000000000 J 可储存"
+    lore:
+      - "<gray>Uses its own power to charge a line of machines in one direction."
+      - "<gray>Has a larger energy buffer."
+      - "<gray>⇨ Maximum wireless power range: 64"
+      - "<gray>⇨ Skips machines that do not use power and continues searching."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2000000000 J"
+  LOGITECH_LINE_COLLECTOR:
+    source-lore:
+      - "使某一个方向的一链发电机工作"
+      - "并在自身收集产生的电力"
+      - "⇨ 最大射电距离: 64"
+      - "⇨ 当遇到射电激发塔,取走其电力并终止搜索"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 16000000 J 可储存"
+    lore:
+      - "<gray>Activates a line of generators in the selected direction."
+      - "<gray>Collects the power they generate."
+      - "<gray>⇨ Maximum wireless power range: 64"
+      - "<gray>⇨ Upon reaching a Wireless Generator Activation Tower, collects its power and stops searching."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 16000000 J"
+  LOGITECH_LINE_COLLECTOR_PLUS:
+    source-lore:
+      - "使某一个方向的一链发电机工作"
+      - "并在自身收集产生的电力"
+      - "拥有更大的电力缓存"
+      - "⇨ 最大射电距离: 64"
+      - "⇨ 当遇到射电激发塔,取走其电力并终止搜索"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 2000000000 J 可储存"
+    lore:
+      - "<gray>Activates a line of generators in the selected direction."
+      - "<gray>Collects the power they generate."
+      - "<gray>Has a larger energy buffer."
+      - "<gray>⇨ Maximum wireless power range: 64"
+      - "<gray>⇨ Upon reaching a Wireless Generator Activation Tower, collects its power and stops searching."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2000000000 J"
+  LOGITECH_LIOPORT:
+    source-lore:
+      - "负责执行高速物流任务"
+    lore:
+      - "<gray>Handles high-speed cargo transfers."
+  LOGITECH_LMOTOR:
+    source-lore:
+      - "源源不断的动力"
+    lore:
+      - "<gray>A steady supply of power."
+  LOGITECH_LOGIC:
+    source-lore:
+      - "剪不断,理还乱.."
+    lore:
+      - "<gray>The more you untangle it, the messier it gets..."
+  LOGITECH_LOGIC_CORE:
+    source-lore:
+      - "终极"
+    lore:
+      - "<gray>Ultimate"
+  LOGITECH_LOGIC_REACTOR:
+    source-lore:
+      - "一切复杂逻辑的起源..."
+      - "始于True和False"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 4000 J 可储存"
+      - "⇨ ⚡ 800 J/s"
+    lore:
+      - "<gray>The origin of all complex logic..."
+      - "<gray>It starts with True and False."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 4000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>800 J/s"
+  LOGITECH_LOGIGATE:
+    source-lore:
+      - "虽然它看起来很可怕与难懂..."
+      - "但这只是个材料,并不能帮你炸服"
+    lore:
+      - "<gray>It may look intimidating and hard to understand..."
+      - "<gray>Relax. It's just a crafting material."
+  LOGITECH_LPLATE:
+    source-lore:
+      - "符合逻辑的配方"
+      - "让他广泛用于各种逻辑机器中"
+    lore:
+      - "<gray>A thoroughly logical recipe"
+      - "<gray>makes this useful in all sorts of logic machines."
+  LOGITECH_LSCHEDULER:
+    source-lore:
+      - "机器枢纽"
+    lore:
+      - "<gray>Machine hub"
+  LOGITECH_LSINGULARITY:
+    source-lore:
+      - "伴生于超新星"
+      - "终极之始"
+    lore:
+      - "<gray>Forms alongside supernovae."
+      - "<gray>The beginning of the ultimate."
+  LOGITECH_LVOID_GENERATOR:
+    source-lore:
+      - "尝试在虚拟虚空中捕捉量子能量"
+      - "似乎还捕捉到了奇怪的东西.."
+      - "速率: 1x"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ -180 ~ 180 J/t"
+    lore:
+      - "<gray>Attempts to capture quantum energy in a simulated void."
+      - "<gray>It seems to have caught something strange as well..."
+      - "<gray>Rate: 1x"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>-180 ~ 180 J/t"
+  LOGITECH_MAGIC_PLANT:
+    source-lore:
+      - "空岛般的体验"
+      - "这里面是装了个黑奴吗"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 45 粘液刻生成一次"
+      - "⇨ ⚡ 1000 J 可储存"
+      - "⇨ ⚡ 66 J/s"
+    lore:
+      - "<gray>The Skyblock experience."
+      - "<gray>Is someone doing all the work inside?"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 45 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>66 J/s"
+  LOGITECH_MAGIC_STONE:
+    source-lore:
+      - "空岛般的体验!"
+      - "这里面是装了个黑奴吗"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 16 粘液刻生成一次"
+      - "⇨ ⚡ 500 J 可储存"
+      - "⇨ ⚡ 66 J/s"
+    lore:
+      - "<gray>The Skyblock experience!"
+      - "<gray>Is someone doing all the work inside?"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 16 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 500 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>66 J/s"
+  LOGITECH_MAGIC_WORKBENCH_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_MANUAL_CORE:
+    source-lore:
+      - "经典永流传..."
+    lore:
+      - "<gray>The classics live on..."
+  LOGITECH_MASS_CORE:
+    source-lore:
+      - "凝聚概念"
+    lore:
+      - "<gray>Condenses concepts."
+  LOGITECH_MATL114:
+    source-lore:
+      - "没错,我是逻辑工艺的作者..."
+    lore:
+      - "<gray>Yes, I'm the author of LogiTech..."
+  LOGITECH_METAL_CORE:
+    source-lore:
+      - "凝聚概念"
+    lore:
+      - "<gray>Condenses concepts."
+  LOGITECH_MOBDATA_MANUAL:
+    source-lore:
+      - "而你,我的朋友,你才是真正的懒狗"
+      - ""
+      - "逻辑工艺 快捷机器"
+      - "⇨ ⚡ 600000 J 可储存"
+      - "⇨ ⚡ 20,000 J 每次合成"
+    lore:
+      - "<gray>You, my friend, have truly mastered the art of being lazy."
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 600000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>20,000 J per craft"
+  LOGITECH_MOLYBDENUM:
+    source-lore:
+      - "用于芯片制造"
+    lore:
+      - "<gray>Used to manufacture chips."
+  LOGITECH_MULTIBLOCK_MANUAL:
+    source-lore:
+      - "在虚拟空间中模拟多方块结构"
+      - "支持全体多方块结构的快捷合成"
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - "<gray>Simulates multiblock structures in virtual space."
+      - "<gray>Supports quick crafting for all multiblock structures."
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_MULTICRAFTTABLE_MANUAL:
+    source-lore:
+      - "合并工作台，魔法工作台和远古祭坛"
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - "<gray>Combines the Crafting Table, Magic Workbench, and Ancient Altar."
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_MULTIMACHINE_MANUAL:
+    source-lore:
+      - "合并加热压力仓和其他没用的机器"
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - "<gray>Combines the Heated Pressure Chamber with other less useful machines."
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_NETHER_FEAT:
+    source-lore:
+      - "代表着下界特征的世界碎片"
+    lore:
+      - "<gray>A world fragment bearing the characteristics of the Nether."
+  LOGITECH_NETHER_MINER:
+    source-lore:
+      - "可以生产蓝冰魔法刷石机的产出"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 10 粘液刻生成一次"
+      - "⇨ ⚡ 3000 J 可储存"
+      - "⇨ ⚡ 1,200 J/s"
+    lore:
+      - "<gray>Produces the output of a Blue Ice Magic Cobblestone Generator."
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 10 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 3000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>1,200 J/s"
+  LOGITECH_NETHER_PLANT:
+    source-lore:
+      - "种植下界作物"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 9 粘液刻生成一次"
+      - "⇨ ⚡ 3000 J 可储存"
+      - "⇨ ⚡ 1,200 J/s"
+    lore:
+      - "<gray>Grows Nether crops."
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 9 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 3000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>1,200 J/s"
+  LOGITECH_NOLOGIC:
+    source-lore:
+      - "什么,这不科学"
+    lore:
+      - "<gray>Wait, that doesn't make any sense!"
+  LOGITECH_NTWWORKBENCH_MANUAL:
+    source-lore:
+      - "又是懒狗东西"
+      - "似乎还增加了拓展的配方?"
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - "<gray>Another one for the lazy crafter."
+      - "<gray>Does it have addon recipes too?"
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_OCTAFILTER:
+    source-lore:
+      - "将物品输入分类至指定槽位"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Sorts incoming items into designated slots."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_OCTASORTER:
+    source-lore:
+      - "使用芯片编码以调控物流合并任务"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Uses the chip's code to control cargo merging."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_OPPO_GEN:
+    source-lore:
+      - "拥有正反两面的发电机"
+      - "这难道不令人感到奇怪末"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 50000 J 可储存"
+      - "⇨ ⚡ 5,000 J/s"
+    lore:
+      - "<gray>A generator with two sides."
+      - "<gray>Doesn't that seem rather odd?"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 50000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>5,000 J/s"
+  LOGITECH_ORE_CRUSHER_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_ORE_WASHER_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_OUTPORT:
+    source-lore:
+      - "承载存储性物品的存储类方块"
+      - "较快的向存储中存入物品..."
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>A storage block that holds portable storage items."
+      - "<gray>Deposits items into storage faster..."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_OVERWORLD_MINER:
+    source-lore:
+      - "刷起来力"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 12 粘液刻生成一次"
+      - "⇨ ⚡ 2500 J 可储存"
+      - "⇨ ⚡ 800 J/s"
+    lore:
+      - "<gray>Time to start farming!"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 12 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2500 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>800 J/s"
+  LOGITECH_OVERWORLD_PLANT:
+    source-lore:
+      - "种植主世界作物"
+      - "打倒mk2😋"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 9 粘液刻生成一次"
+      - "⇨ ⚡ 2500 J 可储存"
+      - "⇨ ⚡ 800 J/s"
+    lore:
+      - "<gray>Grows Overworld crops."
+      - "<gray>Down with mk2! 😋"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 9 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2500 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>800 J/s"
+  LOGITECH_PAGOLD:
+    source-lore:
+      - "有股椰子的味道.."
+    lore:
+      - "<gray>Smells faintly of coconut..."
+  LOGITECH_PDCECDMD:
+    source-lore:
+      - "布什,戈门"
+    lore:
+      - "<gray>Wait, what, bro?"
+  LOGITECH_PLAYER_IDCARD:
+    source-lore:
+      - "右键记录玩家信息"
+      - "shift+右键清除玩家信息"
+    lore:
+      - "<gray>Right-click to record player information."
+      - "<gray>Shift-right-click to clear the recorded player information."
+  LOGITECH_PORTABLE_MANUAL:
+    source-lore:
+      - "新概念一键合成"
+      - "右键 打开高级快捷合成界面"
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - "<gray>One-click crafting, reimagined."
+      - "<gray>Right-click to open the advanced quick crafting interface."
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_PORTAL_CORE:
+    source-lore:
+      - "蕴含着高维度的力量"
+      - "维持稳定的超链接并允许任何实体传送"
+      - "\"你走上传送台,定坐中央,静待传送\""
+      - ""
+      - "逻辑工艺 多方块核心"
+    lore:
+      - "<gray>Holds the power of higher dimensions."
+      - "<gray>Maintains a stable Hyperlink and allows any entity to teleport."
+      - "<gray>“Step onto the platform, sit in the center, and wait for the jump.”"
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Core"
+  LOGITECH_PRESSOR_FACTORY:
+    source-lore:
+      - "一次性压缩9种配方"
+      - "处理器数量 9x"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 6400 J 可储存"
+      - "⇨ ⚡ 240 J/s"
+    lore:
+      - "<gray>Compresses 9 different recipes at once."
+      - "<gray>Processors: 9x"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 6400 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>240 J/s"
+  LOGITECH_PRESSURE_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_PULVERIZER_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_QUANTUM_LINK:
+    source-lore:
+      - "与存储性方块建立纠缠链接"
+    lore:
+      - "<gray>Establishes an entangled link with a storage block."
+  LOGITECH_QUANTUM_TRASH:
+    source-lore:
+      - "用于焚烧存储类物品中存储的物品"
+      - "支持的存储类道具:"
+      - "逻辑工艺 概念奇点存储"
+      - "逻辑工艺 量子纠缠奇点"
+      - "网络(拓展) 量子存储系列"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Incinerates the contents of storage items."
+      - "<gray>Supported storage items:"
+      - "<gray>LogiTech Conceptual Singularity Storage"
+      - "<gray>LogiTech Quantum Entanglement Singularity"
+      - "<gray>Networks (Expansion) Quantum Storage series"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_QUARFILTER:
+    source-lore:
+      - "将物品输入分类至指定槽位"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Sorts incoming items into designated slots."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_QUARSORTER:
+    source-lore:
+      - "使用芯片编码以调控物流合并任务"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Uses the chip's code to control cargo merging."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_RAND_EDITOR:
+    source-lore:
+      - "\"物质在它看来不过是一串数字\""
+      - "随机增幅物品的附魔等属性"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 200000000 J 可储存"
+      - "⇨ ⚡ 50,000,000 J/s"
+    lore:
+      - "<gray>“To this machine, matter is just a string of numbers.”"
+      - "<gray>Randomly enhances enchantments and other item properties."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 200000000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>50,000,000 J/s"
+  LOGITECH_RECIPE_LOGGER:
+    source-lore:
+      - "支持将槽位中的配方转为本附属支持的代码格式"
+      - "支持生成本附属的物品注册格式代码"
+      - "支持生成本附属的粘液物品注册格式代码"
+      - "仅对开发者有用"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>Converts recipes in its slots into the code format used by this addon."
+      - "<gray>Generates item registration code for this addon."
+      - "<gray>Generates Slimefun item registration code for this addon."
+      - "<gray>For developers."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_REDSTONE_ADJACENT_CARGO:
+    source-lore:
+      - "使用红石信号调控货运任务"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Uses redstone signals to control cargo transfers."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_REDSTONE_MG:
+    source-lore:
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 1 粘液刻生成一次"
+      - "⇨ ⚡ 10000 J 可储存"
+      - "⇨ ⚡ 500 J/s"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 1 Slimefun tick"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 10000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>500 J/s"
+  LOGITECH_REINFORCED_CHIP_INGOT:
+    source-lore:
+      - "更符合逻辑的芯片制造原料"
+    lore:
+      - "<gray>A more logical material for making chips."
+  LOGITECH_REMOTE_CARGO:
+    source-lore:
+      - "将物品从一组槽位转向另一组..."
+      - "放入超链接以选择方块作为源方与目标"
+      - "⇨ 支持与原版容器的货运"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Routes items from one group of slots to another..."
+      - "<gray>Insert Hyperlinks to select source and destination blocks."
+      - "<gray>⇨ Supports cargo transfers with vanilla containers"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_RESETTER:
+    source-lore:
+      - "用于删除物品贮存的特殊信息"
+      - "用于重置存储奇点种类"
+      - "也可用于重置粘液物品"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Clears special data stored on items."
+      - "<gray>Resets the item type of a Storage Singularity."
+      - "<gray>Can also reset Slimefun items."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_REVERSE_GENERATOR:
+    source-lore:
+      - "成功掌控了基础逻辑的力量"
+      - "以此制造基础的抽象逻辑材料"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 1 粘液刻生成一次"
+      - "⇨ ⚡ 1000000 J 可储存"
+      - "⇨ ⚡ 48,000 J/s"
+    lore:
+      - "<gray>You've mastered the basics of logic."
+      - "<gray>Use it to create basic abstract logic materials."
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 1 Slimefun tick"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 1000000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>48,000 J/s"
+  LOGITECH_RTP_RUNE:
+    source-lore:
+      - "丢出后进行随机传送,期间请不要移动"
+      - "丢出数目越多,传送范围越大!"
+      - "世界范围: 坐标范围: 2^(max(10+丢出数量,24))"
+    lore:
+      - "<gray>Drop it to teleport randomly. Stay still while teleporting."
+      - "<gray>The more you drop, the greater the teleport range!"
+      - "<gray>World coordinate range: 2^(max(10 + number dropped, 24))"
+  LOGITECH_SEQ_CONSTRUCTOR:
+    source-lore:
+      - "反复凝聚概念..."
+      - "序列进度机器"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 8848 J 可储存"
+      - "⇨ ⚡ 2,560 J/s"
+    lore:
+      - "<gray>Condenses concepts over and over..."
+      - "<gray>Sequential processing machine"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 8848 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,560 J/s"
+  LOGITECH_SIMPLE_CARGO:
+    source-lore:
+      - "将物品从一组槽位转向另一组..."
+      - "可选择邻接的方块作为源方与目标"
+      - "⇨ 支持与原版容器的货运"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Routes items from one group of slots to another..."
+      - "<gray>Select adjacent blocks as the source and destination."
+      - "<gray>⇨ Supports cargo transfers with vanilla containers"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_SIMU_LVOID:
+    source-lore:
+      - "在逻辑空间中模拟能源网络运行"
+      - "无需接入能源网络即可产生大量悖论"
+      - "速率: 5x~35x"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ -180 ~ 180 J/t"
+    lore:
+      - "<gray>Simulates a running energy network in logical space."
+      - "<gray>Produces large amounts of Paradox without an energy network connection."
+      - "<gray>Rate: 5x–35x"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>-180 ~ 180 J/t"
+  LOGITECH_SMELERY_CORE:
+    source-lore:
+      - "凝聚概念"
+    lore:
+      - "<gray>Condenses concepts."
+  LOGITECH_SMELTERY_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_SMELTRY:
+    source-lore:
+      - "冶炼合金"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ 并行处理机器"
+      - "⇨ ⚡ 12800 J 可储存"
+      - "⇨ ⚡ 200 J/s"
+      - "插入[智能控制核心]增加并行处理数"
+    lore:
+      - "<gray>Smelts alloys."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ Parallel processing machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 12800 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>200 J/s"
+      - "<gray>Insert Intelligent Control Cores to increase parallel processing capacity."
+  LOGITECH_SMITH_INTERFACE_CRAFT:
+    source-lore:
+      - "置于结构中任意\"工坊接口\"的位置即可工作"
+      - "⇨ 其邻接的方块可放置工作方块(如工作台,锻造台)"
+      - "⇨ 这些工作方块可以合成特殊的配方,或执行特殊操作"
+      - "⇨ 最终的输出将输出至该机器中"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 24000 J 可储存"
+      - "⇨ ⚡ 2,400 J/s"
+    lore:
+      - "<gray>Place it in any Workshop Interface position in the structure."
+      - "<gray>⇨ Place workstations (such as a crafting table or smithing table) next to it."
+      - "<gray>⇨ These stations can craft special recipes or perform special operations."
+      - "<gray>⇨ The result is sent to this machine."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 24000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,400 J/s"
+  LOGITECH_SMITH_INTERFACE_NONE:
+    source-lore:
+      - "置于结构中任意\"工坊接口\"的位置即可工作"
+      - "⇨ 什么?你问None是什么意思?"
+      - "⇨ 本接口只是占位用的,没有任何作用"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>Place it in any Workshop Interface position in the structure."
+      - "<gray>⇨ Wondering what “None” means?"
+      - "<gray>⇨ This interface is a placeholder and has no function."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_SMITH_WORKSHOP:
+    source-lore:
+      - "多功能的锻铸一体化机器"
+      - "需要以原版方块和\"工坊接口\"组装"
+      - "⇨ 本多方块机器投影中海晶灯代表工坊接口"
+      - "⇨ 放置任意工坊接口即可运行"
+      - "⇨ 本机器的主要功能于不同种类的工坊接口中实现"
+      - "⇨ 不同功能的工坊接口需要接入该多方块才可运作"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>A multifunctional forging and casting machine."
+      - "<gray>Assemble it from vanilla blocks and Workshop Interfaces."
+      - "<gray>⇨ Sea lanterns in the projection represent Workshop Interfaces."
+      - "<gray>⇨ Any Workshop Interface can occupy an interface position."
+      - "<gray>⇨ The different interfaces provide the machine's main functions."
+      - "<gray>⇨ Connect each interface to this multiblock to enable its functions."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_SOLAR_INPUT:
+    source-lore:
+      - "将槽位内的物品传入模拟器输入槽"
+      - "置于结构中任意模拟器框架的位置即可工作"
+      - "运输配置:"
+      - "强对称: 启用"
+      - ""
+      - "逻辑工艺 多方块部件"
+    lore:
+      - "<gray>Moves items from its slots into the simulator's input slots."
+      - "<gray>Place it in any Simulator Frame position in the structure."
+      - "<gray>Cargo configuration:"
+      - "<gray>Strong symmetry: Enabled"
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Component"
+  LOGITECH_SOLAR_OUTPUT:
+    source-lore:
+      - "将模拟器输出槽的物品传入槽位"
+      - "置于结构中任意模拟器框架的位置即可工作"
+      - "运输配置:"
+      - "强对称: 禁用"
+      - ""
+      - "逻辑工艺 多方块部件"
+    lore:
+      - "<gray>Moves items from the simulator's output slots into its own slots."
+      - "<gray>Place it in any Simulator Frame position in the structure."
+      - "<gray>Cargo configuration:"
+      - "<gray>Strong symmetry: Disabled"
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Component"
+  LOGITECH_SOLAR_REACTOR:
+    source-lore:
+      - "在虚拟空间中模拟超新星爆发"
+      - "不要靠近模拟超新星哦~ 除非你想吃席"
+      - "⇨ 内部舱室必须被空气填充"
+      - "⇨ 必须提供电力以维持多方块结构"
+      - "⇨ 开始运行后会导致附近2.5格生物死亡"
+      - "⇨ 意外的合成进程终止会导致爆炸"
+      - "⇨ 爆炸会破坏地形与粘液的头颅机器"
+      - ""
+      - "逻辑工艺 多方块核心"
+      - "⇨ ⚡ 2000000 J 可储存"
+      - "⇨ ⚡ 160,000 J/s"
+    lore:
+      - "<gray>Simulates a supernova in virtual space."
+      - "<gray>Stay well back unless you'd like your own funeral!"
+      - "<gray>⇨ The interior chamber must be filled with air."
+      - "<gray>⇨ Supply power to maintain the multiblock structure."
+      - "<gray>⇨ While running, it kills creatures within 2.5 blocks."
+      - "<gray>⇨ Interrupting a crafting process unexpectedly causes an explosion."
+      - "<gray>⇨ The blast damages terrain and Slimefun machines made from player heads."
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Core"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 2000000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>160,000 J/s"
+  LOGITECH_SPACETOWER:
+    source-lore:
+      - "AE2同款空间塔"
+      - "用于进行空间IO"
+      - "⇨ 使用空间塔框架延申选取范围"
+      - "⇨ 只能选择且仅选择3个互相正交的方向延申"
+      - "⇨ 空间塔框架圈出的立方体(不包含框架)即是IO范围"
+      - "⇨ 空间塔可以将IO范围内的空间与磁盘中的空间进行交换"
+      - "⇨ 空间塔不能移动粘液机器"
+      - "⇨ 请确保你有该范围的破坏与放置权限"
+      - "⇨ 空间塔会跳过粘液方块和权限检测失败的空间"
+      - "⇨ 若使用的世界保护插件并未在粘液(胶)注册保护模块"
+      - "⇨ 则作者将不对任何该机器的越权行为负责"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 0 J 可储存"
+      - "⇨ ⚡ 0 J/方块"
+    lore:
+      - "<gray>A spatial tower inspired by AE2."
+      - "<gray>Used for spatial I/O."
+      - "<gray>⇨ Extend the selection using Spatial Tower Frames."
+      - "<gray>⇨ Extend in exactly three mutually perpendicular directions."
+      - "<gray>⇨ The region inside the frames is the I/O volume. The frames themselves are excluded."
+      - "<gray>⇨ The tower swaps the selected region with the region stored on the disk."
+      - "<gray>⇨ The tower cannot move Slimefun machines."
+      - "<gray>⇨ You need permission to break and place blocks throughout the region."
+      - "<gray>⇨ The tower skips Slimefun blocks and positions where permission checks fail."
+      - "<gray>⇨ Your region protection plugin must register a protection module with Slimefun (Dough)."
+      - "<gray>⇨ Without it, the author accepts no responsibility if the tower bypasses protections."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 0 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0 J/block"
+  LOGITECH_SPACETOWER_FRAME:
+    source-lore:
+      - "用于延展和标注空间塔IO范围"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>Extends and marks the Spatial Tower's I/O region."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_SPACE_CARD:
+    source-lore:
+      - "可以存储一片空间..."
+      - "在空间塔中进行空间IO"
+      - "空间磁盘编号: "
+      - "存储的空间信息: "
+    lore:
+      - "<gray>Can store an entire region of space..."
+      - "<gray>Performs spatial I/O in the Spatial Tower."
+      - "<#eb33eb>Spatial disk number:"
+      - "<#eb33eb>Stored region:"
+  LOGITECH_SPECIAL_CRAFTER:
+    source-lore:
+      - "通过逻辑空间模拟任意特殊工作台/工作站"
+      - "进行无序合成"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ 并行处理机器"
+      - "⇨ ⚡ 20000 J 可储存"
+      - "⇨ ⚡ 2,400 J/s"
+    lore:
+      - "<gray>Simulates special crafting tables and workstations in logical space"
+      - "<gray>to craft recipes without a fixed input order."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ Parallel processing machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 20000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,400 J/s"
+  LOGITECH_STACKFRAME:
+    source-lore:
+      - "在虚拟空间中压缩大量机器.."
+      - "用于合成传说中的堆叠机器"
+    lore:
+      - "<gray>Compresses many machines in virtual space..."
+      - "<gray>Used to craft the legendary stacked machines."
+  LOGITECH_STAR_GOLD:
+    source-lore:
+      - "随星系爆发而生..."
+      - "其结构坚固到足以承载空间力量"
+    lore:
+      - "<gray>Born in a galactic outburst..."
+      - "<gray>Strong enough to withstand the power of space."
+  LOGITECH_STAR_GOLD_INGOT:
+    source-lore:
+      - "制造空间机器必不可少的材料"
+    lore:
+      - "<gray>An essential material for building spatial machines."
+  LOGITECH_STAR_SMELTERY:
+    source-lore:
+      - ""
+      - "在星辰金锻铸炉中锻造!"
+    lore:
+      - ""
+      - "<red>Forge it in the Stellar Gold Forge!"
+  LOGITECH_STONE_FACTORY:
+    source-lore:
+      - "我们不生产圆石"
+      - "我们只是圆石的搬运工"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 1 粘液刻生成一次"
+      - "⇨ ⚡ 129600 J 可储存"
+      - "⇨ ⚡ 4,800 J/s"
+    lore:
+      - "<gray>We don't make cobblestone."
+      - "<gray>We just bring it to you."
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 1 Slimefun tick"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 129600 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>4,800 J/s"
+  LOGITECH_STORAGE:
+    source-lore:
+      - "这是一个大箱子~"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>It's a big chest!"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_STORAGE_INPUT:
+    source-lore:
+      - "这种存储单元没有输出槽,只有输入槽"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>This storage unit only has input slots."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_STORAGE_OPERATOR:
+    source-lore:
+      - "用于在存储类物品中转移数据"
+      - "支持的存储类道具:"
+      - "逻辑工艺 概念奇点存储"
+      - "逻辑工艺 量子纠缠奇点"
+      - "网络(拓展) 量子存储系列"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>Transfers data between storage items."
+      - "<gray>Supported storage items:"
+      - "<gray>LogiTech Conceptual Singularity Storage"
+      - "<gray>LogiTech Quantum Entanglement Singularity"
+      - "<gray>Networks (Expansion) Quantum Storage series"
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_STORAGE_OUTPUT:
+    source-lore:
+      - "这种存储单元没有输入槽,只有输出槽"
+      - ""
+      - "逻辑工艺 货运机器"
+    lore:
+      - "<gray>This storage unit only has output slots."
+      - ""
+      - "<dark_aqua>LogiTech Cargo Machine"
+  LOGITECH_STORAGE_SINGULARITY:
+    source-lore:
+      - "概念性地存储物品.."
+    lore:
+      - "<gray>Stores items conceptually..."
+  LOGITECH_SUPERSPONGE:
+    source-lore:
+      - "右键清除周身10格内的全部液体(包括含水方块和岩浆)"
+      - "使用过的海绵可在熔炉里恢复"
+    lore:
+      - "<gray>Right-click to clear all liquids within 10 blocks, including lava and water in waterlogged blocks."
+      - "<gray>Dry the used sponge in a furnace to restore it."
+  LOGITECH_SWAMP_RANGE:
+    source-lore:
+      - "增加部分工坊接口的工作范围"
+    lore:
+      - "<gray>Extends the working range of some Workshop Interfaces."
+  LOGITECH_SWAMP_SPEED:
+    source-lore:
+      - "增加工坊接口 100% 速度"
+    lore:
+      - "<gray>Increases Workshop Interface speed by 100%."
+  LOGITECH_TABLESAW_MANUAL:
+    source-lore:
+      - ""
+      - "逻辑工艺 快捷机器"
+    lore:
+      - ""
+      - "<dark_aqua>LogiTech Quick Machine"
+  LOGITECH_TECH_CORE:
+    source-lore:
+      - "凝聚概念"
+    lore:
+      - "<gray>Condenses concepts."
+  LOGITECH_TIMER_BLOCKENTITY:
+    source-lore:
+      - "加速周围15x15x15的原版方块实体50倍速"
+      - "机器可能在某些版本失效"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>Accelerates vanilla block entities in a 15x15x15 area by 50x."
+      - "<red>The machine may not work in certain versions."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_TIMER_RD:
+    source-lore:
+      - "加速周围21x21x21的方块随机刻和动物生长"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>Accelerates random block ticks and animal growth in a 21x21x21 area."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_TNT_GEN:
+    source-lore:
+      - "赤石科技的基础元件"
+      - "启动后使用红石激活"
+      - "支持调整生成频率,爆炸延时,生成位置"
+      - ""
+      - "逻辑工艺 机器"
+    lore:
+      - "<gray>A basic Redstone Tech component."
+      - "<gray>Start it, then activate it with redstone."
+      - "<gray>Adjust the spawn frequency, detonation delay, and spawn position."
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+  LOGITECH_TNT_MG:
+    source-lore:
+      - "好孩子,这可不是给你拿去炸服用的"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 4 粘液刻生成一次"
+      - "⇨ ⚡ 3600 J 可储存"
+      - "⇨ ⚡ 466 J/s"
+    lore:
+      - "<gray>Be good. Keep the server in one piece!"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 4 Slimefun ticks"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 3600 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>466 J/s"
+  LOGITECH_TRACE_ARROW:
+    source-lore:
+      - "消耗电力发射16根追踪飞针"
+      - "对命中的敌人造成箭矢伤害"
+      - "---赛博修仙 机械飞升---"
+      - "寻踪范围: 60"
+      - "穿透数: 4"
+      - "箭矢伤害: 16+0.8*<力量等级>+0.4*<锋利等级>"
+      - "逻辑工艺 装备"
+      - "⇨ ⚡ 0.0 / 9000000.0 J"
+    lore:
+      - "<gray>Uses power to launch 16 homing needles."
+      - "<gray>Targets hit by the needles take arrow damage."
+      - "<#eb33eb>Cyber cultivation, mechanical ascension."
+      - "<gray>Tracking range: 60"
+      - "<gray>Pierces: 4"
+      - "<gray>Arrow damage: 16 + 0.8 × Power level + 0.4 × Sharpness level"
+      - "<dark_aqua>LogiTech Equipment"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>0.0 / 9000000.0 J"
+  LOGITECH_TRANSMUTATOR:
+    source-lore:
+      - "创造元素,转换元素,掌控元素"
+      - "重组原子以制造稀有元素材料"
+      - "⇨ 本多方块机器是可变高度的多方块机器"
+      - "⇨ 本机器的投影示意图仅是最低高度的机器示例"
+      - "⇨ 可以在顶层之下重复放置投影中第四层的多方块结构以增加高度"
+      - "⇨ 提升高度可以大幅度增加机器并行处理数"
+      - "⇨ 机器进程中必须满足冷却剂的供应!"
+      - "⇨ 意外的合成进程终止会导致熔毁"
+      - "⇨ 机器熔毁会释放约1小时的辐射区"
+      - ""
+      - "逻辑工艺 多方块核心"
+      - "⇨ 并行处理机器"
+      - "⇨ ⚡ 20000000 J 可储存"
+      - "⇨ ⚡ 1,500,000 J/s"
+    lore:
+      - "<gray>Create elements, transform them, and control them."
+      - "<gray>Rearranges atoms to produce rare elemental materials."
+      - "<gray>⇨ This multiblock has a variable height."
+      - "<gray>⇨ The projection shows the shortest possible structure."
+      - "<gray>⇨ Repeat layer four of the projection below the top layer to increase its height."
+      - "<gray>⇨ Greater height substantially increases parallel processing capacity."
+      - "<gray>⇨ Keep the machine supplied with coolant throughout processing!"
+      - "<gray>⇨ Unexpectedly interrupting a crafting process causes a meltdown."
+      - "<gray>⇨ A meltdown creates a radiation zone that lasts about 1 hour."
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Core"
+      - "<dark_gray>⇨ Parallel processing machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 20000000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>1,500,000 J/s"
+  LOGITECH_TRANSMUTATOR_ROD:
+    source-lore:
+      - "其原子结构中蕴充盈的核能"
+      - "是诱导嬗变反应的最佳选择"
+      - ""
+      - "逻辑工艺 多方块部件"
+    lore:
+      - "<gray>Its atomic structure is rich in nuclear energy,"
+      - "<gray>making it ideal for inducing transmutation."
+      - ""
+      - "<dark_aqua>LogiTech Multiblock Component"
+  LOGITECH_UNBREAKING_SHIELD:
+    source-lore:
+      - "将无法被斧头禁用!"
+      - "逻辑工艺 装备"
+    lore:
+      - "<gray>Axes can no longer disable it!"
+      - "<dark_aqua>LogiTech Equipment"
+  LOGITECH_VIRTUALWORLD:
+    source-lore:
+      - "诞生自ERROR的世界"
+    lore:
+      - "<gray>Born from a world of ERROR."
+  LOGITECH_VIRTUAL_EXPLORER:
+    source-lore:
+      - "什么...?"
+      - "以后都不用跑图了?"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 12500 J 可储存"
+      - "⇨ ⚡ 2,500 J/s"
+    lore:
+      - "<gray>What's this...?"
+      - "<gray>No more exploring for resources?"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 12500 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>2,500 J/s"
+  LOGITECH_VIRTUAL_KILLER:
+    source-lore:
+      - "插入刷怪笼以获取该类型生物的特殊掉落物"
+      - "或许你们需要一个\"灵魂罐\"附属"
+      - "堆叠效率: 1.0"
+      - ""
+      - "逻辑工艺 机器"
+      - "⇨ ⚡ 300000 J 可储存"
+      - "⇨ ⚡ 60,000 J/s"
+    lore:
+      - "<gray>Insert a spawner to collect the special drops of that mob type."
+      - "<gray>You might want an addon with a Soul Jar."
+      - "<gray>Stacking efficiency: 1.0"
+      - ""
+      - "<dark_aqua>LogiTech Machine"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 300000 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>60,000 J/s"
+  LOGITECH_VIRTUAL_MINER:
+    source-lore:
+      - "在虚拟的世界中挖矿"
+      - "爆率高啊很高啊"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 1 粘液刻生成一次"
+      - "⇨ ⚡ 129600 J 可储存"
+      - "⇨ ⚡ 10,800 J/s"
+    lore:
+      - "<gray>Mines in a virtual world."
+      - "<gray>The drop rates are sky-high!"
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 1 Slimefun tick"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 129600 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>10,800 J/s"
+  LOGITECH_VIRTUAL_PLANT:
+    source-lore:
+      - "在虚拟的世界中种植"
+      - "或许还有虚拟黑奴"
+      - ""
+      - "逻辑工艺 生成器"
+      - "⇨ 速度: 每 1 粘液刻生成一次"
+      - "⇨ ⚡ 129600 J 可储存"
+      - "⇨ ⚡ 10,800 J/s"
+    lore:
+      - "<gray>Grows crops in a virtual world."
+      - "<gray>Someone has to do the virtual farm work."
+      - ""
+      - "<dark_aqua>LogiTech Generator"
+      - "<dark_gray>⇨ Rate: once every 1 Slimefun tick"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>Energy capacity: 129600 J"
+      - "<dark_gray>⇨ <yellow>⚡ <gray>10,800 J/s"
+  LOGITECH_VIRTUAL_SPACE:
+    source-lore:
+      - "存在于虚无中的空间"
+    lore:
+      - "<gray>Space within the void."
+  LOGITECH_WITHERPROOF_REDS:
+    source-lore:
+      - "非常好红石线,防爆防凋零"
+      - "可惜还是不防水"
+    lore:
+      - "<gray>Redstone wire that resists explosions and the Wither."
+      - "<gray>Still not waterproof, though."
+  LOGITECH_WITHERPROOF_REDSTONE:
+    source-lore:
+      - "非常好红石块,防爆防凋零"
+    lore:
+      - "<gray>A redstone block that resists explosions and the Wither."
+  LOGITECH_WORLD_FEAT:
+    source-lore:
+      - "代表着主世界特征的世界碎片"
+    lore:
+      - "<gray>A world fragment bearing the characteristics of the Overworld."

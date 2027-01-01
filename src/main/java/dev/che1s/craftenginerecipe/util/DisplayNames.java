@@ -198,8 +198,16 @@ public final class DisplayNames {
     }
 
     public static String expandTranslations(String raw, Map<String, String> translations, Player player) {
+        return expandResourceTranslations(expandPluginTranslations(raw, player), translations);
+    }
+
+    /** 按指定界面语言解析插件的延迟翻译文本，无需在线玩家。 */
+    public static String expandTranslationsForLocale(String raw, Map<String, String> translations, String locale) {
+        return expandResourceTranslations(expandPluginTranslations(raw, null, locale, 0), translations);
+    }
+
+    private static String expandResourceTranslations(String raw, Map<String, String> translations) {
         if (raw == null) return null;
-        raw = expandPluginTranslations(raw, player);
         String plain = translatePlainKey(raw.trim(), translations);
         if (plain != null) return plain;
         if (raw.indexOf("<l10n:") < 0 && raw.indexOf("<lang:") < 0) {
@@ -230,10 +238,10 @@ public final class DisplayNames {
     }
 
     private static String expandPluginTranslations(String raw, Player player) {
-        return expandPluginTranslations(raw, player, 0);
+        return expandPluginTranslations(raw, player, null, 0);
     }
 
-    private static String expandPluginTranslations(String raw, Player player, int depth) {
+    private static String expandPluginTranslations(String raw, Player player, String locale, int depth) {
         if (raw == null || raw.indexOf("<cer-lang:") < 0) return raw;
         if (depth > 8) return raw;
         CraftEngineRecipePlugin plugin = CraftEngineRecipePlugin.get();
@@ -248,7 +256,8 @@ public final class DisplayNames {
             Object[] arguments = deferredArguments(matcher.group(3));
             String value;
             try {
-                value = player == null ? plugin.lang().integrationText(source, key, arguments)
+                value = locale != null ? plugin.lang().view(locale).integrationText(source, key, arguments)
+                        : player == null ? plugin.lang().integrationText(source, key, arguments)
                         : plugin.lang(player).integrationText(source, key, arguments);
             } catch (RuntimeException | LinkageError error) {
                 CompatibilityWarnings.warn("DisplayNames.pluginLocalizedText", error);
@@ -261,7 +270,7 @@ public final class DisplayNames {
         result.append(raw.substring(last));
         String expanded = result.toString();
         return expanded.indexOf("<cer-lang:") < 0
-                ? expanded : expandPluginTranslations(expanded, player, depth + 1);
+                ? expanded : expandPluginTranslations(expanded, player, locale, depth + 1);
     }
 
     private static Object[] deferredArguments(String payload) {

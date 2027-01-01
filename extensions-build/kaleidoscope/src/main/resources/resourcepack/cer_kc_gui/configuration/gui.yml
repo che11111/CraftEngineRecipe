@@ -1,36 +1,52 @@
 images:
+  cer_kc_gui:standard_chopping_board_gui:
+    file: cer_kc_gui:gui/standard_chopping_board_gui.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_kc_gui:standard_millstone_gui:
+    file: cer_kc_gui:gui/standard_millstone_gui.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_kc_gui:standard_pot_gui:
+    file: cer_kc_gui:gui/standard_pot_gui.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_kc_gui:standard_shawarma_spit_gui:
+    file: cer_kc_gui:gui/standard_shawarma_spit_gui.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_kc_gui:standard_stockpot_gui:
+    file: cer_kc_gui:gui/standard_stockpot_gui.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_kc_gui:standard_steamer_full_lid:
+    file: cer_kc_gui:gui/standard_steamer_full_lid.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_kc_gui:standard_teapot_gui:
+    file: cer_kc_gui:gui/standard_teapot_gui.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+
+  # CER 核心和已保存的配方标题也使用以下图片 ID。
   cer_kc_gui:chopping_board_gui:
-    file: cer_kc_gui:gui/chopping_board_gui.png
-    height: 256
-    ascent: 13
-    font: minecraft:gui
+    ref: cer_kc_gui:standard_chopping_board_gui
   cer_kc_gui:millstone_gui:
-    file: cer_kc_gui:gui/millstone_gui.png
-    height: 256
-    ascent: 13
-    font: minecraft:gui
+    ref: cer_kc_gui:standard_millstone_gui
   cer_kc_gui:pot_gui:
-    file: cer_kc_gui:gui/pot_gui.png
-    height: 256
-    ascent: 13
-    font: minecraft:gui
+    ref: cer_kc_gui:standard_pot_gui
   cer_kc_gui:shawarma_spit_gui:
-    file: cer_kc_gui:gui/shawarma_spit_gui.png
-    height: 256
-    ascent: 13
-    font: minecraft:gui
+    ref: cer_kc_gui:standard_shawarma_spit_gui
   cer_kc_gui:stockpot_gui:
-    file: cer_kc_gui:gui/stockpot_gui.png
-    height: 256
-    ascent: 13
-    font: minecraft:gui
+    ref: cer_kc_gui:standard_stockpot_gui
   cer_kc_gui:steamer_full_lid:
-    file: cer_kc_gui:gui/steamer_full_lid.png
-    height: 256
-    ascent: 13
-    font: minecraft:gui
+    ref: cer_kc_gui:standard_steamer_full_lid
   cer_kc_gui:teapot_gui:
-    file: cer_kc_gui:gui/teapot_gui.png
-    height: 256
-    ascent: 13
-    font: minecraft:gui
+    ref: cer_kc_gui:standard_teapot_gui

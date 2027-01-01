@@ -48,6 +48,18 @@ public record LocalizedText(Map<String, String> translations) {
         return resolveTranslations(this.translations, locale);
     }
 
+    /** 语言文件将某一行物品描述显式设为空时，删除该语言中的这一行。 */
+    String resolveLore(String locale) {
+        String requested = normalizeKey(locale);
+        if (translations.containsKey(requested)) return translations.get(requested);
+        String language = requested.split("_", 2)[0];
+        if (translations.containsKey(language)) return translations.get(language);
+        for (var entry : translations.entrySet()) {
+            if (entry.getKey().startsWith(language + "_")) return entry.getValue();
+        }
+        return resolve(locale);
+    }
+
     static String resolveTranslations(Map<String, String> translations, String locale) {
         if (translations.isEmpty()) return null;
         String requested = normalizeKey(locale);

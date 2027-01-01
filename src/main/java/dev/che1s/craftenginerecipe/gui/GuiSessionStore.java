@@ -99,13 +99,21 @@ public final class GuiSessionStore {
                 yaml.getBoolean(path + "recipe-workstation-selection", false),
                 history,
                 yaml.getInt(path + "content-page", 0),
-                yaml.getString(path + "item-search-keyword"));
+                yaml.getString(path + "item-search-keyword"),
+                yaml.getInt(path + "workstation-offset", 0),
+                yaml.getString(path + "workstation-folder"),
+                yaml.getString(path + "category-folder"),
+                yaml.getString(path + "category-namespace"));
     }
 
     static String snapshotYaml(GuiSession.Snapshot snapshot) {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.set("category", snapshot.category());
         yaml.set("category-page", snapshot.categoryPage());
+        yaml.set("workstation-offset", snapshot.workstationOffset());
+        yaml.set("workstation-folder", snapshot.workstationFolder());
+        yaml.set("category-folder", snapshot.categoryFolder());
+        yaml.set("category-namespace", snapshot.categoryNamespace());
         yaml.set("content-page", snapshot.contentPage());
         yaml.set("parent-category", snapshot.parentCategory());
         yaml.set("unapplied", snapshot.unapplied());

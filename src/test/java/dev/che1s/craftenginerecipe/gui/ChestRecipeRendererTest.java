@@ -42,8 +42,7 @@ class ChestRecipeRendererTest {
         assertTrue(ChestRecipeRenderer.shouldApplyGuiBackground("minecraft:cultivation", "耕地"));
         assertTrue(ChestRecipeRenderer.shouldApplyGuiBackground(
                 "slimefun:enhanced_crafting_table", "粘液科技 · 增强工作台"));
-        assertEquals("cer_api_gui:default_recipe_gui",
-                dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
+        assertNull(dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                         .backgroundImage("cer_api:addon/recipe", "minecraft:crafting_table"));
         assertEquals("cer_fdpro_gui:fd_pot_menu",
                 dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
@@ -56,12 +55,23 @@ class ChestRecipeRendererTest {
         assertEquals("cer_ccrops_gui:customcrops_gui",
                 dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                         .backgroundImage("customcrops:pot/aquatic_crops"));
-        assertEquals("cer_cultivation_gui:cultivation_gui",
+        assertEquals("cer_vanilla_gui:recipe_cultivation",
                 dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                         .backgroundImage("minecraft:cultivation"));
-        assertEquals("cer_slimefun_gui:recipe_gui",
+        assertEquals("cer_slimefun_gui:recipe_gui_3x3",
                 dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                         .backgroundImage("slimefun:enhanced_crafting_table"));
+        assertEquals("cer_slimefun_gui:recipe_gui_6x6",
+                dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
+                        .backgroundImage("slimefun:infinityexpansion/infinity_forge"));
+        assertEquals("cer_slimefun_gui:recipe_gui_6x6",
+                dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
+                        .backgroundImage("slimefun:logitech/bug_crafter/example",
+                                "slimefun:logitech/bug_crafter", 7));
+        assertEquals("cer_slimefun_gui:recipe_gui_3x3",
+                dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
+                        .backgroundImage(
+                                "slimefun:infinityexpansion/singularity_constructor"));
         assertNull(dev.che1s.craftenginerecipe.recipe.presentation.RecipePresentation
                 .backgroundImage("example:unknown"));
     }
@@ -76,6 +86,25 @@ class ChestRecipeRendererTest {
         assertTrue(ChestRecipeRenderer.hiddenSourceLore(
                 Component.text("获取方式见内容包菜谱")));
         assertFalse(ChestRecipeRenderer.hiddenSourceLore(Component.text("理想配比")));
+    }
+
+    @Test
+    void workstationIconsAreClickableThroughTheirRecipeItemIdentity() {
+        var workstation = new RecipeWorkstation(
+                "slimefun:enhanced_crafting_table",
+                RecipeItem.of("minecraft:crafting_table"),
+                "Enhanced Crafting Table");
+
+        assertNotNull(ChestRecipeRenderer.workstationKey(workstation));
+        assertNull(ChestRecipeRenderer.workstationKey(null));
+    }
+
+    @Test
+    void oversizedWorkstationAreaMakesAllFourSlotsClickable() {
+        assertEquals(List.of(9, 10, 18, 19),
+                ChestRecipeRenderer.workstationAreaSlots(9, 6));
+        assertEquals(List.of(7, 8, 16, 17),
+                ChestRecipeRenderer.workstationAreaSlots(7, 6));
     }
 
     @Test

@@ -1,0 +1,44 @@
+schema: 1
+id: pylon
+version: "1.2.0.9"
+requires-cer: ">=1.2.0-alpha15"
+names:
+  en_US: Pylon
+  zh_CN: Pylon 科技
+  zh_TW: Pylon 科技
+  ja_JP: Pylon
+  ko_KR: Pylon
+  de_DE: Pylon
+  fr_FR: Pylon
+  es_ES: Pylon
+  ru_RU: Pylon
+descriptions:
+  en_US: Imports Pylon item and fluid recipes from Rebar recipe types.
+  zh_CN: 导入 Pylon 注册的物品与流体配方，并按配方类型归类。
+  zh_TW: 匯入 Pylon 註冊的物品與流體配方，並依配方類型分類。
+  ja_JP: Pylon に登録されたアイテムと流体のレシピを種類別に読み込みます。
+  ko_KR: Pylon에 등록된 아이템 및 유체 레시피를 종류별로 가져옵니다.
+  de_DE: Importiert Gegenstands- und Flüssigkeitsrezepte aus Pylon.
+  fr_FR: Importe les recettes d'objets et de fluides de Pylon.
+  es_ES: Importa recetas de objetos y fluidos de Pylon.
+  ru_RU: Импортирует рецепты предметов и жидкостей из Pylon.
+author: che1s
+supported-languages: [en_US, zh_CN, zh_TW, ja_JP, ko_KR, de_DE, fr_FR, es_ES, ru_RU]
+language-source: pylon
+resource-packs: [cer_pylon_gui]
+dependencies:
+  plugins:
+    - name: Pylon
+      main-classes: [io.github.pylonmc.pylon.Pylon]
+      version: ">=0.44.0-26.3"
+      primary: true
+    - name: Rebar
+      main-classes: [io.github.pylonmc.rebar.Rebar]
+      version: ">=0.46.0-26.3"
+integration-defaults:
+  mode: enabled
+  export-missing: true
+  reexport-on-reload: true
+  reexport-craftengine-on-ce-reload: false
+integration-button:
+  icons: [pylon:assembly_table, minecraft:anvil]

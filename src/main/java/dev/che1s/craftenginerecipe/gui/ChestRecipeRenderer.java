@@ -2,9 +2,13 @@ package dev.che1s.craftenginerecipe.gui;
 
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.api.DisplayRecipe;
+import dev.che1s.craftenginerecipe.api.DefaultRecipePage;
 import dev.che1s.craftenginerecipe.api.RecipeIngredient;
+import dev.che1s.craftenginerecipe.api.QueryPolicy;
 import dev.che1s.craftenginerecipe.api.RecipeItem;
 import dev.che1s.craftenginerecipe.api.RecipeLayout;
+import dev.che1s.craftenginerecipe.api.RecipeResult;
+import dev.che1s.craftenginerecipe.api.RecipeWorkstation;
 import dev.che1s.craftenginerecipe.config.CerConfig;
 import dev.che1s.craftenginerecipe.integration.extension.ExtensionManager;
 import dev.che1s.craftenginerecipe.recipe.ExternalRecipeSnapshot;
@@ -59,20 +63,30 @@ final class ChestRecipeRenderer {
         this.config = config;
     }
 
+    @FunctionalInterface
+    interface QueryItem {
+        Item apply(RecipeItem source, ItemStack stack, QueryPolicy query);
+    }
+
     void open(Player player, RecipeEntry entry, int recipeIndex, int recipeCount, Key usageItem,
-              IntConsumer navigate, BiFunction<Key, ItemStack, Item> clickable) {
+              IntConsumer navigate, QueryItem clickable,
+              BiFunction<RecipeWorkstation, ItemStack, Item> workstationClickable) {
         this.cancel(player);
         if (!this.browser.canViewRecipe(entry, player)) {
             this.browser.returnToBrowser(player);
             return;
         }
-        DisplayRecipe recipe = entry.display();
+        var presentation = this.plugin.extensions().chestPresentation(entry.display());
+        DisplayRecipe recipe = presentation == null ? entry.display() : presentation.recipe();
+        String background = presentation == null ? RecipePresentation.backgroundImage(
+                recipe.id(), recipe.workstation().id(), recipe.layout().workstationSlot()) : presentation.background();
         String[] structure = new String[recipe.layout().rows()];
         java.util.Arrays.fill(structure, "#########");
         Gui gui = Gui.builder().setStructure(structure).addIngredient('#', Item.EMPTY).build();
-        View view = new View(player, entry, recipeIndex, recipeCount, usageItem, navigate, clickable, gui,
-                plan(recipe), this.plugin.recipeIndex().generation());
-        Component title = this.title(recipe, player);
+        View view = new View(player, entry, recipe, recipeIndex, recipeCount, usageItem, navigate, clickable,
+                workstationClickable, gui, plan(recipe), this.plugin.recipeIndex().generation(),
+                presentation == null ? null : presentation.informationItemModel());
+        Component title = this.title(recipe, player, background, presentation != null);
         Window window = Window.builder().setViewer(player).setUpperGui(gui).setTitle(title)
                 .addOutsideClickHandler(click -> {
                     click.setCancelled(true);
@@ -134,7 +148,7 @@ final class ChestRecipeRenderer {
             // 固定材料和产物已经发送。只有未包含用途查询物品的候选槽会随时间变化；
             // 查询物品所在的槽位保持固定，确保它从轮播开始到结束始终可见。
             for (Placement placement : view.plan.pages().get(view.page).animated()) {
-                RecipeIngredient ingredient = view.entry.display().ingredients().get(placement.index());
+                RecipeIngredient ingredient = view.recipe.ingredients().get(placement.index());
                 if (shouldAnimateCandidates(ingredient.choices(), view.usageItem)) {
                     this.content(view, placement, visibility);
                 }
@@ -144,8 +158,11 @@ final class ChestRecipeRenderer {
         if (this.views.get(view.player.getUniqueId()) != view || view.token != token) view.cancelTask();
     }
 
-    private Component title(DisplayRecipe recipe, Player player) {
-        String raw = localized(recipe.layout().title(), player);
+    private Component title(DisplayRecipe recipe, Player player, String background, boolean themed) {
+        String raw = localized(recipe.layout().localizedTitle(this.plugin.lang(player).locale()), player);
+        if (recipe.layout().titleTranslations() != null && raw != null) {
+            return this.config.mm(themed && !raw.contains("<image:") ? RecipePresentation.title(background, raw) : raw);
+        }
         var presentation = this.titlePresentation(recipe, player);
         String fixedTitle = this.localizedFixedTitle(recipe, player, presentation);
         if (fixedTitle == null) {
@@ -168,7 +185,6 @@ final class ChestRecipeRenderer {
             return this.config.applyNameStyle(this.config.recipeTitleNamePrefix(),
                     this.config.mm(localizedRaw), fixedTitle, presentation.bold());
         }
-        String background = RecipePresentation.backgroundImage(recipe.id(), recipe.workstation().id());
         if (background != null && fixedTitle != null) {
             return this.config.applyNameStyle(this.config.recipeTitleNamePrefix(),
                     this.config.mm(RecipePresentation.title(background, fixedTitle)),
@@ -177,7 +193,7 @@ final class ChestRecipeRenderer {
         if (fixedTitle != null) {
             return this.config.styledName(this.config.recipeTitleNamePrefix(), fixedTitle, presentation.bold());
         }
-        return this.titleLegacy(recipe, player, raw, presentation);
+        return this.titleLegacy(recipe, player, raw, presentation, background);
     }
 
     static String localizeImageTitle(String workstationId, String raw, String localizedTitle) {
@@ -211,7 +227,7 @@ final class ChestRecipeRenderer {
     }
 
     private Component titleLegacy(DisplayRecipe recipe, Player player, String raw,
-                                  ExtensionManager.WorkstationTitleStyle presentation) {
+                                  ExtensionManager.WorkstationTitleStyle presentation, String background) {
         String fixedTitle = presentation.apply(
                 RecipePresentation.farmerFixedTitle(recipe.workstation().id()));
         raw = RecipePresentation.emphasizedFarmerTitle(recipe.workstation().id(), raw);
@@ -227,8 +243,7 @@ final class ChestRecipeRenderer {
                 raw = null;
             }
         }
-        String background = RecipePresentation.backgroundImage(recipe.id(), recipe.workstation().id());
-        if (RecipePresentation.shouldApplyGuiBackground(recipe.id(), recipe.workstation().id(), raw)) {
+        if (background != null && (raw == null || !raw.contains("<image:"))) {
             String label = raw != null && !raw.isBlank()
                     ? PlainTextComponentSerializer.plainText().serialize(this.config.mm(raw))
                     : this.plain(recipe.workstation().localizedName(this.plugin.lang(player).locale()));
@@ -299,7 +314,7 @@ final class ChestRecipeRenderer {
     }
 
     private void render(View view) {
-        DisplayRecipe recipe = view.entry.display();
+        DisplayRecipe recipe = view.recipe;
         // 空槽仅作为视觉背景。导航刻意交给下方 Window 的外部点击回调，
         // 即点击箱子菜单之外的区域，而不是箱子内部的空槽。
         Item blank = Item.simple(ItemBridge.emptySlot());
@@ -311,12 +326,19 @@ final class ChestRecipeRenderer {
 
         RecipeLayout layout = recipe.layout();
         if (layout.workstationSlot() >= 0) {
-            ItemStack workstation = ItemBridge.build(recipe.workstation().icon(), view.player, 1);
+            ItemStack workstation = ItemBridge.build(recipe.workstation().recipeIcon(), view.player, 1);
             String stationName = recipe.workstation().localizedName(this.plugin.lang(view.player).locale());
             if (stationName != null && !stationName.isBlank()) {
                 workstation = ItemBridge.decorate(workstation, this.config.mm(localized(stationName, view.player)), null);
             }
-            this.put(view.gui, layout.workstationSlot(), Item.simple(workstation));
+            Item stationItem = view.workstationClickable.apply(recipe.workstation(), workstation);
+            this.put(view.gui, layout.workstationSlot(), stationItem);
+            if (recipe.workstation().displayIcon() != null) {
+                for (int slot : workstationAreaSlots(layout.workstationSlot(), layout.rows())) {
+                    if (slot == layout.workstationSlot()) continue;
+                    this.put(view.gui, slot, view.workstationClickable.apply(recipe.workstation(), null));
+                }
+            }
         }
         List<Component> information = recipe.description().stream()
                 .map(line -> this.config.mm(localized(line, view.player)))
@@ -324,8 +346,13 @@ final class ChestRecipeRenderer {
                 .filter(line -> !hiddenSourceLore(line))
                 .toList();
         if (!information.isEmpty()) {
+            String infoModel = view.informationItemModel;
+            if (infoModel == null) {
+                infoModel = DefaultRecipePage.fromLayout(layout) == null
+                        ? this.config.info().itemModel() : DefaultRecipePage.INFORMATION_ITEM_MODEL;
+            }
             this.put(view.gui, layout.informationSlot(), Item.simple(ItemBridge.icon(
-                    this.config.info().itemModel(), Material.PAPER, Component.empty(), information)));
+                    infoModel, Material.PAPER, Component.empty(), information)));
         }
         this.put(view.gui, layout.previousSlot(), this.navigation(view, -1));
         this.put(view.gui, layout.nextSlot(), this.navigation(view, 1));
@@ -336,46 +363,31 @@ final class ChestRecipeRenderer {
     }
 
     private void content(View view, Placement placement, RecipeAccessPolicy visibility) {
-        DisplayRecipe recipe = view.entry.display();
+        DisplayRecipe recipe = view.recipe;
         RecipeItem definition;
         int amount;
         boolean nativeUi = recipe.layout().nativeUi();
         boolean sourceLoreOnly = usesSourceLoreOnly(recipe.id());
         boolean kaleidoscope = recipe.id() != null && recipe.id().startsWith("kc:");
-        boolean information = !placement.output()
-                && recipe.ingredients().get(placement.index()).role() == RecipeIngredient.Role.INFO;
+        QueryPolicy query = placement.output() ? recipe.results().get(placement.index()).query()
+                : recipe.ingredients().get(placement.index()).query();
         List<Component> lore = new ArrayList<>();
         if (placement.output()) {
             var result = recipe.results().get(placement.index());
             definition = result.item();
             amount = result.amount();
-            if ((!sourceLoreOnly || kaleidoscope) && result.note() != null && !result.note().isBlank()) {
-                lore.add(this.config.mm(localized(result.note(), view.player)));
-            }
-            if (!sourceLoreOnly && result.viewerLore() != null) {
-                try {
-                    List<Component> extra = result.viewerLore().apply(view.player);
-                    if (extra != null) lore.addAll(extra);
-                } catch (RuntimeException | LinkageError error) {
-                    CompatibilityWarnings.warn("ChestRecipeRenderer.viewerLore", error);
-                }
-            }
-            // FD 原生详情页将说明放在产物物品上，不显示 CER 的信息按钮。
-            if (!sourceLoreOnly && nativeUi && !recipe.description().isEmpty()) {
-                for (String line : recipe.description()) {
-                    lore.add(this.config.mm(localized(line, view.player)));
-                }
-            }
+            lore.addAll(resultLore(recipe, result, view.player, nativeUi));
         } else {
             RecipeIngredient ingredient = recipe.ingredients().get(placement.index());
-            if (KaleidoscopePresentation.isInformationIngredient(recipe.id(), ingredient)) {
+            String descriptionModel = RecipePresentation.descriptionModel(recipe, ingredient);
+            if (descriptionModel != null) {
                 List<Component> notes = recipe.description().stream()
                         .map(line -> this.config.mm(localized(line, view.player)))
                         .map(ChestRecipeRenderer::prepareLoreLine)
                         .filter(line -> !hiddenSourceLore(line))
                         .toList();
                 this.put(view.gui, placement.slot(), Item.simple(ItemBridge.icon(
-                        KaleidoscopePresentation.INFORMATION_ITEM_MODEL, Material.PAPER,
+                        descriptionModel, Material.PAPER,
                         Component.empty(), notes)));
                 return;
             }
@@ -396,6 +408,16 @@ final class ChestRecipeRenderer {
         }
         Key key = ExternalRecipeSnapshot.key(definition);
         ItemStack icon = ItemBridge.build(definition, view.player, amount);
+        if (!placement.output() && DefaultRecipePage.fromLayout(recipe.layout()) != null
+                && isApiNote(definition)) {
+            var meta = icon.getItemMeta();
+            Component name = meta == null ? null : meta.displayName();
+            List<Component> itemLore = meta == null ? null : meta.lore();
+            ItemStack carrier = ItemBridge.icon(DefaultRecipePage.INFORMATION_ITEM_MODEL,
+                    Material.PAPER, name, itemLore);
+            carrier.setAmount(icon.getAmount());
+            icon = carrier;
+        }
         icon = hideUnwantedSourceLore(icon);
         if (!kaleidoscope && !sourceLoreOnly && !nativeUi && recipe.layout().informationSlot() < 0) {
             for (String line : recipe.description()) {
@@ -405,8 +427,36 @@ final class ChestRecipeRenderer {
         }
         List<Component> displayLore = lore.stream().map(ChestRecipeRenderer::prepareLoreLine).toList();
         ItemStack decorated = ItemBridge.appendLore(icon, displayLore);
-        this.put(view.gui, placement.slot(), !information && visibility.canQuery(key)
-                ? view.clickable.apply(key, decorated) : Item.simple(decorated));
+        boolean decoration = !placement.output()
+                && recipe.ingredients().get(placement.index()).role() == RecipeIngredient.Role.INFO;
+        if (visibility.canQuery(key) && (!decoration || query.recipe() || query.usage())) {
+            this.put(view.gui, placement.slot(), view.clickable.apply(definition, decorated, query));
+        } else {
+            this.put(view.gui, placement.slot(), Item.simple(decorated));
+        }
+    }
+
+    List<Component> resultLore(DisplayRecipe recipe, RecipeResult result, Player player, boolean includeDescription) {
+        boolean sourceLoreOnly = usesSourceLoreOnly(recipe.id());
+        boolean kaleidoscope = recipe.id().startsWith("kc:");
+        List<Component> lore = new ArrayList<>();
+        if ((!sourceLoreOnly || kaleidoscope) && result.note() != null && !result.note().isBlank()) {
+            lore.add(this.config.mm(localized(result.note(), player)));
+        }
+        if (!sourceLoreOnly && result.viewerLore() != null) {
+            try {
+                List<Component> extra = result.viewerLore().apply(player);
+                if (extra != null) lore.addAll(extra);
+            } catch (RuntimeException | LinkageError error) {
+                CompatibilityWarnings.warn("ChestRecipeRenderer.viewerLore", error);
+            }
+        }
+        if (!sourceLoreOnly && includeDescription) {
+            for (String line : recipe.description()) {
+                lore.add(this.config.mm(localized(line, player)));
+            }
+        }
+        return lore;
     }
 
     private List<String> kaleidoscopeItemNotes(Player player, DisplayRecipe recipe,
@@ -434,6 +484,18 @@ final class ChestRecipeRenderer {
         return copy;
     }
 
+    static Key workstationKey(dev.che1s.craftenginerecipe.api.RecipeWorkstation workstation) {
+        return workstation == null ? null : ExternalRecipeSnapshot.key(workstation.icon());
+    }
+
+    static List<Integer> workstationAreaSlots(int slot, int rows) {
+        if (slot < 0 || rows < 2) return slot < 0 ? List.of() : List.of(slot);
+        int column = slot % 9;
+        int row = slot / 9;
+        if (column >= 8 || row >= rows - 1) return List.of(slot);
+        return List.of(slot, slot + 1, slot + 9, slot + 10);
+    }
+
     static boolean hiddenSourceLore(Component line) {
         return PlainTextComponentSerializer.plainText().serialize(line)
                 .contains("获取方式见内容包菜谱");
@@ -442,6 +504,10 @@ final class ChestRecipeRenderer {
     static Component prepareLoreLine(Component component) {
         if (component == null) return null;
         return component.color() == null ? component.color(TextColor.color(0xB8C0CC)) : component;
+    }
+
+    private static boolean isApiNote(RecipeItem item) {
+        return "cer_api".equals(item.provider()) && "note".equals(item.id());
     }
 
     /**
@@ -519,10 +585,7 @@ final class ChestRecipeRenderer {
     static Plan plan(DisplayRecipe recipe) {
         RecipeLayout layout = recipe.layout();
         if (!layout.pattern().isEmpty()) return patternedPlan(recipe);
-        Set<Integer> controls = new HashSet<>();
-        for (int slot : new int[]{layout.workstationSlot(), layout.informationSlot(), layout.previousSlot(), layout.backSlot(), layout.nextSlot()}) {
-            if (slot >= 0) controls.add(slot);
-        }
+        Set<Integer> controls = CustomRecipeCapacity.reservedSlots(recipe);
         List<Placement> fixed = new ArrayList<>();
         List<Integer> inputs = new ArrayList<>();
         List<Integer> outputs = new ArrayList<>();
@@ -579,36 +642,26 @@ final class ChestRecipeRenderer {
         List<Page> pages = new ArrayList<>();
         int input = 0;
         int output = 0;
-        boolean hasContentSlots = false;
-        // API 图案区分原料/产物槽位；这类图案允许固定备注等内容出现在每一页。
-        boolean hasTypedContentSlots = false;
-        Set<Integer> controls = new HashSet<>();
-        for (int slot : new int[]{recipe.layout().workstationSlot(), recipe.layout().informationSlot(),
-                recipe.layout().previousSlot(), recipe.layout().backSlot(), recipe.layout().nextSlot()}) {
-            if (slot >= 0) controls.add(slot);
-        }
-        for (int slot = 0; slot < recipe.layout().rows() * 9; slot++) {
-            char symbol = recipe.layout().symbolAt(slot);
-            if (symbol == RecipeLayout.INGREDIENT_MARKER || symbol == RecipeLayout.RESULT_MARKER) {
-                hasTypedContentSlots = true;
-            }
-            if (!controls.contains(slot) && symbol != '#' && symbol != ' ') {
-                hasContentSlots = true;
-                break;
-            }
-        }
+        Set<Integer> controls = CustomRecipeCapacity.reservedSlots(recipe);
+        var slots = CustomRecipeCapacity.availableSlots(recipe.layout(), controls);
+        boolean hasTypedContentSlots = slots.inputs() > 0 || slots.outputs() > 0;
+        boolean hasContentSlots = hasTypedContentSlots || slots.shared() > 0;
         int totalContent = inputs.size() + outputs.size();
         do {
             List<Placement> placements = new ArrayList<>();
-            Set<Integer> used = new HashSet<>();
+            Set<Integer> used = new HashSet<>(controls);
             // 普通图案只在第一页放固定物品；类型化图案则重复固定备注，翻页后上下文不丢失。
             if (pages.isEmpty() || hasTypedContentSlots) {
                 placements.addAll(fixed);
                 fixed.forEach(placement -> used.add(placement.slot()));
             }
+            // 优先为各类内容保留专用槽。剩余内容按顺序使用图案中的通用符号。
+            var available = CustomRecipeCapacity.availableSlots(recipe.layout(), used);
+            int sharedInputs = available.neededSharedInputs(inputs.size() - input);
+            int sharedOutputs = available.neededSharedOutputs(outputs.size() - output);
             int pendingBefore = inputs.size() + outputs.size() - input - output;
             for (int slot = 0; slot < recipe.layout().rows() * 9; slot++) {
-                if (used.contains(slot) || controls.contains(slot)) continue;
+                if (used.contains(slot)) continue;
                 char symbol = recipe.layout().symbolAt(slot);
                 if (symbol == RecipeLayout.INGREDIENT_MARKER) {
                     // 类型化槽位只消费对应类型，原料不足时保留空位给产物区域。
@@ -627,10 +680,12 @@ final class ChestRecipeRenderer {
                     continue;
                 }
                 if (hasContentSlots && (symbol == '#' || symbol == ' ')) continue;
-                if (input < inputs.size()) {
+                if (sharedInputs > 0) {
+                    sharedInputs--;
                     placements.add(new Placement(false, inputs.get(input++), slot));
                     used.add(slot);
-                } else if (output < outputs.size()) {
+                } else if (sharedOutputs > 0) {
+                    sharedOutputs--;
                     placements.add(new Placement(true, outputs.get(output++), slot));
                     used.add(slot);
                 }
@@ -641,7 +696,7 @@ final class ChestRecipeRenderer {
                 // 此时使用剩余空槽，避免创建没有可见导航控件的第二页。
                 for (int slot = 0; slot < recipe.layout().rows() * 9
                         && (input < inputs.size() || output < outputs.size()); slot++) {
-                    if (used.contains(slot) || controls.contains(slot)) continue;
+                    if (used.contains(slot)) continue;
                     if (input < inputs.size()) {
                         placements.add(new Placement(false, inputs.get(input++), slot));
                     } else {
@@ -685,33 +740,40 @@ final class ChestRecipeRenderer {
     private static final class View {
         final Player player;
         final RecipeEntry entry;
+        final DisplayRecipe recipe;
         final int recipeIndex;
         final int recipeCount;
         final Key usageItem;
         final IntConsumer navigate;
-        final BiFunction<Key, ItemStack, Item> clickable;
+        final QueryItem clickable;
+        final BiFunction<RecipeWorkstation, ItemStack, Item> workstationClickable;
         final Gui gui;
         final Plan plan;
         final long generation;
+        final String informationItemModel;
         volatile Window window;
         volatile ScheduledTask task;
         volatile int token;
         int page;
         int cycle;
 
-        View(Player player, RecipeEntry entry, int recipeIndex, int recipeCount, Key usageItem,
-             IntConsumer navigate, BiFunction<Key, ItemStack, Item> clickable, Gui gui, Plan plan,
-             long generation) {
+        View(Player player, RecipeEntry entry, DisplayRecipe recipe, int recipeIndex, int recipeCount, Key usageItem,
+             IntConsumer navigate, QueryItem clickable,
+             BiFunction<RecipeWorkstation, ItemStack, Item> workstationClickable,
+             Gui gui, Plan plan, long generation, String informationItemModel) {
             this.player = player;
             this.entry = entry;
+            this.recipe = recipe;
             this.recipeIndex = recipeIndex;
             this.recipeCount = recipeCount;
             this.usageItem = usageItem;
             this.navigate = navigate;
             this.clickable = clickable;
+            this.workstationClickable = workstationClickable;
             this.gui = gui;
             this.plan = plan;
             this.generation = generation;
+            this.informationItemModel = informationItemModel;
         }
 
         void cancelTask() {

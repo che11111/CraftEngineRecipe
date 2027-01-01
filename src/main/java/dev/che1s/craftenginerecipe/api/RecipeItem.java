@@ -33,6 +33,18 @@ public record RecipeItem(String provider, String id, ItemStack icon, String name
                 throw new IllegalArgumentException("minecraft provider requires a minecraft: item id");
             }
         }
+        if (icon != null && (provider.equals("minecraft") || provider.equals("craftengine"))) {
+            if (id.equals("minecraft:player_head")) {
+                String head = VanillaHead.itemId(icon);
+                if (head != null) id = head;
+            } else if (VanillaEnchantedBook.MATERIAL.equals(id)) {
+                String book = VanillaEnchantedBook.itemId(icon);
+                if (book != null) id = book;
+            } else if (VanillaPotion.isBottle(id) && id.equals(icon.getType().getKey().toString())) {
+                String potion = VanillaPotion.itemId(icon);
+                if (potion != null) id = potion;
+            }
+        }
         icon = icon == null ? null : icon.clone();
         // null 会保留来源 lore；空列表会显式清除 lore。
         lore = lore == null ? null : List.copyOf(lore);
@@ -60,7 +72,7 @@ public record RecipeItem(String provider, String id, ItemStack icon, String name
     /** null 表示保留来源说明文字；解析结果为空列表时，明确清除当前查看者的说明文字。 */
     public List<String> localizedLore(String locale) {
         if (this.localizedLore.isEmpty()) return this.lore;
-        return this.localizedLore.stream().map(line -> line.resolve(locale))
+        return this.localizedLore.stream().map(line -> line.resolveLore(locale))
                 .filter(line -> line != null && !line.isBlank()).toList();
     }
 

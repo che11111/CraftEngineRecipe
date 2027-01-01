@@ -1,4 +1,4 @@
-# Generated ru_RU translation.
+# 自动生成的 ru_RU 翻译。 / Generated ru_RU translation.
 prefix: '<#79CFC9>[<bold></bold>]</#79CFC9> '
 messages:
   debug-usage: '<#E4D397>Использование: /cer debug status | sources | integrity | performance [reset] | report | recipes</#E4D397>'
@@ -34,9 +34,10 @@ messages:
   player-only: <#E58B8B>Эту команду может использовать только игрок. </#E58B8B>
   recipe-book-disabled: <#E58B8B>Функция книги рецептов CER отключена.</#E58B8B>
   recipe-book-not-ready: <#E4D397>Предмет книги рецептов ещё не готов; повторите после загрузки CraftEngine.</#E4D397>
+  recipes-loading: <#E4D397>Индекс рецептов создаётся впервые. Подождите перед открытием; прогресс можно проверить командой /cer debug status.</#E4D397>
   recipe-book-given: <#98C69A>Вы получили книгу рецептов CER.</#98C69A>
   recipe-book-given-other: <#98C69A>Книга рецептов CER выдана игроку {player}.</#98C69A>
-  recipe-book-give-usage: '<#E4D397>Использование: /cer givebook &lt;игрок&gt;</#E4D397>'
+  recipe-book-give-usage: '<#E4D397>Использование: /cer givebook \<игрок></#E4D397>'
   recipe-book-player-not-found: '<#E58B8B>Игрок не найден или не в сети: {player}</#E58B8B>'
   offhand-empty: <#E58B8B>Вторая рука пуста.</#E58B8B>
   offhand-item-unavailable: <#E58B8B>Предмет во второй руке отсутствует в индексе рецептов.</#E58B8B>
@@ -104,14 +105,14 @@ messages:
   api-integration-ready: <#98C69A>Добавлены рецепты {recipes}; индекс готов.</#98C69A>
   api-integration-updated: 'Источник рецептов <#79CFC9>API {plugin} ({namespace}) обновлен: {previous} -> Рецепты {current}; индекс обновлен.</#79CFC9>'
   api-integration-unregistered: Источник рецепта <#E58B8B>API {plugin} ({namespace}) не зарегистрирован; Рецепты {recipes} были удалены, а индекс обновлен. </#E58B8B>
-  recipe-export-usage: '<#E4D397>Использование: /cer Export &lt;идентификатор источника расширения|all></#E4D397>'
+  recipe-export-usage: '<#E4D397>Использование: /cer Export \<идентификатор источника расширения|all></#E4D397>'
   recipe-export-started: <#E4D397>Чтение исходных плагинов и восстановление файлов рецептов, подождите. </#E4D397>
   recipe-export-complete: '<#98C69A>Экспорт рецептов завершен: исходные коды {sources}, файлы {files} и рецепты {recipes}. Сбои: {failures}</#98C69A>'
   recipe-export-failed: '<#E58B8B>Исходный код рецепта не экспортирован успешно: {failures}</#E58B8B>'
   reload-start: <#E4D397>Перезагрузка запущена. Вы будете уведомлены о завершении.</#E4D397>
   reload-success: <#98C69A>Перезагрузка завершена.</#98C69A>
   reload-failed: <#E58B8B>Rebuild не удалось выполнить, или этот запрос был заменен новой перезагрузкой. Проверьте консоль.</#E58B8B>
-  reload-usage: '<#E4D397>Использование: /cer reload &lt;all|config|recipe></#E4D397>'
+  reload-usage: '<#E4D397>Использование: /cer reload \<all|config|recipe></#E4D397>'
   manage-usage: '<#E4D397>Использование: /cer manage [applied|unapplied|work-station|integrations|menu-packs]</#E4D397>'
   data-not-ready: '<#E4D397>Данные не готовы: {reason}</#E4D397>'
   not-ready-reason: Данные инициализируются, перестраиваются, или последнее перестроение не удалось. Пожалуйста, подождите; при необходимости запустите /cer reload all и проверьте консоль.
@@ -127,6 +128,24 @@ messages:
 command:
   description: Откройте меню категории предметов CraftEngineRecipe.
 ui:
+  folders:
+    browse: "ЛКМ · Открыть папку"
+    move-tree: "Смена руки · Переместить папку с содержимым"
+    confirm: "Переместить сюда"
+    create: "Новая подпапка"
+    name: "Имя подпапки"
+    collision: "Здесь уже есть папка с таким именем"
+    invalid: "Введите допустимое имя подпапки"
+    back: "Назад"
+    manage-tooltip: "Вернуться в /cer manage"
+    subtree: "Переместить папку со всем содержимым. Введите родительскую папку или оставьте поле пустым для переноса в корень."
+    vanilla: "Ваниль"
+    stations: "Станции {name}"
+    up: "Родительская папка"
+    move: "Смена руки · Переместить {path}"
+    edit: "Переместить в папку"
+    help: "Разделяйте уровни через /. Пустой путь перемещает запись в корень."
+    path: "Путь к папке"
   legacy-form:
     edit-hint: 'Нажмите для изменения; правая кнопка переключает в обратном порядке.'
     enter-text: 'Введите значение в чат; /clear — очистить, /cancel — отменить.'
@@ -294,7 +313,7 @@ ui:
     integrations-name: '<#D8B278>Источники рецептов</#D8B278>'
     integrations-unsupported-name: <#D8B278>Неподдерживаемые расширения</#D8B278>
     integrations-lore: '<#B8C0CC>Включение источников рецептов и категорий наборов ресурсов</#B8C0CC>'
-    integrations-file: '<#8793A5>Настройки: integrations.yml</#8793A5>'
+    integrations-file: '<#8793A5>Настройки: extdata/{id}/integration.yml</#8793A5>'
     integrations-summary: Обнаружены поддерживаемые плагины <#8793A5>{plugins} и пресеты пакетов ресурсов {presets}</#8793A5>
     menu-packs-name: '<#D8B278>Стили меню</#D8B278>'
     menu-packs-lore: '<#B8C0CC>Включение, отключение и просмотр стилей меню игроков</#B8C0CC>'
@@ -351,8 +370,17 @@ ui:
     item-id: <#8793A5>{id}</#8793A5>
     item-toggle: <#79CFC9>Нажмите, чтобы переключить видимость</#79CFC9>
     workstation-id: <#8793A5>{id}</#8793A5>
-    workstation-use: '<#79CFC9>Щелкните левой кнопкой мыши: откройте страницу рабочей станции</#79CFC9>'
     workstation-order: '<#E4D397>Shift+Влево: перемещение вверх / Shift+Вправо: перемещение вниз</#E4D397>'
+  extension-editor:
+    chat-help: "Нажмите номер страницы в чате для подстановки текста. Сохраните кавычки и используйте \\n для переноса. Сохранение применяет весь файл. Сохраняйте метки секретных полей."
+    title: "Настройки расширений"
+    page: "Страница {page} из {total}"
+    empty: "У расширения нет доступных для редактирования файлов настроек."
+    help: "Редактируйте YAML и комментарии. При смене страницы черновик сохраняется. Кнопка сохранения применяет весь файл. Сохраняйте метки конфиденциальных полей."
+    conflict: "Файл изменился. Вернитесь и откройте актуальную версию перед сохранением."
+    protected: "Оставьте конфиденциальные поля и метки на своих местах. Изменяйте учётные данные в файле на сервере."
+    invalid: "Некорректный YAML. Проверьте отступы, кавычки и повторяющиеся ключи."
+    failed: "Не удалось прочитать или записать файл настроек."
   config-editor:
     home-title: <bold><#D8B278>config.yml · Главная настроек</#D8B278></bold>
     home-description: <#B8C0CC>Выберите категорию настроек.</#B8C0CC>
@@ -367,6 +395,7 @@ ui:
     cancel: <#E58B8B>Отмена</#E58B8B>
     cancel-tooltip: <#B8C0CC>Отменить эти изменения и вернуться к управлению</#B8C0CC>
     open-data: <#79CFC9>Настройки рецептов</#79CFC9>
+    open-extension: "<#79CFC9>Настройки расширений</#79CFC9>"
     open-general: <#79CFC9>Настройки плагина</#79CFC9>
     open-page-tooltip: <#B8C0CC>Перейти на другую страницу настроек без сохранения этого диалога</#B8C0CC>
     open-recipe-book: <#79CFC9>Настройки книги рецептов</#79CFC9>
@@ -480,6 +509,7 @@ ui:
       stonecutting: Ваниль·Каменщик
       smithing: Ваниль·Кузнечный стол
       brewing: Ваниль·Подставка для заваривания
+      anvil: Ваниль·Наковальня
       cultivation: Выращивание
     category-lore:
     - <#B8C0CC>Нажмите, чтобы просмотреть выходные данные рецепта для этой рабочей станции</#B8C0CC>
@@ -496,6 +526,8 @@ ui:
     title-stonecutting: <#292D35>Ваниль·Камнерез</#292D35>
     title-smithing: <#292D35>Ванильный·Кузнечный стол</#292D35>
     title-brewing: <#292D35>Ваниль·Подставка для заваривания</#292D35>
+    title-anvil: <#292D35>Ваниль·Наковальня</#292D35>
+    title-tree: <#292D35>Ваниль·Деревья</#292D35>
     title-none: <#292D35>Нет рецепта</#292D35>
   search:
     dialog-title: <bold><#D8B278>Поиск элементов</#D8B278></bold>
@@ -518,6 +550,8 @@ ui:
   vanilla-items:
     name: Ванильные предметы
 logs:
+  recipe-layout-overflow: 'Рецепт {recipe} превышает вместимость разметки (входных позиций {inputs}, результатов {outputs}). Для показа выбрана стандартная разметка {layout}.'
+  recipe-source-export-skipped: "Экспорт {source} пропущен. Будут прочитаны существующие файлы рецептов. {reason}"
   debug-export-failed: Не удалось экспортировать диагностический файл рецепта.
   debug-report-failed: Не удалось записать диагностический отчёт CER
   recipe-source-ready: 'Источник рецептов {source} обновлен: {count} отображает рецепты; файлы: {files}'
@@ -580,3 +614,46 @@ headers:
     已应用的条目在重载后移除, 其他条目保留原有属性
 
     Примененные записи удаляются при перезагрузке; другие записи сохраняют свои свойства'
+
+progress:
+  web-reload: "Перезагрузка CERWeb"
+  web-export: "Обновление сайта CERWeb"
+  web-ftp: "Публикация CERWeb по FTP"
+  web-wait: "Ожидание индекса рецептов"
+  web-collect: "Сбор рецептов"
+  web-icons: "Создание значков предметов"
+  web-pages: "Создание страниц рецептов"
+  web-write: "Запись данных сайта"
+  web-queued: "В очереди на загрузку"
+  web-compare: "Сравнение файлов на сервере"
+  web-upload: "Загрузка файлов"
+  web-activate: "Публикация главной страницы"
+  web-retry: "Ожидание повторной попытки"
+  config: "Настройки"
+  recipes: "Рецепты"
+  catalog: "Каталог"
+  prepare: "Подготовка"
+  resources: "Ресурсы"
+  menus: "Меню"
+  read: "Чтение файлов"
+  names: "Сбор названий"
+  index: "Индексация рецептов"
+  compile: "Сборка поиска"
+  done: "Готово"
+  failed: "Ошибка"
+  export: "Экспорт"
+  sources: "Экспорт источников"
+item-command:
+  id: "<#E4D397>{id}</#E4D397>"
+  copy-id: "<#79CFC9><bold>[</bold>Копировать ID предмета CER<bold>]</bold></#79CFC9>"
+  copy-open: "<#79CFC9><bold>[</bold>Копировать команду рецепта<bold>]</bold></#79CFC9>"
+  open: "<#98C69A><bold>[</bold>Открыть рецепт<bold>]</bold></#98C69A>"
+  opened: "Рецепт {id} открыт для {player}"
+  failed: "Не удалось открыть {id} для {player}"
+  copy-id-hover: "Нажмите, чтобы скопировать ID предмета в CER"
+  copy-open-hover: "Нажмите, чтобы скопировать {command}"
+  open-hover: "Нажмите, чтобы открыть рецепты предмета"
+item-pick:
+  success: "Предмет добавлен в инвентарь"
+  full: "Инвентарь заполнен"
+  unavailable: "У этой записи нет предмета для получения"

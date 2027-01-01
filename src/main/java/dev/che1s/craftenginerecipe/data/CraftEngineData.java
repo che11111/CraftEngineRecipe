@@ -1,5 +1,6 @@
 package dev.che1s.craftenginerecipe.data;
 
+import dev.che1s.craftenginerecipe.gui.AdminProgress;
 import dev.che1s.craftenginerecipe.CraftEngineRecipePlugin;
 import dev.che1s.craftenginerecipe.platform.Platform;
 import dev.che1s.craftenginerecipe.category.CategoryGraph;
@@ -63,6 +64,7 @@ public final class CraftEngineData implements Listener {
     private static final Pattern MEMBER_ID = Pattern.compile("(?:[a-z0-9_.-]+:)?[a-z0-9/._-]+");
     private final AtomicLong reloadRevision = new AtomicLong();
     private volatile Snapshot snapshot;
+    private AdminProgress.Job progress;
     private volatile Map<String, String> resourcePackTranslations = Map.of();
     private volatile Map<String, Map<String, String>> localizedResourcePackTranslations = Map.of();
     private volatile Map<String, Map<String, String>> vanillaTranslations = Map.of();
@@ -121,6 +123,7 @@ public final class CraftEngineData implements Listener {
         this.cancelTasks();
         this.finish(false); // 通知已被替代的请求，避免其一直处于等待状态
         long version = ++this.generation;
+        this.progress = this.plugin.progress().begin("catalog", "prepare");
         long started = System.nanoTime();
         this.completion = callback;
         this.plugin.closeAllBrowsers()
@@ -138,7 +141,7 @@ public final class CraftEngineData implements Listener {
     private void capture(long version, long started, boolean reloadSettings) {
         try {
             if (reloadSettings) {
-                this.plugin.reloadSettings(ok -> {
+                this.plugin.reloadSettings(false, ok -> {
                     if (!this.isCurrent(version)) return;
                     if (ok) this.capture(version, started, false);
                     else this.fail(version, new IllegalStateException("Configuration reload failed"));
@@ -150,6 +153,7 @@ public final class CraftEngineData implements Listener {
                 this.retryCapture(version, started);
                 return;
             }
+            this.progress.update("resources", 0, 0);
             long revision = this.reloadRevision.get();
             CategoryNamespaces namespaces = new CategoryNamespaces(this.plugin);
             namespaces.load();
@@ -324,11 +328,19 @@ public final class CraftEngineData implements Listener {
                 }
                 englishVanilla.putAll(englishPack);
                 for (String locale : dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocales()) {
-                    Map<String, String> merged = new LinkedHashMap<>(englishPack);
+                    // 内置物品和方块词典也提供配方文字，例如
+                    // 即使资源包只添加自定义键，也能解析 <lang:item.minecraft.enchanted_book>。
+                    Map<String, String> merged = new LinkedHashMap<>(packagedVanilla.getOrDefault("en_US", Map.of()));
+                    merged.putAll(englishPack);
                     merged.putAll(englishConfig);
                     Map<String, String> mergedVanilla = new LinkedHashMap<>(englishVanilla);
                     mergedVanilla.putAll(packagedVanilla.getOrDefault("en_US", Map.of()));
                     if (!"en_US".equals(locale)) {
+                        for (String sourceLocale : List.of(locale, locale.toLowerCase(java.util.Locale.ROOT))) {
+                            Map<String, String> base = packagedVanilla.getOrDefault(sourceLocale, Map.of());
+                            merged.putAll(base);
+                            mergedVanilla.putAll(base);
+                        }
                         Map<String, String> localePack = Map.of();
                         Map<String, String> localeConfig = Map.of();
                         try {
@@ -351,9 +363,6 @@ public final class CraftEngineData implements Listener {
                                     && !localeConfig.containsKey(override.getKey())) {
                                 merged.put(override.getKey(), override.getValue());
                             }
-                        }
-                        for (String sourceLocale : List.of(locale, locale.toLowerCase(java.util.Locale.ROOT))) {
-                            mergedVanilla.putAll(packagedVanilla.getOrDefault(sourceLocale, Map.of()));
                         }
                     }
                     localized.put(locale, Map.copyOf(merged));
@@ -422,10 +431,7 @@ public final class CraftEngineData implements Listener {
     }
 
     private static String itemTranslation(Map<String, String> translations, String id) {
-        if (translations == null || id == null || !id.startsWith("minecraft:")) return null;
-        String path = id.substring("minecraft:".length());
-        String value = translations.get("item.minecraft." + path);
-        return value == null ? translations.get("block.minecraft." + path) : value;
+        return dev.che1s.craftenginerecipe.api.extension.VanillaTranslations.itemName(translations, id);
     }
 
     private void captureNames(long version, long started, Captured captured, Map<String, String> translations) {
@@ -461,6 +467,8 @@ public final class CraftEngineData implements Listener {
                             return;
                         }
                     } while (--remaining > 0 && System.nanoTime() < deadline);
+                    progress.update("names", itemNames.size() + categoryNames.size(),
+                            captured.items().size() + captured.categories().size());
                     pendingTask = plugin.tasks().global(this);
                 } catch (Exception | LinkageError e) {
                     fail(version, e);
@@ -468,6 +476,7 @@ public final class CraftEngineData implements Listener {
             }
 
             private void buildIndexes() {
+                progress.update("compile", 0, 0);
                 // 只向工作线程传递纯文本：不得在该线程访问 CraftEngine 管理器或 ItemStack。
                 indexTask = plugin.tasks().async(() -> {
                     try {
@@ -480,7 +489,7 @@ public final class CraftEngineData implements Listener {
                             if (vanillaName != null && !vanillaName.isBlank()) {
                                 searchNames.putIfAbsent(id, vanillaName);
                             }
-                            searchKeys.putIfAbsent(id, material.getTranslationKey());
+                            searchKeys.putIfAbsent(id, material.translationKey());
                         }
                         SearchIndex search = SearchIndex.fromNames(searchNames, searchKeys);
                         CategoryIndex categorySearch = CategoryIndex.fromNames(categoryNames);
@@ -532,6 +541,8 @@ public final class CraftEngineData implements Listener {
     }
 
     private void finish(boolean success) {
+        if (this.progress != null) this.progress.finish(success);
+        this.progress = null;
         Consumer<Boolean> callback = this.completion;
         this.completion = null;
         if (callback != null) {
@@ -590,6 +601,8 @@ public final class CraftEngineData implements Listener {
 
     public String vanillaItemName(String locale, String id) {
         String supported = dev.che1s.craftenginerecipe.i18n.LanguageManager.supportedLocale(locale);
+        if (dev.che1s.craftenginerecipe.api.VanillaEnchantedBook.parse(id) != null)
+            return itemTranslation(this.resourcePackTranslations(supported), id);
         return itemTranslation(this.vanillaTranslations.getOrDefault(supported, Map.of()), id);
     }
 
@@ -682,6 +695,7 @@ public final class CraftEngineData implements Listener {
         Set<String> namespaces = new LinkedHashSet<>();
         state.captured().categories().keySet().forEach(id -> namespaces.add(id.namespace()));
         state.captured().items().keySet().forEach(id -> namespaces.add(id.namespace()));
+        if (this.plugin.externalRecipes() != null) namespaces.addAll(this.plugin.externalRecipes().itemNamespaces());
         return Set.copyOf(namespaces);
     }
 

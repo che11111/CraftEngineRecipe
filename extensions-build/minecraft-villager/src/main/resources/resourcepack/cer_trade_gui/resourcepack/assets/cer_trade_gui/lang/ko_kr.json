@@ -1,0 +1,20 @@
+{
+  "entity.minecraft.villager.armorer": "갑옷 제조인",
+  "entity.minecraft.villager.butcher": "도살업자",
+  "entity.minecraft.villager.cartographer": "지도 제작자",
+  "entity.minecraft.villager.cleric": "성직자",
+  "entity.minecraft.villager.farmer": "농부",
+  "entity.minecraft.villager.fisherman": "어부",
+  "entity.minecraft.villager.fletcher": "화살 제조인",
+  "entity.minecraft.villager.leatherworker": "가죽 세공인",
+  "entity.minecraft.villager.librarian": "사서",
+  "entity.minecraft.villager.mason": "석공",
+  "entity.minecraft.villager.shepherd": "양치기",
+  "entity.minecraft.villager.toolsmith": "도구 대장장이",
+  "entity.minecraft.villager.weaponsmith": "무기 대장장이",
+  "merchant.level.1": "초심자",
+  "merchant.level.2": "수습생",
+  "merchant.level.3": "기능공",
+  "merchant.level.4": "전문가",
+  "merchant.level.5": "달인"
+}

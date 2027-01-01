@@ -50,6 +50,10 @@ CerRecipeApi.Registration registration =
 
 需要更新时调用 `registration.replace(recipes)`；来源插件禁用时 CER 会自动清除它的数据，也可以主动调用 `registration.unregister()` 或 `registration.close()`。
 
+## 重载完成事件
+
+其他插件可以监听 Bukkit 事件 `dev.che1s.craftenginerecipe.api.event.CerReloadCompleteEvent`。当指令或管理页面触发的重载成功完成后，CER 在全局调度线程发出事件。`event.getScope()` 返回 `ALL`、`CONFIG` 或 `RECIPE`。需要配方索引的插件可在此时读取最新目录，并异步处理文件写入。
+
 ## 管理员通知
 
 `indexing.notify-admins-on-api-register` 默认为 `true`。通过 API 首次注册、配方数量发生变化或注销来源时，CER 会通知在线管理员：
@@ -68,21 +72,39 @@ CerRecipeApi.Registration registration =
 - 一个 API 配方包含任意数量的原料和产物、一个工作站、最多一个备注。
 - `ApiItem` 的第四个参数是显示数量，省略旧构造器时默认为 `1`。
 - 配方 ID 只允许小写字母、数字、`/`、`_`、`.`、`-`，并在来源命名空间内唯一。
-- 物品 ID 必须是 `namespace:path` 形式。`minecraft:*` 和 `craftengine:*` 可直接解析图标；只有 ID、没有 CER 可解析图标的第三方物品会显示占位图标。
+- `ApiItem` 接受原版和 CraftEngine 物品的 `namespace:path`、完整地址 `cer-item:<物品来源>/<来源中的物品 ID>`。例如 `cer-item:slimefun/ENHANCED_CRAFTING_TABLE` 保留 Slimefun 来源及大小写。此类第三方物品用作工作站图标时，若原 ID 不符合 `namespace:path` 规则，CER 会将来源和原 ID 编码成可逆的工作站目录键。配方原料、产物与背包查询均应用 `item-aliases`。
 - `name`、`lore` 接受 MiniMessage。语言键支持 `en_US`、`zh_CN`、`zh_TW`、`ja_JP`、`ko_KR`、`de_DE`、`fr_FR`、`es_ES`、`ru_RU`，缺失时依次尝试同语言族、`en_US`、`*` 和首个文本。
 - CER 使用服务端 Locale 构建共享 API 索引：支持的语言会解析到对应 locale，未知语言回退 `en_US`；服务端语言变化并重载后，已有 API 注册会重新构建索引。
 - API 注册线程安全，索引会在服务器全局调度器上刷新。
 
-## `cer_api_gui` 固定布局
+## 选择配方布局
 
-槽位从 `0` 开始：
+省略布局时，CER 按原料和产物的独立条目数选择默认贴图。物品的堆叠数量不影响占用格数，API 备注另有专用位置。CER 优先选择页数最少的模板，再比较总空格数。单张放不下时，原料和产物在各自区域继续翻页，备注在每页保留。
 
-| 内容 | 行/列 | 槽位 |
-| --- | --- | --- |
-| 工作站 | 第 1 行第 5 列 | `4` |
-| 原料区 | 第 2–5 行第 1–4 列 | `9–12`、`18–21`、`27–30`、`36–39` |
-| 产物区 | 第 2–5 行第 6–9 列 | `14–17`、`23–26`、`32–35`、`41–44` |
-| 备注 | 第 4 行第 5 列 | `31` |
-| 上一页 / 返回 / 下一页 | 第 6 行 | `45` / `48` / `53` |
+| 模板 ID | 单页原料 | 单页产物 |
+| --- | ---: | ---: |
+| `3x3-1x1` | 9 | 1 |
+| `1x1-3x3` | 1 | 9 |
+| `2x2-2x2` | 4 | 4 |
+| `3x3-3x3` | 9 | 9 |
+| `4x4-4x2` | 16 | 8 |
+| `6x6-1x1` | 36 | 1 |
+| `6x6-2x4` | 36 | 8 |
 
-每页最多显示 16 个原料和 16 个产物。超过时会自动分页，备注在每页保留；翻页到边界后会继续切换同一物品的其他配方。
+`4x4-4x2` 和 `6x6-2x4` 的成品贴图都将八个产物排为两列四行。需要指定其中一张时，注册前用 `withTemplate` 返回的配方替换原配方。
+
+```java
+ApiRecipe fixed = soup.withTemplate(DefaultRecipePage.GRID_3X3_1X1);
+api.register(this, "my_plugin", List.of(fixed));
+```
+
+来源插件也可以通过 `withLayout` 提供自己的箱子图案。每行九格，`◀` 和 `▶` 分别放原料与产物，`T` 放工作站，`I` 放可选的 API 备注，`P`、`R`、`N` 放上一页、返回和下一页。`#` 留空。自定义图案带有 API 备注时，建议保留 `I`。省略 `I` 时，备注占用一个原料位置。下例自定义了两行页面，可显示三个原料和两个产物。
+
+```java
+RecipeLayout layout = RecipeLayout.patterned(List.of(
+        "T◀◀◀#▶▶I#",
+        "P###R###N"), "料理锅");
+ApiRecipe custom = soup.withLayout(layout);
+```
+
+每条配方可以独立指定布局。指定的布局能同时容纳全部条目时优先使用。超过容量时 CER 会记录警告，并为该配方重新选择默认模板。需要自绘背景时，可以在图案的 MiniMessage 标题中引用已经注册的 CraftEngine 图像字形。

@@ -52,7 +52,8 @@ public final class ItemIdentityIndex {
 
         /** 独占持有目录在全局线程中采集的图标副本。 */
         void capture(Key key, ItemStack ownedIcon) {
-            if (!"cer_external".equals(key.namespace()) || ownedIcon == null) return;
+            // 相同的展示材质可能代表不同的事件或工作站。
+            if (!"cer_external".equals(key.namespace()) || ownedIcon == null || !ownedIcon.hasItemMeta()) return;
             this.encounter(key);
             this.candidates.computeIfAbsent(ownedIcon.getType(), ignored -> new TreeMap<>())
                     .putIfAbsent(this.order.get(key), new Candidate(key, ownedIcon));

@@ -1,13 +1,11 @@
-# Generated zh_TW translation from zh_CN.yml.
+# 依据 zh_CN.yml 生成 zh_TW 翻译。 / Generated zh_TW translation from zh_CN.yml.
 separator: 、
 title.station: 星露谷·{pot}
 title.recipe: 星露谷·{suffix}
 title.suffix.default: 種植盆
-title.suffix.aquatic_crops: 水生盆栽
 title.suffix.nether: 下界種植盆
 title.suffix.end: 末地種植盆
 pot.default: 種植盆
-pot.aquatic_crops: 水生盆栽
 pot.nether: 下界種植盆
 pot.end: 末地種植盆
 season.spring: 春

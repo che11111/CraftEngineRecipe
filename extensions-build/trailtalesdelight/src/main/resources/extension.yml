@@ -1,11 +1,11 @@
 schema: 1
 id: trailandtalesdelight
-version: "1.2.0.1"
+version: "1.2.0.3"
 requires-cer: ">=1.2.0-alpha5"
 names:
   en_US: Trail & Tales Delight
-  zh_CN: Trail & Tales Delight
-  zh_TW: Trail & Tales Delight
+  zh_CN: 樱途旅事
+  zh_TW: 櫻途旅事
   ja_JP: Trail & Tales Delight
   ko_KR: Trail & Tales Delight
   de_DE: Trail & Tales Delight
@@ -22,8 +22,7 @@ descriptions:
   fr_FR: Importe les recettes de marmite en terre cuite de Trail & Tales Delight comme source CER dédiée.
   es_ES: Importa las recetas de la olla de cerámica de Trail & Tales Delight como fuente CER dedicada.
   ru_RU: Импортирует рецепты глиняного котла Trail & Tales Delight как отдельный источник CER.
-authors:
-  - che1s
+author: che1s
 supported-languages:
   - en_US
   - zh_CN

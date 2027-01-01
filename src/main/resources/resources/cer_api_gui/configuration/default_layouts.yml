@@ -1,0 +1,36 @@
+images:
+  cer_api_gui:recipe_default_3x3_1x1:
+    file: cer_api_gui:gui/recipe_default_3x3_1x1.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_api_gui:recipe_default_1x1_3x3:
+    file: cer_api_gui:gui/recipe_default_1x1_3x3.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_api_gui:recipe_default_2x2_2x2:
+    file: cer_api_gui:gui/recipe_default_2x2_2x2.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_api_gui:recipe_default_3x3_3x3:
+    file: cer_api_gui:gui/recipe_default_3x3_3x3.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_api_gui:recipe_default_4x4_4x2:
+    file: cer_api_gui:gui/recipe_default_4x4_4x2.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_api_gui:recipe_default_6x6_1x1:
+    file: cer_api_gui:gui/recipe_default_6x6_1x1.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui
+  cer_api_gui:recipe_default_6x6_2x4:
+    file: cer_api_gui:gui/recipe_default_6x6_2x4.png
+    height: 256
+    ascent: 13
+    font: minecraft:gui

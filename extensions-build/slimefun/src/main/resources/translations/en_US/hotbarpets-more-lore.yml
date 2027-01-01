@@ -1,0 +1,347 @@
+# 英文说明仅在来源物品的原始 Lore 完全匹配时生效。
+# English descriptions apply only when the full original item Lore matches.
+items:
+  HOTBAR_PET_BED:
+    source-lore:
+      - "实体 (和平)"
+      - "喜欢的食物: 白色羊毛"
+      - ""
+      - "右键: 睡觉"
+    lore:
+      - "<green>Entity (Peaceful)"
+      - "<gray>Favorite food: White Wool"
+      - ""
+      - "<white>Right-click: Sleep"
+  HOTBAR_PET_BLAZE:
+    source-lore:
+      - "怪物 (敌对)"
+      - "喜欢的食物: 下界石英"
+      - ""
+      - "免疫火焰"
+    lore:
+      - "<red>Monster (Hostile)"
+      - "<gray>Favorite food: Nether Quartz"
+      - ""
+      - "<white>Fire immunity"
+  HOTBAR_PET_CHICKEN:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 小麦种子"
+      - ""
+      - "时不时获得鸡蛋..."
+    lore:
+      - "<dark_green>Animal (Peaceful)"
+      - "<gray>Favorite food: Wheat Seeds"
+      - ""
+      - "<white>Occasionally gives you an egg..."
+  HOTBAR_PET_COW:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 小麦"
+      - ""
+      - "右键: 移除负面药水效果"
+    lore:
+      - "<dark_green>Animal (Peaceful)"
+      - "<gray>Favorite food: Wheat"
+      - ""
+      - "<white>Right-click: Clears negative potion effects"
+  HOTBAR_PET_CREEPER:
+    source-lore:
+      - "怪物 (敌对)"
+      - "喜欢的食物: 火药"
+      - ""
+      - "免疫爆炸"
+      - "右键: 爆炸"
+    lore:
+      - "<red>Monster (Hostile)"
+      - "<gray>Favorite food: Gunpowder"
+      - ""
+      - "<white>Explosion immunity"
+      - "<white>Right-click: Explode"
+  HOTBAR_PET_DOLPHIN:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 墨囊"
+      - ""
+      - "右键: 获得海豚的恩惠"
+    lore:
+      - "<green>Animal (Peaceful)"
+      - "<gray>Favorite food: Ink Sac"
+      - ""
+      - "<white>Right-click: Grants Dolphin's Grace"
+  HOTBAR_PET_DRAGON:
+    source-lore:
+      - "Boss (敌对)"
+      - "喜欢的食物: 末影之眼"
+      - ""
+      - "右键: 发射末影龙火球 & 获得抗性提升"
+    lore:
+      - "<dark_red>Boss (Hostile)"
+      - "<gray>Favorite food: Eye of Ender"
+      - ""
+      - "<white>Right-click: Fires a dragon fireball and grants Resistance"
+  HOTBAR_PET_ENDER_CHEST:
+    source-lore:
+      - "实体 (和平)"
+      - "喜欢的食物: 末影珍珠"
+      - ""
+      - "右键: 打开末影箱"
+    lore:
+      - "<green>Entity (Peaceful)"
+      - "<gray>Favorite food: Ender Pearl"
+      - ""
+      - "<white>Right-click: Opens your Ender Chest"
+  HOTBAR_PET_ENDER_MAN:
+    source-lore:
+      - "怪物 (敌对)"
+      - "喜欢的食物: 末地石"
+      - ""
+      - "右键: 发射末影珍珠"
+    lore:
+      - "<red>Monster (Hostile)"
+      - "<gray>Favorite food: End Stone"
+      - ""
+      - "<white>Right-click: Throws an ender pearl"
+  HOTBAR_PET_EYAMAZ:
+    source-lore:
+      - "特殊"
+      - "喜欢的食物: 灵魂沙"
+      - ""
+      - "每当你击杀一个生物或玩家"
+      - "你就会获得一个灵魂派食物"
+    lore:
+      - "<blue>Special"
+      - "<gray>Favorite food: Soul Sand"
+      - ""
+      - "<white>Whenever you kill a mob or player,"
+      - "<white>you receive an edible Soul Pie."
+  HOTBAR_PET_FISH:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 小麦种子"
+      - ""
+      - "时不时获得生鳕鱼..."
+    lore:
+      - "<green>Animal (Peaceful)"
+      - "<gray>Favorite food: Wheat Seeds"
+      - ""
+      - "<white>Occasionally gives you raw cod..."
+  HOTBAR_PET_GHAST:
+    source-lore:
+      - "怪物 (敌对)"
+      - "喜欢的食物: 火球"
+      - ""
+      - "右键: 发射火球"
+    lore:
+      - "<red>Monster (Hostile)"
+      - "<gray>Favorite food: Fire Charge"
+      - ""
+      - "<white>Right-click: Launches a fireball"
+  HOTBAR_PET_GOLDEN_COW:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 金胡萝卜"
+      - ""
+      - "时不时获得金锭..."
+      - "(这意味着你有一个金粒的净收益)"
+    lore:
+      - "<dark_green>Animal (Peaceful)"
+      - "<gray>Favorite food: Golden Carrot"
+      - ""
+      - "<white>Occasionally gives you a gold ingot..."
+      - "<white>That's a net profit of one gold nugget!"
+  HOTBAR_PET_IRON_GOLEM:
+    source-lore:
+      - "怪物 (被动)"
+      - "喜欢的食物: 铁锭"
+      - ""
+      - "右键: 获得抗性提升"
+    lore:
+      - "<yellow>Monster (Passive)"
+      - "<gray>Favorite food: Iron Ingot"
+      - ""
+      - "<white>Right-click: Grants Resistance"
+  HOTBAR_PET_MAGMA_CUBE:
+    source-lore:
+      - "怪物 (敌对)"
+      - "喜欢的食物: 下界石英"
+      - ""
+      - "免疫岩浆"
+      - "快速饥饿"
+    lore:
+      - "<red>Monster (Hostile)"
+      - "<gray>Favorite food: Nether Quartz"
+      - ""
+      - "<white>Lava immunity"
+      - "<white>You get hungry quickly."
+  HOTBAR_PET_MOOSHROOM:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 红色蘑菇"
+      - ""
+      - "时不时获得蘑菇煲..."
+    lore:
+      - "<dark_green>Animal (Peaceful)"
+      - "<gray>Favorite food: Red Mushroom"
+      - ""
+      - "<white>Occasionally gives you mushroom stew..."
+  HOTBAR_PET_MRCOOKIESLIME:
+    source-lore:
+      - "特殊"
+      - "喜欢的食物: 饼干"
+      - ""
+      - "免疫掉落伤害"
+      - "右键: 获得生命恢复"
+    lore:
+      - "<blue>Special"
+      - "<gray>Favorite food: Cookie"
+      - ""
+      - "<white>Fall damage immunity"
+      - "<white>Right-click: Grants Regeneration"
+  HOTBAR_PET_PANDA:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物:  竹子"
+      - ""
+      - "你的周围不会自然生成幻翼"
+    lore:
+      - "<green>Animal (Peaceful)"
+      - "<gray>Favorite food: Bamboo"
+      - ""
+      - "<white>Phantoms will not spawn naturally near you."
+  HOTBAR_PET_PATRIOT:
+    source-lore:
+      - "特殊"
+      - "喜欢的食物: 下界疣"
+      - ""
+      - "获得抗性提升, 生命恢复, 力量, "
+      - "和饱食"
+    lore:
+      - "<blue>Special"
+      - "<gray>Favorite food: Nether Wart"
+      - ""
+      - "<white>Grants Resistance, Regeneration, Strength,"
+      - "<white>and Saturation."
+  HOTBAR_PET_PHANTOM:
+    source-lore:
+      - "怪物 (敌对)"
+      - "喜欢的食物: 甜菜根"
+      - ""
+      - "右键: 获得缓降"
+    lore:
+      - "<red>Monster (Hostile)"
+      - "<gray>Favorite food: Beetroot"
+      - ""
+      - "<white>Right-click: Grants Slow Falling"
+  HOTBAR_PET_PIG:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 胡萝卜"
+      - ""
+      - "吃东西额外获得饱食度"
+      - "吃东西不会中毒"
+    lore:
+      - "<dark_green>Animal (Peaceful)"
+      - "<gray>Favorite food: Carrot"
+      - ""
+      - "<white>Eating grants extra saturation."
+      - "<white>Eating will not poison you."
+  HOTBAR_PET_PURPLICIOUS_COW:
+    source-lore:
+      - "特殊"
+      - "喜欢的食物: 金苹果"
+      - ""
+      - "右键: 获得生命恢复"
+    lore:
+      - "<blue>Special"
+      - "<gray>Favorite food: Golden Apple"
+      - ""
+      - "<white>Right-click: Grants Regeneration"
+  HOTBAR_PET_RABBIT:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 胡萝卜"
+      - ""
+      - "右键: 获得30秒幸运效果"
+    lore:
+      - "<green>Animal (Peaceful)"
+      - "<gray>Favorite food: Carrot"
+      - ""
+      - "<white>Right-click: Grants Luck for 30 seconds"
+  HOTBAR_PET_SHULKER:
+    source-lore:
+      - "怪物 (敌对)"
+      - "喜欢的食物: 紫颂果"
+      - ""
+      - "右键: 发射飘浮箭矢"
+    lore:
+      - "<red>Monster (Hostile)"
+      - "<gray>Favorite food: Chorus Fruit"
+      - ""
+      - "<white>Right-click: Fires a levitation arrow"
+  HOTBAR_PET_SPIDER:
+    source-lore:
+      - "怪物 (敌对)"
+      - "喜欢的食物: 腐肉"
+      - ""
+      - "右键: 获得跳跃提升"
+    lore:
+      - "<red>Monster (Hostile)"
+      - "<gray>Favorite food: Rotten Flesh"
+      - ""
+      - "<white>Right-click: Grants Jump Boost"
+  HOTBAR_PET_SQUID:
+    source-lore:
+      - "动物 (和平)"
+      - "喜欢的食物: 生鳕鱼"
+      - ""
+      - "右键: 获得水下呼吸"
+    lore:
+      - "<green>Animal (Peaceful)"
+      - "<gray>Favorite food: Raw Cod"
+      - ""
+      - "<white>Right-click: Grants Water Breathing"
+  HOTBAR_PET_WALSHRUS:
+    source-lore:
+      - "特殊"
+      - "喜欢的食物: 生鳕鱼"
+      - ""
+      - "周围不会自然生成溺尸"
+    lore:
+      - "<blue>Special"
+      - "<gray>Favorite food: Raw Cod"
+      - ""
+      - "<white>Drowned will not spawn naturally nearby."
+  HOTBAR_PET_WITHER:
+    source-lore:
+      - "Boss (敌对)"
+      - "喜欢的食物: 灵魂沙"
+      - ""
+      - "免疫凋零"
+    lore:
+      - "<dark_red>Boss (Hostile)"
+      - "<gray>Favorite food: Soul Sand"
+      - ""
+      - "<white>Wither immunity"
+  HOTBAR_PET_WORKBENCH:
+    source-lore:
+      - "实体 (和平)"
+      - "喜欢的食物: 木板"
+      - ""
+      - "右键: 打开工作台"
+    lore:
+      - "<green>Entity (Peaceful)"
+      - "<gray>Favorite food: Planks"
+      - ""
+      - "<white>Right-click: Opens a Crafting Table"
+  HOTBAR_PET_ZOMBIE:
+    source-lore:
+      - "怪物 (敌对)"
+      - ""
+      - "你可以吃腐肉"
+      - "不会中毒饥饿"
+    lore:
+      - "<red>Monster (Hostile)"
+      - ""
+      - "<white>You can eat rotten flesh"
+      - "<white>without Poison or Hunger."
